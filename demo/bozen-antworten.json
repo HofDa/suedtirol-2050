@@ -1,0 +1,136 @@
+{
+ "kind": "zukunft-klasse",
+ "note": "Erfundene Beispielantworten einer Bozner Mittelschulklasse zum Ausprobieren, keine echten Schülerinnen und Schüler.",
+ "settings": {
+  "place": {
+   "name": "Bozen / Bolzano",
+   "school": "Mittelschule „Josef von Aufschnaiter“ (Beispielklasse)",
+   "region": "South Tyrol (Alps)",
+   "col": 381.5,
+   "row": 359.2,
+   "elevation": 267,
+   "terrain": "basin",
+   "terrainHint": "The school is at about 270 m in a wide valley basin where the Talfer meets the Eisack. Within 5 km the mountains rise steeply to the Ritten plateau and Kohlern above 1200 m.",
+   "E": 680297,
+   "N": 5152156,
+   "realMap": true
+  },
+  "age": "12-14",
+  "lang": "de",
+  "questions": "short"
+ },
+ "answers": [
+  {
+   "id": "b1",
+   "nick": "🦎 Salamander 4",
+   "answers": {
+    "love": "Die Talferwiesen, den Obstmarkt und dass man von Bozen aus den Rosengarten leuchten sieht.",
+    "bother": "Im Sommer ist es im Bozner Kessel oft fast 40 Grad heiß – überall glüht der Asphalt.",
+    "morning": "Es riecht nach nassen Steinen, Lindenblüten und Kaffee unter den Lauben. Auf dem Waltherplatz plätschern Wassernebel und kühle Brunnen.",
+    "move": "Mit der neuen Straßenbahn durch die Drususallee und Freiheitsstraße, und mit dem Rad am Fluss entlang.",
+    "climate": "Viele große Schattenbäume, weiße kühle Plätze statt Parkplätze und grüne Dächer überall am Bozner Boden.",
+    "together": "Ein offener Treff auf den Talferwiesen mit Bühne für Musik auf Deutsch, Italienisch und allen Sprachen der Stadt.",
+    "wild": "Ein schwebender Schattengarten über der Talfer, der Regen speichert und feinen kühlen Nebel regnen lässt.",
+    "message": "Pflanzt die Bäume jetzt, damit sie groß sind, wenn wir erwachsen sind!"
+   }
+  },
+  {
+   "id": "b2",
+   "nick": "🦅 Adler 2",
+   "answers": {
+    "love": "Die Rittner Seilbahn und den Blick von oben auf den Dom und Schloss Maretsch.",
+    "bother": "Auf der Drususallee, dem Siegesplatz und der Brennerautobahn stehen dauernd Autos im Stau, und die Luft stinkt.",
+    "morning": "Leise Trams gleiten über Rasengleise, die Seilbahn schwebt hoch zum Ritten und eine neue Seilbahn fährt endlich auch auf den Virgl.",
+    "move": "Straßenbahn im 4-Minuten-Takt, Seilbahnen auf Ritten, Kohlern und Virgl, und gute Züge vom Bahnhof Bozen.",
+    "climate": "Schutzwald am Virgl gegen Steinschlag und Waldbrand, und Solarzellen auf allen großen Dächern.",
+    "together": "Eine riesige Fahrrad- und Skater-Welt an der Talfer mit Trinkbrunnen und Schatten.",
+    "wild": "Eine Glas-Seilbahn-Rutsche vom Virgl direkt bis in den Eisack-Park!",
+    "message": "Weniger Parkplätze, mehr Platz zum Atmen und Bewegen."
+   }
+  },
+  {
+   "id": "b3",
+   "nick": "🐝 Biene 6",
+   "answers": {
+    "love": "Die Weinberge in Gries mitten in der Stadt und die Äpfel aus dem Etschtal.",
+    "bother": "Immer mehr Wiesen werden zugebaut und man sieht fast keine Schmetterlinge mehr.",
+    "morning": "Überall summt es in den Blühstreifen auf den Talferwiesen und auf grünen Hausfassaden.",
+    "move": "Sichere Fahrradstraßen bis direkt vor unsere Schule in der Sparkassenstraße.",
+    "climate": "Die Weinberge von Muri-Gries bleiben erhalten, und auf den Dächern wachsen Tomaten, Kräuter und Blumen.",
+    "together": "Gemeinschaftsgärten im Bahnhofspark und in Gries, wo Nachbarn zusammen kochen und ernten.",
+    "wild": "Ein gläserner Gewächshaus-Turm am Bozner Boden, der ganz Bozen mit frischem Gemüse versorgt.",
+    "message": "Schützt die letzten Gärten und Weinberge in der Stadt."
+   }
+  },
+  {
+   "id": "b4",
+   "nick": "🦊 Fuchs 7",
+   "answers": {
+    "love": "Die Altstadt, die Lauben, das Museion und die vielen kleinen Eisdielen.",
+    "bother": "Wohnen in Bozen ist extrem teuer – viele Familien müssen wegziehen, während Wohnungen leer stehen.",
+    "morning": "Junge Leute, Studierende und Großeltern grüßen sich auf begrünten Holzbalkonen.",
+    "move": "Zu Fuß durch die autofreie Altstadt, mit dem Lastenrad zum Markt.",
+    "climate": "Neue Häuser aus Südtiroler Holz, gut gedämmt, die im Sommer von allein kühl bleiben.",
+    "together": "Mehrgenerationenhäuser in Gries und Europa-Neustift mit geteilter Werkstatt und Dachterrasse.",
+    "wild": "Ein begehbarer Baumkronen-Campus über unserer Schule, wo wir draußen lernen.",
+    "message": "Bozen soll für alle bezahlbar bleiben, nicht nur für Reiche."
+   }
+  },
+  {
+   "id": "b5",
+   "nick": "🐟 Forelle 3",
+   "answers": {
+    "love": "An der Talfer sitzen und im Sommer ins Bozner Lido gehen.",
+    "bother": "An der Eisack gibt es fast nur graue Mauern, und man kommt kaum ans Wasser.",
+    "morning": "Klares Bergwasser rauscht über Kiesbänke in der Talfer und der Eisack, Kinder planschen am Naturufer.",
+    "move": "Rad-Schnellwege entlang von Eisack und Talfer durch ganz Südtirol.",
+    "climate": "Große Schwammwiesen an der Eisack, die bei Starkregen das Wasser aufnehmen, und saubere Wasserkraft mit Fischtreppe.",
+    "together": "Kostenlose Badestellen am Fluss, ein offenes Lido mit viel Schatten und Kletterwand am Drususstadion.",
+    "wild": "Ein leuchtender Glas-Pavillon am Museion-Platz, der die Wassertemperatur und Fische im Fluss live zeigt.",
+    "message": "Lasst unsere beiden Flüsse wieder lebendig werden!"
+   }
+  },
+  {
+   "id": "b6",
+   "nick": "🦉 Uhu 9",
+   "answers": {
+    "love": "Die Stadtbibliothek, das Ötzi-Museum und die Freie Universität mitten in der Stadt.",
+    "bother": "Abends gibt es für Jugendliche kaum Orte ohne Konsumzwang, und der Bahnhofspark wirkt oft ungemütlich.",
+    "morning": "Schülerinnen und Studierende sitzen auf Stufen am Universitätsplatz, im Bahnhofspark spielen Kinder und es gibt ein offenes Repair-Café.",
+    "move": "Gratis-Busse und Straßenbahn für alle unter 25, rund um die Uhr.",
+    "climate": "Erdwärme aus dem Talkessel und Abwärme aus dem Gewerbegebiet heizen alle Häuser ohne Öl und Gas.",
+    "together": "Ein buntes Jugend- und Kulturhaus neben der Schule mit Proberaum, Makerspace, Bibliothek und Kino unter Sternen.",
+    "wild": "Eine riesige Solar-Kuppel über dem Bahnhofsvorplatz, die tagsüber Schatten spendet und abends wie der Sternenhimmel leuchtet.",
+    "message": "Nehmt unsere Ideen ernst – wir sind Bozen 2050!"
+   }
+  },
+  {
+   "id": "b7",
+   "nick": "🐐 Steinbock 5",
+   "answers": {
+    "love": "Dass man in zehn Minuten in den Bergen ist – am Virgl, in Kohlern oder am Ritten.",
+    "bother": "Die Brennerautobahn zerschneidet den Hang, Tiere können kaum vom Virgl zu den Wiesen.",
+    "morning": "Hoch oben auf den Hängen drehen sich leise Windräder, und über die Autobahn führt eine grüne Brücke für Rehe und Füchse.",
+    "move": "Zug und Seilbahn statt Auto auf die Berge; in der Stadt gibt es geteilte Elektroautos für alle, die sie wirklich brauchen.",
+    "climate": "Gemischte, hitzefeste Bergwälder rund um Bozen und große Stromspeicher für Sonne und Wasser.",
+    "together": "Ein gemeinsamer Sport- und Kletterpark beim Drususstadion für alle Viertel – von Gries bis Haslach.",
+    "wild": "Ein Aussichtsturm aus Holz am Virgl mit Rutsche und Sternwarte.",
+    "message": "Baut Brücken für Mensch und Natur, nicht noch mehr Straßen."
+   }
+  },
+  {
+   "id": "b8",
+   "nick": "🐿️ Eichhörnchen 1",
+   "answers": {
+    "love": "Den Waltherplatz mit dem bunten Domdach und den schönen Lauben.",
+    "bother": "Am Gerichtsplatz und Siegesplatz gibt es nur heiße Steine und parkende Autos.",
+    "morning": "Der Maretsch-Parkplatz ist ein kühler Park geworden, überall trinken Leute an kostenlosen Brunnen.",
+    "move": "Alles Wichtige ist 10 Minuten zu Fuß oder mit dem Rad entfernt.",
+    "climate": "Entsiegelte Parkplätze, Regengärten und Schatten-Pergolen auf jedem großen Platz.",
+    "together": "Ein offener Marktplatz am Obstmarkt mit regionalem Essen, Tauschregal und langen Tischen für alle Generationen.",
+    "wild": "Ein riesiger solarbetriebener Wunderbaum an der Schule, in dessen Ästen man lesen und chillen kann.",
+    "message": "Macht die Plätze kühl, grün und offen für alle!"
+   }
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Gais am Eingang des Tauferer Ahrntals – Schloss Neuhaus, Kehlburg, 4,4 ha Park Gais, Pumptrack, Bibliothek, wilde Ahr, 13 ha Solar-Industriezone und 738 ha Bergwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:44:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Gais",
+  "school": "Grundschule Gais im Tauferer Tal (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 837,
+  "terrain": "valley",
+  "E": 724775,
+  "N": 5190842,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Gais 2050 – Grünes Fluss-, Burgen- & Parkdorf an der Ahr",
+  "tagline": "Wilde Ahr & 4,4 ha Park Gais mit Pumptrack, Schloss Neuhaus, 13 ha Solar-Gewerbe und E-Rad-Achse nach Bruneck",
+  "summary": "Im Gais von 2050 bildet das grüne Tor ins Tauferer Ahrntal ein lebendiges Paradies aus Wasser, Burgen und sauberer Energie. Zwischen der romanischen Kirche St. Johannes, dem Rathaus, der Bibliothek und der ruhigen Untergasse spielen Kinder geschützt ohne Durchgangsverkehr, während der 4,4 Hektar große Park Gais mit Natur-Badestrand, Pumptrack und Spielplatz Jung und Alt aus dem ganzen Tal vereint. Hoch über dem Tal grüßen Schloss Neuhaus und die Kehlburg am autofreien Kulturweg, die renaturierte Ahr fließt breit durch kühle Auen, leise Elektro-Busse und der Ahrntaler Radweg führen in zehn Minuten zum Brunecker Bahnhof, und über 16 Hektar Solardächer in der Industriezone speisen die ganze Gemeinde.",
+  "setting": {"terrain": "valley", "river": true, "lake": true, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Dorfkern Gais, St. Johannes & Untergasse", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Kirche St. Johannes, Rathaus, Bibliothek Gais, ruhige Untergasse und schattige Ulrich-von-Taufers-Straße.", "anchor": "q1"},
+   {"id": "d2", "name": "Park Gais, Pumptrack & Schloss Neuhaus", "kind": "leisure", "direction": "n", "size": "large", "features": ["bike_lanes", "street_trees", "flower_strips"], "description": "4,4 Hektar Park Gais mit Naturbad, Pumptrack, Spielplatz Talfriedenstraße, Schloss Neuhaus und Kulturweg.", "anchor": "a2"},
+   {"id": "d3", "name": "16 Hektar Solar-Industriezone Nord", "kind": "energy", "direction": "nw", "size": "large", "features": ["solar_roofs", "green_roofs"], "description": "Alle Hallen in der Industriezone Nord (13,1 ha) und an der Josef-Riehl-Straße (3,7 ha) als großes Solar-Kraftwerk.", "anchor": "a3"},
+   {"id": "d4", "name": "Wilde Ahr, Radweg & Sonnenwiesen Süd", "kind": "water", "direction": "s", "size": "large", "features": ["bike_lanes", "flower_strips"], "description": "4,2 Kilometer wilde Ahr, 226 Hektar weite Talwiesen Richtung Bruneck und leise E-Bus-Achse.", "anchor": "w1"},
+   {"id": "d5", "name": "Kehlburg- & Mitterberg-Wald Ost", "kind": "nature", "direction": "e", "size": "large", "features": ["flower_strips"], "description": "369 Hektar gesunder Bergwald rund um die Kehlburg, Mühlbach und kühle Sommerpfade.", "anchor": "a4"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Ruhige Untergasse & Rathausplatz Gais", "description": "Rund um St. Johannes, Rathaus und Bibliothek entstehen schattige Baum-Inseln, Trinkbrunnen und sichere Schulwege ohne Durchgangsverkehr.", "why": "Gibt dem historischen Dorfkern echte Ruhe und kühle Aufenthaltsqualität.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "l2"},
+   {"id": "p2", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Offene Bibliothek, Schule & Jugend-Werkstatt", "description": "Bibliothek und Grundschule Gais teilen sich einen grünen Lesegarten, Solardach und eine Holz- und Reparaturwerkstatt.", "why": "Bildung, Nachhaltigkeit und Begegnung mitten im Dorf.", "theme": "work", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l3"},
+   {"id": "p3", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Blühender Dorfgarten statt Parkplatz", "description": "Der Parkplatz an der Ulrich-von-Taufers-Straße wird entsiegelt und zum kleinen Obstbaum- und Ruhegarten für Nachbarn.", "why": "Weniger Asphalt, mehr kühles Grün direkt zwischen Kirche und Rathaus.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a20"},
+   {"id": "p4", "district": "d2", "type": "swimming_pond", "shape": "none", "color": null, "name": "4,4 Hektar Park Gais & Natur-Badestrand", "description": "Der beliebte Park Gais mit seinem großen Natur-Badesee, Liegewiesen und schattigen Bäumen bleibt der schönste Sommer-Treffpunkt des Tauferer Tals.", "why": "Chlorfreie Erfrischung und Naturerlebnis für alle Generationen.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4", "🐻 Bär 5"], "anchor": "a2"},
+   {"id": "p5", "district": "d2", "type": "bike_park", "shape": "none", "color": null, "name": "Pumptrack, Spielplatz & Jugend-Sportpark", "description": "Pumptrack, großer Spielplatz an der Talfriedenstraße und Sportfelder bilden eine riesige, offene Bewegungsmeile für Kinder und Jugendliche.", "why": "Bietet viel Raum für Bewegung, Fahrrad-Spaß und Freundschaft.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 5"], "anchor": "a9"},
+   {"id": "p6", "district": "d2", "type": "landmark", "shape": "none", "color": null, "name": "Kulturweg Schloss Neuhaus & Aussichtspavillon", "description": "Über den autofreien Kulturweg mit Aussichtspavillon und Pflegerhaus gelangt man hinauf zum mittelalterlichen Schloss Neuhaus, wo einst Oswald von Wolkenstein sang.", "why": "Verbindet stolze Südtiroler Geschichte mit sanftem Spazieren im Wald.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l6"},
+   {"id": "p7", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "16 Hektar Solar-Kraftwerk Industriezone Gais", "description": "Alle Betriebs- und Gewerbedächer der Industriezone Nord (13,1 ha) und Josef-Riehl-Straße (3,7 ha) erzeugen erneuerbaren Strom für das halbe Tauferer Tal.", "why": "Riesige saubere Strommenge ohne einen einzigen Quadratmeter Wiese zu opfern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 6"], "anchor": "a3"},
+   {"id": "p8", "district": "d3", "type": "park", "shape": "none", "color": null, "name": "Grüner Park-Puffer statt Parkplatz Josef-Riehl-Straße", "description": "Über 2.000 Quadratmeter Parkplätze entlang der Josef-Riehl-Straße werden begrünt und bilden eine schattige Allee zwischen Park Gais und Gewerbe.", "why": "Kühlt die Luft und macht Fuß- und Radwege sicherer.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a21"},
+   {"id": "p9", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilde Ahr & Auen-Schutzgebiet Gais", "description": "4,2 Kilometer der klaren Ahr bekommen breite Kiesbänke, Erlenwälder und wertvolle Brutplätze für seltene Flussvögel – gleichzeitig der beste Hochwasserschutz.", "why": "Bewahrt eines der schönsten Fluss-Ökosysteme im Pustertal.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w1"},
+   {"id": "p10", "district": "d4", "type": "bike_station", "shape": "none", "color": null, "name": "E-Bus & Radschnellweg Gais – Bruneck – Sand i. T.", "description": "Leise Elektro-Busse alle 15 Minuten und der schattige Ahrntaler Radweg verbinden Gais in wenigen Minuten direkt mit dem Brunecker Zug.", "why": "Ersetzt tausende tägliche Pendler-Autos auf der Ahrntaler Straße.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 7"], "anchor": "s1"},
+   {"id": "p11", "district": "d4", "type": "meadow", "shape": "none", "color": null, "name": "226 Hektar Grüne Talwiesen & Bio-Höfe Süd", "description": "Die riesigen, offenen Wiesen zwischen Gais und Bruneck bleiben unverbaut für Heumilch-Bauern, Blühstreifen und frische Bergluft.", "why": "Stoppt das Zusammenwachsen der Dörfer und sichert gesunde regionale Nahrung.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 8"], "anchor": "a1"},
+   {"id": "p12", "district": "d4", "type": "protection_forest", "shape": "none", "color": null, "name": "353 Hektar Westwald am Kassasteig", "description": "Der dichte Bergwald am Westhang bindet CO₂, schützt Quellen und schenkt kühle Aussichtspfade hoch über der Ahr.", "why": "Grüne Klimaanlage für das gesamte Tal.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a5"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "369 Hektar Kehlburg- & Mitterberg-Schutzwald", "description": "Uralte Mischwälder rund um die historische Kehlburg und den Mühlbach schützen das Dorf vor Starkregen und liefern nachhaltiges Holz.", "why": "Verbindet Klimaschutz, Holzwirtschaft und Wildtier-Heimat.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a4"},
+   {"id": "p14", "district": "d5", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Gaiser Lärchenholz-Wohnungen & Holz-Wärme", "description": "Kompakte, bezahlbare Holzhäuser an der Gissestraße werden über heimische Biomasse-Fernwärme geheizt und halten junge Familien im Dorf.", "why": "Klimafittes, leistbares Wohnen ohne Flächenfraß.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "a14"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "arch", "color": "#4ea8c7", "name": "Oswald-von-Wolkenstein-Klangbogen am Park Gais", "description": "Ein geschwungener Holz-Klangbogen am Natur-Badesee erinnert an den berühmten Minnesänger von Schloss Neuhaus – mit sanfter Windharfe und Solardach für Sommerkonzerte.", "why": "Verbindet 600 Jahre Liedkultur mit Lebensfreude im grünen Gais von 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2", "🐻 Bär 5"], "anchor": "l8"}
+  ],
+  "energy": [{"source": "solar", "share": 44}, {"source": "hydro", "share": 34}, {"source": "biomass", "share": 16}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Gais 2050! Rund um St. Johannes, Rathaus, Bibliothek und Untergasse herrscht ruhiges, familienfreundliches Dorfleben."},
+   {"place": "p4", "text": "Im 4,4 Hektar großen Park Gais laden Natur-Badestrand, Pumptrack und der große Spielplatz Jung und Alt ein."},
+   {"place": "p6", "text": "Über den autofreien Kulturweg geht es hinauf zum Schloss Neuhaus und dem neuen Klangbogen."},
+   {"place": "p7", "text": "16 Hektar Solardächer in der Industriezone und Wasserkraft aus der Ahr liefern Strom für das ganze Tal."},
+   {"place": "p9", "text": "Und die wilde Ahr, 226 Hektar grüne Talwiesen und 738 Hektar Bergwald machen Gais zum grünen Tor ins Ahrntal."}
+  ],
+  "voices": [
+   {"from": "🐟 Forelle 4", "text": "Unsere wilde Ahr und der Naturbadestrand im Park Gais sind einzigartig – haltet das Wasser kristallklar!"},
+   {"from": "🦅 Adler 7", "text": "Mit dem 15-Minuten-E-Bus und dem Radweg nach Bruneck brauchen wir morgens kein Auto mehr!"},
+   {"from": "🐝 Biene 8", "text": "Lasst unsere 226 Hektar grünen Talwiesen zwischen Gais und Bruneck offen und blühend!"}
+  ],
+  "tensions": [
+   {"topic": "Wachsende Industriezone & Schutz der offenen Talwiesen", "sides": ["Die große Industriezone schafft wertvolle Arbeitsplätze im Tauferer Tal.", "Weitere Versiegelung würde die letzten großen grünen Talwiesen zwischen Gais und Bruneck verkleinern."], "question": "Wie nutzen wir bestehende Hallen mehrstöckig und solar, sodass die grüne Wiesen-Grenze dauerhaft erhalten bleibt?"}
+  ],
+  "missing": ["Wie schaffen wir sichere, beleuchtete Radwege auch hinauf in die Fraktionen Uttenheim, Mühlbach und Tesselberg?"],
+  "changes": [
+   {"id": "c1", "feature": "s5", "change": "car_free", "title": "Ruhige, begrünte Untergasse", "text": "Der historische Dorfkern gehört Fußgängern, Kindern und Nachbarn.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a20", "change": "depave_park", "title": "Blühender Dorfgarten statt Parkplatz", "text": "809 m² Asphalt verwandeln sich in einen kühlen Treffpunkt.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c3", "feature": "w1", "change": "river_restore", "title": "Wilde Ahr & Auen-Schutzgebiet", "text": "4,2 km Fluss bekommen natürliche Kiesbänke und sicheren Hochwasserschutz.", "theme": "nature", "contributors": ["🐟 Forelle 4"]},
+   {"id": "c4", "feature": "a3", "change": "solar_roofs", "title": "13 ha Solar-Industriezone Nord", "text": "Alle bestehenden Betriebsdächer erzeugen sauberen Sonnenstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 6"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "226 ha Grüne Talwiesen bleiben", "text": "Der große grüne Grüngürtel zwischen Gais und Bruneck bleibt unverbaut.", "theme": "nature", "contributors": ["🐝 Biene 8"]},
+   {"id": "c6", "feature": "a4", "change": "keep", "title": "369 ha Kehlburg-Wald bleiben", "text": "Der Bergwald schützt Hänge, Quellen und Artenvielfalt.", "theme": "climate", "contributors": ["🦌 Hirsch 9"]}
+  ]
+ },
+ "siteUrl": "demo/gais-site.json"
+}

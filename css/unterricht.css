@@ -1,0 +1,52 @@
+/* lesson material: reads on a screen, prints on A4 */
+.toc { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 20px; }
+.sheet { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px; margin: 0 0 20px; scroll-margin-top: 12px; }
+.sheet > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+.sheet h2 { font-size: 1.5rem; margin: 0; }
+.sheet h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+.sheet table { width: 100%; border-collapse: collapse; }
+.sheet td { vertical-align: top; padding: 8px 10px 8px 0; border-top: 1px solid var(--line); }
+.sheet td:first-child { white-space: nowrap; font-weight: 800; color: var(--green); width: 76px; }
+.sheet li { margin: 5px 0; }
+.sheet ul, .sheet ol { padding-left: 22px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+.cards article { border: 2px dashed #9cc5ab; border-radius: 14px; padding: 14px 16px; break-inside: avoid; }
+.cards b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.cards p { margin: 0; }
+.cards .cap { color: var(--soft); font-size: .8rem; font-weight: 700; }
+.letter { border: 1.5px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.letter:focus { outline: 2px solid var(--green); }
+.paper .top-line { display: flex; gap: 16px; justify-content: space-between; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 10px; font-weight: 700; }
+.paper .st { break-inside: avoid; margin-top: 22px; }
+.paper .st h3 { margin: 0 0 4px; font-size: 1.2rem; }
+.paper .st p { margin: 3px 0; }
+.paper .st small { color: var(--soft); }
+.paper .q { break-inside: avoid; margin: 16px 0 0; }
+.paper .q > b { display: block; }
+.paper .q small { display: block; color: var(--soft); margin-top: 2px; }
+.paper .line { height: 30px; border-bottom: 1px solid #9fb3a8; }
+.paper .mapsheet { margin-top: 26px; break-before: page; }
+.paper .pinmap canvas { height: auto; aspect-ratio: 1; }
+.srcs a { overflow-wrap: anywhere; }
+@media print {
+  @page { size: A4; margin: 15mm; }
+  html, body { background: #fff; }
+  body { font-size: 11pt; min-height: 0; }
+  .wrap { max-width: none; padding: 0; }
+  .top, .toc, .noprint, .zoom, .lead { display: none !important; }
+  .sheet { box-shadow: none; border-radius: 0; padding: 0; margin: 0; break-before: page; }
+  .sheet:first-of-type, body[data-only] .sheet { break-before: auto; }
+  body[data-only] .sheet:not(.only) { display: none; }
+  body[data-only] #view > h1 { display: none; }
+  .letter { border: 0; padding: 0; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .paper .line { height: 9mm; }
+  a { color: inherit; }
+}
+.sheet h2, .sheet h3, .paper .st { break-after: avoid; }
+@media print {
+  .sheet td { padding: 5px 10px 5px 0; }
+  .sheet h3 { margin: 13px 0 4px; }
+  .sheet li { margin: 3px 0; }
+  #plan { font-size: 10.5pt; }
+}

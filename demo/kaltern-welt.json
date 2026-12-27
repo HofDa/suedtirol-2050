@@ -1,0 +1,77 @@
+{
+ "note": "Beispielwelt für Kaltern an der Weinstraße / Caldaro – Überetsch-Unterland. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-26T21:35:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Kaltern / Caldaro",
+  "school": "Mittelschule Kaltern (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 427,
+  "terrain": "slope",
+  "E": 672681,
+  "N": 5142441,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Kaltern 2050 – Kühles Weindorf über dem See",
+  "tagline": "Schattige Plätze gegen Sommerhitze, blühende Weinberge, Mendelbahn mit Sonnenstrom und autofreie Gassen",
+  "summary": "Im Kaltern von 2050 bleibt das Überetsch auch in heißen Sommern lebenswert und kühl. Der Marktplatz, die Goldgasse und die Andreas-Hofer-Straße sind autofrei, beschattet von großen Bäumen und erfrischt durch plätschernde Wasserbecken. Ehemalige Asphaltparkplätze an der Weinstraße und in Rottenburg verwandeln sich in grüne Parks, Regenbecken speichern wertvolles Wasser für die blühenden Weinberge, und schnelle Fahrrad- und E-Bus-Linien verbinden Kaltern direkt mit Bozen und dem Mendelpass.",
+  "setting": {"terrain": "slope", "river": false, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreier Marktplatz & Goldgasse", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Rund um Pfarrkirche Mariä Himmelfahrt, Rathaus und Weinmuseum gehören die Gassen wieder Fußgängern, Kindern und Märkten.", "anchor": "a5"},
+   {"id": "d2", "name": "Grüner Schul- & Jugendcampus", "kind": "school", "direction": "nw", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Mittelschule, Grundschule, Bibliothek und Vereinshaus rücken mit schattigen Höfen und sicheren Radwegen zusammen.", "anchor": "a4"},
+   {"id": "d3", "name": "Kühle Weinberge & Wassergärten", "kind": "nature", "direction": "se", "size": "large", "features": ["flower_strips", "benches"], "description": "Blühende Rebzeilen, Obstwiesen und naturnahe Regenbecken schützen die Kulturlandschaft Richtung Kalterer See.", "anchor": "a2"},
+   {"id": "d4", "name": "Mitterdorf & Mendel-Mobilität", "kind": "housing", "direction": "w", "size": "large", "features": ["solar_roofs", "green_roofs", "wooden_buildings", "bike_lanes"], "description": "Bezahlbare Holzhäuser für junge Familien, kühle Parks an der Mendelstraße und die elektrische Mendelbahn ab St. Anton.", "anchor": "q2"},
+   {"id": "d5", "name": "Montiggler Wald & Höhenenergie", "kind": "energy", "direction": "e", "size": "large", "features": ["flower_strips"], "description": "Der große Montiggler Wald schützt das Überetsch vor Hitze, während Solardächer und Höhenwind sauberen Strom liefern.", "anchor": "a1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Pfarrkirche Mariä Himmelfahrt", "description": "Der schlanke Kirchturm über dem autofreien Marktplatz bleibt das weithin sichtbare Wahrzeichen von Kaltern.", "why": "Tradition und lebendiges Dorfleben im Zentrum bewahren.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 2"], "anchor": "l1"},
+   {"id": "p2", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Wasserspiele am Marktplatz", "description": "Flache Wasserspiegel, Nebeldüsen und schattige Bäume senken die Sommerhitze mitten im Dorf um mehrere Grad.", "why": "Im Überetsch wird es im Sommer besonders heiß – Wasser und Schatten helfen allen.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 5", "🦊 Fuchs 1"], "anchor": "a5"},
+   {"id": "p3", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Überetscher Bauern- & Obstmarkt", "description": "Trauben, Äpfel, Gemüse, Brot und Käse direkt von Kalterer Höfen unter luftigen Sonnensegeln in der Goldgasse.", "why": "Frisches Essen ohne lange Transportwege.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 3"], "anchor": "s1"},
+   {"id": "p4", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Offene Bibliothek & Lese-Pergola", "description": "Die Bibliothek öffnet sich mit einer schattigen Weinlaub-Pergola und kostenlosem Treffpunkt für Kinder und Ältere.", "why": "Ein ruhiger, kühler Ort für Wissen und Begegnung.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 4"], "anchor": "l4"},
+   {"id": "p5", "district": "d1", "type": "cargo_bike_hub", "shape": "none", "color": null, "name": "Lastenrad-Station Andreas-Hofer-Straße", "description": "Leise Elektro-Lastenräder übernehmen Einkäufe und Lieferungen durch die engen historischen Gassen.", "why": "Schluss mit Lieferwagen-Stau im Ortskern.", "theme": "mobility", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 7"], "anchor": "s4"},
+   {"id": "p6", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Grüne Mittelschule Sepp von Seppenburg", "description": "Begrünte Pergolen, Solardach, Außenklassenzimmer und ein großer Schulgarten mit trockenheitsfesten Pflanzen.", "why": "Lernen im Schatten statt auf heißem Asphalt.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 4"], "anchor": "a4"},
+   {"id": "p7", "district": "d2", "type": "youth_center", "shape": "none", "color": null, "name": "Jugendtreff & Fahrradwerkstatt beim Vereinshaus", "description": "Ein bunter Ort für Jugendliche mit Proberaum, Repair-Café und offener Fahrradwerkstatt.", "why": "Treffpunkt für Jugendliche aus allen Fraktionen von Kaltern.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 7"], "anchor": "l6"},
+   {"id": "p8", "district": "d2", "type": "skate_park", "shape": "none", "color": null, "name": "Schattiger Sport- & Skatepark", "description": "Rampen, Basketballplatz und Trinkbrunnen unter hohen Bäumen in der Sportzone.", "why": "Kostenloser Sport für alle Kinder und Jugendlichen.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 8"], "anchor": "a35"},
+   {"id": "p9", "district": "d3", "type": "vineyard", "shape": "none", "color": null, "name": "Blühende Bio-Weinberge", "description": "Zwischen den Reben blühen Kräuter und Wildblumen, bewässert mit sparsamer Tröpfchenbewässerung aus Regenspeichern.", "why": "Artenvielfalt und nachhaltiger Weinbau gehören zusammen.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 3"], "anchor": "a2"},
+   {"id": "p10", "district": "d3", "type": "orchard", "shape": "none", "color": null, "name": "Artenreiche Überetscher Obstwiesen", "description": "Robuste alte Apfelsorten, Nistkästen für Vögel und schattige Hecken am Rand der Obstgärten.", "why": "Weniger Pflanzenschutzmittel und mehr Natur in den Kulturen.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 3", "🦎 Salamander 5"], "anchor": "a8"},
+   {"id": "p11", "district": "d3", "type": "water_retention", "shape": "none", "color": null, "name": "Regenspeicher & Schwamm-Garten am Mühlbach", "description": "Sammelt Starkregen von den Hängen und speichert ihn sauber für trockene Hochsommerwochen.", "why": "Schützt gleichzeitig vor Überschwemmung und vor Dürre.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w1"},
+   {"id": "p12", "district": "d3", "type": "swimming_pond", "shape": "none", "color": null, "name": "Natur-Badeteich an der Mendelstraße", "description": "Ein mit Wasserpflanzen gereinigter Badeteich mit Holzsteg mitten im schattigen Park.", "why": "Abkühlung für Familien direkt im Dorf ohne Autofahrt.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 6", "🦎 Salamander 5"], "anchor": "a13"},
+   {"id": "p13", "district": "d3", "type": "beehives", "shape": "none", "color": null, "name": "Bienen- & Schmetterlings-Oase", "description": "Bunte Bienenstöcke, Trockenmauern für Eidechsen und duftende Blühstreifen am Montiggler Weg.", "why": "Heimat für Wildbienen, Eidechsen und Apollofalter.", "theme": "nature", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 3"], "anchor": "a15"},
+   {"id": "p14", "district": "d4", "type": "train_station", "shape": "none", "color": null, "name": "Solar-Mendelbahn & E-Shuttle St. Anton", "description": "Die legendäre Standseilbahn fährt mit eigenem Sonnenstrom auf den kühlen Mendelpass, direkt verknüpft mit dem Metrobus nach Bozen.", "why": "In zwölf Minuten aus der Sommerhitze in den Bergwald – ganz ohne Auto.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 2", "🐐 Steinbock 9"], "anchor": "l13"},
+   {"id": "p15", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Holz-Wohnhof Mitterdorf", "description": "Bezahlbare Wohnungen aus Südtiroler Holz mit begrünten Lauben, Solarziegeln und gemeinsamem Hof für Jung und Alt.", "why": "Damit junge Kalterer im Dorf wohnen bleiben können.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 4"], "anchor": "q2"},
+   {"id": "p16", "district": "d4", "type": "community_garden", "shape": "none", "color": null, "name": "Nachbarschaftsgarten Ansitz Weihrauch", "description": "Hochbeete, Feigenbäume und Kräuterspiralen, gemeinsam gepflegt von Kindern und Senioren.", "why": "Verbindet Generationen und bringt frisches Gemüse ins Zentrum.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "a12"},
+   {"id": "p17", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Montiggler Wald", "description": "Eichen, Kastanien und Kiefern bilden eine riesige grüne Klimaanlage zwischen Kaltern und dem Etschtal.", "why": "Kühlt die Luft, speichert Wasser und schützt vor Waldbrand.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a1"},
+   {"id": "p18", "district": "d5", "type": "custom", "shape": "giant_tree", "color": "#4f9a3f", "name": "Wunder-Aussichtsbaum über dem Überetsch", "description": "Ein gigantischer begrünter Baumturm mit schattigen Terrassen und freiem Blick bis zum Kalterer See und den Dolomiten.", "why": "Verbindet Fantasie, kühlen Schatten und Panoramablick.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 5", "🐻 Bär 8"], "anchor": "a21"}
+  ],
+  "energy": [{"source": "solar", "share": 48}, {"source": "hydro", "share": 24}, {"source": "biomass", "share": 14}, {"source": "heat_pump", "share": 10}, {"source": "wind", "share": 4}],
+  "tour": [
+   {"place": "p2", "text": "Willkommen in Kaltern 2050! Am autofreien Marktplatz sorgen Wasserspiele und schattige Bäume für angenehme Kühle."},
+   {"place": "c2", "text": "Der frühere Asphaltparkplatz Rottenburg ist heute ein grüner Dorfpark, der Regenwasser speichert."},
+   {"place": "p6", "text": "Rund um die Mittelschule Sepp von Seppenburg spenden Pergolen Schatten und Solardächer liefern Strom."},
+   {"place": "p9", "text": "In den Überetscher Weinbergen blühen Wildblumen für Bienen, bewässert aus neuen Regenspeichern."},
+   {"place": "p14", "text": "In St. Anton verbindet die elektrische Mendelbahn das Dorf klimafreundlich mit dem kühlen Mendelpass."}
+  ],
+  "voices": [
+   {"from": "🦎 Salamander 5", "text": "Macht unsere Plätze schattig und kühl – im Sommer glüht der Asphalt sonst unerträglich!"},
+   {"from": "🦅 Adler 2", "text": "Mit dem schnellen Radweg und Metrobus nach Bozen brauchen wir kein zweites Auto mehr."},
+   {"from": "🐝 Biene 3", "text": "Lasst zwischen Weinreben und Apfelbäumen wieder bunte Blumen blühen!"}
+  ],
+  "tensions": [
+   {"topic": "Wasser & Hitze im Überetsch", "sides": ["Wein- und Obstbau brauchen in trockenen Sommern verlässliches Wasser.", "Dorf, Natur und Kalterer See brauchen kühle Bäche und lebendige Böden."], "question": "Wie teilen wir das Wasser gerecht zwischen Landwirtschaft, Natur und Dorf?"}
+  ],
+  "missing": ["Wie kommen ältere Menschen aus höher gelegenen Fraktionen wie Altenburg oder Oberplanitzing bequem ins Dorf?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreies Dorfzentrum Kaltern", "text": "Marktplatz, Goldgasse und Andreas-Hofer-Straße gehören Fußgängern, Kindern und Fahrrädern.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a6", "change": "depave_park", "title": "Parkplatz Rottenburg wird Dorfpark", "text": "Der versiegelte Parkplatz wird entsiegelt und wird zum kühlen Treffpunkt mit großen Bäumen.", "theme": "climate", "contributors": ["🦎 Salamander 5"]},
+   {"id": "c3", "feature": "a3", "change": "depave_park", "title": "Schattenhain statt Parkplatz Weinstraße", "text": "Statt parkender Autos wachsen direkt am Dorfeingang schattige Bäume und Regengärten.", "theme": "climate", "contributors": ["🦉 Uhu 4"]},
+   {"id": "c4", "feature": "s2", "change": "tree_avenue", "title": "Grüne Allee Weinstraße", "text": "Schattige Bäume, sichere Radspur und leise E-Busse entlang der Weinstraße.", "theme": "mobility", "contributors": ["🦅 Adler 2"]},
+   {"id": "c5", "feature": "s6", "change": "bike_street", "title": "Fahrradstraße Bahnhofstraße", "text": "Direkte, sichere Radschnellverbindung Richtung Eppan und Bozen.", "theme": "mobility", "contributors": ["🐿️ Eichhörnchen 7"]},
+   {"id": "c6", "feature": "a2", "change": "keep", "title": "Überetscher Weinberge bleiben", "text": "Die sonnigen Weinhänge Richtung Kalterer See bleiben unverbaut und blühen artenreich.", "theme": "food", "contributors": ["🐝 Biene 3"]},
+   {"id": "c7", "feature": "a10", "change": "flower_meadow", "title": "Blumenwiese statt Parkplatz Sölva", "text": "Hier entsteht eine bunte Wildblumenwiese für Bienen und Schmetterlinge.", "theme": "nature", "contributors": ["🐝 Biene 3"]}
+  ]
+ },
+ "siteUrl": "demo/kaltern-site.json"
+}

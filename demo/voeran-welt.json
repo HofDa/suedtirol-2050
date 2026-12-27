@@ -1,0 +1,75 @@
+{
+ "note": "Beispielwelt für Vöran / Verano auf dem sonnigen Tschögglberg – mit moderner Seilbahn Burgstall–Vöran, Beimsteinknott & Knottnkino-Pfad, Grundschule Anton Locher, Bibliothek, 809 ha Lärchen- & Bergwald und entsiegelten Parkplätzen. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T08:05:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Vöran",
+  "school": "Grundschule Anton Locher Vöran (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1207,
+  "terrain": "plateau",
+  "E": 670493,
+  "N": 5163719,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Vöran 2050 – Seilbahn-, Lärchenwiesen- & Knottnkino-Dorf am Tschögglberg",
+  "tagline": "Autofreier Dorfplatz, Seilbahn Vöran statt Autokolonnen, Beimsteinknott, 809 ha Wald & Sonnenenergie auf 1.207 m",
+  "summary": "Im Vöran von 2050 bleibt das sonnige Hochplateau am Tschögglberg wunderbar still, luftig und autofrei erlebbar: Wer aus dem Etschtal heraufkommt, schwebt direkt mit der schnellen Seilbahn Burgstall–Vöran ins Dorf und steigt an der Seilbahnstraße in den leisen Tschögglberg-E-Shuttle oder aufs E-Bike um. Dorfplatz, Grundschule Anton Locher und Bibliothek bilden eine warme Holz- und Gartenmitte, über 6.000 Quadratmeter Parkplätze werden zu blühenden Lärchenwiesen und Rastgärten entsiegelt, die Handwerkerzone Premar produziert reichlich Sonnenstrom, und rund um den Beimsteinknott leuchtet eine nachhaltige Natur- & Sternenkuppel.",
+  "setting": {"terrain": "plateau", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Dorfplatz Vöran, Schule & Bibliothek", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Autofreier Dorfplatz, Grundschule Anton Locher, Öffentliche Bibliothek und gemütliche Holzbrunnen.", "anchor": "q1"},
+   {"id": "d2", "name": "Seilbahn Vöran & Lärchenwiesen Südwest", "kind": "leisure", "direction": "sw", "size": "large", "features": ["bike_lanes", "flower_strips", "street_trees"], "description": "Bergstation Seilbahn Vöran, ruhige Seilbahnstraße, entsiegelter Parkplatz und 35 Hektar blühende Unterdorf-Wiesen.", "anchor": "l3"},
+   {"id": "d3", "name": "Beimsteinknott, Premar-Solar & Wald Nordost", "kind": "energy", "direction": "ne", "size": "large", "features": ["solar_roofs", "wooden_buildings", "flower_strips"], "description": "Aussichtspunkt Beimsteinknott, 1,9 Hektar Solar-Handwerkerzone Premar, entsiegelter Parkplatz Le Noir und Bergwald.", "anchor": "l4"},
+   {"id": "d4", "name": "Bergbauernhöfe & Almwiesen Nord", "kind": "farm", "direction": "n", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "69 Hektar weite Hochwiesen Richtung Leadner Alm und Rotenstein mit Heumilch-Höfen und Artenvielfalt.", "anchor": "a3"},
+   {"id": "d5", "name": "Aschler Bach, Sportpark & Schutzwald Südost", "kind": "nature", "direction": "se", "size": "large", "features": ["flower_strips", "street_trees"], "description": "4,8 km lebendiger Aschler Bach, 438 Hektar Südwald und der grüne Sportpark an der Vöraner Straße.", "anchor": "w1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Dorfplatz & Dorfstraße Vöran", "description": "Der Dorfplatz wird zum sonnigen Wohnzimmer aus Porphyr und Lärchenholz mit Trinkbrunnen, Schattenbäumen und Bauernmarkt.", "why": "Schenkt Vöran eine sichere, ruhige Mitte ohne Parkplatzsuche.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦌 Hirsch 2"], "anchor": "s13"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Grundschule Anton Locher – Berg- & Naturschule", "description": "Die Schule verbindet modernes Lernen mit Freiluft-Unterricht im Lärchenwald, eigenem Kräuterbeet und Sonnenstrom vom Dach.", "why": "Kinder wachsen mit Liebe zur Bergnatur und praktischem Klimawissen auf.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Eule 3"], "anchor": "l2"},
+   {"id": "p3", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Bibliothek Vöran & Generationen-Stube", "description": "Die Öffentliche Bibliothek wird zum warmen Treffpunkt mit Holz-Leseecke, Dorfarchiv, Spielothek und Reparatur-Nachmittagen.", "why": "Hält Jung und Alt am Berg das ganze Jahr über lebendig verbunden.", "theme": "culture", "wild": false, "size": "small", "count": 1, "contributors": ["🦔 Igel 4"], "anchor": "l1"},
+   {"id": "p4", "district": "d2", "type": "cable_car", "shape": "none", "color": null, "name": "Seilbahn Burgstall–Vöran – Grünes Tor ins Tal", "description": "Im 10-Minuten-Takt schwebt die Seilbahn mit Ökostrom hinunter zum Bahnhof Lana-Burgstall und ersetzt hunderte Autofahrten am Tag.", "why": "Verbindet den Tschögglberg in wenigen Minuten klimafreundlich mit dem Bahnnetz.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 5", "🦊 Fuchs 1"], "anchor": "l3"},
+   {"id": "p5", "district": "d3", "type": "landmark", "shape": "none", "color": null, "name": "Beimsteinknott & Stiller Knottnkino-Pfad", "description": "Vom Beimsteinknott führt ein barrierearmer Naturpfad mit handgefertigten Lärchenholz-Sitzen zum berühmten Knottnkino über dem Etschtal.", "why": "Macht das einzigartige Panorama nachhaltig und ohne Autolärm erlebbar.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 5"], "anchor": "l4"},
+   {"id": "p6", "district": "d3", "type": "bus_stop", "shape": "none", "color": null, "name": "Tschögglberg-E-Shuttle Vöraner Straße", "description": "Leise Elektro-Midibusse verknüpfen Seilbahn, Dorfplatz, Hafling, Mölten und die Wanderpark-Startpunkte im dichten Takt.", "why": "Nimmt Ausflugsautos von den schmalen Bergstraßen und schützt Wanderer.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🐺 Wolf 6"], "anchor": "s1"},
+   {"id": "p7", "district": "d2", "type": "bike_station", "shape": "none", "color": null, "name": "E-Bike- & Wander-Station Seilbahnstraße", "description": "Direkt an der verkehrsberuhigten Seilbahnstraße stehen Solar-Ladestationen, Leih-Mountainbikes und Trinkwasser-Auffüllpunkte bereit.", "why": "Erleichtert autofreie Touren über die Hochwiesen des Tschögglbergs.", "theme": "mobility", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 7"], "anchor": "s5"},
+   {"id": "p8", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Handwerkerzone Premar & Dorfbatterie", "description": "Alle Hallendächer der 1,9 Hektar großen Handwerkerzone Premar tragen hochalpine PV-Module samt Gemeinschafts-Speicher.", "why": "Nutzt die starke Höhensonne auf 1.200 m ohne einen Quadratmeter Wiese zu verbauen.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 8"], "anchor": "a8"},
+   {"id": "p9", "district": "d1", "type": "biomass_heating", "shape": "none", "color": null, "name": "Lärchen-Fernwärme aus dem Vöraner Wald", "description": "Schadholz und Pflegeholz aus den 809 Hektar Wald heizen Schule, Häuser und Betriebe im Dorf sauber, lokal und kreislauffähig.", "why": "Schafft lokale Wertschöpfung für Waldbauern und macht Ölheizungen überflüssig.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🦌 Hirsch 2"], "anchor": "a16"},
+   {"id": "p10", "district": "d2", "type": "meadow", "shape": "none", "color": null, "name": "35 ha Lärchen- & Arnika-Blütenwiesen", "description": "Die sonnigen Bergwiesen im Unterdorf bleiben unverbaut, extensiv gemäht und voller Arnika, Glockenblumen und Schmetterlinge.", "why": "Bewahrt den kostbaren Artenreichtum der Tschögglberg-Wiesen bis 2050.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 8", "🐢 Schildkröte 9"], "anchor": "a2"},
+   {"id": "p11", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "809 ha Klimastabiler Lärchen- & Mischwald", "description": "Riesige Mischwälder rund um Vöran speichern Regenwasser wie ein Schwamm, binden CO₂ und bieten Hirschen und Spechten Heimat.", "why": "Schützt das Etschtal unterhalb vor Starkregen-Abfluss und kühlt die Sommerluft.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 2"], "anchor": "a1"},
+   {"id": "p12", "district": "d4", "type": "farm", "shape": "none", "color": null, "name": "Vöraner Bergbauernhöfe & Almkäserei", "description": "Auf den 69 Hektar Nordwiesen liefern Bergbauernhöfe Heumilch, Käse, Beeren und Brot direkt für den Dorfplatz und die Schulküche.", "why": "Stärkt kleine Familienhöfe und hält die offene Almlandschaft lebendig.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🦔 Igel 4"], "anchor": "a3"},
+   {"id": "p13", "district": "d5", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendiger Aschler Bach & Quellenschutz", "description": "Entlang von fast fünf Kilometern Aschler Bach bleiben Feuchtwiesen, Ufergehölze und glasklare Bergquellen dauerhaft geschützt.", "why": "Sichert sauberes Trinkwasser am Berg auch in trockeneren Sommern.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐢 Schildkröte 9"], "anchor": "w1"},
+   {"id": "p14", "district": "d5", "type": "sports_field", "shape": "none", "color": null, "name": "Natur-Sportpark & Spielwiese Ost", "description": "Der Sportplatz an der Vöraner Straße wird um eine Holzkletterwand, Laufpfade im Schatten und eine Blumenwiese ergänzt.", "why": "Bietet Kindern und Vereinen vielseitige Bewegung mit Bergblick.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐺 Wolf 6"], "anchor": "a31"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "dome", "color": "#5f8db8", "name": "Knottnkino-Sternen- & Wetterkuppel", "description": "Eine lichtarme Holz-und-Glaskuppel über den Wiesen südlich der Schule lädt abends zum Sterne-Beobachten und tagsüber als Klimastation ein.", "why": "Zeigt Kindern den klaren Nachthimmel über dem Tschögglberg ohne Lichtverschmutzung.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Eule 3", "🐿️ Eichhörnchen 7"], "anchor": "a11"}
+  ],
+  "energy": [{"source": "solar", "share": 42}, {"source": "biomass", "share": 38}, {"source": "hydro", "share": 20}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen auf dem autofreien Dorfplatz von Vöran zwischen Grundschule und Bibliothek!"},
+   {"place": "p4", "text": "Gleich ums Eck schwebt die Seilbahn Vöran lautlos aus dem Etschtal herauf – ohne Autostau am Berg."},
+   {"place": "p5", "text": "Über den Beimsteinknott spazieren wir auf stillen Pfaden Richtung Knottnkino mit Dolomitenblick."},
+   {"place": "p8", "text": "Die Handwerkerzone Premar erzeugt mit der kräftigen Bergsonne sauberen Strom für das ganze Dorf."},
+   {"place": "p15", "text": "Zum Schluss blicken wir aus der Sternen- und Wetterkuppel hinaus über die weiten Lärchenwiesen!"}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 5", "text": "Mit der Seilbahn sind wir schnell im Tal, und oben am Berg bleibt es endlich still genug, um die Vögel zu hören."},
+   {"from": "🐝 Biene 8", "text": "Statt riesiger Asphaltparkplätze passen zu Vöran viel besser blühende Lärchenwiesen und Holz-Spielplätze."},
+   {"from": "🦉 Eule 3", "text": "Unsere Schule und Bibliothek sollen das warme Herz im Dorf bleiben – aus echtem Vöraner Holz."}
+  ],
+  "tensions": [
+   {"topic": "Ausflugsverkehr zum Knottnkino", "sides": ["Viele Tagesgäste möchten bequem direkt bis zu den Wanderstartpunkten fahren.", "Die Kinder und Bauern wollen Parkflächen entsiegeln und Gäste konsequent über Seilbahn und E-Shuttle lenken."], "question": "Wie machen wir die Anreise per Bahn und Seilbahn Vöran zum schönsten Teil des Ausflugs?"}
+  ],
+  "missing": ["Konkrete Vorschläge für gemeinschaftliches Wohnen für junge Familien am Berg."],
+  "changes": [
+   {"id": "c1", "feature": "s13", "change": "car_free", "title": "Autofreier Dorfplatz Vöran", "text": "Der Dorfplatz wird zur warmen Holz- und Gartenmitte mit Bauernmarkt und Trinkbrunnen.", "theme": "community", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "s5", "change": "bike_street", "title": "Rad- & Fuß-Achse Seilbahnstraße", "text": "Die Seilbahnstraße verbindet Bergstation und Ortskern sicher für Fußgänger, Räder und E-Shuttle.", "theme": "mobility", "contributors": ["🦅 Adler 5"]},
+   {"id": "c3", "feature": "s1", "change": "tree_avenue", "title": "Lärchen-Allee Vöraner Straße", "text": "Die Vöraner Straße wird durch Lärchenreihen und Tempo 30 am Ortseingang spürbar ruhiger.", "theme": "climate", "contributors": ["🐺 Wolf 6"]},
+   {"id": "c4", "feature": "a19", "change": "depave_park", "title": "Empfangsgarten statt Seilbahn-Parkplatz", "text": "Der Asphaltparkplatz an der Seilbahnstraße wird zum grünen Berg-Empfangsgarten entsiegelt.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 7"]},
+   {"id": "c5", "feature": "a7", "change": "depave_park", "title": "Lärchen-Rastwiese statt Parkplatz Le Noir", "text": "4.361 m² Parkfläche werden zur schattigen Lärchen-Rastwiese zurückgebaut.", "theme": "nature", "contributors": ["🐝 Biene 8"]},
+   {"id": "c6", "feature": "a8", "change": "solar_roofs", "title": "Solar-Handwerkerzone Premar", "text": "1,9 Hektar Hallendächer erhalten flächendeckende Solardächer samt Dorfspeicher.", "theme": "energy", "contributors": ["🐝 Biene 8"]},
+   {"id": "c7", "feature": "a2", "change": "flower_meadow", "title": "35 ha Bergblumenwiesen Unterdorf", "text": "Die weiten Wiesen am Unterdorfer Weg blühen als geschützte Arnika- und Bienenwiesen.", "theme": "nature", "contributors": ["🐢 Schildkröte 9"]},
+   {"id": "c8", "feature": "w1", "change": "river_restore", "title": "Geschützter Aschler Bach", "text": "Der Aschler Bach und seine Quellwiesen bleiben naturnah und sauber geschützt.", "theme": "climate", "contributors": ["🐢 Schildkröte 9"]}
+  ]
+ },
+ "siteUrl": "demo/voeran-site.json"
+}

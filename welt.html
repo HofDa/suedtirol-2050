@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Unser Ort 2050 · Welt</title>
+<meta name="description" content="Eine begehbare 3D-Welt: der echte Ort heute und im Jahr 2050.">
+<meta property="og:title" content="Unser Ort 2050 · Welt">
+<meta property="og:description" content="Eine begehbare 3D-Welt: der echte Ort heute und im Jahr 2050.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hofda.github.io/suedtirol-2050/welt.html">
+<meta property="og:image" content="https://hofda.github.io/suedtirol-2050/img/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/welt.css">
+<link rel="preconnect" href="https://geoservices9.civis.bz.it" crossorigin>
+<link rel="preconnect" href="https://geoservices.buergernetz.bz.it" crossorigin>
+<link rel="modulepreload" href="vendor/three.js">
+<link rel="modulepreload" href="js/welt.js">
+<link rel="modulepreload" href="js/texts.js">
+<link rel="modulepreload" href="js/orte.js">
+<link rel="modulepreload" href="js/plan.js">
+<link rel="modulepreload" href="js/geo.js">
+<link rel="modulepreload" href="js/height-grid.js">
+<link rel="modulepreload" href="js/world-build.js">
+<link rel="modulepreload" href="js/world-real.js">
+<link rel="modulepreload" href="js/prefabs.js">
+<link rel="modulepreload" href="js/parts.js">
+<link rel="modulepreload" href="js/figures.js">
+<link rel="modulepreload" href="js/kit.js">
+<link rel="modulepreload" href="js/materials.js">
+<link rel="modulepreload" href="js/nature.js">
+<link rel="modulepreload" href="js/render.js">
+<link rel="modulepreload" href="js/warm.js">
+<link rel="modulepreload" href="js/sky.js">
+<link rel="modulepreload" href="js/move.js">
+<link rel="modulepreload" href="js/play.js">
+<link rel="modulepreload" href="js/minimap.js">
+<link rel="modulepreload" href="js/wutil.js">
+</head>
+<body class="world">
+<canvas id="c" tabindex="0" aria-label="3D-Welt"></canvas>
+<div id="horizon" aria-label="Nachbarorte"></div>
+<div id="markers" aria-label="Ideen"></div>
+<div id="bubble" hidden></div>
+<div id="flash"></div>
+
+<header id="head">
+  <a class="brand home" href="./" title="Start"><b>2050</b></a>
+  <div class="titlebox"><h1 id="title"></h1><p id="tagline"></p></div>
+</header>
+<div id="quest">
+  <button type="button" class="pill" id="foundBtn"></button>
+  <button type="button" class="pill" id="themeBtn" aria-expanded="false" aria-controls="themes"></button>
+  <button type="button" class="pill impact-pill" id="impactBtn" aria-expanded="false" aria-controls="impactPop">🌡️ <b id="impactVal">-2.0 °C</b></button>
+  <button type="button" class="pill build-pill" id="buildBtn" aria-pressed="false">➕ <span data-t="wBuild"></span></button>
+  <a class="pill cta" id="planBtn" href="lehrer.html" hidden>✨ <span data-t="wPlanHere"></span></a>
+  <nav id="themes" aria-label="Themen" hidden></nav>
+  <aside id="impactPop" hidden aria-label="Klima-Check"></aside>
+</div>
+<div id="side">
+  <button type="button" class="round" id="infoBtn" aria-controls="panel" aria-expanded="false" data-t="wInfo" data-t-attr="title">ℹ️</button>
+  <a class="round" id="stBtn" href="suedtirol.html" data-t="wAllSouthTyrol" data-t-attr="title">🏔️</a>
+  <button type="button" class="round" id="homeBtn">🏠</button>
+  <button type="button" class="round" id="photo">📷</button>
+  <button type="button" class="round" id="recBtn" aria-expanded="false">🎬</button>
+  <button type="button" class="round" id="weatherBtn">☀️</button>
+  <button type="button" class="round" id="soundBtn" aria-pressed="false">🔈</button>
+  <button type="button" class="round" id="pinsBtn" aria-pressed="true">📍</button>
+  <button type="button" class="round" id="mapBtn" aria-pressed="true" hidden>🧭</button>
+</div>
+<div id="recMenu" hidden>
+  <button type="button" class="btn small" id="recAutoBtn" data-t="wVideoAuto"></button>
+  <button type="button" class="btn small sec" id="recFreeBtn" data-t="wVideoFree"></button>
+</div>
+<button type="button" id="recBadge" hidden><i></i><b>REC 0:00</b> · <span data-t="wVideoStop"></span></button>
+
+<aside id="card" hidden aria-live="polite"></aside>
+<aside id="builder" hidden aria-label="Idee bauen"></aside>
+<div id="mini" hidden><canvas id="map" role="img"></canvas><b>N</b></div>
+
+<div id="scrubber" hidden>
+  <span>🛰️ <b data-t="wToday"></b></span>
+  <input type="range" id="waveSlider" min="0" max="100" step="1" value="50" aria-label="Heute / 2050 Vergleich">
+  <span>✨ <b data-t="w2050"></b></span>
+</div>
+
+<div id="toolbar">
+  <div class="seg" id="era" hidden>
+    <button type="button" data-e="today" aria-pressed="false">🛰️ <span data-t="wToday"></span></button>
+    <button type="button" data-e="compare" aria-pressed="false" title="Heute / 2050 Vergleich">↔️</button>
+    <button type="button" data-e="future" aria-pressed="true">✨ <span data-t="w2050"></span></button>
+  </div>
+  <div class="seg" id="modes">
+    <button type="button" data-m="orbit" aria-pressed="true">🏔️ <span data-t="wOverview"></span></button>
+    <button type="button" data-m="walk" aria-pressed="false">🚶 <span data-t="wWalk"></span></button>
+    <button type="button" data-m="fly" aria-pressed="false">🦅 <span data-t="wFly"></span></button>
+    <button type="button" data-m="ride" aria-pressed="false">🚋 <span data-t="wRide"></span></button>
+  </div>
+  <button type="button" class="btn small" id="tourBtn">📖 <span data-t="wTour"></span></button>
+  <div class="time"><button type="button" id="timeBtn">☀️</button><input type="range" id="time" min="5" max="23" step="0.25" value="10.5" aria-label="Tageszeit"><b id="clock">10:30</b><button type="button" id="cycleBtn" aria-pressed="false">▶️</button></div>
+</div>
+<p id="hint" role="status"></p>
+<p id="caption"></p>
+<p id="attrib" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://geoservices.buergernetz.bz.it" target="_blank" rel="noopener">Land Südtirol</a></p>
+<div id="stick" hidden><i></i></div>
+
+<aside id="panel" hidden>
+  <div class="panel-head"><div class="langs" id="langs"></div><button class="round" id="closePanel" data-t="wClose" data-t-attr="title">✕</button></div>
+  <div id="panelBody"></div>
+</aside>
+
+<div id="loading"><div class="spinner"></div><p data-t="wLoading"></p></div>
+<script type="module" src="js/welt.js"></script>
+</body>
+</html>

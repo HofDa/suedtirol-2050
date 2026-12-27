@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Auer / Ora im Unterland – zweisprachiges Dorf mit Landwirtschaftsschule, alter Fleimstalbahn-Radtrasse, Castelfeder-Nähe und Etsch. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:40:00.000Z",
+ "answerCount": 10,
+ "place": {
+  "name": "Auer / Ora",
+  "school": "Grundschule Auer & Scuola Elementare Carlo Collodi (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 253,
+  "terrain": "valley",
+  "E": 676872,
+  "N": 5135125,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Auer / Ora 2050 – Kühles Bahn- & Garten-Tor ins Fleimstal",
+  "tagline": "Zweisprachiger Schulcampus, schattiger Heinrich-Lona-Platz, Fleimstalbahn-Radallee und 20 Hektar Solardächer",
+  "summary": "Im Auer von 2050 verwandelt sich der wichtige Verkehrsknoten des Unterlands in ein überraschend kühles, zweisprachiges Gartendorf. Rund um Heinrich-Lona-Platz, Kirchplatz und Rathaus flanieren deutsch- und italienischsprachige Familien unter Bäumen und Trinkbrunnen. Vom Bahnhof Auer fahren Regionalzüge im Viertelstundentakt nach Bozen und Trient, während die alte Fleimstalbahn-Trasse als schattige Rad- und E-Shuttle-Allee hinauf nach Montan, Aldein und ins Fleimstal führt. Der Schwarzenbach-Park, das Biotop Langsee und das Natur-Freibad kühlen heiße Unterland-Sommer, und 24 Hektar Gewerbe-Solardächer erzeugen Strom für die ganze Region.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Zentrum & Heinrich-Lona-Platz", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels", "facade_greening"], "description": "Heinrich-Lona-Platz, Kirchplatz, Rathaus und Bibliothek als schattige, zweisprachige Begegnungszone.", "anchor": "q1"},
+   {"id": "d2", "name": "Zweisprachiger Schul- & Agro-Campus", "kind": "school", "direction": "e", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Deutsche Grundschule, Scuola Elementare Collodi, Kindergärten und die Oberschule für Landwirtschaft Auer.", "anchor": "a21"},
+   {"id": "d3", "name": "Schwarzenbach-Park, Freibad & Langsee", "kind": "leisure", "direction": "s", "size": "large", "features": ["flower_strips", "benches", "water_channels"], "description": "Erholungspark Schwarzenbach, Natur-Freibad Auer, Biotop Langsee und die grüne Fleimstalbahn-Radtrasse.", "anchor": "a16"},
+   {"id": "d4", "name": "Sonnen-Gewerbe & Bahnhof-Achse Nord", "kind": "energy", "direction": "ne", "size": "large", "features": ["solar_roofs", "green_roofs", "bike_lanes"], "description": "Fast 20 Hektar Solardächer entlang der Nationalstraße und schnelle Bahn- und E-Bus-Anbindung.", "anchor": "a10"},
+   {"id": "d5", "name": "Etsch-Auen & Bio-Obstgärten West", "kind": "water", "direction": "nw", "size": "large", "features": ["bike_lanes", "flower_strips"], "description": "Renaturierte Etsch, Etschtal-Radweg und artenreiche Bio-Obst- und Weingärten Richtung Tramin.", "anchor": "w3"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Schattiger Heinrich-Lona- & Kirchplatz", "description": "Hohe Bäume, ein Trinkbrunnen und zweisprachige Kultur-Bühne kühlen das Zentrum von Auer an 36-Grad-Tagen.", "why": "Schafft kühle, autofreie Aufenthaltsqualität im warmen Unterland.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦎 Salamander 2"], "anchor": "a2"},
+   {"id": "p2", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Zweisprachige Bibliothek & Sprach-Café", "description": "Bücher, Spiele, Repair-Café und gemeinsame Nachmittage auf Deutsch und Italienisch mitten im Dorf.", "why": "Macht gelebte Mehrsprachigkeit im Unterland zum Alltag.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 3"], "anchor": "l2"},
+   {"id": "p3", "district": "d1", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Mobilitäts-Drehscheibe Bahnhof Auer", "description": "Schnelle Regionalzüge und leise Elektro-Busse verbinden Auer im dichten Takt mit Bozen, Aldein, Montan und dem Fleimstal.", "why": "Nimmt Ausflugs- und Pendlerautos von den Unterland-Straßen.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "s9"},
+   {"id": "p4", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Gemeinsamer Schulcampus Auer / Ora", "description": "Deutsche Grundschule und Scuola Collodi teilen sich einen großen, schattigen Schulgarten, Werkstätten und Solardächer.", "why": "Kinder wachsen zusammen statt nebeneinander auf.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 3"], "anchor": "a21"},
+   {"id": "p5", "district": "d2", "type": "greenhouse", "shape": "none", "color": null, "name": "Klima-Schulgärten Oberschule für Landwirtschaft", "description": "Die berühmte Landwirtschaftsschule erforscht trockenresistente Sorten, lebendige Böden, Agri-PV und Bio-Weinbau.", "why": "Die Zukunft der Südtiroler Landwirtschaft beginnt hier.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 5"], "anchor": "l7"},
+   {"id": "p6", "district": "d3", "type": "park", "shape": "none", "color": null, "name": "Erweiterter Erholungspark Schwarzenbach", "description": "Der Park wächst über den entsiegelten Schwarzenbach-Parkplatz – mit schattigem Spielbach, Bäumen und Jugend-Treff.", "why": "Verwandelt Beton in eine grüne Kaltluft-Oase mitten im Tal.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 6"], "anchor": "a8"},
+   {"id": "p7", "district": "d3", "type": "swimming_pond", "shape": "none", "color": null, "name": "Natur-Freibad & Schattenwiesen Auer", "description": "Das Freibad wird zum biologisch gefilterten Naturbad mit schattigen Liegewiesen und direktem Radweg-Zugang.", "why": "Sommerliche Abkühlung für Familien aus dem ganzen Unterland.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "a4"},
+   {"id": "p8", "district": "d3", "type": "water_retention", "shape": "none", "color": null, "name": "Geschütztes Biotop Langsee & Schwarzenbach", "description": "Das Feuchtgebiet Langsee und ein renaturierter Schwarzenbach speichern Starkregen und schützen seltene Amphibien.", "why": "Wertvolles Naturjuwel und Hochwasserschutz am Talboden.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦎 Salamander 2", "🐟 Forelle 7"], "anchor": "a14"},
+   {"id": "p9", "district": "d3", "type": "bike_station", "shape": "none", "color": null, "name": "Fleimstalbahn-Rad- & E-Bike-Tor", "description": "Auf der historischen Bahntrasse radeln Familien sicher und schattig über alte Steinviadukte Richtung Montan und Naturpark Trudner Horn.", "why": "Eine der schönsten autofreien Rad-Alleen der Alpen.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "s21"},
+   {"id": "p10", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Großes Sonnenkraftwerk Nationalstraße", "description": "Fast 20 Hektar Gewerbe- und Logistikdächer erzeugen gigantische Mengen sauberen Sonnenstrom mit Quartiersspeichern.", "why": "Bestehende Flachdächer machen das Unterland zum grünen Kraftwerk.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a10"},
+   {"id": "p11", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Handwerkszone Kalditsch", "description": "Begrünte Solardächer in Kalditsch verbinden nachhaltiges Handwerk mit lokaler Energie.", "why": "Doppelnutzung von Dachflächen gegen Hitze und CO₂.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a6"},
+   {"id": "p12", "district": "d5", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Etsch & Radschnellweg", "description": "Breite Auen, Schattenspender und sichere Brücken machen die Etsch wieder zum kühlen Natur- und Radkorridor.", "why": "Kühlt das Etschtal und schützt vor Hochwasser.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "w3"},
+   {"id": "p13", "district": "d5", "type": "agri_pv", "shape": "none", "color": null, "name": "Bio-Obstgärten & Agri-PV Richtung Tramin", "description": "Blühende Kräuterstreifen und schattenspendende Solar-Dächer schützen die Äpfel vor Hagel und Sonnenbrand.", "why": "Nachhaltige Landwirtschaft im Klimawandel.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 5"], "anchor": "a1"},
+   {"id": "p14", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "Mischwald Richtung Castelfeder & Trudner Horn", "description": "Über 310 Hektar hitzerobuster Flaumeichen- und Kiefernwald schützen die Hänge und kühlen das Tal am Abend.", "why": "Unverzichtbare grüne Lunge im wärmsten Teil Südtirols.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a5"},
+   {"id": "p15", "district": "d3", "type": "custom", "shape": "bridge", "color": "#4ea892", "name": "Grünes Fleimstalbahn-Baum-Viadukt", "description": "Eine mit Weinreben und Bäumen begrünte Rad- und Fußgängerbrücke schwebt sanft über die Umfahrung direkt auf die alte Bahntrasse.", "why": "Verbindet Dorf und Naturpark völlig sicher und lärmfrei.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦅 Adler 4", "🐿️ Eichhörnchen 6"], "anchor": "a27"}
+  ],
+  "energy": [{"source": "solar", "share": 56}, {"source": "hydro", "share": 22}, {"source": "heat_pump", "share": 14}, {"source": "biomass", "share": 8}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Auer / Ora 2050! Rund um den schattigen Heinrich-Lona-Platz treffen sich beide Sprachgruppen völlig autofrei."},
+   {"place": "p4", "text": "Auf dem gemeinsamen Schulcampus und an der Landwirtschaftsschule wächst nachhaltiges Wissen für ganz Südtirol."},
+   {"place": "p6", "text": "Im Süden weicht der Asphaltparkplatz dem größeren Schwarzenbach-Park gleich neben Freibad und Biotop Langsee."},
+   {"place": "p9", "text": "Über die historische Fleimstalbahn-Trasse radeln Familien schattig hinauf Richtung Montan und Naturpark."},
+   {"place": "p10", "text": "Und fast 25 Hektar Solardächer in den Gewerbezonen versorgen Auer und das Unterland mit sauberem Sonnenstrom."}
+  ],
+  "voices": [
+   {"from": "🦎 Salamander 2", "text": "Im Unterland wird es im Sommer brütend heiß – wir brauchen viel mehr Bäume, Wasser und Schatten!"},
+   {"from": "🦅 Adler 4", "text": "Macht den Umstieg zwischen Zug, E-Bus ins Fleimstal und Fahrrad noch einfacher!"},
+   {"from": "🦉 Uhu 3", "text": "Gemeinsame Feste und Projekte der deutschen und italienischen Schulen machen Auer noch schöner."}
+  ],
+  "tensions": [
+   {"topic": "Logistik- und Verkehrsachse vs. Lebensqualität", "sides": ["Die gute Lage an Bahn und Straße bringt Betriebe und Arbeitsplätze.", "Lkw-Lärm, Hitze und versiegelte Flächen belasten die Wohnviertel."], "question": "Wie machen wir Güterbahn, Solardächer und grüne Pufferzonen zum Standard für alle Gewerbegebiete?"}
+  ],
+  "missing": ["Wie schützen wir in langen Hitzewellen ältere Menschen und Kleinkinder durch kühle öffentliche Räume in Auer?"],
+  "changes": [
+   {"id": "c1", "feature": "s6", "change": "car_free", "title": "Autofreies Zentrum & Feldhüttenweg", "text": "Schattige, sichere Fuß- und Radwege durch das ganze Zentrum.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a8", "change": "depave_park", "title": "Schwarzenbach-Park statt Parkplatz", "text": "2.545 m² Asphalt werden entsiegelt und erweitern den Erholungspark.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 6"]},
+   {"id": "c3", "feature": "a27", "change": "flower_meadow", "title": "Blühende Wiese statt Großparkplatz", "text": "6.370 m² Asphalt an der Nationalstraße werden zur blühenden Naturfläche.", "theme": "nature", "contributors": ["🐝 Biene 5"]},
+   {"id": "c4", "feature": "w3", "change": "river_restore", "title": "Lebendige Etsch-Auen", "text": "Mehr Raum für den Fluss kühlt das Unterland und schützt vor Hochwasser.", "theme": "nature", "contributors": ["🐟 Forelle 7"]},
+   {"id": "c5", "feature": "a10", "change": "solar_roofs", "title": "Solarkraftwerk Nationalstraße", "text": "19,7 Hektar Gewerbedächer liefern sauberen Sonnenstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 8"]},
+   {"id": "c6", "feature": "a5", "change": "keep", "title": "Bergwald am Osthang bleibt", "text": "225 Hektar Wald kühlen das Dorf und schützen vor Steinschlag.", "theme": "climate", "contributors": ["🦌 Hirsch 9"]}
+  ]
+ },
+ "siteUrl": "demo/auer-site.json"
+}

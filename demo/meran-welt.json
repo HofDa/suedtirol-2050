@@ -1,0 +1,88 @@
+{
+ "note": "Beispielwelt für Meran / Merano – Burggrafenamt. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-26T20:00:00.000Z",
+ "answerCount": 10,
+ "place": {
+  "name": "Meran / Merano",
+  "school": "Mittelschule Meran (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "col": 305.9,
+  "row": 265.5,
+  "elevation": 309,
+  "terrain": "basin",
+  "E": 665171,
+  "N": 5170903,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Meran 2050 – Grüne Gartenstadt an der Passer",
+  "tagline": "Schattige Promenaden, leise Straßenbahnen, wilde Flussufer und bezahlbare Holzhäuser zwischen Palmen und Gipfeln",
+  "summary": "Im Meran von 2050 verbinden sich mediterranes Grün und alpine Frische zu einer klimafreundlichen Stadt für alle. Die Passer rauscht wieder über lebendige Kiesbänke mitten durch die Stadt, die Altstadt rund um die Lauben und den Thermenplatz gehört den Fußgängern, und eine leise Straßenbahn verbindet Untermais, Obermais und den Bahnhof. Große Parkplätze wurden zu schattigen Gärten, während Solardächer und Wasserkraft sauberen Strom liefern.",
+  "setting": {"terrain": "basin", "river": true, "lake": false, "size": "city", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": true, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreie Altstadt & Lauben", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Vom Kornplatz über die Lauben bis zum Domplatz und Thermenplatz: leise Gassen, schattige Arkaden und kühlendes Wasser.", "anchor": "q1"},
+   {"id": "d2", "name": "Lebendige Passer & Promenaden", "kind": "water", "direction": "s", "size": "large", "features": ["flower_strips", "benches", "street_trees"], "description": "Entlang von Passerpromenade, Winterpromenade und Elisabethpark darf der Fluss atmen – mit Badestellen, Schattenbäumen und Kräutergärten.", "anchor": "w1"},
+   {"id": "d3", "name": "Grünes Schul- & Kulturviertel", "kind": "school", "direction": "nw", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Schulzentrum, Stadtbibliothek, Theater und Jugendwerkstatt bilden einen offenen Lern- und Begegnungsraum.", "anchor": "a7"},
+   {"id": "d4", "name": "Holzviertel Untermais & Bahnhof", "kind": "housing", "direction": "sw", "size": "large", "features": ["solar_roofs", "green_roofs", "wooden_buildings", "bike_lanes"], "description": "Bezahlbare Holzhäuser für Familien und junge Leute rund um Untermais, Bahnhofspark und den Meran Bike Park.", "anchor": "q6"},
+   {"id": "d5", "name": "Sonnige Wein- & Energiehänge", "kind": "energy", "direction": "ne", "size": "large", "features": ["flower_strips", "solar_roofs"], "description": "Weinberge am Küchelberg und Zenoberg bleiben unverbaut; Seilbahnen und saubere Bergenergie verbinden Stadt und Höhen.", "anchor": "q8"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Pfarrkirche St. Nikolaus & Altstadt", "description": "Der hohe gotische Turm von St. Nikolaus prägt weiter das Herz Merans über den autofreien Lauben.", "why": "Historische Baukultur bleibt lebendiges Zentrum für alle.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦎 Salamander 2"], "anchor": "l14"},
+   {"id": "p2", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Kühler Thermenplatz mit Wassernebel", "description": "Flache Wasserbecken, Sprühnebel und schattige Bäume kühlen den großen Platz vor der Therme.", "why": "Schützt an 38-Grad-Tagen im Burggrafenamt vor Hitzestau.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦎 Salamander 2", "🐿️ Eichhörnchen 4"], "anchor": "a2"},
+   {"id": "p3", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Bauernmarkt am Kornplatz", "description": "Bio-Obst, Gemüse, Käse und Brot direkt von Höfen aus dem Passeiertal und Vinschgau.", "why": "Kurze Transportwege und frisches Essen für alle.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 3"], "anchor": "a11"},
+   {"id": "p4", "district": "d1", "type": "cargo_bike_hub", "shape": "none", "color": null, "name": "Lastenrad-Station Theaterplatz", "description": "Leise Elektro-Lastenräder beliefern Läden und Cafés in den Lauben und am Sandplatz.", "why": "Keine lauten Lieferwagen mehr in den historischen Gassen.", "theme": "mobility", "wild": false, "size": "small", "count": 1, "contributors": ["🦊 Fuchs 6"], "anchor": "a6"},
+   {"id": "p5", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Offene Stadtbibliothek & Lesegarten", "description": "Die Bibliothek öffnet sich mit schattigen Terrassen und Treffpunkt für Jugendliche in Deutsch und Italienisch.", "why": "Ein kühler, kostenloser Lern- und Begegnungsort mitten in der Stadt.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 5"], "anchor": "l1"},
+   {"id": "p6", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Naturufer an der Passer", "description": "Flache Kiesbänke, Weiden und Natursteinstufen machen das klare Bergwasser wieder direkt erlebbar.", "why": "Kühlt die Stadt, hilft Fischen und bremst Hochwasser.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 8", "🦎 Salamander 2"], "anchor": "w1"},
+   {"id": "p7", "district": "d2", "type": "swimming_pond", "shape": "none", "color": null, "name": "Kostenlose Badestelle am Flusspark", "description": "Ein natürliches Badebecken mit Holzsteg und schattiger Wiese – frei zugänglich für alle Kinder und Familien.", "why": "Abkühlung im Sommer ohne Eintritt.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 8"], "anchor": "a31"},
+   {"id": "p8", "district": "d2", "type": "custom", "shape": "floating_island", "color": "#5cb874", "name": "Schwebender Palmen- & Bienengarten", "description": "Über der Passer schwebt ein grüner botanischer Garten mit Wassernebel und Nektarpflanzen für Schmetterlinge.", "why": "Verbindet Merans Gartentradition mit moderner Kühlung.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐝 Biene 3", "🐿️ Eichhörnchen 4"], "anchor": "w1"},
+   {"id": "p9", "district": "d2", "type": "stage", "shape": "none", "color": null, "name": "Musik- & Kulturpavillon im Elisabethpark", "description": "Offene Bühne unter alten Bäumen für Konzerte, Jugendbands und Sommerkino.", "why": "Bringt Einheimische, Jugendliche und Gäste friedlich zusammen.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 5"], "anchor": "a9"},
+   {"id": "p10", "district": "d2", "type": "hydro_plant", "shape": "none", "color": null, "name": "Fischfreundliches Passerkraftwerk", "description": "Saubere Wasserkraft mit moderner Fischtreppe liefert rund um die Uhr Strom für die Stadt.", "why": "Verlässliche Energie auch nachts und im Winter.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 8"], "anchor": "w1"},
+   {"id": "p11", "district": "d2", "type": "community_garden", "shape": "none", "color": null, "name": "Kräuter- & Nachbarschaftsgarten", "description": "Hochbeete und alte Heilkräuter im Orto delle Erbe – gemeinsam gepflegt von Schulen und Senioren.", "why": "Wissen über Pflanzen und frisches Gemüse mitten im Zentrum.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 3"], "anchor": "a23"},
+   {"id": "p12", "district": "d3", "type": "school", "shape": "none", "color": null, "name": "Grüner Schulcampus Meran", "description": "Entsiegelter Schulhof mit Bäumen, Schulgarten, Solardach und Klassenzimmern im Freien.", "why": "Angenehmes Lernen auch an heißen Juni- und Septembertagen.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 6"], "anchor": "a7"},
+   {"id": "p13", "district": "d3", "type": "custom", "shape": "giant_tree", "color": "#4f9a3f", "name": "Baumkronen-Lernhaus am Schulzentrum", "description": "Ein begehbarer Riesenbaum mit Lesedecks und Solarblättern für Gruppenarbeiten im Schatten.", "why": "Macht Schule zum Lieblingsort der Stadt.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 5", "🐿️ Eichhörnchen 4"], "anchor": "a7"},
+   {"id": "p14", "district": "d3", "type": "youth_center", "shape": "none", "color": null, "name": "Jugendtreff & Repair-Werkstatt", "description": "Proberaum, Fahrradwerkstatt, Nähcafé und offene Lounge ohne Konsumzwang.", "why": "Jugendliche gestalten ihren eigenen Raum in Meran.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 5"], "anchor": "a8"},
+   {"id": "p15", "district": "d4", "type": "train_station", "shape": "none", "color": null, "name": "Mobilitäts-Bahnhof Meran", "description": "Schnelle Züge Richtung Bozen und Vinschgau, direkter Umstieg auf Straßenbahn, E-Bus und Fahrradparkhaus.", "why": "Macht den Umstieg vom Auto aufs Gleis kinderleicht.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 1", "🦊 Fuchs 6"], "anchor": "l28"},
+   {"id": "p16", "district": "d4", "type": "tram_stop", "shape": "none", "color": null, "name": "Meraner Straßenbahn (5-Minuten-Takt)", "description": "Leise Rasengleis-Tram vom Bahnhof durch die Rom- und Piavestraße bis nach Untermais und Obermais.", "why": "Entlastet Meran vom täglichen Pendlerstau.", "theme": "mobility", "wild": false, "size": "medium", "count": 3, "contributors": ["🦅 Adler 1"], "anchor": "s16"},
+   {"id": "p17", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Haus Jung & Alt in Untermais", "description": "Nachhaltiger Holzbau mit begrünten Balkonen, fairen Mieten und Gemeinschaftsküche.", "why": "Junge Einheimische und Familien können in Meran wohnen bleiben.", "theme": "housing", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 6"], "anchor": "q6"},
+   {"id": "p18", "district": "d4", "type": "apartment_block", "shape": "none", "color": null, "name": "Klimakühle Holz-Wohnungen", "description": "Gut gedämmte Holzwohnhäuser mit Gründächern und schattigen Innenhöfen.", "why": "Speichern CO₂ und bleiben im Sommer ohne Klimaanlage angenehm.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 6"], "anchor": "q5"},
+   {"id": "p19", "district": "d4", "type": "bike_park", "shape": "none", "color": null, "name": "Merano Bike- & Skatepark", "description": "Schattiger Pumptrack, Dirt-Line und Trinkbrunnen direkt beim Sportzentrum.", "why": "Bewegung, Gemeinschaft und Freizeit kostenlos für alle.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "a36"},
+   {"id": "p20", "district": "d4", "type": "water_retention", "shape": "none", "color": null, "name": "Schwammpark an der Etsch", "description": "Weite grüne Wiesen beim Pferderennplatz nehmen Starkregen auf und kühlen das Tal.", "why": "Schützt vor Überschwemmungen bei heftigen Sommergewittern.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 8"], "anchor": "a1"},
+   {"id": "p21", "district": "d5", "type": "vineyard", "shape": "none", "color": null, "name": "Weinberge am Küchelberg", "description": "Die historischen Weinlagen über der Stadt bleiben geschützt, mit Wildblumen zwischen den Zeilen.", "why": "Bewahrt Kulturlandschaft, Bienen und frische Hangluft.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 3"], "anchor": "a25"},
+   {"id": "p22", "district": "d5", "type": "cable_car", "shape": "none", "color": null, "name": "Solar-Seilbahn Meran 2000 & Dorf Tirol", "description": "Neben dem historischen Sessellift nach Dorf Tirol verbinden leise Solar-Seilbahnen die Stadt autofrei mit den Höhen.", "why": "Bergerlebnis für alle ohne Autokolonnen auf den Bergstraßen.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 1"], "anchor": "q8"},
+   {"id": "p23", "district": "d5", "type": "geothermal", "shape": "none", "color": null, "name": "Thermal- & Erdwärmezentrale", "description": "Nutzt natürliche Wärme aus der Tiefe für sauberes Heizen im Winter und Kühlen im Sommer.", "why": "Saubere Winterluft im Meraner Talkessel ohne Ölheizungen.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 1"], "anchor": "a26"},
+   {"id": "p24", "district": "d5", "type": "wind_turbine", "shape": "none", "color": null, "name": "Höhenwindräder über dem Burggrafenamt", "description": "Drei elegante Windräder auf den Kämmen liefern sauberen Winterstrom.", "why": "Ergänzt Sonne und Wasserkraft das ganze Jahr.", "theme": "energy", "wild": false, "size": "medium", "count": 3, "contributors": ["🦅 Adler 1"], "anchor": null}
+  ],
+  "energy": [{"source": "solar", "share": 40}, {"source": "hydro", "share": 30}, {"source": "geothermal", "share": 15}, {"source": "heat_pump", "share": 8}, {"source": "wind", "share": 7}],
+  "tour": [
+   {"place": "p2", "text": "Willkommen am Thermenplatz 2050! Wassernebel und große Bäume machen den Platz zur kühlen Oase im Meraner Sommer."},
+   {"place": "c1", "text": "Die ganze Altstadt rund um die Lauben und St. Nikolaus ist autofrei – leise, grün und voller Leben."},
+   {"place": "p6", "text": "Die Passer fließt wieder frei über Kiesbänke. Über ihr schwebt der botanische Bienengarten."},
+   {"place": "c3", "text": "Wo früher der heiße Praderplatz-Parkplatz lag, wachsen heute schattige Bäume und Spielwiesen."},
+   {"place": "p15", "text": "Am Bahnhof Meran greifen Zug, Straßenbahn, E-Bus und Radwege perfekt ineinander."},
+   {"place": "p22", "text": "Zum Abschluss geht es mit der Seilbahn hoch über die Weinberge am Küchelberg – autofrei in die Berge!"}
+  ],
+  "voices": [
+   {"from": "🦎 Salamander 2", "text": "Macht Meran zu einer Stadt der Bäume und des Wassers, nicht des Asphalts."},
+   {"from": "🦊 Fuchs 6", "text": "Wohnungen müssen für junge Meranerinnen und Meraner bezahlbar bleiben."},
+   {"from": "🐟 Forelle 8", "text": "Lasst uns wieder überall ans klare Wasser der Passer!"},
+   {"from": "🦅 Adler 1", "text": "Straßenbahn und Zug statt Dauerstau Richtung MeBo."}
+  ],
+  "tensions": [
+   {"topic": "Gäste und Einheimische", "sides": ["Tourismus sichert viele Arbeitsplätze in Meran.", "Zu viele Ferienwohnungen treiben die Mieten hoch."], "question": "Wie bleibt Meran gastfreundlich und gleichzeitig bezahlbar für alle, die hier leben?"}
+  ],
+  "missing": ["Wie schützen wir ältere Menschen in den Sommer-Hitzewellen in allen Vierteln?", "Wie werden historische Villen in Obermais klimafreundlich gedämmt?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreie Altstadt Meran", "text": "Rund um Lauben, Kornplatz und Domplatz fahren keine Privatwagen mehr – dafür Lastenräder und schattige Bänke.", "theme": "mobility", "contributors": ["🦎 Salamander 2", "🦊 Fuchs 6"]},
+   {"id": "c2", "feature": "s16", "change": "tram", "title": "Straßenbahn durch die Romstraße", "text": "Die leise Tram verbindet Untermais, Thermenplatz und Bahnhof im 5-Minuten-Takt.", "theme": "mobility", "contributors": ["🦅 Adler 1"]},
+   {"id": "c3", "feature": "a17", "change": "depave_park", "title": "Praderplatz wird Schattenpark", "text": "Der große Asphaltparkplatz wird entsiegelt und wird zum kühlen Nachbarschaftspark mit Bäumen.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 4"]},
+   {"id": "c4", "feature": "a13", "change": "depave_park", "title": "Karl-Wolf-Parkplatz wird Grünfläche", "text": "Schattige Bäume und Regengärten ersetzen den Parkplatz nahe dem Zentrum.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 4"]},
+   {"id": "c5", "feature": "w1", "change": "river_restore", "title": "Renaturierte Passer", "text": "Weiden, Kiesbänke und flache Zugänge bringen die Natur mitten in die Kurstadt zurück.", "theme": "nature", "contributors": ["🐟 Forelle 8"]},
+   {"id": "c6", "feature": "s11", "change": "tree_avenue", "title": "Schatten-Allee Piavestraße", "text": "Große Bäume auf beiden Seiten kühlen eine der wichtigsten Achsen Merans.", "theme": "climate", "contributors": ["🦎 Salamander 2"]},
+   {"id": "c7", "feature": "a25", "change": "keep", "title": "Weinberge am Küchelberg bleiben", "text": "Die sonnigen Rebhänge werden geschützt und mit Blühstreifen aufgewertet.", "theme": "food", "contributors": ["🐝 Biene 3"]},
+   {"id": "c8", "feature": "a26", "change": "solar_roofs", "title": "Solardächer in der Handwerkerzone", "text": "Alle großen Hallendächer erzeugen sauberen Strom für Meran.", "theme": "energy", "contributors": ["🦅 Adler 1"]}
+  ]
+ },
+ "siteUrl": "demo/meran-site.json"
+}

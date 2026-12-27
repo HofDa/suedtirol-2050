@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Terenten / Terento – das berühmte Sonnendorf im Pustertal mit Erdpyramiden, historischen Wassermühlen (Talackerer-Mühle, Schausäge), Grundschule Simon Aichner, Bibliothek, Kirschbaumpark, 357 ha Sonnenwiesen und 642 ha Wald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:48:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Terenten",
+  "school": "Grundschule Simon Aichner Terenten (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1209,
+  "terrain": "plateau",
+  "E": 711716,
+  "N": 5189882,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Terenten 2050 – Sonnendorf der Mühlen, Erdpyramiden & Solarkraft",
+  "tagline": "Autofreie St.-Georgs-Straße, 5 ha Solar-Handwerk, Natur-Erdpyramiden, historische Wassermühlen und 357 ha Bergwiesen",
+  "summary": "Im Terenten von 2050 trägt das berühmte Sonnendorf auf 1.209 Metern seinen Namen voller Stolz als sonnigste Energiegemeinde der Pustertaler Sonnenstraße. Rund um St. Georg, Rathaus, Grundschule Simon Aichner, Bibliothek und Vereinshaus verwandeln sich die St.-Georgs-Straße und fast 4.000 Quadratmeter frühere Parkplätze in schattige Dorf- und Obstbaumgärten. Am klaren Terner Bach drehen sich die historischen Wassermühlen und die Schausäge entlang des Naturwegs zu den magischen Erdpyramiden, leise Elektro-Busse verbinden Terenten im Halbstundentakt mit den Bahnhöfen Vintl und Ehrenburg, und 5 Hektar Solardächer in den Handwerkerzonen plus 357 Hektar blühende Bergwiesen und 642 Hektar Wald machen das ganze Dorf klimaneutral.",
+  "setting": {"terrain": "plateau", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorfherz & St.-Georgs-Straße", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "St. Georg, Rathaus, Vereinshaus, Bibliothek, Grundschule Simon Aichner, Dorfpark und Kirschbaumpark.", "anchor": "q1"},
+   {"id": "d2", "name": "Mühlen-Lehrpfad, Erdpyramiden & Sonnenwiesen", "kind": "nature", "direction": "n", "size": "large", "features": ["flower_strips", "wooden_buildings", "benches"], "description": "Erdpyramiden Terenten, Talackerer-Mühle, Schausäge, Terner Bach und 357 Hektar weite Sonnenwiesen.", "anchor": "a1"},
+   {"id": "d3", "name": "5 ha Solar-Handwerk & Energie Ost", "kind": "energy", "direction": "e", "size": "large", "features": ["solar_roofs", "green_roofs", "bike_lanes"], "description": "Handwerkerzone (3,9 ha), Stocknertal-Gewerbe (1,1 ha), Holz-Fernwärme und Sportpark.", "anchor": "a16"},
+   {"id": "d4", "name": "Aschburg, Winnebach & Schutzwald Süd", "kind": "nature", "direction": "s", "size": "large", "features": ["flower_strips"], "description": "Historische Aschburg, Winnebach und 367 Hektar dichter Misch- und Lärchenwald im Süden.", "anchor": "a4"},
+   {"id": "d5", "name": "Bio-Bauernhöfe Pein & Sonnenstraße West", "kind": "farm", "direction": "w", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Weite Bergbauernhöfe Richtung Pein, Margen, Getreideäcker und leise E-Bus-Achse zum Bahnhof Vintl.", "anchor": "a9"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Sonnenschule Simon Aichner & Bibliothek Terenten", "description": "Grundschule, Bibliothek und Vereinshaus teilen sich einen autofreien Bildungsplatz mit Schulgarten, Solar-Lernstation und Holzwerkstatt.", "why": "Sichere Wege und lebendiges Lernen mitten im Sonnendorf.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "l5"},
+   {"id": "p2", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Blühender Zentrumspark statt 3.896 m² Parkplatz", "description": "Der große Parkplatz Zentrum und die Asphaltflächen an der Unterdorfstraße werden entsiegelt und wachsen mit dem 8.200 m² großen Dorfpark und Kirschbaumpark zusammen.", "why": "Schenkt Familien, Kindern und Senioren ein grünes Wohnzimmer statt Parkplatz-Wüste.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a2"},
+   {"id": "p3", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreie St.-Georgs-Straße & Kirschbaumpark", "description": "Schattige Kirsch- und Obstbäume, Trinkbrunnen, Wochenmarkt und Holzbänke machen das historische Dorfherz gemütlich und still.", "why": "Erlebbares, ruhiges Dorfleben ganz ohne Durchgangsautos.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "a11"},
+   {"id": "p4", "district": "d1", "type": "sports_field", "shape": "none", "color": null, "name": "Familien- & Bewegungs-Sportpark Ost", "description": "Fast 7.000 Quadratmeter Sport- und Spielpark bieten Fußball, Klettern, Pumptrack und schattige Bäume für Kinder und Jugendliche.", "why": "Ein lebendiger Jugend-Treffpunkt direkt neben Schule und Dorfpark.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 4"], "anchor": "a13"},
+   {"id": "p5", "district": "d2", "type": "landmark", "shape": "none", "color": null, "name": "Naturwunder Erdpyramiden & Geologie-Lehrpfad", "description": "Ein autofreier Naturpfad führt durch schattige Wälder zu den eindrucksvollen Terner Erdpyramiden – ein lebendiges Lehrbuch über Regen, Erosion und Klimaschutz.", "why": "Schützt das berühmteste Naturdenkmal von Terenten vor Überlastung.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l10"},
+   {"id": "p6", "district": "d2", "type": "hydro_plant", "shape": "none", "color": null, "name": "Historischer Mühlenweg, Schausäge & Öko-Wasserkraft", "description": "Entlang des wilden Terner Bachs mahlen die jahrhundertealten Wassermühlen wieder Bio-Bergkorn, während moderne Kleinturbinen sauberen Strom erzeugen.", "why": "Verbindet stolzes Wasser-Handwerk mit sauberer Energie für 2050.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 5", "🐐 Steinbock 6"], "anchor": "w2"},
+   {"id": "p7", "district": "d2", "type": "meadow", "shape": "none", "color": null, "name": "357 Hektar Blühende Terner Sonnenwiesen", "description": "Eines der größten zusammenhängenden Bergwiesen-Gebiete des Pustertals bleibt frei von Zersiedelung voller Blumen, Wildbienen und Heumilch-Kühe.", "why": "Bewahrt den offenen Charakter und Artenreichtum des Sonnendorfs.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 7"], "anchor": "a1"},
+   {"id": "p8", "district": "d2", "type": "protection_forest", "shape": "none", "color": null, "name": "176 Hektar Bergwald Nord Richtung Terner Tal", "description": "Gesunde Lärchen- und Fichtenwälder sichern Quellen, bremsen Starkregen an den Erdpyramiden und schenken kühle Wanderwege.", "why": "Natürlicher Schutzschild für Dorf und Naturdenkmal.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a5"},
+   {"id": "p9", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "5 Hektar Solar-Handwerk & Bürger-Energiegemeinschaft", "description": "Die sonnigen Hallendächer der Handwerkerzone (3,9 ha) und im Stocknertal (1,1 ha) liefern dank Rekord-Sonnenstunden sauberen Strom für ganz Terenten.", "why": "Macht Terenten zum führenden Solar-Dorf entlang der Pustertaler Sonnenstraße.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 6"], "anchor": "a16"},
+   {"id": "p10", "district": "d3", "type": "biomass_heating", "shape": "none", "color": null, "name": "Heimische Holz-Fernwärme & Tischler-Kreislauf", "description": "Nachhaltiges Pflegeholz aus den Terner Wäldern wärmt alle Häuser, Schulen und Gasthöfe rauchfrei im kalten Bergwinter.", "why": "100 % regionale Wärme ohne fossiles Öl und Gas.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 6"], "anchor": "a24"},
+   {"id": "p11", "district": "d3", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Sonnenstraßen-Express zu den Bahnhöfen Vintl & Ehrenburg", "description": "Leise Elektro-Busse im 20-Minuten-Takt und sichere E-Bike-Wege verbinden das Hochplateau bequem mit der Pustertaler Bahn im Tal.", "why": "Ersetzt tägliche Pendler- und Urlaubs-Autos auf den steilen Bergstraßen.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 9"], "anchor": "s1"},
+   {"id": "p12", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilder Winnebach & Schutzwald Aschburg Süd", "description": "4,6 Kilometer naturnaher Winnebach und 367 Hektar dichter Südwald rund um die alte Aschburg bieten Wildtieren und Quellwasser ungestörten Raum.", "why": "Stärkt Naturvielfalt und Hochwasserschutz an den steilen Südhängen.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "w1"},
+   {"id": "p13", "district": "d5", "type": "farm", "shape": "none", "color": null, "name": "Bio-Urkorn-Äcker & Mühlen-Bäckerei Margen-Pein", "description": "Auf den sonnigen Äckern wachsen wieder alte Pustertaler Roggen- und Dinkelsorten – frisch gemahlen in den Terner Wassermühlen zu duftendem Bauernbrot.", "why": "Schließt den Kreis vom eigenen Feld über die Wassermühle bis auf den Dorftisch.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 7"], "anchor": "a21"},
+   {"id": "p14", "district": "d5", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Terner Lärchenholz-Wohnungen für junge Familien", "description": "Kompakte, bezahlbare Holzhäuser im bestehenden Ortsgebiet helfen jungen Ternern, in ihrem sonnigen Heimatdorf zu bleiben.", "why": "Stärkt Dorfgemeinschaft und Vereine ohne die Bergwiesen zu verbauen.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "a8"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "pyramid", "color": "#e0ae4f", "name": "Sonnen- & Erdpyramiden-Klangpavillon Terenten", "description": "Ein sonnengelber Holz-Pavillon im Dorfpark in Form der Erdpyramiden zeigt Kindern mit einer Sonnenuhr die Rekord-Sonnenstunden und den Live-Solarstrom des Dorfes.", "why": "Verbindet Terentens drei Markenzeichen – Sonne, Mühlen und Erdpyramiden – für 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 6", "🦉 Uhu 2"], "anchor": "a6"}
+  ],
+  "energy": [{"source": "solar", "share": 48}, {"source": "biomass", "share": 28}, {"source": "hydro", "share": 18}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen im Sonnendorf Terenten 2050! Rund um Schule, Bibliothek, Dorfpark und St.-Georgs-Straße herrscht autofreie Ruhe."},
+   {"place": "p5", "text": "Auf dem autofreien Mühlenweg geht es vorbei an historischen Wassermühlen und der Schausäge zu den magischen Erdpyramiden."},
+   {"place": "p7", "text": "Über 357 Hektar sonnige Bergwiesen und alte Urkorn-Felder liefern Heumilch und Mehl für die eigenen Mühlen."},
+   {"place": "p9", "text": "5 Hektar Solardächer in den Handwerkerzonen machen Terenten zum stärksten Sonnendorf der Pustertaler Sonnenstraße."},
+   {"place": "p12", "text": "Und 642 Hektar Bergwald, der wilde Winnebach und leise E-Busse zu den Bahnhöfen sichern eine grüne Zukunft."}
+  ],
+  "voices": [
+   {"from": "🐐 Steinbock 6", "text": "Wir sind das Sonnendorf Südtirols – nutzen wir unsere Sonne auf jedem Gewerbe- und Hausdach!"},
+   {"from": "🐟 Forelle 5", "text": "Unsere historischen Wassermühlen und die Erdpyramiden sind einmalige Schätze – schützt sie vor Verkehr und Hektik!"},
+   {"from": "🦅 Adler 9", "text": "Mit häufigen E-Bussen hinunter zu den Bahnhöfen Vintl und Ehrenburg bleiben unsere Bergstraßen ruhig!"}
+  ],
+  "tensions": [
+   {"topic": "Beliebte Sonnenstraße & Ausflugsverkehr", "sides": ["Die Pustertaler Sonnenstraße bringt Gäste zu Gasthöfen, Mühlen und Erdpyramiden.", "An Spitzentagen belasten Kolonnen von Autos und Motorrädern den ruhigen Dorfplatz."], "question": "Wie machen wir den E-Sonnenstraßen-Bus und Rad-Angebote so attraktiv, dass Autos im Tal bleiben?"}
+  ],
+  "missing": ["Wie fördern wir kleine Nahversorger und gemeinsame Werkstätten im Dorf, damit weniger Fahrten ins Tal nötig sind?"],
+  "changes": [
+   {"id": "c1", "feature": "s2", "change": "car_free", "title": "Autofreie St.-Georgs-Straße", "text": "Das Dorfherz gehört Fußgängern, Kindern und dem blühenden Wochenmarkt.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a2", "change": "depave_park", "title": "Zentrumspark statt Parkplatz", "text": "2.468 m² Asphalt mitten im Dorf werden zum kühlen Obstbaum-Park.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c3", "feature": "a17", "change": "depave_park", "title": "Schulgarten statt Asphaltparkplatz", "text": "1.428 m² Parkplatz an der Unterdorfstraße werden begrünt.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c4", "feature": "w2", "change": "river_restore", "title": "Wilder Mühlenbach Terner Bach", "text": "4,2 km Gebirgsbach bleiben naturnah entlang der historischen Mühlen.", "theme": "nature", "contributors": ["🐟 Forelle 5"]},
+   {"id": "c5", "feature": "a16", "change": "solar_roofs", "title": "3,9 ha Solar-Handwerkerzone", "text": "Sauberer Höhen-Sonnenstrom auf allen bestehenden Betriebsdächern.", "theme": "energy", "contributors": ["🐐 Steinbock 6"]},
+   {"id": "c6", "feature": "a1", "change": "keep", "title": "357 ha Sonnenwiesen bleiben", "text": "Die riesigen Bergwiesen bleiben unverbaut voller Blumen und Bienen.", "theme": "nature", "contributors": ["🐝 Biene 7"]}
+  ]
+ },
+ "siteUrl": "demo/terenten-site.json"
+}

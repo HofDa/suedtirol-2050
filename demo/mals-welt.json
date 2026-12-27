@@ -1,0 +1,77 @@
+{
+ "note": "Beispielwelt für Mals / Malles Venosta – Obervinschgau. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-26T21:58:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Mals / Malles",
+  "school": "Mittelschule Mals (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1035,
+  "terrain": "valley",
+  "E": 618259,
+  "N": 5171646,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Mals 2050 – Bio- & Winddorf im Obervinschgau",
+  "tagline": "Pestizidfreie Wiesen, elektrische Vinschgerbahn, sieben Türme autofrei und saubere Bergenergie",
+  "summary": "Im Mals von 2050 blühen die Wiesen und Bio-Obstwiesen am Fuße des Ortlers voller Bienen und Schmetterlinge. Rund um Fröhlichsburg, St. Benedikt, Pfarrplatz und Hauptplatz ist der Ortskern autofrei, frisches Wasser fließt durch lebendige Waale und den renaturierten Punibach. Die voll elektrifizierte Vinschgerbahn bindet Mals im engen Takt an Meran und die Schweiz an, während Windräder und Solardächer sauberen Strom für das ganze Hochtal liefern.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorf der Sieben Türme", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Zwischen Hauptplatz, Pfarrplatz, Fröhlichsburg und St. Benedikt gehören die historischen Gassen den Menschen.", "anchor": "a10"},
+   {"id": "d2", "name": "Grüner Schul- & Jugendcampus", "kind": "school", "direction": "se", "size": "medium", "features": ["solar_roofs", "bike_lanes", "rain_gardens"], "description": "Mittelschule, Oberschulzentrum Claudia von Medici, Bibliothek und Jugendplatz bilden einen lebendigen Bildungscampus.", "anchor": "l15"},
+   {"id": "d3", "name": "Punibach, Waale & Bio-Wiesen", "kind": "nature", "direction": "w", "size": "large", "features": ["flower_strips", "benches"], "description": "Entlang des Punibachs, der historischen Waale und der weiten Obervinschgauer Wiesen blüht artenreiche Natur.", "anchor": "w1"},
+   {"id": "d4", "name": "Bahnhof-Drehscheibe & Holz-Wohnen", "kind": "housing", "direction": "s", "size": "large", "features": ["solar_roofs", "green_roofs", "wooden_buildings", "bike_lanes"], "description": "Elektrische Vinschgerbahn, Radknoten am Vinschgauer Radweg und leistbare Holzhäuser für junge Familien.", "anchor": "l12"},
+   {"id": "d5", "name": "Sonnen- & Windenergie am Malser Hang", "kind": "energy", "direction": "ne", "size": "large", "features": ["flower_strips"], "description": "Starker Obervinschgauer Talwind, viel Sonne und ein klimafitter Mischwald schützen und versorgen das Tal.", "anchor": "a8"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Fröhlichsburg & St. Benedikt", "description": "Die mittelalterliche Fröhlichsburg und die karolingische Kirche St. Benedikt prägen das ruhige, autofreie Ortsbild.", "why": "Jahrtausendealte Geschichte mitten in einem lebendigen Dorf bewahren.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 2"], "anchor": "l11"},
+   {"id": "p2", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Waal-Wasserspiele am Pfarrplatz", "description": "Klares Bergwasser plätschert über steinerne Rinnen und Brunnen mitten auf dem schattigen Platz.", "why": "Macht die alte Vinschgauer Wasserkultur spürbar und kühlt im Sommer.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "a10"},
+   {"id": "p3", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Malser Bio- & Kornmarkt", "description": "Vinschgauer Urkorn-Brot, Bergkäse, Kräuter und Bio-Äpfel direkt von den Höfen aus Mals, Tartsch und Planeil.", "why": "Stärkt echte biologische Berglandwirtschaft.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 1"], "anchor": "s13"},
+   {"id": "p4", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Offene Bibliothek & Kulturhaus", "description": "Treffpunkt mit Lesegarten, Musikproben und offenem Lernraum für alle Generationen im Obervinschgau.", "why": "Kultur und Bildung ohne Konsumzwang für das ganze Tal.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 5"], "anchor": "l8"},
+   {"id": "p5", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Grünes Schulzentrum Mals", "description": "Mittelschule und Oberschulzentrum teilen sich begrünte Höfe, Solardächer, Werkstätten und einen großen Schulgarten.", "why": "Lernen im Grünen für Jugendliche aus dem ganzen Obervinschgau.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 3"], "anchor": "l15"},
+   {"id": "p6", "district": "d2", "type": "youth_center", "shape": "none", "color": null, "name": "Jugendzentrum & Repair-Café Mals", "description": "Offene Fahrrad- und Holzwerkstatt, Musikraum und schattiger Jugendplatz gleich daneben.", "why": "Jugendliche gestalten ihren eigenen Treffpunkt.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 6"], "anchor": "l13"},
+   {"id": "p7", "district": "d2", "type": "skate_park", "shape": "none", "color": null, "name": "Bewegungs- & Skatepark Glurnser Straße", "description": "Offene Sportfelder, Skatepark, Kletterwand und Trinkbrunnen unter schattigen Bäumen.", "why": "Kostenlose Bewegung für alle Kinder und Jugendlichen.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 8"], "anchor": "a14"},
+   {"id": "p8", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendiger Punibach & Waale", "description": "Breite Kiesbänke, Weiden und schattige Uferwege begleiten den Punibach und die historischen Waale.", "why": "Schützt vor Muren und Hochwasser und schenkt Tieren Lebensraum.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w1"},
+   {"id": "p9", "district": "d3", "type": "orchard", "shape": "none", "color": null, "name": "Pestizidfreie Bio-Obstwiesen", "description": "Robuste alte Apfelsorten, Hecken und blühende Wiesen ohne chemische Spritzmittel.", "why": "Schützt Gesundheit, Grundwasser und Artenvielfalt im Obervinschgau.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 1", "🦎 Salamander 7"], "anchor": "a21"},
+   {"id": "p10", "district": "d3", "type": "beehives", "shape": "none", "color": null, "name": "Wildbienen- & Schmetterlingswiesen", "description": "Bunte Blühinseln und Bienenstöcke am Rand der sonnigen Malser Haide.", "why": "Paradies für seltene Alpen-Insekten und Vögel.", "theme": "nature", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 1"], "anchor": "a1"},
+   {"id": "p11", "district": "d3", "type": "water_retention", "shape": "none", "color": null, "name": "Regenspeicher für trockene Sommer", "description": "Naturnahe Rückhaltebecken speichern Schneeschmelze und Starkregen für trockene Monate im sonnigen Vinschgau.", "why": "Gerechte Wasserverteilung für Natur und Landwirtschaft.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w3"},
+   {"id": "p12", "district": "d4", "type": "train_station", "shape": "none", "color": null, "name": "Dreiländer-Bahnhof Mals", "description": "Elektrische Vinschgerbahn im Halbstundentakt mit direktem Anschluss über Reschen und Münstertal nach Österreich und in die Schweiz.", "why": "Macht den gesamten Obervinschgau ohne eigenes Auto erreichbar.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 2", "🦊 Fuchs 3"], "anchor": "l12"},
+   {"id": "p13", "district": "d4", "type": "bike_station", "shape": "none", "color": null, "name": "Radknoten Vinschgauer Radweg", "description": "Überdachtes Fahrradparkhaus, E-Bike-Ladestation mit Solarstrom und Werkzeugsäule direkt am Bahnhof.", "why": "Verbindet Schule, Alltag und Radtourismus perfekt.", "theme": "mobility", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 6"], "anchor": "s22"},
+   {"id": "p14", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Vinschgauer Holz-Wohnhof", "description": "Bezahlbare Wohnungen aus Lärchenholz mit begrünten Balkonen und Gemeinschaftsgarten für Jung und Alt.", "why": "Damit junge Menschen im Obervinschgau bleiben können.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 5"], "anchor": "a29"},
+   {"id": "p15", "district": "d5", "type": "wind_turbine", "shape": "none", "color": null, "name": "Obervinschgauer Bürger-Windräder", "description": "Nutzen den steten Wind der Malser Haide als genossenschaftliche Bürger-Energie – sauberer Strom das ganze Jahr.", "why": "Der Vinschgau ist ideal für Wind- und Sonnenkraft zusammen.", "theme": "energy", "wild": false, "size": "medium", "count": 3, "contributors": ["🦅 Adler 2", "🐐 Steinbock 9"], "anchor": null},
+   {"id": "p16", "district": "d5", "type": "agri_pv", "shape": "none", "color": null, "name": "Sonnen-Wiesen (Agri-PV)", "description": "Hohe Solarmodule spenden Schafen und Wildblumen Halbschatten und liefern gleichzeitig Strom für Dorf und Bahn.", "why": "Doppelter Nutzen: saubere Energie und kühle Weiden.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a3"},
+   {"id": "p17", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Trockenheitsfester Berg-Mischwald", "description": "Lärchen, Kiefern, Eichen und Buchen sichern die sonnigen Hänge oberhalb von Mals gegen Muren und Hitze.", "why": "Starker Schutzwald für das trockene Hochtal.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a8"},
+   {"id": "p18", "district": "d3", "type": "custom", "shape": "floating_island", "color": "#6cc48c", "name": "Schwebender Samengarten der Alpen", "description": "Eine schwebende Blüteninsel über dem Punibach bewahrt hunderte alte Vinschgauer Gemüse- und Blumensorten.", "why": "Symbol für die biologische Vielfalt von Mals.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐝 Biene 1", "🐻 Bär 8"], "anchor": "w1"}
+  ],
+  "energy": [{"source": "solar", "share": 38}, {"source": "wind", "share": 26}, {"source": "hydro", "share": 22}, {"source": "biomass", "share": 10}, {"source": "heat_pump", "share": 4}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Mals 2050! Rund um Fröhlichsburg, St. Benedikt und Pfarrplatz ist das Dorf der sieben Türme still und autofrei."},
+   {"place": "c2", "text": "Der frühere Asphaltparkplatz am Peter-Glückh-Platz wurde entsiegelt und ist heute ein schattiger Dorfpark."},
+   {"place": "p8", "text": "Entlang des Punibachs und der historischen Waale gibt es wieder lebendige Ufer und Regenspeicher."},
+   {"place": "p12", "text": "Am Dreiländer-Bahnhof fährt die voll elektrifizierte Vinschgerbahn im dichten Takt ins ganze Land."},
+   {"place": "p15", "text": "Auf den windigen Höhen rund um die Malser Haide liefern Bürger-Windräder und Sonnenwiesen 100 % sauberen Strom."}
+  ],
+  "voices": [
+   {"from": "🐝 Biene 1", "text": "Haltet unsere Wiesen und Äpfel giftfrei – für Kinder, Bienen und klares Wasser!"},
+   {"from": "🦅 Adler 2", "text": "Mit der schnellen Bahn bis nach Österreich und in die Schweiz sparen wir tausende Autofahrten."},
+   {"from": "🦊 Fuchs 3", "text": "Ein cooler Treffpunkt für Jugendliche im Obervinschgau, damit wir abends nicht wegfahren müssen."}
+  ],
+  "tensions": [
+   {"topic": "Windkraft & Landschaft auf der Malser Haide", "sides": ["Der ständige Wind im Obervinschgau liefert besonders im Winter wertvollen sauberen Strom.", "Manche sorgen sich um den weiten Blick über das historische Tal."], "question": "Wo passen Windräder gut in die Landschaft, und wie profitieren alle im Dorf direkt davon?"}
+  ],
+  "missing": ["Wie schützen wir das Trinkwasser auf den hochgelegenen Bergbauernhöfen von Planeil und Matsch in trockenen Sommern?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreies Zentrum Mals", "text": "Hauptplatz, Pfarrplatz und historische Gassen gehören Fußgängern, Kindern und Fahrrädern.", "theme": "mobility", "contributors": ["🦊 Fuchs 3"]},
+   {"id": "c2", "feature": "a5", "change": "depave_park", "title": "Peter-Glückh-Platz wird Dorfpark", "text": "Statt Asphaltparkplatz wachsen hier schattige Bäume, Bänke und Regengärten.", "theme": "climate", "contributors": ["🐟 Forelle 4"]},
+   {"id": "c3", "feature": "a6", "change": "depave_park", "title": "Grüner Bahnhofspark Mals", "text": "Ein freundlicher Schattenpark mit Fahrradparkhaus empfängt Bahnreisende.", "theme": "climate", "contributors": ["🦅 Adler 2"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Renaturierter Punibach", "text": "Flache Ufer, Kiesbänke und Weiden stärken Natur und Hochwasserschutz.", "theme": "nature", "contributors": ["🐟 Forelle 4"]},
+   {"id": "c5", "feature": "s5", "change": "bike_street", "title": "Fahrradstraße Bahnhofstraße", "text": "Sichere, direkte Radverbindung vom Bahnhof zu Schulen und Zentrum.", "theme": "mobility", "contributors": ["🐿️ Eichhörnchen 6"]},
+   {"id": "c6", "feature": "a1", "change": "keep", "title": "Malser Bergwiesen bleiben frei", "text": "Die weiten, artenreichen Wiesen im Westen bleiben unverbaut und blühen für Insekten.", "theme": "nature", "contributors": ["🐝 Biene 1"]},
+   {"id": "c7", "feature": "a19", "change": "flower_meadow", "title": "Blumenwiese an der Staatsstraße", "text": "Ein großer Parkplatz verwandelt sich in eine duftende Wildblumenwiese.", "theme": "nature", "contributors": ["🐝 Biene 1"]}
+  ]
+ },
+ "siteUrl": "demo/mals-site.json"
+}

@@ -1,0 +1,72 @@
+{
+ "note": "Beispielwelt für Prags / Braies (Schmieden) im UNESCO-Welterbe Naturpark Fanes-Sennes-Prags – autofreies Tal zum weltberühmten Pragser Wildsee und Plätzwiese. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:18:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Prags (Braies)",
+  "school": "Grundschule Prags in Schmieden (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1212,
+  "terrain": "valley",
+  "E": 739412,
+  "N": 5178856,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Prags 2050 – Autofreies Welterbe-Tal zum Pragser Wildsee",
+  "tagline": "Stiller E-Shuttle statt Autostau, Naturpark statt 9.300 m² Parkplatz P1, blühende Wiesen und klares Bergwasser",
+  "summary": "Im Pragsertal von 2050 ist die weltberühmte Natur rund um Schmieden, den smaragdgrünen Pragser Wildsee und die Plätzwiese endlich wieder vollkommen still und autofrei. Kein einziger Ausflugsstau rollt mehr durch das kleine 700-Seelen-Dorf: Vom Bahnhof Welsberg-Gsies und Niederdorf gleiten lautlose Elektro-Shuttles und Fahrräder über den grünen Talweg hinauf in den Naturpark. Der riesige, fast einen Hektar große Asphaltparkplatz P1 wurde entsiegelt und blüht als schattiger Dolomiten-Willkommenspark! Rund um die Grundschule Prags, das Rathaus und den Erholungspark spielen Kinder sicher, während fast 800 Hektar Bergwald und 300 Hektar Bergwiesen das Welterbe lebendig halten.",
+  "setting": {"terrain": "valley", "river": true, "lake": true, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Schmieden & Grundschule Prags", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "water_channels"], "description": "Grundschule Prags, Rathaus, Pragser Bach und Erholungspark in wohltuender Bergruhe.", "anchor": "q1"},
+   {"id": "d2", "name": "Naturpark-Tor statt Großparkplatz P1", "kind": "nature", "direction": "se", "size": "large", "features": ["flower_strips", "benches"], "description": "Fast ein Hektar entsiegelter Parkplatz P1 verwandelt in einen blühenden Dolomiten-Garten und E-Shuttle-Halt.", "anchor": "a2"},
+   {"id": "d3", "name": "Blühende Wiesen Innerprags (Wildsee-Weg)", "kind": "farm", "direction": "w", "size": "large", "features": ["flower_strips", "bike_lanes", "wooden_buildings"], "description": "235 Hektar blühende Bergwiesen, historische Höfe und autofreier Rad- und E-Shuttle-Weg zum Pragser Wildsee.", "anchor": "a1"},
+   {"id": "d4", "name": "Stollabach & Bergwiesen Außerprags", "kind": "water", "direction": "e", "size": "large", "features": ["flower_strips", "benches"], "description": "Wilder Stollabach, Plung, Säge und die sanfte Bergstraße Richtung Plätzwiese.", "anchor": "w2"},
+   {"id": "d5", "name": "UNESCO-Schutzwald Fanes-Sennes-Prags", "kind": "energy", "direction": "s", "size": "large", "features": ["flower_strips"], "description": "Fast 800 Hektar intakter Dolomiten-Wald, regionale Holz-Fernwärme und saubere Berg-Wasserkraft.", "anchor": "a4"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "UNESCO-Naturpark-Grundschule Prags", "description": "Die kleine Dorfschule in Schmieden hat ein Freiluft-Klassenzimmer am Pragser Bach, Schulgarten und sichere autofreie Wege.", "why": "Kinder wachsen als stolze Botschafter des UNESCO-Welterbes auf.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "a10"},
+   {"id": "p2", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Grüner Erholungspark & Jugend-Treff Prags", "description": "Der Erholungspark mit Naturspielplatz, Trinkbrunnen und Holz-Pavillon ist der ruhige Dorfmittelpunkt für Familien.", "why": "Ein lebendiger Treffpunkt mitten im Tal ganz ohne Autolärm.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a6"},
+   {"id": "p3", "district": "d1", "type": "river_restoration", "shape": "none", "color": null, "name": "Kristallklarer Pragser Bach & Holzstege", "description": "Das smaragdgrüne Bergwasser vom Pragser Wildsee fließt durch breite Kiesbänke und sichere Hochwasserräume.", "why": "Schützt Schmieden vor Starkregen und bewahrt die wilde Flussnatur.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w1"},
+   {"id": "p4", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Dolomiten-Blumenpark statt Großparkplatz P1", "description": "9.294 Quadratmeter Asphalt des früheren Ausflugsparkplatzes P1 sind entsiegelt und blühen als schattiger Naturpark mit Besucher-Info!", "why": "Heilt die größte Betonwunde im Herzen des Pragsertals.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 5", "🐿️ Eichhörnchen 3"], "anchor": "a2"},
+   {"id": "p5", "district": "d2", "type": "bus_stop", "shape": "none", "color": null, "name": "Stiller E-Shuttle-Knoten Wildsee & Plätzwiese", "description": "Leise, elektrisch betriebene Panoramabusse verbinden den Zug in Welsberg und Niederdorf im 10-Minuten-Takt mit Wildsee und Plätzwiese.", "why": "Zero-Emission-Tourismus als Vorbild für weltberühmte Naturwunder.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "s1"},
+   {"id": "p6", "district": "d2", "type": "bike_station", "shape": "none", "color": null, "name": "E-Bike- & Wander-Station Unterplung", "description": "Sicherer, getrennter Radweg abseits der Straße mit Solar-Ladestation, Trinkbrunnen und Picknickbänken.", "why": "Mit dem Fahrrad zum Pragser Wildsee wird zum schönsten Erlebnis der Alpen.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "s4"},
+   {"id": "p7", "district": "d3", "type": "farm", "shape": "none", "color": null, "name": "Pragser Bio-Bergbauernhöfe & Almkäserei", "description": "Über 234 Hektar blühende Bergwiesen in Innerprags liefern Heumilchkäse, Bergbutter, Honig und Kräuter direkt ab Hof.", "why": "Sichert den Bergbauern ein faires Auskommen und offene Blumenwiesen.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 5"], "anchor": "a1"},
+   {"id": "p8", "district": "d3", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Pragser Lärchenholz-Wohnhöfe", "description": "Bezahlbare, warme Wohnungen aus heimischem Holz sichern den 700 Einwohnern und jungen Familien ihr Dorf.", "why": "Damit Prags lebendig bleibt und nicht nur aus Ferienwohnungen besteht.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 2"], "anchor": "a13"},
+   {"id": "p9", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilder Stollabach & Quellschutz", "description": "Der Stollabach aus Richtung Plätzwiese bleibt unverbaut und speist gesunde Feuchtwiesen und Trinkwasserquellen.", "why": "Bewahrt die reinste Bergwasserqualität im UNESCO-Naturpark.", "theme": "nature", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w2"},
+   {"id": "p10", "district": "d4", "type": "meadow", "shape": "none", "color": null, "name": "Artenreiche Bergwiesen Außerprags", "description": "Über 90 Hektar sonnige Mähwiesen voller Orchideen, Arnika und Schmetterlinge säumen den Weg Richtung Plätzwiese.", "why": "Schatzkammer hochalpiner Biodiversität.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 5"], "anchor": "a3"},
+   {"id": "p11", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "UNESCO-Schutzwald Fanes-Sennes-Prags", "description": "Fast 800 Hektar gesunder Zirben-, Lärchen- und Fichtenwald schützen das enge Tal vor Lawinen, Steinschlag und Muren.", "why": "Grüner Schutzschirm im Herzen der Dolomiten.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 7"], "anchor": "a4"},
+   {"id": "p12", "district": "d5", "type": "biomass_heating", "shape": "none", "color": null, "name": "Pragser Holz-Fernwärme & Solardächer", "description": "Heimisches Pflegeholz und schneefreie Solardächer heizen alle Häuser, Gasthöfe und die Schule 100 % klimaneutral.", "why": "Kein einziger Heizöl-Lkw fährt mehr durch das stille Tal.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a11"},
+   {"id": "p13", "district": "d5", "type": "hydro_plant", "shape": "none", "color": null, "name": "Öko-Kleinwasserkraft am Pragser Bach", "description": "Fischfreundliche Berg-Wasserkraft liefert rund um die Uhr sauberen Strom für E-Shuttles und Dorfgemeinschaft.", "why": "100 % regionale, lautlose Bergenergie.", "theme": "energy", "wild": false, "size": "small", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "q2"},
+   {"id": "p14", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Pragser Bauern- & Handwerksstandl", "description": "Direkt am Rathausplatz verkaufen Bäuerinnen und Handwerker Bergkäse, Brot, Honig und Holzkunst statt Plastik-Souvenirs.", "why": "Echte lokale Qualität begeistert Gäste und stärkt das Dorf.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l2"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "sphere", "color": "#28a89a", "name": "Smaragd-Wasser-Pavillon am Naturpark-Tor", "description": "Eine schimmernde smaragdgrüne Glaskugel im neuen Blumenpark erzählt die Geologie des Pragser Wildsees und zeigt live, wie still und sauber das Tal heute ist.", "why": "Macht Ehrfurcht vor einem der schönsten Seen der Welt spürbar.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 4", "🦅 Adler 6"], "anchor": "a14"}
+  ],
+  "energy": [{"source": "hydro", "share": 38}, {"source": "biomass", "share": 34}, {"source": "solar", "share": 22}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Prags 2050! Rund um die kleine Grundschule in Schmieden genießt das Tal vollkommene autofreie Stille."},
+   {"place": "p4", "text": "Wo früher 9.300 m² Asphalt des Großparkplatzes P1 lagen, blüht heute ein großer Dolomiten-Naturpark."},
+   {"place": "p5", "text": "Leise Elektro-Shuttles und Fahrräder ersetzen alle Privatwagen hinauf zum smaragdgrünen Pragser Wildsee und zur Plätzwiese."},
+   {"place": "p7", "text": "Auf über 300 Hektar blühenden Bergwiesen pflegen die Pragser Höfe die offene Landschaft und erzeugen besten Bergkäse."},
+   {"place": "p11", "text": "Und fast 800 Hektar UNESCO-Schutzwald sowie klare Bergbäche bewahren das Naturwunder für kommende Generationen."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 6", "text": "Prags hat weltweit vorgemacht, dass man weltberühmte Naturwunder nur autofrei retten kann!"},
+   {"from": "🐟 Forelle 4", "text": "Der Pragser Wildsee und der Pragser Bach müssen für immer glasklar und ruhig bleiben."},
+   {"from": "🦉 Uhu 2", "text": "Unser kleines 700-Seelen-Dorf soll ein echtes Zuhause für Familien und Kinder bleiben."}
+  ],
+  "tensions": [
+   {"topic": "Weltberühmter See vs. kleines Bergdorf", "sides": ["Hunderttausende aus aller Welt träumen einmal vom Pragser Wildsee.", "Das enge Tal und seine 700 Einwohner verkraften keinen Massen-Autoverkehr."], "question": "Wie machen wir Vorab-Buchung, Zug und E-Shuttle zum entspannten Vorbild für alle Naturparks der Erde?"}
+  ],
+  "missing": ["Wie bleibt unsere kleine Dorfschule mit wenigen Kindern lebendig und gut vernetzt mit Nachbardörfern?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreies Schmieden & Pragsertal", "text": "Das ganze Tal zum Pragser Wildsee bleibt frei von Ausflugsautos.", "theme": "mobility", "contributors": ["🦅 Adler 6"]},
+   {"id": "c2", "feature": "a2", "change": "depave_park", "title": "Blumenpark statt Großparkplatz P1", "text": "9.294 m² Asphalt werden entsiegelt und zum blühenden Naturpark-Tor.", "theme": "climate", "contributors": ["🐝 Biene 5"]},
+   {"id": "c3", "feature": "a13", "change": "flower_meadow", "title": "Blumenwiese im Ortskern", "text": "757 m² Parkplatz verwandeln sich in eine bunte Dorfwiese.", "theme": "nature", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Kristallklarer Pragser Bach", "text": "Breite Naturufer verbinden Hochwasserschutz und Bergnatur.", "theme": "nature", "contributors": ["🐟 Forelle 4"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "Pragser Bergwiesen bleiben offen", "text": "234 Hektar sonnige Wiesen bleiben für immer geschützt.", "theme": "nature", "contributors": ["🐝 Biene 5"]}
+  ]
+ },
+ "siteUrl": "demo/prags-site.json"
+}

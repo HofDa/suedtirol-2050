@@ -1,0 +1,72 @@
+{
+ "note": "Beispielwelt für Schnals / Senales (Karthaus) im stillen Schnalstal – historisches Kartäuser-Schweige-Dorf, Ötzi-Gletschertal, Schnalserbach, Pfossental und 881 ha Bergwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:18:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Schnals (Karthaus)",
+  "school": "Grundschule Karthaus im Schnalstal (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1329,
+  "terrain": "valley",
+  "E": 646053,
+  "N": 5174104,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Schnals 2050 – Stilles Gletscher-, Ötzi- & Kloster-Tal",
+  "tagline": "Autofreies Schweigedorf Karthaus, Schutz für Gletscher & Pfossental, leise E-Shuttles und Berg-Wasserkraft",
+  "summary": "Im Schnalstal von 2050 bewahrt das historische Kartäuser-Klosterdorf Karthaus auf 1.329 Metern Höhe die wohltuende Stille der alten Mönche – ganz ohne Durchgangsverkehr und Motorengeräusche. Vom Vinschger Zug in Naturns bringen leise Elektro-Shuttles Einheimische, Schüler und Wanderer entspannt durch das ganze Tal bis zum Vernagt-Stausee, zum Ötzi-archeoParc und ins stille Pfossental. Über 880 Hektar urwüchsiger Gebirgswald und der klare Schnalserbach schützen das steile Hochtal, Bergschafe halten die traditionelle Transhumanz (UNESCO-Kulturerbe!) lebendig, und Wasserkraft plus Holz und Sonne machen Schnals klimaneutral.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Klosterdorf Karthaus", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Historischer Kreuzgang, Rathaus Schnals, Grundschule und stille Steingassen ganz ohne Autos.", "anchor": "q1"},
+   {"id": "d2", "name": "Schnalserbach & Tor zum Pfossental", "kind": "water", "direction": "ne", "size": "large", "features": ["flower_strips", "benches"], "description": "Klarer Schnalserbach, Pfossentalbach und autofreier Naturpark-Eingang ins geschützte Pfossental.", "anchor": "w1"},
+   {"id": "d3", "name": "Penaud-Wiesen & Transhumanz-Höfe", "kind": "farm", "direction": "w", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Steile Sonnenwiesen, historische Berghöfe und das UNESCO-Kulturerbe des grenzüberschreitenden Schaftriebs.", "anchor": "a2"},
+   {"id": "d4", "name": "Handwerk & Solar-Energie Pifrail", "kind": "energy", "direction": "nw", "size": "medium", "features": ["solar_roofs", "wooden_buildings"], "description": "Solardächer im Gewerbegebiet Pifrail, Holz-Fernwärme und moderne Berg-Werkstätten.", "anchor": "a8"},
+   {"id": "d5", "name": "Großer Schutzwald Texelgruppe", "kind": "nature", "direction": "s", "size": "large", "features": ["flower_strips"], "description": "Über 600 Hektar uriger Gebirgswald als Schutz vor Lawinen, Muren und Klimawandel.", "anchor": "a1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Stilles Klosterdorf & Kreuzgang Karthaus", "description": "Die historische Kartause Allerengelberg wird zum weltweiten Ort der Stille, Kunst und Klimabesinnung – völlig autofrei.", "why": "Bewahrt das einzigartige Kulturerbe von Karthaus in echter Ruhe.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1"], "anchor": "l1"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Ötzi- & Gletscher-Grundschule Karthaus", "description": "Kleine Dorfschule mit Schulgarten, Solardach und Forschungstagen im Pfossental, am Gletscher und im archeoParc.", "why": "Kinder verstehen 5.300 Jahre Menschheits- und Klimageschichte vor ihrer Haustür.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "a9"},
+   {"id": "p3", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Klostergarten statt Parkplatz Karthaus", "description": "1.483 Quadratmeter Asphalt am Dorfeingang verwandeln sich in einen duftenden Kräuter- und Ruhegarten mit E-Shuttle-Halt.", "why": "Begrüßt Besucher mit Bergkräutern und Stille statt Blech.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a11"},
+   {"id": "p4", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilder Schnalserbach & Pfossental-Tor", "description": "Kristallklare Gletscherbäche aus dem Naturpark Texelgruppe fließen unverbaut durch kühle Schluchten.", "why": "Sichert reinstes Bergwasser und schützt das enge Tal vor Hochwasser.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w1"},
+   {"id": "p5", "district": "d2", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Tal-Express Naturns – Karthaus – Kurzras", "description": "Leise Elektro-Busse im 20-Minuten-Takt verbinden das ganze Schnalstal direkt mit der Vinschger Bahn in Naturns.", "why": "Macht das lange Hochgebirgstal komplett ohne Privatauto erreichbar.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 5"], "anchor": "w2"},
+   {"id": "p6", "district": "d2", "type": "hydro_plant", "shape": "none", "color": null, "name": "Öko-Wasserkraft & Gletscher-Batterie Schnals", "description": "Nachhaltige Wasserkraft aus dem Tal liefert Tag und Nacht sauberen Ökostrom für Dörfer, E-Busse und Bergbahnen.", "why": "Grüne Alpen-Energie direkt aus dem eigenen Hochtal.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 6"], "anchor": "a7"},
+   {"id": "p7", "district": "d3", "type": "farm", "shape": "none", "color": null, "name": "UNESCO-Transhumanz-Höfe & Bergschafe", "description": "Über 55 Hektar blühende Sonnenwiesen rund um Penaud pflegen das uralte Kulturerbe der Schafwanderung über den Alpenhauptkamm.", "why": "Bewahrt seltene Bergschafrassen, Naturwolle und steile Bergwiesen.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 7"], "anchor": "a2"},
+   {"id": "p8", "district": "d3", "type": "meadow", "shape": "none", "color": null, "name": "Artenreiche Trocken- & Bergblumenwiesen", "description": "Ungedüngte Hänge voller Arnika, Edelweiß und seltener Bergschmetterlinge bleiben unverbaut geschützt.", "why": "Lebendige Artenvielfalt am Übergang vom Vinschgau zum Hochgebirge.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 7"], "anchor": "a3"},
+   {"id": "p9", "district": "d3", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Schnalser Lärchenholz-Wohnungen", "description": "Bezahlbare, gut gedämmte Holzhäuser und schnelles Glasfasernetz helfen jungen Schnalser Familien, im Tal zu bleiben.", "why": "Stärkt die kleine Berg-Gemeinde gegen Abwanderung.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 1"], "anchor": "s1"},
+   {"id": "p10", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Handwerk & Holz-Fernwärme Pifrail", "description": "1,6 Hektar Gewerbedächer in Pifrail erzeugen Höhen-Sonnenstrom, während heimisches Pflegeholz das ganze Dorf heizt.", "why": "100 % saubere Energie und regionale Handwerks-Arbeitsplätze.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 6"], "anchor": "a8"},
+   {"id": "p11", "district": "d4", "type": "protection_forest", "shape": "none", "color": null, "name": "Schutzwald Richtung Vernagt & Ötzi-Kamm", "description": "Über 210 Hektar stabiler Lärchen- und Zirbenwald sichern die steilen Talhänge vor Steinschlag und Lawinen.", "why": "Grüne Lebensversicherung im Hochgebirge.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a6"},
+   {"id": "p12", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "600 Hektar Ur- & Schutzwald Schnalstal", "description": "Eine riesige geschützte Waldlandschaft südlich von Karthaus speichert CO₂, schützt Quellen und bietet Steinbock, Bartgeier und Hirsch Heimat.", "why": "Einer der wildesten, intaktesten Bergwälder Südtirols.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a1"},
+   {"id": "p13", "district": "d1", "type": "community_garden", "shape": "none", "color": null, "name": "Karthäuser Heilkräuter- & Dorfgarten", "description": "Nach mittelalterlichem Kloster-Vorbild wachsen Bergkräuter, Gemüse und Beeren für Dorf, Schule und Gasthäuser.", "why": "Verbindet alte Klostertradition mit gesunder regionaler Ernährung.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a10"},
+   {"id": "p14", "district": "d2", "type": "mudflow_barrier", "shape": "none", "color": null, "name": "Naturnaher Permafrost- & Mur-Schutz", "description": "Bepflanzte Schutzräume entlang der Gletscherbäche bereiten das Hochtal klug auf auftauenden Permafrost vor.", "why": "Sicherheit für Dörfer und Straßen im sich erwärmenden Hochgebirge.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w3"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "dome", "color": "#6cb6cc", "name": "Ötzi- & Gletscher-Zeitkapsel Karthaus", "description": "Eine stille Glas- und Holzkuppel am Klosterrand zeigt 5.300 Jahre Alpenklima von Ötzi bis 2050 – und erinnert uns, die letzten Gletscher zu schützen.", "why": "Verbindet den berühmtesten Fund des Tals mit Verantwortung für unsere Zukunft.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1", "🐟 Forelle 4"], "anchor": "a14"}
+  ],
+  "energy": [{"source": "hydro", "share": 54}, {"source": "biomass", "share": 24}, {"source": "solar", "share": 18}, {"source": "heat_pump", "share": 4}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen im Schnalstal 2050! Das historische Klosterdorf Karthaus bewahrt auf 1.329 Metern vollkommene autofreie Stille."},
+   {"place": "p2", "text": "An der kleinen Grundschule forschen Kinder über 5.300 Jahre Alpenklima von Ötzi bis heute."},
+   {"place": "p4", "text": "Der wilde Schnalserbach und das autofreie Pfossental schützen glasklares Gletscherwasser und seltene Bergtiere."},
+   {"place": "p7", "text": "Auf den steilen Sonnenwiesen pflegen Bergbauern das UNESCO-Kulturerbe der Schaf-Transhumanz."},
+   {"place": "p12", "text": "Und fast 900 Hektar Schutzwald, saubere Wasserkraft und leise E-Shuttles machen Schnals stark für 2050."}
+  ],
+  "voices": [
+   {"from": "🦉 Uhu 1", "text": "Die Stille von Karthaus ist weltweit einzigartig – haltet sie frei von Durchgangsverkehr!"},
+   {"from": "🐟 Forelle 4", "text": "Unsere Gletscher im Schnalstal schmelzen schnell – tut alles für Klimaschutz und erneuerbare Energie!"},
+   {"from": "🦅 Adler 5", "text": "Häufige, leise E-Busse bis Naturns verbinden unser Tal perfekt mit der Vinschger Bahn."}
+  ],
+  "tensions": [
+   {"topic": "Gletscherschwund & Hochgebirgs-Tourismus", "sides": ["Gletscher-Skigebiet und Tourismus sichern Arbeitsplätze im abgelegenen Schnalstal.", "Die Gletscher ziehen sich rasant zurück und Naturgefahren im Hochgebirge steigen."], "question": "Wie entwickeln wir sanften Natur-, Kultur- und Forschungstourismus rund um Karthaus, Pfossental und Ötzi?"}
+  ],
+  "missing": ["Wie sichern wir gute ärztliche Versorgung und kleine Dorfläden für ältere Menschen in den weit verstreuten Schnalser Fraktionen?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreies Klosterdorf Karthaus", "text": "Die historischen Gassen der Kartause gehören ganz der Stille und Fußgängern.", "theme": "mobility", "contributors": ["🦉 Uhu 1"]},
+   {"id": "c2", "feature": "a11", "change": "depave_park", "title": "Klostergarten statt Parkplatz", "text": "1.483 m² Asphalt werden entsiegelt und zum duftenden Kräutergarten.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c3", "feature": "w1", "change": "river_restore", "title": "Wilder Schnalserbach", "text": "Naturnahe Ufer und Schutzräume für Gletscher- und Hochwasser.", "theme": "nature", "contributors": ["🐟 Forelle 4"]},
+   {"id": "c4", "feature": "a8", "change": "solar_roofs", "title": "Solardächer Gewerbe Pifrail", "text": "Alle Werkstätten erzeugen sauberen Höhen-Sonnenstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 6"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "600 Hektar Ur- & Schutzwald bleiben", "text": "Der riesige Bergwald bleibt unberührtes Natur- und Klimaschutzgebiet.", "theme": "climate", "contributors": ["🦌 Hirsch 8"]}
+  ]
+ },
+ "siteUrl": "demo/schnals-site.json"
+}

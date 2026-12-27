@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Tramin an der Weinstraße / Termeno – Heimat des Gewürztraminers mit hohem Kirchturm, St. Jakob in Kastelaz, Erlebnisbad und 276 ha Weinbergen. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:44:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Tramin an der Weinstraße",
+  "school": "Mittelschule Rudolf Riedel & Volksschule Tramin (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 259,
+  "terrain": "slope",
+  "E": 672551,
+  "N": 5134436,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Tramin 2050 – Kühles Gewürztraminer- & Gartendorf",
+  "tagline": "Schattige Weingassen unterm höchsten gemauerten Kirchturm, Bio-Reben, grüne Bäder und leise Weinstraßen-Shuttles",
+  "summary": "Im Tramin von 2050 ragt der 86 Meter hohe Kirchturm über ein duftendes, angenehm kühles Weindorf am Fuße des Roen. Rund um Rathausplatz, Dorfmuseum Hoamet, Volksschule und Mittelschule sind die historischen Gassen mit Weinlauben beschattet und autofrei. Leise Elektro-Busse verbinden Tramin alle 15 Minuten mit dem Zugbahnhof Auer und dem Kalterer See, während sichere Rad-Alleen durch 276 Hektar artenreiche Bio-Gewürztraminer-Weinberge führen. Der große Parkplatz am Sport- und Erlebnisbad weicht schattigen Blumenwiesen, der Höllentalbach kühlt das Dorf, und Solardächer und Agri-PV liefern 100 % sauberen Strom.",
+  "setting": {"terrain": "slope", "river": false, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreier Rathausplatz & alte Weingassen", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels", "facade_greening"], "description": "Rathausplatz, Pfarrkirche, Dorfmuseum hoamet und schattige Pergola-Gassen im Dorfkern.", "anchor": "q1"},
+   {"id": "d2", "name": "Schul-, Jugend- & Bürgerhaus-Campus", "kind": "school", "direction": "sw", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Volksschule, Mittelschule Rudolf Riedel, Kindergärten und Bürgerhaus mit begrünten Plätzen.", "anchor": "a8"},
+   {"id": "d3", "name": "Kastelaz-Weinhügel & Höllentalbach", "kind": "nature", "direction": "nw", "size": "large", "features": ["flower_strips", "benches"], "description": "St. Jakob in Kastelaz, sonnige Bio-Gewürztraminer-Hänge, Höllentalbach und über 360 Hektar Mendel-Wald.", "anchor": "l4"},
+   {"id": "d4", "name": "Natur-Erlebnisbad & Sportpark Nordost", "kind": "leisure", "direction": "ne", "size": "large", "features": ["solar_roofs", "bike_lanes", "street_trees"], "description": "Sport-Erlebnisbad, Bürgerpark an der Weinstraße, Sportfelder und Radweg Richtung Kalterer See.", "anchor": "a9"},
+   {"id": "d5", "name": "Sonnige Obstgärten & Solar-Handwerk Süd", "kind": "farm", "direction": "se", "size": "large", "features": ["solar_roofs", "flower_strips"], "description": "410 Hektar Bio-Obstgärten mit Agri-PV, Solardächer an der Steinackerstraße und grüne Gräben.", "anchor": "a3"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Rathausplatz, hoher Kirchturm & Museum hoamet", "description": "Der historische Kern unter dem 86-Meter-Turm wird zum kühlen, autofreien Treffpunkt mit Weinlauben und Kulturhof.", "why": "Bewahrt die historische Architektur und senkt die Sommerhitze.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1", "🦊 Fuchs 2"], "anchor": "l1"},
+   {"id": "p2", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Quellbrunnen & Pergola-Gassen", "description": "Kühles Bergwasser aus dem Höllental plätschert durch flache Steinrinnen über den Rathausplatz und Mindelheimer Platz.", "why": "Natürliche Kühlung im warmen Unterland an 36-Grad-Tagen.", "theme": "climate", "wild": false, "size": "small", "count": 2, "contributors": ["🦎 Salamander 3"], "anchor": "s14"},
+   {"id": "p3", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Grüner Schulcampus Rudolf Riedel", "description": "Volksschule, Mittelschule und Kindergärten erhalten grüne Dächer, schattigen Schulgarten und sichere Fahrradstraßen.", "why": "Kinder bewegen sich sicher, kühl und selbstständig durchs Dorf.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "a8"},
+   {"id": "p4", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Jugend- & Schattenpark Mindelheimer Straße", "description": "Die beiden zentralen Parkplätze an der Mindelheimer Straße werden zum grünen Garten mit Bäumen, Bänken und Jugend-Treff.", "why": "Entsiegelt das Zentrum direkt neben Schule und Bürgerhaus.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 4"], "anchor": "a14"},
+   {"id": "p5", "district": "d3", "type": "landmark", "shape": "none", "color": null, "name": "St. Jakob in Kastelaz & Bio-Gewürztraminer-Pfad", "description": "Der autofreie Kulturpfad führt durch blühende Bio-Weinberge zum berühmten romanischen Freskenkirchlein mit Talblick.", "why": "Verbindet 800 Jahre Kunstgeschichte mit nachhaltigem Weinbau.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1"], "anchor": "l4"},
+   {"id": "p6", "district": "d3", "type": "vineyard", "shape": "none", "color": null, "name": "Artenreiche Bio-Gewürztraminer-Weinberge", "description": "Über 230 Hektar Weinhänge blühen zwischen den Rebzeilen voller Kräuter, Wildbienen, Eidechsen und alter Trockenmauern.", "why": "Macht den berühmtesten Wein Tramins 100 % im Einklang mit der Natur.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 5"], "anchor": "a2"},
+   {"id": "p7", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "Klima- & Schutzwald am Roen-Hang", "description": "Über 360 Hektar hitzerobuster Mischwald westlich von Tramin speichern Regenwasser und senden abends kühle Bergluft ins Dorf.", "why": "Natürliche Klimaanlage und Steinschlagschutz am steilen Mendelhang.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 6"], "anchor": "a4"},
+   {"id": "p8", "district": "d3", "type": "water_retention", "shape": "none", "color": null, "name": "Lebendiger Höllentalbach & Schwamm-Becken", "description": "Natürliche Rückhalteräume am Höllentalbach fangen Sommergewitter ab und bewässern sparsam die umliegenden Gärten.", "why": "Schützt Tramin vor Starkregen und sommerlicher Trockenheit.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "w3"},
+   {"id": "p9", "district": "d4", "type": "swimming_pond", "shape": "none", "color": null, "name": "Solar- & Natur-Erlebnisbad Tramin", "description": "Das 1,4 Hektar große Bad bekommt einen schattigen Baumhain, Solardächer und ein biologisches Naturschwimmbecken.", "why": "Sommer-Erfrischung für Kinder und Familien mit null fossiler Energie.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "a9"},
+   {"id": "p10", "district": "d4", "type": "park", "shape": "none", "color": null, "name": "Blühender Sport- & Festplatzpark", "description": "Der große Asphaltparkplatz am Sport- und Schwimmbad wird zum grünen Blumenpark mit sicherem Radweg zum Kalterer See.", "why": "4.747 Quadratmeter weniger Hitze-Asphalt am Ortsrand.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 8"], "anchor": "a21"},
+   {"id": "p11", "district": "d4", "type": "bus_stop", "shape": "none", "color": null, "name": "Weinstraßen-E-Express (Auer – Tramin – Kaltern)", "description": "Leise Elektro-Busse im 15-Minuten-Takt verbinden Tramin direkt mit den Zügen in Auer, dem Kalterer See und Kurtatsch.", "why": "Befreit die berühmte Weinstraße von Ausflugsstaus.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 9"], "anchor": "s1"},
+   {"id": "p12", "district": "d5", "type": "agri_pv", "shape": "none", "color": null, "name": "Bio-Apfelgärten & Hagelschutz-Agri-PV", "description": "Im sonnigen Talboden schützen lichtdurchlässige Solardächer die Apfelbäume vor Hagel und liefern Strom fürs ganze Dorf.", "why": "Doppelte Ernte aus Sonne und Obst im wärmeren Klima.", "theme": "energy", "wild": false, "size": "large", "count": 2, "contributors": ["🐐 Steinbock 10"], "anchor": "a3"},
+   {"id": "p13", "district": "d5", "type": "solar_field", "shape": "none", "color": null, "name": "Bürger-Solardächer Steinackerstraße", "description": "Alle Kellerei- und Handwerksdächer im Süden erzeugen sauberen Sonnenstrom und teilen ihn über die Energiegemeinschaft.", "why": "100 % regionaler Strom direkt von bestehenden Dächern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 10"], "anchor": "a18"},
+   {"id": "p14", "district": "d5", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Bezahlbare Weindorf-Holzhäuser", "description": "Schattige, begrünte Mehrgenerationen-Wohnungen nahe dem Zentrum sichern jungen Traminer Familien ein Zuhause.", "why": "Hält das Dorf lebendig statt nur Ferienwohnungen zu bauen.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 1"], "anchor": "a12"},
+   {"id": "p15", "district": "d4", "type": "custom", "shape": "arch", "color": "#d4854a", "name": "Duftender Gewürztraminer-Laubenbogen", "description": "Ein hoher, schattiger Holz- und Weinrebenbogen am Weinstraßenpark spendet Kühle, sprüht feinen Wassernebel und duftet im Frühling nach Rosen und Reben.", "why": "Macht die berühmte Weinkultur Tramins als lebendige Klimaoase erlebbar.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐝 Biene 5", "🦎 Salamander 3"], "anchor": "a13"}
+  ],
+  "energy": [{"source": "solar", "share": 58}, {"source": "hydro", "share": 18}, {"source": "heat_pump", "share": 14}, {"source": "biomass", "share": 10}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Tramin 2050! Unter dem 86 Meter hohen Kirchturm sind Rathausplatz und Weingassen kühl, begrünt und autofrei."},
+   {"place": "p3", "text": "Am Schulcampus und dem entsiegelten Mindelheimer Schattenpark lernen und spielen Kinder sicher ohne Verkehr."},
+   {"place": "p5", "text": "Hoch über dem Dorf führt ein stiller Kulturpfad durch blühende Bio-Gewürztraminer-Weinberge nach St. Jakob in Kastelaz."},
+   {"place": "p9", "text": "Im Nordosten erfrischen das Natur-Erlebnisbad und der blühende Park direkt am Radweg zum Kalterer See."},
+   {"place": "p12", "text": "Und im sonnigen Talboden liefern Agri-PV und Kellerei-Solardächer über die Hälfte der gesamten Dorfenergie."}
+  ],
+  "voices": [
+   {"from": "🦎 Salamander 3", "text": "Mehr Schattenbäume, Weinlauben und Trinkbrunnen – im Juli glüht das Pflaster sonst!"},
+   {"from": "🦅 Adler 9", "text": "Schnelle E-Busse zum Bahnhof Auer und sichere Radwege bis zum Kalterer See."},
+   {"from": "🐝 Biene 5", "text": "Gesunde Bio-Weinberge voller Wildblumen und Schmetterlinge!"}
+  ],
+  "tensions": [
+   {"topic": "Hitze & Wasser im Weindorf", "sides": ["Weinberge und Apfelwiesen brauchen in trockenen Sommern verlässliche Bewässerung.", "Grundwasser und Bäche müssen geschont werden und das Dorf braucht Kühle."], "question": "Wie verbinden wir Wasserspeicher, Tropfbewässerung und entsiegelte Parks für ein kühles, grünes Tramin?"}
+  ],
+  "missing": ["Wie gestalten wir die steile Weinstraßen-Verbindung Richtung Kurtatsch und Söll noch sicherer für Radfahrer?"],
+  "changes": [
+   {"id": "c1", "feature": "s14", "change": "car_free", "title": "Autofreier Rathausplatz & Dorfkern", "text": "Das historische Zentrum unter dem Kirchturm gehört Fußgängern und Kindern.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "a14", "change": "depave_park", "title": "Schattenpark Mindelheimer Straße", "text": "1.785 m² Asphalt werden entsiegelt und zum kühlen Nachbarschaftsgarten.", "theme": "climate", "contributors": ["🐻 Bär 4"]},
+   {"id": "c3", "feature": "a21", "change": "flower_meadow", "title": "Blühender Park am Erlebnisbad", "text": "4.747 m² Großparkplatz werden zur bunten Blumenwiese mit Schattenbäumen.", "theme": "nature", "contributors": ["🐿️ Eichhörnchen 8"]},
+   {"id": "c4", "feature": "a18", "change": "solar_roofs", "title": "Solardächer Gewerbe & Kellereien", "text": "Alle Hallendächer liefern sauberen Unterland-Sonnenstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 10"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "Gewürztraminer-Weinberge bleiben", "text": "Über 116 Hektar historische Weinlagen bleiben unverbaut.", "theme": "food", "contributors": ["🐝 Biene 5"]},
+   {"id": "c6", "feature": "a4", "change": "keep", "title": "Roen-Schutzwald bleibt unberührt", "text": "362 Hektar Bergwald kühlen und schützen Tramin.", "theme": "climate", "contributors": ["🦌 Hirsch 6"]}
+  ]
+ },
+ "siteUrl": "demo/tramin-site.json"
+}

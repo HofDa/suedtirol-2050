@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Brenner / Brennero – Gossensaß im nördlichsten Wipptal am Brenner-Basistunnel. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:19:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Brenner (Gossensaß)",
+  "school": "Grund- & Mittelschule Gossensaß (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1082,
+  "terrain": "valley",
+  "E": 686019,
+  "N": 5201176,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Brenner & Gossensaß 2050 – Stilles Bahndorf am Alpentor",
+  "tagline": "Güter unterirdisch im Basistunnel, grüner Ibsenpark statt Lkw-Lärm, wilder Eisack und Wind- & Wasserstrom",
+  "summary": "Im Gossensaß von 2050 ist ein jahrzehntelanger Traum des Wipptals wahr geworden: Der Brenner-Basistunnel trägt den Güterverkehr leise unter den Bergen hindurch, und das Tal atmet endlich saubere Alpenluft! Am modernen Bahnhof Gossensaß halten schnelle Regionalzüge nach Innsbruck, Sterzing und Bozen im dichten Takt, während begrünte Solar-Schutzdächer den restlichen Straßenlärm schlucken. Der Ibsenplatz wird vom Parkplatz zum blühenden Kultur- und Begegnungspark, der junge Eisack rauscht naturnah durch das Dorf, und Wind-, Wasser- und Sonnenenergie machen die nördlichste Gemeinde Südtirols zum Vorbild für ganz Europa.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Grüner Ibsenpark & Dorfzentrum Gossensaß", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Ibsenplatz, Rathaus, Kirche, Barbarakapelle und Theater Gossensaß als ruhige, grüne Dorfmitte.", "anchor": "q1"},
+   {"id": "d2", "name": "Schul- & Jugendcampus am Schulweg", "kind": "school", "direction": "n", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Grundschule, Mittelschule, Kindergarten und sicherer Radweg hinein ins stille Pflerschtal.", "anchor": "l8"},
+   {"id": "d3", "name": "Bahn-Drehscheibe & Pflerschtal-Tor", "kind": "mixed", "direction": "w", "size": "medium", "features": ["bike_lanes", "solar_roofs", "wooden_buildings"], "description": "Bahnhof Gossensaß, Sport- und Eislaufplatz, Fernerbach und E-Bus-Anbindung nach Pflersch.", "anchor": "l4"},
+   {"id": "d4", "name": "Stiller Eisack & Solar-Lärmschutz", "kind": "energy", "direction": "e", "size": "large", "features": ["solar_roofs", "green_roofs"], "description": "Renaturierter Eisack, begrünte Solar-Überdachung am Talrand und saubere Wind- und Wasserkraft.", "anchor": "w1"},
+   {"id": "d5", "name": "Tribulaun-Schutzwald & Bergwiesen", "kind": "nature", "direction": "sw", "size": "large", "features": ["flower_strips", "benches"], "description": "Fast 900 Hektar Bergwald und blühende Wiesen rund um Pflersch, Steckholz und den Brenner-Kamm.", "anchor": "a3"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Blühender Ibsenpark statt Parkplatz", "description": "Die Asphaltparkplätze am Ibsenplatz verwandeln sich in einen großen, grünen Kultur- und Spielpark mit Lesebänken und Quellbrunnen.", "why": "Schenkt dem Ortskern nach Jahren voller Transitlärm endlich Ruhe und Grün.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "a2"},
+   {"id": "p2", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Barbarakapelle & Bergbau-Kulturplatz", "description": "Die historische Barbarakapelle und das Theater Gossensaß erzählen vom alten Silberbergbau und vom großen Jahrhundertwerk des Basistunnels.", "why": "Verbindet stolze Wipptaler Geschichte mit moderner Kultur.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l3"},
+   {"id": "p3", "district": "d1", "type": "stage", "shape": "none", "color": null, "name": "Europäische Jugend- & Theaterbühne", "description": "Am Theater Gossensaß treffen sich Schulklassen aus Nord- und Südtirol zu Theater, Musik und gemeinsamen Klimaprojekten.", "why": "Der Brenner wird von der Transit-Grenze zum offenen Freundschaftstor.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "l5"},
+   {"id": "p4", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Grenzüberschreitende Klimaschule Gossensaß", "description": "Grundschule, Mittelschule und Kindergarten lernen bei sauberer Bergluft im eigenen Schulgarten und Solar-Labor.", "why": "Gesunde Luft und sichere Wege für alle Kinder im Wipptal.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🐿️ Eichhörnchen 4"], "anchor": "l8"},
+   {"id": "p5", "district": "d2", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Wipptaler Holz-Wohnungen am Gänsbichl", "description": "Sonnige, warme Wohnungen aus heimischem Holz mit direktem Fußweg zu Schule und Bahnhof.", "why": "Macht das ruhige Gossensaß wieder attraktiv für junge Familien.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦔 Igel 5"], "anchor": "a17"},
+   {"id": "p6", "district": "d3", "type": "train_station", "shape": "none", "color": null, "name": "Europa-Regionalbahnhof Gossensaß", "description": "Schnelle, leise Züge verbinden Gossensaß im Halbstundentakt mit Innsbruck, Sterzing, Brixen und Bozen – direkt neben dem E-Bus nach Pflersch.", "why": "Die Schiene siegt über den Stau am wichtigsten Alpenpass.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 6", "🦊 Fuchs 1"], "anchor": "l4"},
+   {"id": "p7", "district": "d3", "type": "bike_station", "shape": "none", "color": null, "name": "Alpen-Radstation am Brenner-Radweg", "description": "Überdachte Fahrradwerkstatt, E-Bike-Ladestation und Trinkbrunnen an der berühmten Radroute München – Venedig.", "why": "Zieht sanften Radtourismus direkt ins Dorfzentrum.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "a19"},
+   {"id": "p8", "district": "d3", "type": "sports_field", "shape": "none", "color": null, "name": "Ganzjahres-Sport- & Eislaufpark", "description": "Eislaufplatz im Winter, Skate- und Ballspielpark im Sommer – versorgt mit Solarstrom und Abwärme.", "why": "Lebendiger Treffpunkt für Kinder und Jugendliche das ganze Jahr.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "a11"},
+   {"id": "p9", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Klarer Fernerbach & Pflerscher Promenade", "description": "Der wilde Bergbach aus dem Pflerschtal fließt durch blühende Uferwiesen direkt zum Eisack.", "why": "Natürlicher Hochwasserschutz und wunderschöner Spazierweg.", "theme": "nature", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "w3"},
+   {"id": "p10", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Freier junger Eisack & Fluss-Oase", "description": "Der noch junge Eisack erhält breite Kiesbänke, Weiden und kleine Holzstege entlang des Dorfes.", "why": "Gibt dem Tal seinen lebendigen Fluss zurück.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "w1"},
+   {"id": "p11", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Begrüntes Solar-Lärmschutzdach am Brenner", "description": "Eine bepflanzte Solar-Überdachung schluckt den letzten Straßenlärm am Talhang und liefert sauberen Strom für Bahn und Dorf.", "why": "Verwandelt eine graue Lärmquelle in ein grünes Kraftwerk.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8", "🦅 Adler 6"], "anchor": "a15"},
+   {"id": "p12", "district": "d4", "type": "wind_turbine", "shape": "none", "color": null, "name": "Brenner-Passwind-Kraftwerk", "description": "Leise Höhen-Windräder nutzen den stetigen Brennerwind für sauberen Winterstrom – gemeinsam betrieben von Nord- und Südtirol.", "why": "Der Brenner ist eine der windreichsten Alpenpforten Europas.", "theme": "energy", "wild": false, "size": "medium", "count": 2, "contributors": ["🐐 Steinbock 8"], "anchor": null},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Tribulaun- & Brenner-Schutzwald", "description": "Fast 900 Hektar stabiler Gebirgswald schützen Bahnlinie, Dorf und Pflerschtal vor Lawinen und Steinschlag.", "why": "Unverzichtbarer Klimaschutz auf über 1.000 Metern Höhe.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a3"},
+   {"id": "p14", "district": "d5", "type": "farm", "shape": "none", "color": null, "name": "Pflerscher Bergbauernhöfe & Milchkammer", "description": "Frische Bergmilch, Käse, Joghurt und Kräuter von den Höfen im Pflerschtal direkt am Gossensasser Wochenmarkt.", "why": "Hält die steilen Almwiesen grün und lebendig.", "theme": "food", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 10"], "anchor": "a4"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "bridge", "color": "#55b69c", "name": "Grüne Europa-Wildtier- & Blumenbrücke", "description": "Eine breite, mit Lärchen und Bergblumen bewachsene Himmelsbrücke schwingt sich über das ganze Tal – Rehe, Luchse und Wanderer queren den Brenner wieder ohne Hindernis.", "why": "Heilt die jahrzehntelange Zerschneidung der Alpen am Brenner.", "theme": "fantasy", "wild": true, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9", "🦅 Adler 6"], "anchor": "a12"}
+  ],
+  "energy": [{"source": "hydro", "share": 34}, {"source": "wind", "share": 32}, {"source": "solar", "share": 22}, {"source": "biomass", "share": 12}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Gossensaß am Brenner 2050! Aus dem grauen Ibsenplatz-Parkplatz wurde ein blühender, stiller Kulturpark."},
+   {"place": "p6", "text": "Am Europa-Bahnhof rollen leise Regionalzüge im dichten Takt, während der Güterverkehr im Brenner-Basistunnel unter dem Berg verschwindet."},
+   {"place": "p11", "text": "Entlang des Tals schluckt ein begrüntes Solar-Lärmschutzdach den letzten Rest Verkehrslärm und liefert sauberen Strom."},
+   {"place": "p10", "text": "Der junge Eisack und der Fernerbach rauschen wieder kristallklar durch grüne Kiesbänke mitten im Dorf."},
+   {"place": "p15", "text": "Und hoch über dem Tal verbindet die grüne Wildtier- und Blumenbrücke wieder beide Bergseiten der Alpen."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 6", "text": "Endlich alle Lkw auf die Schiene in den Basistunnel – wir wollen saubere Bergluft atmen!"},
+   {"from": "🦊 Fuchs 1", "text": "Macht den Ibsenplatz zu einem echten Park zum Spielen und Treffen statt einem Parkplatz."},
+   {"from": "🦌 Hirsch 9", "text": "Baut grüne Brücken über die Autobahn, damit Tiere wieder frei durch die Alpen wandern können."}
+  ],
+  "tensions": [
+   {"topic": "Europäischer Alpentransit vs. Lebensqualität", "sides": ["Der Brenner ist die wichtigste Nord-Süd-Verbindung zwischen Italien und Mitteleuropa.", "Über zwei Millionen Lkw pro Jahr raubten dem Wipptal Luft und Ruhe."], "question": "Wie sorgen wir dafür, dass nach der Eröffnung des Brenner-Basistunnels wirklich der Großteil der Güter auf der Schiene bleibt?"}
+  ],
+  "missing": ["Wie schaffen wir neue, nachhaltige Arbeitsplätze direkt in Gossensaß und am Brenner, wenn der reine Transit-Handel zurückgeht?"],
+  "changes": [
+   {"id": "c1", "feature": "a2", "change": "depave_park", "title": "Ibsenpark statt Parkplatz", "text": "Der zentrale Parkplatz am Ibsenplatz wird zum blühenden Dorfpark.", "theme": "climate", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a6", "change": "flower_meadow", "title": "Blumenwiese am Rathaus", "text": "Entsiegelter Parkstreifen blüht voller Alpenblumen für Bienen.", "theme": "nature", "contributors": ["🐝 Biene 10"]},
+   {"id": "c3", "feature": "s18", "change": "car_free", "title": "Autofreies Zentrum Ibsenplatz", "text": "Das Herz von Gossensaß rund um Rathaus und Theater gehört Fußgängern.", "theme": "mobility", "contributors": ["🦉 Uhu 2"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Freier junger Eisack", "text": "Naturnahe Ufer und grüne Kiesbänke quer durchs Dorf.", "theme": "nature", "contributors": ["🐟 Forelle 7"]},
+   {"id": "c5", "feature": "a15", "change": "solar_roofs", "title": "Solardächer Gewerbezone Pflerscherstraße", "text": "Alle Werkstätten produzieren sauberen Bergstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 8"]},
+   {"id": "c6", "feature": "a3", "change": "keep", "title": "Tribulaun-Schutzwald bleibt unberührt", "text": "256 Hektar Bergwald schützen das Dorf vor Lawinen und Muren.", "theme": "climate", "contributors": ["🦌 Hirsch 9"]}
+  ]
+ },
+ "siteUrl": "demo/brenner-site.json"
+}

@@ -1,0 +1,75 @@
+{
+ "note": "Beispielwelt für Proveis / Proves – das höchstgelegene Dorf am Deutschnonsberg auf 1.410 m, berühmt für traditionelle Klöppelkunst, 807 ha Bergwald, weite Hochwiesen, St. Nikolaus, Grundschule Proveis, Gewerbezonen Pieler Gonn & Gatsch, Pescarabach und den E-Bus durch das Hofmahdjoch nach Ulten. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T08:05:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Proveis",
+  "school": "Grundschule Proveis (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1410,
+  "terrain": "slope",
+  "E": 655248,
+  "N": 5149082,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Proveis 2050 – Stilles Klöppel-, Bergwiesen- & Sonnen-Hochdorf auf 1.410 m",
+  "tagline": "Autofreies Plätzen, Klöppel- & Holzwerkstatt, E-Bus durchs Hofmahdjoch, 807 ha Bergwald & 160 ha Almwiesen",
+  "summary": "Im Proveis von 2050 leuchtet das höchstgelegene Dorf des Deutschnonsbergs auf 1.410 Metern als ruhiges, selbstbewusstes Zukunftsmodell für Südtirols Berggemeinden: Rund um Plätzen, St. Nikolaus und die kleine Grundschule Proveis laden Holzbrunnen, eine lebendige Klöppel-, Textil- und Holzwerkstatt sowie ein Berg-Coworking mit Dorfladen zum Bleiben ein. Leise Elektro-Bergbusse gleiten durch den Hofmahdjoch-Tunnel ins Ultental und hinüber nach Laurein, die beiden Gewerbezonen Pieler Gonn und Gatsch tragen hochalpine Solardächer und ein Holz-Fernwärmewerk, der Asphaltparkplatz im Nordwesten wird zum Naturspielplatz entsiegelt, und über 807 Hektar Bergwald samt 160 Hektar blühenden Hochwiesen bleiben unberührte Heimat für Mensch, Alm und Wildtiere.",
+  "setting": {"terrain": "slope", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Dorfkern Proveis, Plätzen, Kirche & Schule", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Autofreies Plätzen, St. Nikolaus am Kirchbichl, Grundschule Proveis und die Klöppel- und Holzwerkstatt.", "anchor": "q1"},
+   {"id": "d2", "name": "Obergampen, Untergampen & Bergwiesen Süd", "kind": "farm", "direction": "s", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Weiler Obergampen und Untergampen, Berg-Coworking und über 80 Hektar blühende Bergwiesen bis Gruaba.", "anchor": "a1"},
+   {"id": "d3", "name": "Höfeweg, Almhöfe & Solar-Gatsch Nordost", "kind": "energy", "direction": "ne", "size": "large", "features": ["solar_roofs", "bike_lanes", "flower_strips"], "description": "78 Hektar weite Hochwiesen am Höfeweg, Gewerbezone Pieler Gonn, Handwerkerzone Gatsch und Pescarabach.", "anchor": "a3"},
+   {"id": "d4", "name": "Gamperbach & Naturspielplatz Nordwest", "kind": "water", "direction": "nw", "size": "medium", "features": ["street_trees", "flower_strips"], "description": "Glasklarer Gamperbach, entsiegelter Rast- und Spielplatz Nordwest und schattige Bergwälder.", "anchor": "w2"},
+   {"id": "d5", "name": "807 ha Urwüchsiger Schutzwald Südwest", "kind": "nature", "direction": "sw", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "382 Hektar geschlossener Bergwald im Südwesten als Wasserspeicher, Klimaschützer und Wildtierkorridor.", "anchor": "a2"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreies Plätzen & Holz-Dorfbrunnen", "description": "Im Herzen von Proveis wird die Straße Plätzen zum stillen Begegnungsort mit geschnitztem Lärchenbrunnen, Bänken und Wochenmarkt.", "why": "Bewahrt die einzigartige Ruhe des Bergdorfs und schafft Platz für Jung und Alt.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦌 Hirsch 2"], "anchor": "s5"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Berg-Grundschule Proveis mit Natur-Atelier", "description": "Die kleine Grundschule bleibt das leuchtende Herz des Dorfes – mit eigenem Solardach, Kräuterbeet, Bibliothek und digitalem Austausch mit anderen Alpendörfern.", "why": "Hält Proveis für junge Familien lebendig und zukunftsfähig.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Eule 3"], "anchor": "a8"},
+   {"id": "p3", "district": "d1", "type": "makerspace", "shape": "none", "color": null, "name": "Klöppel-, Textil- & Holz-Werkstatt Proveis", "description": "Hier geben Großmütter die berühmte Proveiser Klöppelkunst an Kinder weiter – vereint mit modernem Textildesign, Wollverarbeitung und Holzhandwerk.", "why": "Verbindet stolze Dorftradition mit kreativen Arbeitsplätzen von 2050.", "theme": "work", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Eule 3", "🦔 Igel 4"], "anchor": "q1"},
+   {"id": "p4", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "St. Nikolaus & Kirchbichl-Balkon auf 1.410 m", "description": "Rund um die Pfarrkirche St. Nikolaus öffnet sich ein ruhiger Aussichtsbalkon über das grüne Nonstal und hinüber zu den Dolomiten.", "why": "Bewahrt das historische Ortsbild und den weitesten Blick im Dorf.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐢 Schildkröte 5"], "anchor": "l1"},
+   {"id": "p5", "district": "d1", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Bergbus durchs Hofmahdjoch nach Ulten & Laurein", "description": "Ein leiser, wetterfester Elektro-Bergbus verbindet Proveis im Stundentakt durch den Hofmahdjoch-Tunnel mit dem Ultental, Meran und Laurein.", "why": "Sichert zuverlässige Mobilität am Berg auch bei Schnee und ohne eigenes Auto.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 6", "🦊 Fuchs 1"], "anchor": "s2"},
+   {"id": "p6", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "Hochalpine Solardächer Pieler Gonn", "description": "In der Gewerbezone Pieler Gonn nutzen dunkle Hochleistungs-Solardächer die kristallklare Höhensonne auf 1.400 Metern samt Dorfspeicher.", "why": "Höhensonne liefert selbst im Winter bei Schnee maximale saubere Energie.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 7"], "anchor": "a9"},
+   {"id": "p7", "district": "d3", "type": "biomass_heating", "shape": "none", "color": null, "name": "Wald-Fernwärme & Holzbau Gatsch", "description": "In der Handwerkerzone Gatsch verwandeln heimische Betriebe Holz aus dem 807 Hektar großen Wald in klimafreundliche Häuser und Fernwärme.", "why": "Schafft lokale Wertschöpfung aus dem Wald und heizt Proveis CO₂-neutral.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🦌 Hirsch 2"], "anchor": "a13"},
+   {"id": "p8", "district": "d3", "type": "hydro_plant", "shape": "none", "color": null, "name": "Bergbach-Wasserkraft am Pescarabach", "description": "Ein kleines, naturschonendes Wasserkraftwerk am Pescarabach ergänzt Sonne und Holz zu 100 % eigener, krisenfester Berg-Energie.", "why": "Liefert konstanten Strom rund um die Uhr in jeder Jahreszeit.", "theme": "energy", "wild": false, "size": "small", "count": 1, "contributors": ["🦦 Fischotter 8"], "anchor": "w1"},
+   {"id": "p9", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendiger Gamperbach & Trinkwasserquellen", "description": "Der glasklare Gamperbach plätschert unverbaut an den Höfen vorbei und seine Quellgebiete bleiben als reine Trinkwasser-Schatzkammer geschützt.", "why": "Sichert reinstes Bergwasser und kühle Feuchtbiotope.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦦 Fischotter 8"], "anchor": "w2"},
+   {"id": "p10", "district": "d2", "type": "meadow", "shape": "none", "color": null, "name": "35 ha Artenreiche Bergwiesen Gruaba", "description": "Gleich südöstlich des Dorfes leuchten im Sommer Arnika, Enzian, Krokusse und dutzende Schmetterlingsarten auf extensiven Bergwiesen.", "why": "Bewahrt eines der schönsten, blütenreichsten Almwiesenbilder Südtirols.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 7"], "anchor": "a1"},
+   {"id": "p11", "district": "d3", "type": "farm", "shape": "none", "color": null, "name": "78 ha Almhöfe, Heumilch & Bergkräuter Höfeweg", "description": "Entlang des Höfewegs wirtschaften traditionsreiche Bergbauernhöfe biologisch mit Heumilch, Almkäse, Bergkräutern und direkter Vermarktung.", "why": "Hält die steilen Hochwiesen offen und stärkt kleine Familienbetriebe.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🦔 Igel 4"], "anchor": "a3"},
+   {"id": "p12", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "807 ha Urwüchsiger Schutzwald & Wildtierkorridor", "description": "Die gewaltigen Lärchen- und Fichtenwälder rund um Proveis binden große Mengen CO₂, bremsen Schneelawinen und bieten Hirschen und Adlern Ruhe.", "why": "Natürliche Lebensversicherung für das höchstgelegene Dorf am Deutschnonsberg.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 2", "🦅 Adler 6"], "anchor": "a2"},
+   {"id": "p13", "district": "d2", "type": "coworking", "shape": "none", "color": null, "name": "Berg-Coworking & Dorfladen Obergampen", "description": "In einem sanierten Bauernhaus in Obergampen teilen sich Dorfladen, Poststelle und schnelle Glasfaser-Arbeitsplätze ein warmes Holzhaus.", "why": "Ermöglicht Wohnen in der Bergnatur und modernes Arbeiten zugleich.", "theme": "work", "wild": false, "size": "small", "count": 1, "contributors": ["🐺 Wolf 9"], "anchor": "q2"},
+   {"id": "p14", "district": "d4", "type": "playground", "shape": "none", "color": null, "name": "Entsiegelter Natur-Spiel- & Rastplatz Nordwest", "description": "Der versiegelte Parkplatz im Nordwesten weicht einem offenen Holz- und Wasser-Spielplatz mit Obstbäumen und Bänken am Wanderstart.", "why": "Macht den Dorfeingang grün und einladend für Kinder und Wanderer.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 10"], "anchor": "a17"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "spiral", "color": "#a8764c", "name": "Lärchen-Aussichtsspirale über die Nonsberger Alpen", "description": "Eine sanft geschwungene Holzspirale wie ein riesiges Klöppelmuster erhebt sich auf den Südwiesen und schenkt einen weiten Blick in die Berge.", "why": "Verbindet Proveiser Handwerkskunst mit einem magischen Lieblingsplatz der Kinder.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Eule 3", "🐢 Schildkröte 5"], "anchor": "a4"}
+  ],
+  "energy": [{"source": "biomass", "share": 45}, {"source": "solar", "share": 35}, {"source": "hydro", "share": 20}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Proveis auf 1.410 Metern – dem höchstgelegenen Dorf am Deutschnonsberg!"},
+   {"place": "p3", "text": "In der Klöppel-, Textil- und Holzwerkstatt treffen jahrhundertealte Kunst und Ideen von 2050 aufeinander."},
+   {"place": "p2", "text": "Die Grundschule Proveis und das Berg-Coworking in Obergampen halten das kleine Dorf lebendig."},
+   {"place": "p6", "text": "Hochalpine Solardächer und 807 Hektar Bergwald versorgen Proveis komplett mit sauberer Energie."},
+   {"place": "p15", "text": "Auf der hölzernen Klöppel-Aussichtsspirale blicken wir über alle 116 Dörfer Südtirols in eine grüne Zukunft!"}
+  ],
+  "voices": [
+   {"from": "🦉 Eule 3", "text": "Proveis ist klein, hoch oben und wunderschön – mit Schule, Dorfladen, Coworking und E-Bus bleiben wir 2050 gern hier!"},
+   {"from": "🦔 Igel 4", "text": "Wenn wir unsere Klöppelkunst und Holz-Handwerk weitergeben, hat unser Dorf etwas ganz Besonderes in ganz Südtirol."},
+   {"from": "🦅 Adler 6", "text": "Durch den Hofmahdjoch-Tunnel bringt uns der E-Bus leise ins Ultental – ohne Stau und ohne Abgase."}
+  ],
+  "tensions": [
+   {"topic": "Wintersicherheit vs. Ruhe am Hochdorf", "sides": ["Auf 1.410 Metern sind verlässliche Straßen, Schneeräumung und Anbindung ans Tal lebenswichtig.", "Gleichzeitig soll kein Durchgangs- oder Ausflugsverkehr die kostbare Bergstille von Proveis stören."], "question": "Wie sorgen E-Bergbus, Carsharing und lokale Versorgung dafür, dass Proveis ganzjährig sicher und trotzdem still bleibt?"}
+  ],
+  "missing": ["Ideen für sanften Winter-Langlauf und eine gemeinsame Almkäserei mit dem benachbarten Laurein."],
+  "changes": [
+   {"id": "c1", "feature": "s5", "change": "car_free", "title": "Autofreies Plätzen im Dorfkern", "text": "Plätzen wird autofrei und mit geschnitztem Lärchenbrunnen, Bänken und Wochenmarkt belebt.", "theme": "community", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "s2", "change": "tree_avenue", "title": "Bergahorn-Allee Kirchbichl", "text": "Der Kirchbichl erhält schattige Bäume und einen sicheren Fußweg zwischen Kirche und Schule.", "theme": "climate", "contributors": ["🦉 Eule 3"]},
+   {"id": "c3", "feature": "s1", "change": "bike_street", "title": "Ruhige Rad- & Hofachse Höfeweg", "text": "Der Höfeweg wird zur sicheren E-Bike- und Wanderachse durch 78 ha Hochwiesen.", "theme": "mobility", "contributors": ["🦅 Adler 6"]},
+   {"id": "c4", "feature": "a17", "change": "depave_park", "title": "Natur-Spielplatz statt Parkplatz Nordwest", "text": "1.295 m² Parkfläche werden zum einladenden Holz- und Naturspielplatz am Wanderstart entsiegelt.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 10"]},
+   {"id": "c5", "feature": "a9", "change": "solar_roofs", "title": "Hochalpine Solardächer Pieler Gonn", "text": "Die Gewerbezone Pieler Gonn nutzt die kristallklare Höhensonne mit flächendeckenden PV-Dächern.", "theme": "energy", "contributors": ["🐝 Biene 7"]},
+   {"id": "c6", "feature": "a13", "change": "solar_roofs", "title": "Solar- & Holzbau-Zone Gatsch", "text": "Die Handwerkerzone Gatsch kombiniert lokale Holz-Fernwärme mit eigenem Solarstrom.", "theme": "energy", "contributors": ["🦌 Hirsch 2"]},
+   {"id": "c7", "feature": "a1", "change": "flower_meadow", "title": "35 ha Blumenwiesen Gruaba", "text": "Die sonnigen Bergwiesen an der Gruaba bleiben als bunte Arnika- und Kräuterwiesen geschützt.", "theme": "nature", "contributors": ["🐝 Biene 7"]},
+   {"id": "c8", "feature": "w1", "change": "river_restore", "title": "Lebendiger Pescarabach", "text": "Der Pescarabach fließt natürlich durch die Schlucht mit geschützten, kühlen Uferwäldern.", "theme": "nature", "contributors": ["🦦 Fischotter 8"]}
+  ]
+ },
+ "siteUrl": "demo/proveis-site.json"
+}

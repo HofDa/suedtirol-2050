@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Toblach / Dobbiaco im Hochpustertal – Kulturzentrum Grand Hotel (Gustav Mahler), Naturparkhaus Drei Zinnen, Naturbadesee und Rienz-Wasserscheide. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:44:00.000Z",
+ "answerCount": 10,
+ "place": {
+  "name": "Toblach",
+  "school": "Grundschule, Mittelschule & Scuola di Dobbiaco (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1238,
+  "terrain": "valley",
+  "E": 746227,
+  "N": 5180820,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Toblach 2050 – Kultur-, Musik- & Naturpark-Tor der Dolomiten",
+  "tagline": "Zweisprachige Schulen, Grand-Hotel-Kulturpark, elektrischer Pustertal-Zug und autofreies Toblacher Feld",
+  "summary": "Im Toblach von 2050 strömt die Musik der Gustav-Mahler-Wochen durch ein stilles, autofreies Dolomitendorf an der Wasserscheide zwischen Adria und Schwarzem Meer. Rund um Rathausplatz, Kirchplatz, die zweisprachigen Schulen und die Bibliothek Hans Glauber spielen Kinder auf schattigen Plätzen ohne Verkehrslärm. Am Bahnhof Toblach starten Züge und E-Shuttles im dichten Takt ins Höhlensteintal, zum Toblacher See und zu den Drei Zinnen, das Naturparkhaus und der Grand-Hotel-Park laden zum Forschen ein, und Naturbadesee, Fernwärme und Solardächer machen das Hochpustertal klimaneutral.",
+  "setting": {"terrain": "valley", "river": true, "lake": true, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreier Rathaus- & Kirchplatz", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Rathausplatz, Kirchplatz, Herbstenburg und die historische Dorfmitte ganz ohne Durchgangsverkehr.", "anchor": "q1"},
+   {"id": "d2", "name": "Zweisprachiger Schul- & Bibliothekscampus", "kind": "school", "direction": "sw", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Grundschule, Mittelschule, Scuola primaria & secondaria und Bibliothek Hans Glauber am grünen Schulplatz.", "anchor": "a18"},
+   {"id": "d3", "name": "Naturbadesee, Grieswaldile & Sportpark", "kind": "leisure", "direction": "w", "size": "large", "features": ["flower_strips", "benches", "bike_lanes"], "description": "Naturbadesee Toblach, Abenteuerspielpark Grieswaldile, Sportzone Gries und Silvesterbach.", "anchor": "a14"},
+   {"id": "d4", "name": "Grand Hotel, Naturparkhaus & Bahnhof", "kind": "mixed", "direction": "s", "size": "large", "features": ["solar_roofs", "street_trees", "bike_lanes"], "description": "Bahnhof Toblach, Mahler Saal, Naturparkhaus Drei Zinnen, Grand-Hotel-Park und grüne Rienz.", "anchor": "q2"},
+   {"id": "d5", "name": "Toblacher Wiesen, Käserei & Bergwald", "kind": "farm", "direction": "ne", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Über 500 Hektar sonnige Hochpustertaler Bergwiesen, Schaukäserei Drei Zinnen und schützender Bergwald.", "anchor": "a1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Rathaus- & Kirchplatz Toblach", "description": "Die imposante Barockkirche, Herbstenburg und das Rathaus öffnen sich auf einen blühenden Platz mit Trinkbrunnen und Bäumen.", "why": "Schenkt der Dorfmitte Ruhe, Begegnung und Kultur.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1", "🦊 Fuchs 2"], "anchor": "a2"},
+   {"id": "p2", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Bürgerpark statt Parkplatz P1", "description": "Aus 3.785 Quadratmetern Asphalt nahe dem Schulzentrum wird ein schattiger Park mit Spielbach, Sitzstufen und Jugendtreff.", "why": "Entsiegelt das Dorf und schafft Raum für Kinder statt parkender Autos.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a8"},
+   {"id": "p3", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Zweisprachiger Klimacampus Toblach / Dobbiaco", "description": "Deutsche und italienische Schulen teilen sich Schulgarten, Solar-Dächer, Bibliothek Hans Glauber und autofreien Schulplatz.", "why": "Kinder lernen gemeinsam für Frieden, Natur und Mehrsprachigkeit.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2", "🦉 Uhu 1"], "anchor": "a18"},
+   {"id": "p4", "district": "d2", "type": "library", "shape": "none", "color": null, "name": "Klima- & Wissenshaus Hans Glauber", "description": "Zu Ehren des Umweltpioniers Hans Glauber wird die Bibliothek zur Zukunfts-Werkstatt für Klima-Gespräche, Bücher und Musik.", "why": "Hält das Erbe der Toblacher Gespräche für junge Generationen wach.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1"], "anchor": "l6"},
+   {"id": "p5", "district": "d3", "type": "swimming_pond", "shape": "none", "color": null, "name": "Erweiterter Naturbadesee Toblach", "description": "Glasklares, biologisch gereinigtes Bergwasser mit schattigen Lärchen-Stegen und blühenden Uferwiesen ohne Chlor.", "why": "Vorbildliches Naturbad inmitten der Hochpustertaler Berge.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "a14"},
+   {"id": "p6", "district": "d3", "type": "playground", "shape": "none", "color": null, "name": "Wald- & Musikspielpark Grieswaldile", "description": "Auf fast 2 Hektar klettern, bauen und musizieren Kinder auf Holz-Klangspielen direkt im schattigen Föhrenwald.", "why": "Bewegung, Kreativität und Wald-Erlebnis kostenlos für alle.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 5"], "anchor": "a9"},
+   {"id": "p7", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendiger Silvesterbach & Rienz-Ufer", "description": "Naturnahe Bachbetten und schattige Uferpfade verbinden das Dorf sicher mit der Rienz und dem Radweg nach Cortina.", "why": "Hochwasserschutz und grüne Lebensadern im Hochtal.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w1"},
+   {"id": "p8", "district": "d4", "type": "train_station", "shape": "none", "color": null, "name": "Dolomiten-Bahnhof & E-Shuttle Toblach", "description": "Halbstündliche Züge Richtung Bruneck und Lienz treffen auf leise Elektro-Shuttles zu den Drei Zinnen, zum Pragser Wildsee und nach Cortina.", "why": "Befreit das UNESCO-Welterbe von Tausenden Ausflugsautos.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "l15"},
+   {"id": "p9", "district": "d4", "type": "stage", "shape": "none", "color": null, "name": "Grand Hotel, Mahler Saal & Naturparkhaus", "description": "Kulturzentrum, Mahler Saal und das Naturparkhaus Drei Zinnen bilden im blühenden Grand-Hotel-Park das kulturelle Herz des Hochpustertals.", "why": "Verbindet Weltklasse-Musik mit gelebtem Naturschutz.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1", "🦎 Salamander 7"], "anchor": "a10"},
+   {"id": "p10", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Toblacher Holz-Fernwärme & Solar-Handwerk", "description": "Die Gewerbezonen an der Rienz- und Pustertaler Straße erzeugen mit Holz und Solardächern 100 % saubere Energie.", "why": "Toblach bleibt Klimavorreiter auch in kalten Wintern auf 1.240 Metern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a21"},
+   {"id": "p11", "district": "d5", "type": "farm", "shape": "none", "color": null, "name": "Schaukäserei Drei Zinnen & Bergbauernhöfe", "description": "Über 500 Hektar blühende Bergwiesen liefern Heumilch für die Schaukäserei – regionale Spezialitäten direkt ohne lange Wege.", "why": "Sichert den Bergbauern ein faires Auskommen und offene Wiesen.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 9"], "anchor": "l12"},
+   {"id": "p12", "district": "d5", "type": "meadow", "shape": "none", "color": null, "name": "Blühende Wiesen am Toblacher Feld", "description": "Weite unverbaute Hochtal-Wiesen zwischen Toblach, Wahlen und Innichen bleiben Heimat für Wildbienen, Vögel und Langläufer.", "why": "Bewahrt den offenen Horizont an der europäischen Wasserscheide.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 9"], "anchor": "a1"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Bergwald rund um Wahlen", "description": "Über 178 Hektar gesunder Lärchen-, Fichten- und Zirbenwald schützen vor Lawinen und speichern CO₂.", "why": "Unverzichtbarer grüner Schutzschild im Hochgebirge.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 10"], "anchor": "a12"},
+   {"id": "p14", "district": "d2", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Hochpustertaler Lärchenholz-Wohnungen", "description": "Bezahlbare Familienwohnungen aus heimischem Holz in Gehweite zu Schule und Bahnhof.", "why": "Damit junge Familien in Toblach bleiben können.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 2"], "anchor": "a11"},
+   {"id": "p15", "district": "d4", "type": "custom", "shape": "sphere", "color": "#d4a652", "name": "Gustav-Mahler-Klangkugel im Grand-Hotel-Park", "description": "Eine schwebende Holz-Klangkugel mitten im Park lässt den Wind der Dolomiten leise Symphonie-Klänge spielen und zeigt die Wasserscheide zwischen Rienz und Drau.", "why": "Verbindet Musik, Natur und Geografie auf magische Weise.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1", "🐻 Bär 5"], "anchor": "a27"}
+  ],
+  "energy": [{"source": "biomass", "share": 40}, {"source": "solar", "share": 30}, {"source": "hydro", "share": 24}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Toblach 2050! Rund um Rathausplatz, Barockkirche und Herbstenburg ist das Zentrum still und autofrei."},
+   {"place": "p3", "text": "Auf dem zweisprachigen Klimacampus lernen deutsche und italienische Klassen direkt neben der Bibliothek Hans Glauber."},
+   {"place": "p5", "text": "Im Westen laden der glasklare Naturbadesee und der Waldspielpark Grieswaldile zum Baden und Toben ein."},
+   {"place": "p8", "text": "In Neutoblach verbinden Dolomiten-Bahnhof, Grand Hotel, Mahler Saal und Naturparkhaus Kultur mit autofreier Mobilität."},
+   {"place": "p11", "text": "Und weite, blühende Wiesen rund um die Schaukäserei Drei Zinnen bewahren das offene Toblacher Feld für die Zukunft."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 6", "text": "Nur noch Züge und E-Shuttles zu den Drei Zinnen und zum Toblacher See – Schluss mit den Blechlawinen!"},
+   {"from": "🦉 Uhu 1", "text": "Die Toblacher Gespräche, Musik und Natur gehören zusammen – wir Jugendlichen wollen mitreden!"},
+   {"from": "🐟 Forelle 4", "text": "Haltet unseren Naturbadesee und die Rienz für immer sauber und lebendig."}
+  ],
+  "tensions": [
+   {"topic": "Welterbe-Ausflugsverkehr & Hochtal-Ruhe", "sides": ["Hunderttausende Gäste besuchen jedes Jahr Toblach, Pragser Wildsee und Drei Zinnen.", "Durchzugsverkehr auf der Pustertaler und Alemagnastraße belastet Dorf und Natur."], "question": "Wie machen wir den Bahnhof Toblach zum komfortabelsten, 100 % autofreien Umsteigeknoten der Dolomiten?"}
+  ],
+  "missing": ["Wie gestalten wir die Langlauf- und Winterangebote im Toblacher Feld nachhaltig, wenn die Winter milder werden?"],
+  "changes": [
+   {"id": "c1", "feature": "s3", "change": "car_free", "title": "Autofreier Rathaus- & Kirchplatz", "text": "Das historische Zentrum von Toblach gehört Fußgängern und Kindern.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "a8", "change": "depave_park", "title": "Bürgerpark statt Parkplatz P1", "text": "3.785 m² Asphalt werden entsiegelt und zum schattigen Dorfpark.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c3", "feature": "a13", "change": "flower_meadow", "title": "Blumenwiese statt Parkplatz P3", "text": "1.596 m² Asphalt blühen voller Bergblumen für Insekten.", "theme": "nature", "contributors": ["🐝 Biene 9"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Naturnaher Silvesterbach", "text": "Mehr Raum für das Wasser schützt vor Hochwasser und kühlt das Dorf.", "theme": "nature", "contributors": ["🐟 Forelle 4"]},
+   {"id": "c5", "feature": "a21", "change": "solar_roofs", "title": "Solardächer Gewerbezone Toblach", "text": "Alle Hallendächer liefern sauberen Höhen-Sonnenstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 8"]},
+   {"id": "c6", "feature": "a1", "change": "keep", "title": "Toblacher Wiesen bleiben offen", "text": "Über 320 Hektar Hochtal-Wiesen bleiben unverbaut.", "theme": "nature", "contributors": ["🐝 Biene 9"]}
+  ]
+ },
+ "siteUrl": "demo/toblach-site.json"
+}

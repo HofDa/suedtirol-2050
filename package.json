@@ -1,0 +1,15 @@
+{
+  "name": "suedtirol-2050",
+  "private": true,
+  "type": "module",
+  "description": "Schüler:innen beschreiben ihren Ort im Jahr 2050, Claude baut daraus eine begehbare 3D-Welt.",
+  "scripts": {
+    "start": "node server.mjs",
+    "mock": "node server.mjs --mock",
+    "build": "sh tools/build-site.sh",
+    "test": "node --test tools/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

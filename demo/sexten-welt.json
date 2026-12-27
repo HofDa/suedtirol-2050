@@ -1,0 +1,74 @@
+{
+ "note": "Beispielwelt für Sexten / Sesto im Hochpustertal unter der Sextner Sonnenuhr und den Drei Zinnen mit echter Gondelbahn Helmjet Sexten. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:19:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Sexten (Sesto)",
+  "school": "Grundschule Sexten (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1301,
+  "terrain": "valley",
+  "E": 756120,
+  "N": 5177491,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Sexten 2050 – Autofreies Dolomitendorf unter der Sonnenuhr",
+  "tagline": "Schwebender Helmjet mit Sonnenstrom, stilles Fischleintal, wilder Sextner Bach und 100 % grüne Bergenergie",
+  "summary": "Im Sexten von 2050 zeigt die mächtige Sextner Sonnenuhr die Zeit über einem autofreien, stillen Bergdorf im äußersten Osten Südtirols. Vom Ortskern bis nach Moos und ins Fischleintal fahren leise Elektro-Shuttles und Fahrräder auf breiten Promenaden neben dem klaren Sextner Bach, während die Kabinenbahn Helmjet Sexten Gäste und Einheimische elektrisch und lautlos auf die Almen schweben lässt. Die historischen Lärchenwiesen zwischen Schmieden und Waldheim blühen voller Bergblumen, regionale Holz-Fernwärme und Wasserkraft heizen jedes Haus klimaneutral, und das Rudolf-Stolz-Museum und die Bibliothek bleiben lebendige Kulturorte.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorfzentrum Sexten", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Rathaus, Rudolf-Stolz-Museum, Pfarrkirche St. Petrus und Paulus und Schule Sexten ohne Autolärm.", "anchor": "q1"},
+   {"id": "d2", "name": "Helmjet-Seilbahn & Sportpark Waldheim", "kind": "leisure", "direction": "se", "size": "large", "features": ["solar_roofs", "bike_lanes", "benches"], "description": "Kabinenbahn Helmjet Sexten, Bibliothek Claus Gatterer, Naturbad, Tennis- & Spielpark Richtung Fischleintal.", "anchor": "l7"},
+   {"id": "d3", "name": "Sextner Bach & Natur-Wiesen", "kind": "water", "direction": "s", "size": "large", "features": ["flower_strips", "benches"], "description": "Kristallklarer Sextner Bach, Rio Fiscalino und über 100 Hektar blühende Talwiesen unter den Dolomiten.", "anchor": "w1"},
+   {"id": "d4", "name": "Sonnen- & Holz-Wohnen Schmieden", "kind": "housing", "direction": "nw", "size": "large", "features": ["wooden_buildings", "solar_roofs", "green_roofs"], "description": "Bezahlbare Lärchenholzhäuser, Bergbauernhöfe und ruhige Radwege Richtung Innichen.", "anchor": "q2"},
+   {"id": "d5", "name": "Mitterberg-Schutzwald & Bergenergie", "kind": "nature", "direction": "e", "size": "large", "features": ["flower_strips"], "description": "Über 650 Hektar klimafitter Bergwald, Werk Mitterberg als Friedens-Gedenkort und saubere Bergenergie.", "anchor": "a3"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Rathaus, Pfarrkirche & Rudolf-Stolz-Museum", "description": "Das kulturelle Herz von Sexten wird zum stillen, begrünten Dorfplatz mit Trinkbrunnen und offenem Kunstgarten.", "why": "Verbindet Sextner Geschichte und Kunst mit hoher Lebensqualität.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1"], "anchor": "l2"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Drei-Zinnen-Schule Sexten", "description": "Schule mit Outdoor-Naturklassenzimmer, Holzwerkstatt, Solardach und sicherem Fuß- und Radweg aus allen Fraktionen.", "why": "Kinder erleben das UNESCO-Welterbe direkt im Unterricht.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2", "🐿️ Eichhörnchen 3"], "anchor": "l5"},
+   {"id": "p3", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Sextner Bergbauern- & Käsemarkt", "description": "Almkäse, Bergbutter, Roggenbrot und Honig direkt aus der Sextner Sennerei und den Berghöfen.", "why": "Regionales Essen stärkt das Bergtal und spart Lkw-Kilometer.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 4"], "anchor": "l1"},
+   {"id": "p4", "district": "d2", "type": "cable_car", "shape": "none", "color": null, "name": "Solar-Gondelbahn Helmjet Sexten", "description": "Mit 100 % erneuerbarem Strom schweben moderne Kabinen direkt vom Tal auf den Helm – ganz ohne Autos am Berg.", "why": "Bietet Ausblick auf die Sextner Sonnenuhr ohne Abgase.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 5", "🐐 Steinbock 6"], "anchor": "l7"},
+   {"id": "p5", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Dolomiten-Wiesenpark statt Parkplatz", "description": "Der große Asphaltparkplatz an der Dolomitenstraße weicht einem grünen Willkommenspark mit E-Shuttle-Drehscheibe.", "why": "Weniger Beton, mehr Raum für Kinder, Bäume und Bergblumen.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a12"},
+   {"id": "p6", "district": "d2", "type": "library", "shape": "none", "color": null, "name": "Bibliothek Claus Gatterer & Jugend-Treff", "description": "Lesen, Podcast-Studio, Brettspiele und offener Treffpunkt für Jugendliche aus Sexten und Moos.", "why": "Kultur und Jugendleben direkt im Dorf das ganze Jahr über.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "l9"},
+   {"id": "p7", "district": "d2", "type": "swimming_pond", "shape": "none", "color": null, "name": "Natur-Freibad & Spielpark Waldheim", "description": "Das Freischwimmbad wird zum glasklaren Berg-Naturschwimmteich neben Kletter-Spielplatz und Sportfeldern.", "why": "Baden mit Dolomitenblick ohne Chlor und Energieverschwendung.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 8"], "anchor": "a10"},
+   {"id": "p8", "district": "d2", "type": "playground", "shape": "none", "color": null, "name": "Abenteuer- & Kletterpark Tennisweg", "description": "Lärchenholz-Klettertürme, Slacklines und Naturspielbach für Kinder und Jugendliche aus dem ganzen Hochpustertal.", "why": "Bewegung in der frischen Höhenluft auf 1.300 Metern.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "a23"},
+   {"id": "p9", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilder Sextner Bach & Fischleintal-Aue", "description": "Naturnahe Kiesbänke, Holzbrücken und sichere Hochwasserräume machen das Tal resilient gegen Starkregen.", "why": "Schützt das Dorf und bewahrt die wilde Bergbach-Natur.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 8"], "anchor": "w1"},
+   {"id": "p10", "district": "d3", "type": "meadow", "shape": "none", "color": null, "name": "Blühende Lärchenwiesen unter der Sonnenuhr", "description": "Über 100 Hektar traditionelle Mähwiesen bleiben unverbaut – voller Arnika, Glockenblumen und Wildbienen.", "why": "Das schönste Postkartenmotiv Sextens lebt von offenen Wiesen.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 4"], "anchor": "a1"},
+   {"id": "p11", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Sextner Holz-Wohnhöfe Schmieden", "description": "Bezahlbare, supergedämmte Wohnungen aus heimischem Holz für junge Sextner Familien statt leerer Ferienbetten.", "why": "Damit junge Menschen in ihrer Heimat bleiben können.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 1"], "anchor": "q2"},
+   {"id": "p12", "district": "d4", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Shuttle-Takt Innichen – Fischleintal", "description": "Leise Elektro-Busse verbinden im 15-Minuten-Takt den Zugbahnhof Innichen mit Sexten, Moos und dem Fischleintal.", "why": "Macht den Urlaub und den Schulweg komplett autofrei möglich.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 5"], "anchor": "s3"},
+   {"id": "p13", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Sextner Fernwärme & Solar-Gemeinschaft", "description": "Heimisches Holz und gebäudeintegrierte Solardächer sorgen auf 1.300 Metern auch im tiefsten Winter für saubere Wärme.", "why": "100 % klimaneutrales Dorf im Hochgebirge.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 6"], "anchor": "a2"},
+   {"id": "p14", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Dolomiten-Schutzwald", "description": "Über 600 Hektar stabiler Mischwald aus Lärchen, Zirben und Fichten schützen vor Lawinen, Steinschlag und Muren.", "why": "Lebender Schutzschild im Hochgebirge.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a3"},
+   {"id": "p15", "district": "d5", "type": "landmark", "shape": "none", "color": null, "name": "Friedens- & Klimapfad Werk Mitterberg", "description": "Die historische Festung wird zum europäischen Friedens- und Klimamuseum, das Jugendgruppen aus Italien und Österreich zusammenbringt.", "why": "Aus Geschichte lernen für eine friedliche, gemeinsame Zukunft.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1"], "anchor": "l13"},
+   {"id": "p16", "district": "d3", "type": "custom", "shape": "arch", "color": "#e5b84b", "name": "Goldener Bogen der Sextner Sonnenuhr", "description": "Ein filigraner Holz- und Sonnenlicht-Bogen auf den Talwiesen misst die Jahreszeiten mit den Schatten der Fünf Gipfel und zeigt den täglichen Solarstrom des Dorfes.", "why": "Verbindet die größte steinerne Sonnenuhr der Welt mit sauberer Sonnenenergie.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 6", "🦊 Fuchs 2"], "anchor": "a6"}
+  ],
+  "energy": [{"source": "biomass", "share": 36}, {"source": "solar", "share": 32}, {"source": "hydro", "share": 24}, {"source": "heat_pump", "share": 8}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Sexten 2050! Rund um Rathaus, Pfarrkirche und Rudolf-Stolz-Museum ist das Dorf unter den Dolomiten still und autofrei."},
+   {"place": "p4", "text": "Der Helmjet Sexten schwebt elektrisch und lautlos direkt vom Tal hinauf in die Bergwelt."},
+   {"place": "p5", "text": "Wo früher Autos an der Dolomitenstraße parkten, empfängt heute ein blühender Wiesenpark Besucher und Kinder."},
+   {"place": "p7", "text": "Im Natur-Freibad Waldheim baden Familien mit direktem Blick auf die Sextner Sonnenuhr."},
+   {"place": "p16", "text": "Und der goldene Sonnenuhr-Bogen verbindet die berühmten Dolomitengipfel mit der sauberen Sonnenenergie des ganzen Tals."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 5", "text": "Lasst das Fischleintal und unsere Straßen frei von Autostaus – mit E-Bus und Zug klappt es viel besser!"},
+   {"from": "🦉 Uhu 1", "text": "Baut bezahlbare Wohnungen für Sextner Familien, nicht noch mehr große Hotels."},
+   {"from": "🐝 Biene 4", "text": "Unsere Lärchenwiesen unter den Drei Zinnen müssen für immer grün und offen bleiben."}
+  ],
+  "tensions": [
+   {"topic": "Welterbe-Tourismus & Dorfleben", "sides": ["Der Tourismus im Drei-Zinnen-Gebiet sichert viele Arbeitsplätze.", "Hohe Bodenpreise und Verkehr bedrohen das ruhige Dorfleben und die Natur."], "question": "Wie begrenzen wir Verkehr und Flächenverbrauch so, dass Einheimische und Natur langfristig gewinnen?"}
+  ],
+  "missing": ["Wie passen wir den Winter in Sexten an, wenn der Naturschnee auf 1.300 Metern seltener wird?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreies Dorfzentrum Sexten", "text": "Rund um Rathaus, Kirche und Schule gehören die Straßen den Menschen.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "a12", "change": "depave_park", "title": "Wiesenpark statt Dolomiten-Parkplatz", "text": "3.579 m² Asphalt werden entsiegelt und zum blühenden Dorfpark.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c3", "feature": "a32", "change": "flower_meadow", "title": "Blumenwiese am Waldheimweg", "text": "Ein Parkplatz am Waldrand wird zur artenreichen Bergblumenwiese.", "theme": "nature", "contributors": ["🐝 Biene 4"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Freier Sextner Bach", "text": "Naturnahe Ufer und Hochwasserräume quer durch das ganze Tal.", "theme": "nature", "contributors": ["🐟 Forelle 8"]},
+   {"id": "c5", "feature": "s2", "change": "bike_street", "title": "Grüne Dolomiten-Radpromenade", "text": "Sicherer Rad- und Fußweg von Schmieden über Sexten bis nach Moos.", "theme": "mobility", "contributors": ["🦅 Adler 5"]},
+   {"id": "c6", "feature": "a1", "change": "keep", "title": "Sextner Talwiesen bleiben offen", "text": "Über 100 Hektar sonnige Wiesen bleiben für immer unverbaut.", "theme": "nature", "contributors": ["🐝 Biene 4"]}
+  ]
+ },
+ "siteUrl": "demo/sexten-site.json"
+}

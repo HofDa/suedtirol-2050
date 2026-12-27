@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Freienfeld / Campo di Trens im Wipptal – Wallfahrtskirche Maria Trens, Grundschulen Trens & Stilfes, Bahnhof Freienfeld, Eisacktal Radweg, Eisack, über 12 ha Solar-Handwerkerzonen und 668 ha Bergwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:40:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Freienfeld (Trens)",
+  "school": "Grundschulen Trens & Stilfes (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 997,
+  "terrain": "valley",
+  "E": 689402,
+  "N": 5194399,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Freienfeld 2050 – Stilles Bahn-, Rad- & Wiesental am Eisack",
+  "tagline": "Verlagerter Güterverkehr im Basistunnel, Bahnhof Freienfeld, 12 ha Solar-Handwerk, Maria Trens und 542 ha Bergwald",
+  "summary": "Im Freienfeld von 2050 ist die größte Sehnsucht des Wipptals Wirklichkeit geworden: Weil der Großteil des europäischen Schwerverkehrs tief im Brenner-Basistunnel rollt, ist das weite Tal zwischen Maria Trens, Stilfes und Mauls endlich still und voller klarer Bergluft. Vom Bahnhof Freienfeld bringen Züge im 15-Minuten-Takt Pendler und Schüler rasch nach Sterzing, Brixen und Bozen, während der Eisacktal Radweg und begrünte Uferauen den wilden Eisack begleiten. Über 12 Hektar Handwerkerzonen in Trens und Wolf sind vollständig mit Solardächern bestückt, eine grüne Solar-Lärmschutzgalerie dämpft den verbleibenden A22-Verkehr, und 334 Hektar blühende Bergwiesen plus 668 Hektar Bergwald machen Freienfeld zur grünen Kraftkammer des Wipptals.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Dorfkern Trens, Schule & Maria Trens", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Wallfahrtskirche Maria Trens, Grundschule, Kindergarten, Vereinshaus und Spielplatz Fraxenweg ruhig und grün.", "anchor": "q1"},
+   {"id": "d2", "name": "Bahnhof Freienfeld, Eisack & Radweg", "kind": "water", "direction": "s", "size": "large", "features": ["bike_lanes", "solar_roofs", "street_trees"], "description": "Bahnhof Freienfeld, Rathausplatz, renaturierter Eisack, Eisacktal Radweg und Solar-Lärmschutz an der A22.", "anchor": "l7"},
+   {"id": "d3", "name": "Schul- & Kulturdorf Stilfes & Sportpark", "kind": "school", "direction": "sw", "size": "large", "features": ["bike_lanes", "flower_strips", "wooden_buildings"], "description": "Grundschule & Bibliothek Stilfes, Bliegerstadion, Eisack-Auen und 116 Hektar Sonnenwiesen.", "anchor": "q5"},
+   {"id": "d4", "name": "12 Hektar Solar-Handwerk Südost", "kind": "energy", "direction": "se", "size": "large", "features": ["solar_roofs", "green_roofs"], "description": "Handwerkerzone Trens (7,7 ha) und Handwerkerzone Wolf (4,5 ha) als große Solargemeinschaft des Wipptals.", "anchor": "a3"},
+   {"id": "d5", "name": "Großer Schutzwald Nord & Gschließ", "kind": "nature", "direction": "n", "size": "large", "features": ["flower_strips"], "description": "542 Hektar gesunder Bergwald oberhalb von Trens als Klimaschutz, Wasserfilter und Wildtierparadies.", "anchor": "a2"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Natur-Grundschule Trens & Spielpark Fraxenweg", "description": "Grundschule, Kindergarten und der 3.000 m² große Spielplatz am Fraxenweg wachsen zu einer autofreien grünen Kinderwelt mit Schulgarten zusammen.", "why": "Sichere Wege und Natur-Lernen direkt im Herzen von Trens.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "l3"},
+   {"id": "p2", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Stiller Kulturplatz Wallfahrtskirche Maria Trens", "description": "Der historische Wallfahrtsort und das Vereinshaus Trens laden mit schattigen Bäumen, Trinkbrunnen und ruhigen Pilger- und Wanderwegen zum Verweilen ein.", "why": "Bewahrt eines der wichtigsten Kulturgüter des Wipptals in neuer Stille.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l1"},
+   {"id": "p3", "district": "d2", "type": "train_station", "shape": "none", "color": null, "name": "Grüner Bahnhof Freienfeld & E-Shuttle-Drehscheibe", "description": "Regelmäßige, leise Regionalzüge halten alle 15 Minuten am modernisierten Bahnhof Freienfeld mit überdachtem Radparkhaus und E-Dorfbus nach Stilfes, Trens und Mauls.", "why": "Verbindet alle Fraktionen von Freienfeld schnell und emissionsfrei mit ganz Südtirol.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "l7"},
+   {"id": "p4", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendiger Eisack & Auenpark Freienfeld", "description": "Fast 6 Kilometer Eisack bekommen wieder flache Kiesbänke, Weiden und kühle Flusswiesen entlang des Eisacktal Radwegs.", "why": "Schützt vor Hochwasser und bringt neue Artenvielfalt ins Tal.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w1"},
+   {"id": "p5", "district": "d2", "type": "battery_storage", "shape": "none", "color": null, "name": "Solar-Lärmschutz-Galerie an der Brennerautobahn", "description": "Begrünte Solar-Lärmschutzwände und Talspeicher verwandeln die A22 von einer Lärmquelle in eine grüne Strom-Ader.", "why": "Schenkt den Dörfern im Wipptal ruhige Nächte und saubere Energie.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "s1"},
+   {"id": "p6", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Eisack-Wiesengarten statt Asphaltparkplatz", "description": "Fast 2.900 Quadratmeter Parkplatz an der Eisackstraße werden entsiegelt und zum blühenden Rad- und Spielpark am Fluss.", "why": "Mehr kühles Grün statt heißem Asphalt neben dem Radweg.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 6"], "anchor": "a20"},
+   {"id": "p7", "district": "d3", "type": "bike_station", "shape": "none", "color": null, "name": "Rad-Hub am Eisacktal Radweg Stilfes", "description": "Solar-Ladestation, Reparaturwerkstatt und Trinkwasserbrunnen entlang der fast 3 Kilometer langen, schattigen Rad-Magistrale.", "why": "Macht den Weg zur Arbeit und Schule per Rad sicher und beliebt.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "s5"},
+   {"id": "p8", "district": "d3", "type": "sports_field", "shape": "none", "color": null, "name": "Jugend- & Sportpark Bliegerstadion", "description": "Das Bliegerstadion und die Sportfelder bei Stilfes wachsen zum großen, grünen Begegnungspark mit Jugendhaus und Schattenbäumen.", "why": "Lebendiger Treffpunkt für Kinder, Vereine und Familien aller Fraktionen.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "a5"},
+   {"id": "p9", "district": "d3", "type": "library", "shape": "none", "color": null, "name": "Dorfcampus Grundschule & Bibliothek Stilfes", "description": "Grundschule, Kindergarten, Bibliothek und Festplatz Stilfes bleiben das starke kulturelle Herz auf der Südwestseite des Eisacks.", "why": "Sichert kurze Wege und lebendige Dorfgemeinschaft auch in den kleineren Fraktionen.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "l10"},
+   {"id": "p10", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "12 Hektar Solar-Handwerk Trens & Wolf", "description": "Alle Hallendächer in den Handwerkerzonen Trens und Wolf erzeugen Strom für über 4.000 Haushalte und laden E-Fahrzeuge mit grüner Energie.", "why": "Maximale saubere Stromproduktion komplett ohne neuen Flächenverbrauch.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a3"},
+   {"id": "p11", "district": "d4", "type": "meadow", "shape": "none", "color": null, "name": "218 Hektar Blühende Trenser Bergwiesen", "description": "Ausgedehnte, artenreiche Wiesen und regionale Heumilch-Höfe rund um Trens und Partinges bleiben frei von Zersiedelung.", "why": "Bewahrt Kulturlandschaft, Bienen und regionale Lebensmittel.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 8"], "anchor": "a1"},
+   {"id": "p12", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Holz-Fernwärme & Kreislauf-Handwerk", "description": "Heimische Waldpflege und regionale Tischlereien versorgen Rathaus, Schulen und Häuser in Freienfeld mit CO₂-neutraler Wärme.", "why": "Geld und Arbeitsplätze bleiben im Wipptal statt für fossiles Öl abzufließen.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a6"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "542 Hektar Schutzwald Nord & Gschließ", "description": "Ein riesiger, gemischter Bergwald über Trens speichert Regenwasser, schützt vor Muren und bietet Wildtieren ungestörte Ruhe.", "why": "Grüne Lebensversicherung für das steile Wipptal.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a2"},
+   {"id": "p14", "district": "d1", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Bezahlbares Holz-Wohnen am Trenser Sonnenhang", "description": "Sanierte Dorfkerne und kompakte Holz-Wohnungen nahe am Bahnhof machen Freienfeld zum lebenswerten Zuhause für junge Familien.", "why": "Gutes Wohnen mit direkter Bahnanbindung statt weiter Autofahrten.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "a11"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "tower", "color": "#6bb38a", "name": "Wipptaler Stille- & Aussichtsturm am Kral-Zäundl", "description": "Ein schlanker Holz-Aussichtsturm am Kral-Zäundl macht die neue Ruhe des Wipptals hörbar – mit Blick über die grünen Wiesen bis zu den Zillertaler Alpen.", "why": "Feiert die Rückkehr von Stille, sauberer Luft und Bahn-Mobilität 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2", "🦅 Adler 3"], "anchor": "l8"}
+  ],
+  "energy": [{"source": "solar", "share": 42}, {"source": "hydro", "share": 34}, {"source": "biomass", "share": 18}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Freienfeld 2050! Rund um Maria Trens, Grundschule und Spielplatz ist das Dorf endlich still und grün."},
+   {"place": "p3", "text": "Am Bahnhof Freienfeld fahren Züge im 15-Minuten-Takt, während der Schwerverkehr tief im Brenner-Basistunnel verschwunden ist."},
+   {"place": "p4", "text": "Entlang des renaturierten Eisacks und des schattigen Eisacktal Radwegs laden Wiesenparks und das Bliegerstadion ein."},
+   {"place": "p10", "text": "Über 12 Hektar Handwerker-Dächer in Trens und Wolf liefern grünen Sonnenstrom für das ganze obere Eisacktal."},
+   {"place": "p13", "text": "Und 542 Hektar gesunder Bergwald plus weite blühende Wiesen machen Freienfeld stark für 2050."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 3", "text": "Wenn Lkw im Brenner-Basistunnel fahren und Züge alle 15 Minuten halten, atmet ganz Freienfeld auf!"},
+   {"from": "🐐 Steinbock 5", "text": "Unsere 12 Hektar Handwerkerzonen sind die perfekte Fläche für ein riesiges gemeinsames Solarkraftwerk!"},
+   {"from": "🐟 Forelle 4", "text": "Gebt dem Eisack wieder breite, grüne Ufer zwischen Trens und Stilfes!"}
+  ],
+  "tensions": [
+   {"topic": "Brennerkorridor (A22 & Bahn) mitten durch die Gemeinde", "sides": ["Die verkehrsgünstige Lage bringt Betriebe und eine starke Bahnanbindung ins Dorf.", "Lärm, Feinstaub und zerschnittene Wege zwischen Trens und Stilfes belasten Mensch und Natur."], "question": "Wie sorgen wir dafür, dass mit dem Brenner-Basistunnel wirklich weniger Lkw auf der Autobahn fahren und grüne Querungen entstehen?"}
+  ],
+  "missing": ["Wie stärken wir Nahversorgung und kleine Dorfläden in allen drei Ortsteilen Trens, Stilfes und Mauls?"],
+  "changes": [
+   {"id": "c1", "feature": "s11", "change": "car_free", "title": "Ruhiges Dorfherz Trens", "text": "Obkirchweg, Maria Trens und Schule gehören Fußgängern und Kindern.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "s5", "change": "bike_street", "title": "Schattiger Eisacktal Radweg", "text": "Begrünte, durchgehende Rad-Achse zwischen Sterzing, Freienfeld und Franzensfeste.", "theme": "mobility", "contributors": ["🦅 Adler 3"]},
+   {"id": "c3", "feature": "a20", "change": "depave_park", "title": "Eisack-Wiesengarten statt Parkplatz", "text": "2.895 m² Asphalt werden entsiegelt und zum blühenden Fluss-Park.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 6"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Lebendiger Eisack", "text": "5,7 km Fluss bekommen naturnahe Ufer und Hochwasser-Auen.", "theme": "nature", "contributors": ["🐟 Forelle 4"]},
+   {"id": "c5", "feature": "a3", "change": "solar_roofs", "title": "Solar-Dächer Handwerkerzone Trens", "text": "7,7 ha Gewerbedächer erzeugen grünen Gemeinschaftsstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 5"]},
+   {"id": "c6", "feature": "a2", "change": "keep", "title": "542 ha Bergwald Nord bleiben", "text": "Der mächtige Schutzwald über Trens bleibt unberührt erhalten.", "theme": "climate", "contributors": ["🦌 Hirsch 9"]}
+  ]
+ },
+ "siteUrl": "demo/freienfeld-site.json"
+}

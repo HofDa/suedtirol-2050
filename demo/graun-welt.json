@@ -1,0 +1,72 @@
+{
+ "note": "Beispielwelt für Graun im Vinschgau / Curon Venosta am Reschensee – Obervinschgau. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T04:58:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Graun (Reschensee)",
+  "school": "Grundschule Graun (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1511,
+  "terrain": "lake",
+  "E": 617606,
+  "N": 5185055,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Graun & Reschensee 2050 – Wind-, Wasser- & Dreiländerdorf",
+  "tagline": "Kirchturm im See als Mahnmal, sauberer Passwind, stille Via Claudia Augusta und grüne Seeufer",
+  "summary": "Im Graun von 2050 blickt der berühmte versunkene Kirchturm von Alt-Graun im Reschensee auf ein leises, klimafreundliches Hochtal am Dreiländereck. Der Fernpass- und Reschenverkehr fährt elektrisch und gebündelt auf öffentlichen Linien, während der Radweg Via Claudia Augusta direkt am autofreien Seeufer entlangführt. Der stete Reschenwind treibt Kitesurfer und saubere Windräder an, der Karlinbach fließt naturnah aus dem Langtauferertal in den See, und das ganze Dorf heizt sauber mit Holz und Sonne.",
+  "setting": {"terrain": "lake", "river": true, "lake": true, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorf & Kirchturm-Ufer", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Zwischen St. Katharina, Museum Vinschger Oberland, Rathaus und dem Seeufer beim Kirchturm Alt-Graun.", "anchor": "q1"},
+   {"id": "d2", "name": "Grundschule & Familien-Campus", "kind": "school", "direction": "e", "size": "medium", "features": ["solar_roofs", "bike_lanes", "rain_gardens"], "description": "Grundschule Josef Duile, Kindergarten, Spielplatz und Sportplatz mit sicherem Schulweg.", "anchor": "l6"},
+   {"id": "d3", "name": "Reschensee, Karlinbach & Wind-Ufer", "kind": "water", "direction": "nw", "size": "large", "features": ["flower_strips", "benches"], "description": "Grüne Seeufer-Promenade, Kitesurf-Strand, Mündung des Karlinbachs und ruhige Naturbuchten.", "anchor": "l8"},
+   {"id": "d4", "name": "Holz-Wohnen & Dreiländer-Mobilität", "kind": "housing", "direction": "s", "size": "large", "features": ["solar_roofs", "green_roofs", "wooden_buildings", "bike_lanes"], "description": "Bezahlbare Holzhäuser für junge Familien und E-Shuttle-Drehscheibe Richtung Mals, Nauders und Schweiz.", "anchor": "a17"},
+   {"id": "d5", "name": "Reschen-Wind & Schutzwald Langtaufers", "kind": "energy", "direction": "ne", "size": "large", "features": ["flower_strips"], "description": "Saubere Bergwindkraft, 375 Hektar gesunder Gebirgswald und blühende Bergwiesen auf 1.500 m Höhe.", "anchor": "a5"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d3", "type": "landmark", "shape": "none", "color": null, "name": "Kirchturm Alt-Graun & Erinnerungs-Steg", "description": "Der weltberühmte Turm im Reschensee erinnert an die versunkenen Dörfer und lehrt nachhaltigen Umgang mit Natur und Energie.", "why": "Geschichte verstehen heißt, Zukunft gerechter zu bauen.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 3", "🦅 Adler 1"], "anchor": "l8"},
+   {"id": "p2", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Dreiländer-Brunnen am Dorfplatz", "description": "Klares Bergwasser aus dem Langtauferertal sprudelt am ruhigen, autofreien Platz vor Kirche und Museum.", "why": "Treffpunkt für Kinder, Einheimische und Radreisende.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🐟 Forelle 5"], "anchor": "s12"},
+   {"id": "p3", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Oberländer Bergbauernmarkt", "description": "Almkäse aus Langtaufers, Vinschgauer Brot, Honig und Schafwolle direkt vor dem Museum Vinschger Oberland.", "why": "Stärkt die hochgelegenen Bergbauernhöfe auf über 1.500 Metern.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 4"], "anchor": "l2"},
+   {"id": "p4", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Grüne Grundschule Josef Duile", "description": "Schulgarten für Bergkräuter, Solardach, Holzwerkstatt und Lernprojekte zu Wasser, Wind und Gletschern.", "why": "Kinder erforschen die Natur direkt vor der Schultür.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "l6"},
+   {"id": "p5", "district": "d2", "type": "playground", "shape": "none", "color": null, "name": "Natur- & Windspielplatz St. Anna", "description": "Holzklettertürme, kleine Windräder zum Ausprobieren und Wiesen für alle Kinder aus Graun und Reschen.", "why": "Spielerisch Wind und Natur erleben.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 6"], "anchor": "a20"},
+   {"id": "p6", "district": "d2", "type": "youth_center", "shape": "none", "color": null, "name": "Jugendtreff & Sportpark am See", "description": "Offener Jugendtreff, Kitesurf- und Bikestation und schattige Sportflächen am Seeufer.", "why": "Attraktive Freizeit direkt am Reschensee für junge Leute.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "a2"},
+   {"id": "p7", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Naturnaher Karlinbach & See-Delta", "description": "Kiesbänke, Bergweiden und kleine Wasserbuchten an der Mündung des Karlinbachs bieten Brutplätze für Wasservögel.", "why": "Bringt lebendige Natur an den Stausee zurück.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 5"], "anchor": "w2"},
+   {"id": "p8", "district": "d3", "type": "bike_station", "shape": "none", "color": null, "name": "Rad-Knoten Via Claudia Augusta", "description": "Solar-E-Bike-Ladestation, Trinkwasser und sicherer Uferradweg rund um den gesamten Reschensee.", "why": "Macht den historischen Alpenpass zum Paradies für Radfahrer.", "theme": "mobility", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 6"], "anchor": "s4"},
+   {"id": "p9", "district": "d3", "type": "hydro_plant", "shape": "none", "color": null, "name": "Nachhaltiger Reschen-Wasserspeicher", "description": "Der See speichert überschüssigen Sonnen- und Windstrom wie eine riesige grüne Alpenbatterie – mit geschonten Uferzonen.", "why": "Sichert stabilen sauberen Strom für ganz Südtirol bei Dunkelheit und Windstille.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 1"], "anchor": "w1"},
+   {"id": "p10", "district": "d4", "type": "bus_stop", "shape": "none", "color": null, "name": "Dreiländer-E-Shuttle Graun", "description": "Leise Elektro-Busse verbinden im dichten Takt die Vinschgerbahn in Mals, Graun, Langtaufers, Nauders und die Schweiz.", "why": "Grenzenlose, leise Mobilität im Dreiländereck.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 1", "🦊 Fuchs 2"], "anchor": "s1"},
+   {"id": "p11", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Oberländer Lärchenholz-Häuser", "description": "Gut gedämmte, leistbare Wohnungen aus heimischem Holz mit Solarfassaden gegen die kalten Winter auf 1.500 Metern.", "why": "Damit junge Familien im Hochtal bleiben können.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 3"], "anchor": "a1"},
+   {"id": "p12", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Holz-Fernwärme & Solardächer", "description": "Restholz aus der Waldpflege und Solardächer am Stützpunkt wärmen das ganze Dorf rauchfrei durch den langen Winter.", "why": "Kristallklare Höhenluft das ganze Jahr.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a17"},
+   {"id": "p13", "district": "d5", "type": "wind_turbine", "shape": "none", "color": null, "name": "Reschenpass-Bürgerwindräder", "description": "Nutzen den berühmten kräftigen Reschenwind für 100 % sauberen Winterstrom in Bürgerhand.", "why": "Der Reschenpass hat die zuverlässigsten Winde Südtirols.", "theme": "energy", "wild": false, "size": "medium", "count": 3, "contributors": ["🦅 Adler 1", "🐐 Steinbock 8"], "anchor": null},
+   {"id": "p14", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Lärchen- & Zirben-Schutzwald", "description": "Widerstandsfähige Hochgebirgswälder sichern die Hänge ins Langtauferertal vor Lawinen und Muren.", "why": "Unverzichtbarer Schutz für Dorf und Straßen im Hochgebirge.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a5"},
+   {"id": "p15", "district": "d3", "type": "custom", "shape": "floating_island", "color": "#58b6c4", "name": "Schwimmende Alpen-Klanginsel im See", "description": "Eine sanft schwebende Holz- und Blumeninsel nahe dem Kirchturm nutzt Wind und Wellen für ruhige Naturklänge.", "why": "Verbindet Erinnerung, Wasser und Fantasie am Reschensee.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 3", "🐟 Forelle 5"], "anchor": "l8"}
+  ],
+  "energy": [{"source": "hydro", "share": 42}, {"source": "wind", "share": 26}, {"source": "solar", "share": 20}, {"source": "biomass", "share": 12}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Graun 2050! Der Kirchturm von Alt-Graun im Reschensee erinnert uns daran, wie wertvoll Heimat und nachhaltige Energie sind."},
+   {"place": "c2", "text": "Der große Besucher-Parkplatz am Seeufer wurde entsiegelt und ist heute eine grüne Seepromenade mit Bäumen."},
+   {"place": "p4", "text": "An der Grundschule Josef Duile erforschen Kinder Wind, Wasser und die Gletscher des Langtauferertals."},
+   {"place": "p7", "text": "An der Mündung des Karlinbachs sind naturnahe Kiesbänke und Lebensräume für Wasservögel entstanden."},
+   {"place": "p13", "text": "Hoch oben nutzen Bürger-Windräder den kräftigen Reschenwind zusammen mit dem Wasserspeicher."}
+  ],
+  "voices": [
+   {"from": "🦉 Uhu 3", "text": "Vergesst nie die Geschichte von Alt-Graun – baut die Zukunft gemeinsam mit den Menschen vor Ort!"},
+   {"from": "🦅 Adler 1", "text": "Verbindet die Vinschgerbahn über den Reschenpass endlich klimafreundlich mit Österreich und der Schweiz."},
+   {"from": "🐟 Forelle 5", "text": "Macht die Seeufer grün und lebendig statt voller Beton und Parkplätze."}
+  ],
+  "tensions": [
+   {"topic": "Durchgangsverkehr am Reschenpass", "sides": ["Der Reschenpass verbindet Südtirol mit Nordtirol und Graubünden.", "Tausende Urlauberautos stauen sich im Sommer und Winter direkt am Seeufer."], "question": "Wie machen wir grenzüberschreitende Bahn- und E-Bus-Angebote für alle Reisenden attraktiver als das Auto?"}
+  ],
+  "missing": ["Wie bereiten wir das Langtauferertal darauf vor, wenn der Weißkugel-Gletscher weiter schmilzt?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreies Dorfzentrum Graun", "text": "Rund um Kirche, Museum und Schule gehören die Wege Menschen und Fahrrädern.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "a14", "change": "depave_park", "title": "Grüne Seepromenade statt Parkplatz", "text": "Über 2.500 m² Asphalt am See werden entsiegelt und werden zum Aussichtspark.", "theme": "climate", "contributors": ["🐟 Forelle 5"]},
+   {"id": "c3", "feature": "a13", "change": "flower_meadow", "title": "Alpenblumenwiese Claudia Augusta", "text": "Statt eines Parkplatzes blühen Bergblumen direkt am Radweg.", "theme": "nature", "contributors": ["🐝 Biene 4"]},
+   {"id": "c4", "feature": "w2", "change": "river_restore", "title": "Naturnaher Karlinbach", "text": "Freie Kiesbänke und Weiden entlang des Karlinbachs bis in den See.", "theme": "nature", "contributors": ["🐟 Forelle 5"]},
+   {"id": "c5", "feature": "a4", "change": "keep", "title": "Hochtal-Bergwiesen bleiben", "text": "Die weiten Bergwiesen über dem See bleiben unverbaut für Natur und Höfe.", "theme": "nature", "contributors": ["🐝 Biene 4"]}
+  ]
+ },
+ "siteUrl": "demo/graun-site.json"
+}

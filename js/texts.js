@@ -1,0 +1,326 @@
+// Every text the pages show, in German, Italian and English.
+
+export const LANGS = ['de', 'it', 'en'];
+const browser = typeof document !== 'undefined';
+const saved = browser ? localStorage.getItem('zk-lang') : null;
+const nav = browser ? navigator.language || 'de' : 'de';
+export let lang = LANGS.includes(saved) ? saved : nav.startsWith('it') ? 'it' : nav.startsWith('en') ? 'en' : 'de';
+export function setLang(l) { lang = l; localStorage.setItem('zk-lang', l); document.documentElement.lang = l; }
+if (browser) document.documentElement.lang = lang;
+
+export const t = (key, vars) => {
+  const entry = UI[key];
+  let s = entry ? (entry[lang] ?? entry.de) : key;
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v);
+  return s;
+};
+// pages with many texts of their own bring them along (texts-klasse.js)
+export const addTexts = more => Object.assign(UI, more);
+// pick the right language out of {de, it, en}
+export const pick = o => (o && (o[lang] ?? o.de)) || '';
+
+// Fills every [data-t] element; data-t-attr="placeholder" puts it in that attribute instead.
+export function applyTexts(root = document) {
+  root.querySelectorAll('[data-t]').forEach(el => {
+    const attr = el.dataset.tAttr;
+    if (attr) el.setAttribute(attr, t(el.dataset.t)); else el.textContent = t(el.dataset.t);
+  });
+}
+
+export function langSwitch(el, onChange) {
+  el.innerHTML = LANGS.map(l => `<button type="button" data-l="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('');
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button[data-l]');
+    if (!b) return;
+    setLang(b.dataset.l);
+    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.l === lang));
+    applyTexts();
+    onChange?.();
+  });
+}
+
+export const ANIMALS = [
+  {e: '🦫', de: 'Murmeltier', it: 'Marmotta', en: 'Marmot'},
+  {e: '🐐', de: 'Steinbock', it: 'Stambecco', en: 'Ibex'},
+  {e: '🦅', de: 'Adler', it: 'Aquila', en: 'Eagle'},
+  {e: '🦊', de: 'Fuchs', it: 'Volpe', en: 'Fox'},
+  {e: '🐿️', de: 'Eichhörnchen', it: 'Scoiattolo', en: 'Squirrel'},
+  {e: '🐱', de: 'Luchs', it: 'Lince', en: 'Lynx'},
+  {e: '🦌', de: 'Hirsch', it: 'Cervo', en: 'Deer'},
+  {e: '🦉', de: 'Uhu', it: 'Gufo', en: 'Owl'},
+  {e: '🦎', de: 'Salamander', it: 'Salamandra', en: 'Salamander'},
+  {e: '🐻', de: 'Bär', it: 'Orso', en: 'Bear'},
+  {e: '🐝', de: 'Biene', it: 'Ape', en: 'Bee'},
+  {e: '🐟', de: 'Forelle', it: 'Trota', en: 'Trout'},
+  {e: '🦔', de: 'Igel', it: 'Riccio', en: 'Hedgehog'},
+  {e: '🦡', de: 'Dachs', it: 'Tasso', en: 'Badger'},
+  {e: '🐦', de: 'Specht', it: 'Picchio', en: 'Woodpecker'},
+  {e: '🦋', de: 'Apollofalter', it: 'Apollo', en: 'Apollo butterfly'},
+];
+
+export const THEME_INFO = {
+  climate: {e: '🌦️', de: 'Klima', it: 'Clima', en: 'Climate'},
+  energy: {e: '⚡', de: 'Energie', it: 'Energia', en: 'Energy'},
+  mobility: {e: '🚲', de: 'Mobilität', it: 'Mobilità', en: 'Getting around'},
+  community: {e: '🤝', de: 'Gemeinschaft', it: 'Comunità', en: 'Community'},
+  democracy: {e: '🗳️', de: 'Mitbestimmen', it: 'Partecipazione', en: 'Having a say'},
+  digital: {e: '🤖', de: 'KI & Technik', it: 'IA e tecnologia', en: 'AI & technology'},
+  nature: {e: '🦋', de: 'Natur', it: 'Natura', en: 'Nature'},
+  food: {e: '🍎', de: 'Essen', it: 'Cibo', en: 'Food'},
+  housing: {e: '🏡', de: 'Wohnen', it: 'Abitare', en: 'Housing'},
+  work: {e: '🛠️', de: 'Arbeit & Lernen', it: 'Lavoro e scuola', en: 'Work & learning'},
+  culture: {e: '🎭', de: 'Kultur & Freizeit', it: 'Cultura e tempo libero', en: 'Culture & leisure'},
+  fantasy: {e: '🚀', de: 'Fantasie', it: 'Fantasia', en: 'Fantasy'},
+};
+
+export const ENERGY_INFO = {
+  solar: {c: '#f4c542', de: 'Sonne', it: 'Sole', en: 'Solar'},
+  wind: {c: '#9ad1e8', de: 'Wind', it: 'Vento', en: 'Wind'},
+  hydro: {c: '#3c8dd6', de: 'Wasserkraft', it: 'Idroelettrico', en: 'Hydropower'},
+  biomass: {c: '#8b6a3e', de: 'Holz & Biomasse', it: 'Legna e biomassa', en: 'Wood & biomass'},
+  geothermal: {c: '#d76b4a', de: 'Erdwärme', it: 'Geotermia', en: 'Geothermal'},
+  heat_pump: {c: '#a77bd1', de: 'Wärmepumpen', it: 'Pompe di calore', en: 'Heat pumps'},
+  other: {c: '#9aa3a8', de: 'Anderes', it: 'Altro', en: 'Other'},
+};
+
+// topics of the class's agreements for 2050
+export const AGREEMENT_INFO = {
+  together: {e: '🤝', de: 'Zusammenleben', it: 'Vivere insieme', en: 'Living together'},
+  decisions: {e: '🗳️', de: 'Entscheiden', it: 'Decidere', en: 'Making decisions'},
+  ai: {e: '🤖', de: 'Künstliche Intelligenz', it: 'Intelligenza artificiale', en: 'Artificial intelligence'},
+  climate: {e: '🌡️', de: 'Klima und Natur', it: 'Clima e natura', en: 'Climate and nature'},
+};
+
+const UI = {
+  appName: {de: 'Unser Ort 2050', it: 'Il nostro paese 2050', en: 'Our Place 2050'},
+  appTag: {de: 'Schüler:innen erträumen ihren Ort – Claude baut daraus eine Welt zum Erkunden.', it: 'Gli studenti immaginano il loro paese e Claude ne costruisce un mondo da esplorare.', en: 'Pupils imagine their place and Claude builds a world from it to explore.'},
+  roleStudent: {de: 'Ich mache mit', it: 'Partecipo', en: 'I want to take part'},
+  roleTeacher: {de: 'Für Lehrpersonen', it: 'Per insegnanti', en: 'For teachers'},
+  roleTeacherSub: {de: 'Klasse anlegen, Antworten sammeln, Welt erzeugen', it: 'Creare la classe, raccogliere le risposte, generare il mondo', en: 'Set up a class, collect answers, generate the world'},
+  roleWorld: {de: 'Beispielwelt ansehen', it: 'Guarda il mondo di esempio', en: 'See the example world'},
+  roleWorldSub: {de: 'So kann das Ergebnis aussehen', it: 'Ecco come può essere il risultato', en: 'What the result can look like'},
+  roleBozen: {de: 'Bozen 2050 erkunden', it: 'Esplora Bolzano 2050', en: 'Explore Bolzano 2050'},
+  roleBozenSub: {de: 'Kühle Stadt der zwei Flüsse – echtes Bozen mit 37 Schüler:innen-Ideen', it: 'Città fresca dei due fiumi – Bolzano reale con 37 idee degli studenti', en: 'Cool city of two rivers – real Bolzano with 37 pupil ideas'},
+  roleBrixen: {de: 'Brixen 2050 erkunden', it: 'Esplora Bressanone 2050', en: 'Explore Brixen 2050'},
+  roleBrixenSub: {de: 'Stadt am freien Fluss – echtes Brixen mit 46 Schüler:innen-Ideen', it: 'Città sul fiume libero – Bressanone reale con 46 idee', en: 'Town on a free river – real Brixen with 46 pupil ideas'},
+  roleSouthTyrol: {de: 'Ganz Südtirol in 3D (alle 116 Gemeinden)', it: 'Tutto l’Alto Adige in 3D (tutti i 116 comuni)', en: 'All of South Tyrol in 3D (all 116 municipalities)'},
+  roleSouthTyrolSub: {de: '3D-Reliefkarte mit Klima- & Solar-Ebenen – alle 116 Gemeinden Südtirols als fertige 2050-Welten (100 %)!', it: 'Mappa 3D con livelli clima e sole – tutti i 116 comuni dell’Alto Adige come mondi 2050 pronti (100 %)!', en: '3D relief atlas with climate & solar layers – all 116 South Tyrol municipalities as curated 2050 worlds (100%)!'},
+  classCode: {de: 'Klassencode', it: 'Codice classe', en: 'Class code'},
+  join: {de: 'Los geht’s', it: 'Iniziamo', en: "Let's go"},
+  noCode: {de: 'Ohne Code: Antworten bleiben auf diesem Gerät, die Lehrperson sammelt sie hier ein.', it: 'Senza codice: le risposte restano su questo dispositivo e l’insegnante le raccoglie qui.', en: 'Without a code, answers stay on this device and the teacher collects them here.'},
+  codeUnknown: {de: 'Diesen Klassencode gibt es nicht.', it: 'Questo codice classe non esiste.', en: 'This class code does not exist.'},
+  pickAnimal: {de: 'Such dir ein Tier als Spitzname aus', it: 'Scegli un animale come soprannome', en: 'Pick an animal as your nickname'},
+  pickAnimalHelp: {de: 'So bleibst du anonym. Bitte schreib in deinen Antworten keine echten Namen.', it: 'Così resti anonimo/a. Per favore non scrivere nomi veri nelle risposte.', en: 'This keeps you anonymous. Please do not write real names in your answers.'},
+  placeIs: {de: 'Unser Ort:', it: 'Il nostro paese:', en: 'Our place:'},
+  next: {de: 'Weiter', it: 'Avanti', en: 'Next'},
+  back: {de: 'Zurück', it: 'Indietro', en: 'Back'},
+  skip: {de: 'Überspringen', it: 'Salta', en: 'Skip'},
+  speak: {de: 'Sprechen', it: 'Parla', en: 'Speak'},
+  listening: {de: 'Ich höre zu …', it: 'Ti ascolto …', en: 'Listening …'},
+  writeHere: {de: 'Schreib hier, so viel du willst …', it: 'Scrivi qui quanto vuoi …', en: 'Write as much as you like …'},
+  sparksLabel: {de: 'Ideen-Funken (antippen zum Einfügen):', it: 'Scintille di idee (tocca per inserire):', en: 'Idea sparks (tap to add):'},
+  question: {de: 'Frage {n} von {total}', it: 'Domanda {n} di {total}', en: 'Question {n} of {total}'},
+  reviewTitle: {de: 'Fertig! Schau noch einmal drüber.', it: 'Finito! Ricontrolla un attimo.', en: 'Done! Have one last look.'},
+  reviewEmpty: {de: '(leer gelassen)', it: '(lasciato vuoto)', en: '(left empty)'},
+  send: {de: 'Abschicken', it: 'Invia', en: 'Send'},
+  sent: {de: 'Danke, {name}! Deine Ideen sind angekommen.', it: 'Grazie, {name}! Le tue idee sono arrivate.', en: 'Thank you, {name}! Your ideas have arrived.'},
+  sentLocal: {de: 'Danke, {name}! Deine Ideen sind auf diesem Gerät gespeichert.', it: 'Grazie, {name}! Le tue idee sono salvate su questo dispositivo.', en: 'Thank you, {name}! Your ideas are saved on this device.'},
+  nextStudent: {de: 'Nächste Person', it: 'Prossima persona', en: 'Next person'},
+  sendFailed: {de: 'Senden hat nicht geklappt. Versuch es gleich noch einmal.', it: "L'invio non è riuscito. Riprova tra poco.", en: 'Sending did not work. Try again in a moment.'},
+  editAnswer: {de: 'ändern', it: 'modifica', en: 'edit'},
+  // teacher
+  tTitle: {de: 'Lehrpersonen: Klasse und Welt', it: 'Insegnanti: classe e mondo', en: 'Teachers: class and world'},
+  tSetup: {de: '1 · Klasse anlegen', it: '1 · Creare la classe', en: '1 · Set up the class'},
+  tPlaceEx: {de: 'z. B. Klausen', it: 'p. es. Chiusa', en: 'e.g. Klausen'},
+  tSchoolEx: {de: 'z. B. Mittelschule, 2B', it: 'p. es. scuola media, 2B', en: 'e.g. middle school, 2B'},
+  tPlace: {de: 'Name des Ortes', it: 'Nome del paese', en: 'Name of the place'},
+  tSchool: {de: 'Schule und Klasse (optional)', it: 'Scuola e classe (facoltativo)', en: 'School and class (optional)'},
+  tAge: {de: 'Alter der Kinder', it: 'Età degli studenti', en: 'Age of the pupils'},
+  tLang: {de: 'Sprache der Welt', it: 'Lingua del mondo', en: 'Language of the world'},
+  tQuestions: {de: 'Fragen', it: 'Domande', en: 'Questions'},
+  tMap: {de: 'Wo liegt die Schule? Tippe auf die Karte von Südtirol.', it: 'Dove si trova la scuola? Tocca la mappa dell’Alto Adige.', en: 'Where is the school? Tap the map of South Tyrol.'},
+  tNoMap: {de: 'Ort liegt nicht in Südtirol: Landschaft wählen', it: 'Il paese non è in Alto Adige: scegli il paesaggio', en: 'Place is outside South Tyrol: choose a landscape'},
+  tTerrain: {de: 'Landschaft', it: 'Paesaggio', en: 'Landscape'},
+  tCreate: {de: 'Klasse anlegen', it: 'Crea la classe', en: 'Create class'},
+  tSaveSetup: {de: 'Einstellungen speichern', it: 'Salva impostazioni', en: 'Save settings'},
+  tShare: {de: '2 · Kinder einladen', it: '2 · Invitare i ragazzi', en: '2 · Invite the pupils'},
+  tShareHelp: {de: 'Gib den Kindern diesen Code oder Link. Jede Antwort ist anonym (Tier-Spitzname).', it: 'Date ai ragazzi questo codice o link. Ogni risposta è anonima (soprannome di animale).', en: 'Give the pupils this code or link. Every answer is anonymous (animal nickname).'},
+  tOpenQuestionnaire: {de: 'Fragebogen auf diesem Gerät öffnen', it: 'Apri il questionario su questo dispositivo', en: 'Open the questionnaire on this device'},
+  tAnswers: {de: '3 · Antworten', it: '3 · Risposte', en: '3 · Answers'},
+  tAnswersHelp: {de: 'Lies die Antworten. Was nicht in die Welt soll (z. B. Beleidigungen, echte Namen), blendest du aus.', it: 'Leggete le risposte. Quello che non deve entrare nel mondo (insulti, nomi veri) si può nascondere.', en: 'Read the answers. Hide anything that should not go into the world (insults, real names).'},
+  tHide: {de: 'ausblenden', it: 'nascondi', en: 'hide'},
+  tShow: {de: 'einblenden', it: 'mostra', en: 'show'},
+  tImport: {de: 'Antwort-Dateien laden', it: 'Carica file di risposte', en: 'Load answer files'},
+  tRefresh: {de: 'Aktualisieren', it: 'Aggiorna', en: 'Refresh'},
+  tNoAnswers: {de: 'Noch keine Antworten.', it: 'Ancora nessuna risposta.', en: 'No answers yet.'},
+  tGenerate: {de: '4 · Welt erzeugen', it: '4 · Generare il mondo', en: '4 · Generate the world'},
+  tGenerateHelp: {de: 'Claude liest alle eingeblendeten Antworten und baut daraus einen Plan für die 3D-Welt. Das dauert ein bis drei Minuten.', it: 'Claude legge tutte le risposte visibili e ne ricava un piano per il mondo 3D. Ci vogliono da uno a tre minuti.', en: 'Claude reads every visible answer and turns it into a plan for the 3D world. This takes one to three minutes.'},
+  tGenerateBtn: {de: 'Welt mit Claude erzeugen', it: 'Genera il mondo con Claude', en: 'Generate the world with Claude'},
+  tInstantBtn: {de: 'Sofort aus Antworten bauen', it: 'Costruisci subito dalle risposte', en: 'Build instantly from answers'},
+  tInstantDone: {de: 'Welt mit {n} Ideen direkt aus euren Schüler:innen-Antworten gebaut!', it: 'Mondo con {n} idee costruito direttamente dalle vostre risposte!', en: 'World with {n} ideas built directly from your pupils’ answers!'},
+  tQrScan: {de: 'Mit Tablet / Handy scannen', it: 'Scansiona con tablet / smartphone', en: 'Scan with tablet / phone'},
+  tGenerating: {de: 'Claude baut eure Welt … ({s} s)', it: 'Claude costruisce il vostro mondo … ({s} s)', en: 'Claude is building your world … ({s} s)'},
+  tManual: {de: 'Ohne Server: über claude.ai', it: 'Senza server: tramite claude.ai', en: 'Without a server: via claude.ai'},
+  tManualHelp: {de: 'Kopiere den Auftrag, füge ihn in einen neuen Chat auf claude.ai ein, und füge die Antwort (das JSON) unten wieder ein.', it: "Copiate l'incarico, incollatelo in una nuova chat su claude.ai e incollate qui sotto la risposta (il JSON).", en: 'Copy the request, paste it into a new chat on claude.ai, then paste the reply (the JSON) below.'},
+  tCopyPrompt: {de: 'Auftrag kopieren', it: 'Copia l’incarico', en: 'Copy request'},
+  tCopied: {de: 'Kopiert!', it: 'Copiato!', en: 'Copied!'},
+  tPastePlan: {de: 'Antwort von Claude hier einfügen …', it: 'Incollate qui la risposta di Claude …', en: 'Paste Claude’s reply here …'},
+  tUsePlan: {de: 'Plan übernehmen', it: 'Usa il piano', en: 'Use plan'},
+  tWorldReady: {de: 'Die Welt ist fertig!', it: 'Il mondo è pronto!', en: 'The world is ready!'},
+  tOpenWorld: {de: 'Welt öffnen', it: 'Apri il mondo', en: 'Open the world'},
+  tDownloadPlan: {de: 'Plan als Datei', it: 'Piano come file', en: 'Plan as file'},
+  tPrivacy: {de: 'Datenschutz: Es werden keine Namen erfasst. Beim Erzeugen gehen die eingeblendeten Antworten an die Claude-API von Anthropic. Holt vorher die Zustimmung ein, die eure Schule dafür verlangt.', it: 'Privacy: non vengono raccolti nomi. Durante la generazione le risposte visibili vengono inviate all’API Claude di Anthropic. Ottenete prima il consenso richiesto dalla vostra scuola.', en: 'Privacy: no names are collected. When generating, the visible answers are sent to Anthropic’s Claude API. Get whatever consent your school requires first.'},
+  tServerOn: {de: 'Server verbunden', it: 'Server collegato', en: 'Server connected'},
+  tServerNoKey: {de: 'Server verbunden, aber ohne Claude-Zugang. Nutze den Weg über claude.ai.', it: 'Server collegato ma senza accesso a Claude. Usate claude.ai.', en: 'Server connected but without Claude access. Use the claude.ai route.'},
+  tMock: {de: 'Testmodus: Statt Claude baut der Server die Welt selbst nach Stichwörtern.', it: 'Modalità test: al posto di Claude il server costruisce il mondo da solo, con parole chiave.', en: 'Test mode: instead of Claude, the server builds the world itself from keywords.'},
+  tNewClass: {de: 'Neue Klasse', it: 'Nuova classe', en: 'New class'},
+  tExportAnswers: {de: 'Antworten sichern', it: 'Salva le risposte', en: 'Save answers'},
+  tDownloadMine: {de: 'Meine Antworten als Datei', it: 'Le mie risposte come file', en: 'My answers as a file'},
+  // world
+  wFly: {de: 'Fliegen', it: 'Volare', en: 'Fly'},
+  wRide: {de: 'Mitfahren', it: 'Viaggiare', en: 'Ride'},
+  wRideNext: {de: 'Umsteigen', it: 'Cambia mezzo', en: 'Change ride'},
+  wFlyHelp: {de: 'Du fliegst wie ein Adler! Maus ziehen oder Pfeiltasten zum Lenken, Umschalttaste für mehr Tempo.', it: 'Voli come un’aquila! Trascina o usa le frecce per virare, Maiusc per andare più veloce.', en: 'You are flying like an eagle! Drag or use the arrow keys to steer, Shift to go faster.'},
+  wRideHelp: {de: 'Lehn dich zurück und schau dich um. Noch einmal auf „Mitfahren“: umsteigen.', it: 'Rilassati e guardati intorno. Tocca di nuovo “Viaggiare” per cambiare mezzo.', en: 'Sit back and look around. Press “Ride” again to change.'},
+  wBrixenToday: {de: '{o} heute', it: '{o} oggi', en: '{o} today'},
+  wOur2050: {de: 'Eure Ideen für 2050', it: 'Le vostre idee per il 2050', en: 'Your ideas for 2050'},
+  wFound: {de: 'entdeckt', it: 'scoperte', en: 'found'},
+  wFindNext: {de: 'Nächste Idee entdecken', it: 'Scopri la prossima idea', en: 'Find the next idea'},
+  wThemeDone: {de: 'Alle Ideen zu „{t}“ entdeckt!', it: 'Hai scoperto tutte le idee su “{t}”!', en: 'You found every idea about “{t}”!'},
+  wAllDone: {de: 'Du hast alle {n} Ideen entdeckt. Welche ist deine liebste?', it: 'Hai scoperto tutte le {n} idee. Qual è la tua preferita?', en: 'You found all {n} ideas. Which one do you like best?'},
+  wMore: {de: 'Mehr dazu', it: 'Scopri di più', en: 'Tell me more'},
+  wSound: {de: 'Geräusche', it: 'Suoni', en: 'Sounds'},
+  wPins: {de: 'Ideen-Symbole zeigen', it: 'Mostra i simboli', en: 'Show idea pins'},
+  wHome: {de: 'Übersicht', it: 'Panoramica', en: 'Overview'},
+  wThemes: {de: 'Themen', it: 'Temi', en: 'Themes'},
+  wPostcard: {de: 'Postkarte speichern', it: 'Salva cartolina', en: 'Save a postcard'},
+  wGreetings: {de: 'Grüße aus', it: 'Saluti da', en: 'Greetings from'},
+  wMap: {de: 'Karte: antippen, um dorthin zu springen', it: 'Mappa: tocca per andarci', en: 'Map: tap to jump there'},
+  wOverview: {de: 'Von oben', it: 'Dall’alto', en: 'From above'},
+  wWalk: {de: 'Spazieren', it: 'Passeggiare', en: 'Walk'},
+  wTour: {de: 'Rundgang', it: 'Visita guidata', en: 'Guided tour'},
+  wTourNext: {de: 'Weiter', it: 'Avanti', en: 'Next'},
+  wTourEnd: {de: 'Rundgang beenden', it: 'Fine visita', en: 'End tour'},
+  wRead: {de: 'Vorlesen', it: 'Leggi ad alta voce', en: 'Read aloud'},
+  wIdeas: {de: 'Alle Ideen', it: 'Tutte le idee', en: 'All ideas'},
+  wVoices: {de: 'Botschaften an die Erwachsenen', it: 'Messaggi agli adulti', en: 'Messages to the adults'},
+  wTensions: {de: 'Darüber sollten wir reden', it: 'Ne dovremmo parlare', en: 'We should talk about this'},
+  wMissing: {de: 'Daran hat noch niemand gedacht', it: 'Nessuno ci ha ancora pensato', en: 'Nobody has thought of this yet'},
+  wEnergy: {de: 'Energie im Ort', it: 'Energia in paese', en: 'Energy in the place'},
+  wFrom: {de: 'Idee von', it: 'Idea di', en: 'Idea by'},
+  wWhy: {de: 'Warum?', it: 'Perché?', en: 'Why?'},
+  wWild: {de: 'Fantasie-Idee', it: 'Idea fantastica', en: 'Fantasy idea'},
+  wTime: {de: 'Tageszeit', it: 'Ora del giorno', en: 'Time of day'},
+  wCycle: {de: '24-Stunden-Zeitraffer starten / pausieren', it: 'Avvia / pausa ciclo giorno-notte', en: 'Play / pause 24h day-night cycle'},
+  wCycleOn: {de: '🌅 24-Stunden-Zeitraffer aktiv – erlebe Morgen, Alpenglühen und Sternennacht!', it: '🌅 Ciclo giorno-notte attivo – alba, enrosadira e notte stellata!', en: '🌅 24-hour timelapse active – watch dawn, Alpenglow and starry night!'},
+  wPhoto: {de: 'Foto', it: 'Foto', en: 'Photo'},
+  wWalkHelp: {de: 'Tippe auf den Boden, um dorthin zu gehen, oder nimm die Pfeiltasten (WASD). Ziehen zum Umschauen, Leertaste zum Springen.', it: 'Tocca il terreno per andarci, oppure usa le frecce (WASD). Trascina per guardarti intorno, barra spaziatrice per saltare.', en: 'Tap the ground to walk there, or use the arrow keys (WASD). Drag to look around, space bar to jump.'},
+  wWalkTouch: {de: 'Tippe auf den Boden, um dorthin zu gehen, oder nimm den Kreis. Ziehen zum Umschauen.', it: 'Tocca il terreno per andarci oppure usa il cerchio. Trascina per guardarti intorno.', en: 'Tap the ground to walk there, or use the circle. Drag to look around.'},
+  wFlyTouch: {de: 'Du fliegst wie ein Adler! Ziehen oder der Kreis zum Lenken.', it: 'Voli come un’aquila! Trascina o usa il cerchio per virare.', en: 'You are flying like an eagle! Drag or use the circle to steer.'},
+  wOverviewHelp: {de: 'Ziehen zum Drehen, Mausrad oder zwei Finger zum Zoomen. Tippe auf ein Symbol.', it: 'Trascina per ruotare, rotella o due dita per lo zoom. Tocca un simbolo.', en: 'Drag to turn, wheel or two fingers to zoom. Tap a symbol.'},
+  wLoading: {de: 'Die Welt wird gebaut …', it: 'Il mondo è in costruzione …', en: 'Building the world …'},
+  wBadLink: {de: 'Dieser Link ist unvollständig. Lass ihn dir noch einmal schicken.', it: 'Questo link è incompleto. Fattelo mandare di nuovo.', en: 'This link is incomplete. Ask for it again.'},
+  wNoPlan: {de: 'Kein Plan gefunden. Es wird die Beispielwelt gezeigt.', it: 'Nessun piano trovato. Viene mostrato il mondo di esempio.', en: 'No plan found, showing the example world.'},
+  wNoWebgl: {de: 'Dieses Gerät kann keine 3D-Grafik (WebGL) anzeigen. Hier ist der Plan als Text.', it: 'Questo dispositivo non può mostrare grafica 3D (WebGL). Ecco il piano come testo.', en: 'This device cannot show 3D graphics (WebGL). Here is the plan as text.'},
+  wLoadPlan: {de: 'Plan-Datei öffnen', it: 'Apri file del piano', en: 'Open plan file'},
+  wInfo: {de: 'Über diese Welt', it: 'Su questo mondo', en: 'About this world'},
+  wClose: {de: 'Schließen', it: 'Chiudi', en: 'Close'},
+  wAll: {de: 'Alle', it: 'Tutti', en: 'All'},
+  wAgreements: {de: 'Unsere Abmachungen für 2050', it: 'I nostri accordi per il 2050', en: 'Our agreements for 2050'},
+  wFirstSteps: {de: 'Das können wir jetzt anfangen', it: 'Che cosa possiamo iniziare subito', en: 'What we can start now'},
+  wWho: {de: 'Wer:', it: 'Chi:', en: 'Who:'},
+  wSuggestion: {de: 'Vorschlag', it: 'Proposta', en: 'Suggestion'},
+  wAgreed: {de: 'Dazu haben wir abgemacht', it: 'Su questo ci siamo accordati', en: 'What we agreed on this'},
+  wKids: {de: 'Mitgedacht haben', it: 'Hanno partecipato', en: 'Ideas from'},
+  wRealTerrain: {de: 'Gelände: echtes Höhenmodell Südtirols (200-m-Raster), Ortskern geglättet.', it: 'Terreno: vero modello altimetrico dell’Alto Adige (griglia 200 m), centro livellato.', en: 'Terrain: real South Tyrol elevation model (200 m grid), village core smoothed.'},
+  wFakeTerrain: {de: 'Gelände: erfundene Landschaft passend zum Plan.', it: 'Terreno: paesaggio inventato adatto al piano.', en: 'Terrain: invented landscape that fits the plan.'},
+  wRealMap: {de: 'Echter Ort: Gebäude, Straßen und Gewässer aus OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL); Gelände, Gebäudehöhen und Luftbild vom Land Südtirol.', it: 'Luogo reale: edifici, strade e acque da OpenStreetMap (© contributori OpenStreetMap, ODbL); terreno, altezze degli edifici e ortofoto della Provincia di Bolzano.', en: 'Real place: buildings, streets and water from OpenStreetMap (© OpenStreetMap contributors, ODbL); terrain, building heights and aerial photo from the Province of South Tyrol.'},
+  wToday: {de: 'Heute', it: 'Oggi', en: 'Today'},
+  w2050: {de: '2050', it: '2050', en: '2050'},
+  wTodayHint: {de: 'So sieht es heute aus (Luftbild {y}). Schalte auf 2050, um eure Ideen zu sehen.', it: 'Così è oggi (ortofoto {y}). Passa al 2050 per vedere le vostre idee.', en: 'This is what it looks like today (aerial photo {y}). Switch to 2050 to see your ideas.'},
+  wSchool: {de: 'Unsere Schule', it: 'La nostra scuola', en: 'Our school'},
+  wRealPlace: {de: 'echter Ort', it: 'luogo reale', en: 'real place'},
+  wBuilding: {de: 'Gebäude', it: 'Edificio', en: 'Building'},
+  wLoadingMap: {de: 'Gelände und Luftbild werden geladen …', it: 'Caricamento di terreno e ortofoto …', en: 'Loading terrain and aerial photo …'},
+  wLoadingSite: {de: 'Lade echte Karte von {o} (OpenStreetMap & Land Südtirol) …', it: 'Caricamento della mappa reale di {o} (OpenStreetMap e Provincia di Bolzano) …', en: 'Loading real map of {o} (OpenStreetMap & South Tyrol) …'},
+  wSouthTyrol: {de: 'Andere Orte in Südtirol', it: 'Altri luoghi in Alto Adige', en: 'Other places in South Tyrol'},
+  wAllSouthTyrol: {de: '3D-Karte von ganz Südtirol', it: 'Mappa 3D di tutto l’Alto Adige', en: '3D map of all South Tyrol'},
+  wNearbyTowns: {de: 'Nachbarorte in Südtirol (direkt hinreisen)', it: 'Comuni vicini in Alto Adige', en: 'Nearby towns in South Tyrol'},
+  wBuild: {de: 'Idee bauen', it: 'Costruisci idea', en: 'Build idea'},
+  wBuildTitle: {de: 'Eigene Idee direkt in 3D bauen', it: 'Costruisci la tua idea in 3D', en: 'Build your own idea in 3D'},
+  wBuildPick: {de: 'Wähle ein Modell und tippe dann irgendwo in die 3D-Welt!', it: 'Scegli un modello e poi tocca qualsiasi punto del mondo 3D!', en: 'Pick a model, then tap anywhere in the 3D world!'},
+  wBuildName: {de: 'Name deiner Idee (optional)', it: 'Nome della tua idea (facoltativo)', en: 'Name of your idea (optional)'},
+  wBuildWhy: {de: 'Warum ist das gut für 2050? (optional)', it: 'Perché fa bene al 2050? (facoltativo)', en: 'Why is this good for 2050? (optional)'},
+  wBuildPlaced: {de: '✨ Gebaut! Tippe weiter für mehr Ideen oder drücke Esc zum Beenden.', it: '✨ Costruito! Tocca ancora per altre idee o premi Esc per uscire.', en: '✨ Placed! Tap again for more ideas or press Esc to finish.'},
+  wBuildRemove: {de: 'Entfernen', it: 'Rimuovi', en: 'Remove'},
+  wBuildUndo: {de: 'Rückgängig', it: 'Annulla', en: 'Undo'},
+  wBuildShare: {de: 'Ideen-Link teilen', it: 'Condividi link idee', en: 'Share ideas link'},
+  wBuildShared: {de: '🔗 Link mit deinen {n} Ideen kopiert – einfach teilen oder am Smartboard öffnen!', it: '🔗 Link con le tue {n} idee copiato!', en: '🔗 Share link with your {n} ideas copied!'},
+  wBuildCount: {de: '{n} eigene Ideen', it: '{n} idee tue', en: '{n} custom ideas'},
+  wYou: {de: 'Deine eigene Idee', it: 'La tua idea', en: 'Your own idea'},
+  wCompare: {de: 'Vergleich', it: 'Confronto', en: 'Compare'},
+  wScrubHint: {de: 'Ziehe den Regler, um die 2050-Welle live über den Ort zu schieben!', it: 'Trascina il cursore per far scorrere l’onda 2050 dal vivo!', en: 'Drag the slider to sweep the 2050 wave live across town!'},
+  wWeather: {de: 'Wetter & Jahreszeit wechseln', it: 'Cambia meteo e stagione', en: 'Switch weather & season'},
+  wWeatherSunny: {de: '☀️ Sommersonne', it: '☀️ Sole estivo', en: '☀️ Summer sun'},
+  wWeatherCloudy: {de: '⛅ Bewölkt', it: '⛅ Nuvoloso', en: '⛅ Cloudy'},
+  wWeatherRain: {de: '🌧️ Starkregen-Test', it: '🌧️ Test pioggia forte', en: '🌧️ Heavy rain test'},
+  wWeatherSnow: {de: '❄️ Alpenwinter', it: '❄️ Inverno alpino', en: '❄️ Alpine winter'},
+  wImpactTitle: {de: 'Klima- & Zukunfts-Check 2050', it: 'Bilancio clima e futuro 2050', en: '2050 Climate & Future Check'},
+  wImpactCool: {de: 'Sommer-Abkühlung', it: 'Raffrescamento estivo', en: 'Summer cooling'},
+  wImpactEnergy: {de: 'Saubere Energie', it: 'Energia pulita', en: 'Clean energy'},
+  wImpactNature: {de: 'Natur & Vielfalt', it: 'Natura e biodiversità', en: 'Nature & biodiversity'},
+  wImpactMobility: {de: 'Leise & sicher mobil', it: 'Mobilità dolce', en: 'Quiet & safe mobility'},
+  wImpactSocial: {de: 'Treffen, helfen, mitreden', it: 'Incontrarsi, aiutarsi, partecipare', en: 'Meeting, helping, having a say'},
+  wImpactPlaces: {de: '{n} Orte', it: '{n} luoghi', en: '{n} places'},
+  wImpactNote: {de: 'Grobe Spielwerte aus der Zahl eurer Ideen, keine Messwerte.', it: 'Valori di gioco approssimativi basati sul numero di idee, non misure reali.', en: 'Rough game values based on how many ideas there are, not measurements.'},
+  wImpactTip: {de: 'Bau eigene Parks, Brunnen oder Windräder und sieh, wie sich die Werte live verbessern!', it: 'Costruisci parchi, fontane o pale eoliche e osserva i valori migliorare dal vivo!', en: 'Place parks, fountains or turbines and watch these scores improve live!'},
+  wVideo: {de: 'Video für den Unterricht aufnehmen', it: 'Registra video per la lezione', en: 'Record classroom video'},
+  wVideoAuto: {de: '🎬 10-Sek. 2050-Film', it: '🎬 Film 2050 (10 s)', en: '🎬 10s 2050 film'},
+  wVideoFree: {de: '⏺️ Frei aufnehmen', it: '⏺️ Registra libero', en: '⏺️ Free record'},
+  wVideoStop: {de: 'Stopp & Speichern', it: 'Ferma e salva', en: 'Stop & save'},
+  wVideoSaved: {de: '🎬 Video gespeichert (.webm) – bereit für den Unterricht!', it: '🎬 Video salvato (.webm) – pronto per la lezione!', en: '🎬 Video saved (.webm) – ready for class!'},
+  wVideoNoSup: {de: 'Video-Aufnahme wird von diesem Browser leider nicht unterstützt.', it: 'La registrazione video non è supportata da questo browser.', en: 'Video recording is not supported in this browser.'},
+  stPreview2050: {de: '2050-Vorschau in 3D', it: 'Anteprima 2050 in 3D', en: '2050 preview in 3D'},
+  stToday3D: {de: 'Nur Heute in 3D', it: 'Solo oggi in 3D', en: 'Today only in 3D'},
+  wPlanHere: {de: '2050 für diesen Ort planen', it: 'Progetta il 2050 per questo luogo', en: 'Plan 2050 for this place'},
+  wExploreHint: {de: 'Du erkundest {o} heute in 3D (echte Gebäude, Straßen & Gelände). Starte oben links ein 2050-Projekt für diesen Ort!', it: 'Stai esplorando {o} oggi in 3D (edifici, strade e terreno reali). Avvia in alto a sinistra un progetto 2050 per questo luogo!', en: 'Exploring {o} today in 3D (real buildings, streets & terrain). Start a 2050 project top-left for this place!'},
+  // South Tyrol explorer
+  stTitle: {de: 'Ganz Südtirol in 3D', it: 'Tutto l’Alto Adige in 3D', en: 'All of South Tyrol in 3D'},
+  stLead: {de: 'Erkunde unsere fertigen 2050-Städte – oder tippe auf einen beliebigen Ort in Südtirol, um ihn live mit echten Gebäuden, Seilbahnen und 2,5-m-Gelände in 3D zu erleben.', it: 'Esplora le nostre città 2050 pronte – oppure tocca qualsiasi luogo dell’Alto Adige per viverlo in 3D con edifici reali, funivie e terreno a 2,5 m.', en: 'Explore our curated 2050 towns – or tap anywhere in South Tyrol to explore real buildings, cable cars and 2.5 m terrain live in 3D.'},
+  stDemos: {de: 'Alle 116 fertigen 2050-Welten Südtirols (100 % aller 8 Bezirke · DE · IT · Ladin)', it: 'Tutti i 116 mondi 2050 dell’Alto Adige (100 % degli 8 comprensori · DE · IT · Ladin)', en: 'All 116 curated 2050 worlds of South Tyrol (100% of all 8 districts · DE · IT · Ladin)'},
+  stLayerPhoto: {de: 'Luftbild', it: 'Ortofoto', en: 'Aerial'},
+  stLayerClimate: {de: 'Klima & Höhen', it: 'Clima e quote', en: 'Climate & altitude'},
+  stLayerSolar: {de: 'Sonnen-Potenzial', it: 'Potenziale solare', en: 'Solar potential'},
+  stFlight: {de: 'Südtirol-Rundflug', it: 'Volo panoramico', en: 'Scenic flight'},
+  stAll116: {de: 'Alle 116 Gemeinden Südtirols', it: 'Tutti i 116 comuni dell’Alto Adige', en: 'All 116 municipalities of South Tyrol'},
+  stAll: {de: 'Jeden Ort in Südtirol wählen', it: 'Scegli qualsiasi luogo in Alto Adige', en: 'Pick any place in South Tyrol'},
+  stAllHelp: {de: 'Suche auf Deutsch, Italienisch oder Ladinisch, filtere nach Bezirksgemeinschaft oder tippe direkt auf die 3D-Karte.', it: 'Cerca in italiano, tedesco o ladino, filtra per comunità comprensoriale o tocca la mappa 3D.', en: 'Search in German, Italian or Ladin, filter by district, or click anywhere on the 3D map.'},
+  stSearch: {de: 'Gemeinde oder Tal suchen (z. B. Meran, Urtijëi, Sexten, Ulten, Kaltern) …', it: 'Cerca comune o valle (es. Merano, Ortisei, Sesto, Ultimo, Caldaro) …', en: 'Search municipality or valley (e.g. Merano, Ortisei, Sexten, Kaltern) …'},
+  st3dHint: {de: 'Ziehen zum Drehen · Scrollen zum Zoomen · Klicke auf jeden Ort oder Berg', it: 'Trascina per ruotare · Scorri per lo zoom · Clicca su qualsiasi luogo', en: 'Drag to orbit · Scroll to zoom · Click any town or valley'},
+  stReset: {de: 'Ganz Südtirol', it: 'Tutto l’Alto Adige', en: 'Whole province'},
+  stExactHelp: {de: 'Im Luftbild kannst du den genauen Startpunkt oder eine Schule antippen:', it: 'Nell’ortofoto puoi toccare il punto esatto o una scuola:', en: 'Tap the exact starting spot or a school on the aerial photo:'},
+  stExplore3D: {de: 'Live in 3D erkunden', it: 'Esplora dal vivo in 3D', en: 'Explore live in 3D'},
+  stOpenDemo: {de: '2050-Welt öffnen', it: 'Apri mondo 2050', en: 'Open 2050 world'},
+  stPlan2050: {de: '2050-Projekt starten', it: 'Avvia progetto 2050', en: 'Start 2050 project'},
+  stLiveNote: {de: 'Lädt beim ersten Besuch live die echten Gebäude, Straßen, Seilbahnen und Höhen (ca. 10–20 Sek.) und merkt sie sich im Browser.', it: 'Alla prima visita carica dal vivo edifici, strade, funivie e altezze reali (circa 10–20 s) e li salva nel browser.', en: 'Fetches real buildings, streets, cable cars and heights live on first visit (~10–20 s) and caches them in your browser.'},
+  stSpot: {de: 'Ort in Südtirol', it: 'Luogo in Alto Adige', en: 'Place in South Tyrol'},
+  // teacher: real map
+  tMapExact: {de: 'Klicke im Luftbild genau auf eure Schule, oder wähle sie aus der Liste.', it: 'Cliccate sulla vostra scuola nell’ortofoto o sceglietela dall’elenco.', en: 'Click on your school in the aerial photo, or pick it from the list.'},
+  tSchoolsNear: {de: 'Schulen in der Nähe', it: 'Scuole vicine', en: 'Schools nearby'},
+  tRealMap: {de: 'Echte Karte des Ortes verwenden (Gebäude, Straßen, Gelände)', it: 'Usa la mappa reale del luogo (edifici, strade, terreno)', en: 'Use the real map of the place (buildings, streets, terrain)'},
+  tRealMapHelp: {de: 'Dafür wird der Standort der Schule an OpenStreetMap und an den Kartendienst des Landes Südtirol geschickt.', it: 'Per questo la posizione della scuola viene inviata a OpenStreetMap e al servizio cartografico della Provincia.', en: 'For this, the school’s location is sent to OpenStreetMap and to the Province of South Tyrol’s map service.'},
+  tSiteLoading: {de: 'Echte Karte wird geladen …', it: 'Caricamento della mappa reale …', en: 'Loading the real map …'},
+  tSiteWait: {de: 'OpenStreetMap ist ausgelastet, neuer Versuch …', it: 'OpenStreetMap è sovraccarico, nuovo tentativo …', en: 'OpenStreetMap is busy, trying again …'},
+  tSiteDone: {de: '✓ Echte Karte: {b} Gebäude, {s} Straßen, {l} benannte Orte', it: '✓ Mappa reale: {b} edifici, {s} strade, {l} luoghi con nome', en: '✓ Real map: {b} buildings, {s} streets, {l} named places'},
+  tSiteFail: {de: 'Die echte Karte konnte nicht geladen werden ({e}). Die Welt wird dann ohne sie gebaut; später noch einmal speichern versucht es erneut.', it: 'Impossibile caricare la mappa reale ({e}). Il mondo verrà costruito senza; salvando di nuovo più tardi si riprova.', en: 'The real map could not be loaded ({e}). The world will be built without it; saving again later tries again.'},
+  home: {de: 'Start', it: 'Inizio', en: 'Start'},
+};
+
+export const RIDE_INFO = {tram: {de: 'Straßenbahn', it: 'Tram', en: 'Tram'}, cabin: {de: 'Seilbahn', it: 'Funivia', en: 'Cable car'}, bus: {de: 'E-Bus', it: 'Bus elettrico', en: 'E-bus'}, bike: {de: 'Fahrrad', it: 'Bicicletta', en: 'Bicycle'}, car: {de: 'Auto', it: 'Auto', en: 'Car'}};
+export const CHANGE_INFO = {
+  car_free: {de: 'autofrei', it: 'senza auto', en: 'car-free'}, tram: {de: 'Straßenbahn', it: 'tram', en: 'tram'}, bike_street: {de: 'Fahrradstraße', it: 'strada ciclabile', en: 'bike street'},
+  tree_avenue: {de: 'Allee', it: 'viale alberato', en: 'tree avenue'}, depave_park: {de: 'entsiegelt, wird Park', it: 'depavimentato, diventa parco', en: 'unpaved, becomes a park'},
+  flower_meadow: {de: 'Blumenwiese', it: 'prato fiorito', en: 'flower meadow'}, new_housing: {de: 'neue Wohnungen', it: 'nuove abitazioni', en: 'new homes'},
+  solar_roofs: {de: 'Solardächer', it: 'tetti solari', en: 'solar roofs'}, green_roofs: {de: 'grüne Dächer', it: 'tetti verdi', en: 'green roofs'},
+  river_restore: {de: 'Fluss renaturiert', it: 'fiume rinaturalizzato', en: 'river restored'}, keep: {de: 'bleibt, wie es ist', it: 'resta com’è', en: 'stays as it is'},
+};

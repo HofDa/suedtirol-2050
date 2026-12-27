@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für St. Martin in Passeier / San Martino in Passiria – das lebendige Herz des Passeiertals mit Pfarrkirche, Malerweg, Bibliothek, Freibad, wilder Passer, Handwerkerzone Lahne, Wasserfall Pfeiftal und 773 ha Bergwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:51:00.000Z",
+ "answerCount": 10,
+ "place": {
+  "name": "St. Martin in Passeier",
+  "school": "Grundschule & Mittelschule St. Martin in Passeier (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 603,
+  "terrain": "valley",
+  "E": 669972,
+  "N": 5183562,
+  "realMap": true
+ },
+ "plan": {
+  "title": "St. Martin i. P. 2050 – Grünes Kunst-, Fluss- & Fahrraddorf",
+  "tagline": "Autofreie Dorfstraße & Malerweg, wilde Passer mit Rad-Express nach Meran, 3,6 ha Solar-Lahne und 773 ha Wald",
+  "summary": "Im St. Martin in Passeier von 2050 pulsiert das sonnige Herz des Passeiertals ganz ohne Durchgangslärm und Hitze-Asphalt. Durch die verkehrsberuhigte Dorfstraße und den berühmten historischen Malerweg rund um Pfarrkirche, Rathaus und Bibliothek flanieren Kinder, Künstler und Familien, während fast 3.000 Quadratmeter frühere Parkplätze als schattige Obstbaum-Gärten aufblühen. Unten fließt die wilde, kristallklare Passer vorbei am solarbeheizten Freibad, großen Sportparks und dem durchgehenden Passeirer Radweg direkt nach Meran – begleitet von leisen Elektro-Talbussen alle 15 Minuten. 3,6 Hektar Solardächer in der Handwerkerzone Lahne, Öko-Wasserkraft aus der Passer und 773 Hektar Bergwald machen die ganze Gemeinde klimaneutral.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreie Dorfstraße, Malerweg & Bibliothek", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Pfarrkirche St. Martin, historischer Malerweg, Bibliothek, Rathaus, Dorfstraße und entsiegelte Dorfgärten.", "anchor": "q1"},
+   {"id": "d2", "name": "Wilde Passer, Freibad & Sportpark Ost", "kind": "water", "direction": "e", "size": "large", "features": ["bike_lanes", "street_trees", "flower_strips"], "description": "4,1 Kilometer Passer, Freibad St. Martin, große Sportparks, Passer-Radweg und entsiegelter Fluss-Park.", "anchor": "w1"},
+   {"id": "d3", "name": "3,6 ha Solar-Handwerk Lahne & Pfeiftal Nord", "kind": "energy", "direction": "n", "size": "large", "features": ["solar_roofs", "green_roofs", "bike_lanes"], "description": "Handwerkerzone Lahne (3,6 ha) mit Solardächern, Holz-Fernwärme und Wasserfall Pfeiftal.", "anchor": "a6"},
+   {"id": "d4", "name": "Prantach-Bergwiesen & Schutzwald Südost", "kind": "farm", "direction": "se", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "45 Hektar blühende Bergbauernwiesen bei Prantach und 322 Hektar gesunder Südostwald.", "anchor": "a3"},
+   {"id": "d5", "name": "Flon-Matatz-Wald & Sonnenhänge West", "kind": "nature", "direction": "w", "size": "large", "features": ["flower_strips"], "description": "375 Hektar geschützter Bergwald Richtung Naturpark Texelgruppe und blühende Sonnenwiesen.", "anchor": "a2"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreie Dorfstraße & Historischer Malerweg", "description": "Entlang der farbenfrohen historischen Fassaden der Passeirer Malerschule genießen Fußgänger, Kinder und Wochenmarkt kühle Schattenbäume und Trinkbrunnen.", "why": "Bewahrt das einzigartige künstlerische Erbe von St. Martin in neuer Ruhe.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1", "🦊 Fuchs 2"], "anchor": "s9"},
+   {"id": "p2", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Lern-, Kultur- & Jugendzentrum bei Bibliothek & Rathaus", "description": "Öffentliche Bibliothek, Schule und Rathaus teilen sich einen grünen Lesegarten, offene Kunst- und Holzwerkstatt sowie ein Solardach.", "why": "Stärkt Bildung, Kreativität und Begegnung mitten im Tal-Zentrum.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "l2"},
+   {"id": "p3", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Ferner- & Jaufen-Garten statt Asphaltparkplätze", "description": "Fast 3.000 Quadratmeter Parkplätze am Fernerweg und an der Jaufenstraße werden entsiegelt und mit Obstbäumen, Bänken und Schattenpergolen begrünt.", "why": "Senkt die sommerliche Hitze im Passeirer Talkessel spürbar.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a26"},
+   {"id": "p4", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilde Passer & Schattiger Passeirer Radweg", "description": "4,1 Kilometer der klaren Passer fließen über natürliche Kiesbänke – begleitet vom durchgehenden, autofreien Rad-Express hinunter nach Meran.", "why": "Verbindet Hochwasserschutz, Natur-Badeplätze und klimafreundliches Pendeln.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w1"},
+   {"id": "p5", "district": "d2", "type": "swimming_pond", "shape": "none", "color": null, "name": "Solar-Freibad & Natur-Badezone St. Martin", "description": "Das 5.310 m² große Freibad St. Martin wird mit Sonnenenergie erwärmt und um naturnahe Schattenwiesen und Trinkbrunnen direkt an der Passer erweitert.", "why": "Beliebteste kühle Sommer-Oase für Kinder und Familien im ganzen Tal.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4", "🐻 Bär 5"], "anchor": "a9"},
+   {"id": "p6", "district": "d2", "type": "sports_field", "shape": "none", "color": null, "name": "Großer Sport- & Jugendpark an der Passer", "description": "Über 4 Hektar Sport- und Bewegungsflächen an der Passer verbinden Fußball, Klettern, Jugend-Skaterampe und Vereinsleben im Grünen.", "why": "Ein starker Treffpunkt für alle Kinder und Jugendlichen im Passeiertal.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 5"], "anchor": "a8"},
+   {"id": "p7", "district": "d2", "type": "bus_stop", "shape": "none", "color": null, "name": "15-Minuten-E-Passeier-Express Meran – St. Martin – St. Leonhard", "description": "Leise Elektro-Busse im engen Takt und ein großes Rad-Hub machen den Umstieg vom Auto für Pendler und Schüler selbstverständlich.", "why": "Entlastet die Passeirer Straße spürbar von täglichen Staus und Abgasen.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "s1"},
+   {"id": "p8", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "3,6 Hektar Solar-Handwerkerzone Lahne", "description": "Alle Handwerksbetriebe in beiden Bereichen der Zone Lahne erzeugen sauberen Sonnenstrom und speisen die Passeirer Energiegemeinschaft.", "why": "Erneuerbare Energie direkt auf bestehenden Dächern ohne Flächenverlust.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a6"},
+   {"id": "p9", "district": "d3", "type": "hydro_plant", "shape": "none", "color": null, "name": "Öko-Wasserkraft & Natur-Aussicht Wasserfall Pfeiftal", "description": "Naturverträgliche Wasserkraft aus den Bergbächen liefert verlässlichen Grundlaststrom, während der tosende Pfeiftal-Wasserfall als Naturdenkmal geschützt bleibt.", "why": "Kluge Balance zwischen sauberer Energie und unberührter Wassernatur.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 7", "🐟 Forelle 4"], "anchor": "l8"},
+   {"id": "p10", "district": "d3", "type": "park", "shape": "none", "color": null, "name": "Blühender Handwerks-Puffer statt Asphaltfläche", "description": "1.394 Quadratmeter Park- und Asphaltfläche im Nordosten werden begrünt und filtern Wärme und Regenwasser zwischen Gewerbe und Dorf.", "why": "Mehr Schatten und sauberere Luft am nördlichen Dorfeingang.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a20"},
+   {"id": "p11", "district": "d4", "type": "farm", "shape": "none", "color": null, "name": "Prantacher Bergbauernhöfe & Heumilch-Wiesen", "description": "45 Hektar steile Bergwiesen und blühende Obstgärten versorgen St. Martin mit Heumilch, Käse, Honig, Äpfeln und Bergkräutern.", "why": "Stärkt regionale Bauernhöfe und artenreiche Kulturlandschaft.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 8"], "anchor": "a5"},
+   {"id": "p12", "district": "d4", "type": "protection_forest", "shape": "none", "color": null, "name": "322 Hektar Schutzwald Prantach Südost", "description": "Dichte Mischwälder am Osthang schützen vor Muren und Steinschlag, speichern CO₂ und liefern nachhaltiges Holz für die Fernwärme.", "why": "Grüne Lebensversicherung im steilen Passeiertal.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a3"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "375 Hektar Naturpark-Randwald Flon-Matatz", "description": "Ein riesiger, gesunder Gebirgswald am Übergang zum Naturpark Texelgruppe bietet Wildtieren Ruhe und kühlt den Talboden.", "why": "Grünes Rückgrat der gesamten Gemeinde.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a2"},
+   {"id": "p14", "district": "d5", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Bezahlbares Lärchenholz-Wohnen am Malerweg", "description": "Sanierte alte Häuser und kompakte, kühle Holz-Wohnungen nahe am Zentrum ermöglichen jungen Familien ein bezahlbares Zuhause im Dorf.", "why": "Stärkt lebendiges Dorfleben statt Zersiedelung der grünen Hänge.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 2"], "anchor": "a4"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "arch", "color": "#d68452", "name": "Farben- & Kunstbogen der Passeirer Malerschule", "description": "Ein leuchtender Holz- und Glasbogen am autofreien Malerweg lädt Kinder und junge Künstler zum Bemalen wechselnder Zukunfts-Paneele ein.", "why": "Führt St. Martins weltberühmte Malerschule kreativ ins Jahr 2050 weiter.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1", "🐻 Bär 5"], "anchor": "a36"}
+  ],
+  "energy": [{"source": "hydro", "share": 48}, {"source": "solar", "share": 34}, {"source": "biomass", "share": 12}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in St. Martin in Passeier 2050! Die Dorfstraße und der historische Malerweg sind autofrei, schattig und voller Kunst."},
+   {"place": "p4", "text": "Unten fließt die wilde Passer vorbei am solarbeheizten Freibad, dem großen Sportpark und dem durchgehenden Radweg nach Meran."},
+   {"place": "p7", "text": "Leise Elektro-Busse im 15-Minuten-Takt machen das Pendeln im Passeiertal entspannt und emissionsfrei."},
+   {"place": "p8", "text": "3,6 Hektar Solardächer in der Handwerkerzone Lahne und Öko-Wasserkraft liefern 100 % sauberen Strom."},
+   {"place": "p13", "text": "Und 773 Hektar Bergwald plus blühende Bergbauernwiesen bewahren das grüne Herz des Passeiertals."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 6", "text": "Der 15-Minuten-E-Bus und der sichere Passer-Radweg nach Meran ersparen dem ganzen Tal den täglichen Stau!"},
+   {"from": "🦉 Uhu 1", "text": "Unser berühmter Malerweg und die Dorfstraße strahlen erst richtig, wenn Kinder statt Autos den Ton angeben!"},
+   {"from": "🐟 Forelle 4", "text": "Die wilde Passer und unser kühles Freibad sind der größte Sommer-Schatz von St. Martin!"}
+  ],
+  "tensions": [
+   {"topic": "Durchgangsverkehr über Jaufenpass & Timmelsjoch", "sides": ["Viele Ausflügler und Urlauber fahren durch das Passeiertal Richtung Jaufenpass und Ötztal.", "Kolonnen von Motorrädern und Autos bringen Lärm und Abgase ins enge Tal."], "question": "Wie sorgen Lärmkontrollen, Tempo-Beruhigung und attraktive E-Pass-Busse für dauerhafte Ruhe in St. Martin?"}
+  ],
+  "missing": ["Wie schaffen wir sichere Querungen und Beleuchtung für Kinder auf dem Weg zwischen Dorfzentrum, Freibad und Sportpark?"],
+  "changes": [
+   {"id": "c1", "feature": "s5", "change": "car_free", "title": "Autofreie Dorfstraße & Malerweg", "text": "Das historische Kunst- und Dorfzentrum gehört Fußgängern und Kindern.", "theme": "mobility", "contributors": ["🦉 Uhu 1"]},
+   {"id": "c2", "feature": "a26", "change": "depave_park", "title": "Passer-Garten statt Parkplatz Jaufenstraße", "text": "1.891 m² Asphalt werden entsiegelt und zum kühlen Schattenpark.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c3", "feature": "a29", "change": "depave_park", "title": "Blühender Ferner-Garten statt Parkplatz", "text": "962 m² Parkplatz mitten im Dorf verwandeln sich in eine grüne Oase.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Wilde Passer & Auen-Radweg", "text": "4,1 km Fluss bleiben naturnah mit sicheren Kiesbänken und Hochwasserschutz.", "theme": "nature", "contributors": ["🐟 Forelle 4"]},
+   {"id": "c5", "feature": "a6", "change": "solar_roofs", "title": "Solar-Handwerkerzone Lahne", "text": "Alle bestehenden Hallendächer erzeugen sauberen Gemeinschaftsstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 7"]},
+   {"id": "c6", "feature": "a2", "change": "keep", "title": "375 ha Naturpark-Wald West bleiben", "text": "Der mächtige Schutzwald bleibt unberührtes Natur- und Klimaschutzgebiet.", "theme": "climate", "contributors": ["🦌 Hirsch 9"]}
+  ]
+ },
+ "siteUrl": "demo/st_martin_in_passeier-site.json"
+}

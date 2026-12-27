@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unser Ort 2050 · Lehrpersonen</title>
+<meta name="description" content="Klasse anlegen, Fragen wählen, Antworten einsammeln und die 3D-Welt bauen. Ohne Anmeldung.">
+<meta property="og:title" content="Unser Ort 2050 · Lehrpersonen">
+<meta property="og:description" content="Klasse anlegen, Fragen wählen, Antworten einsammeln und die 3D-Welt bauen. Ohne Anmeldung.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hofda.github.io/suedtirol-2050/lehrer.html">
+<meta property="og:image" content="https://hofda.github.io/suedtirol-2050/img/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧑‍🏫</text></svg>">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="wrap steps">
+  <div class="top">
+    <a class="brand" href="./"><b>2050</b><span data-t="appName"></span></a>
+    <div class="langs" id="langs"></div>
+  </div>
+  <h1 data-t="tTitle"></h1>
+  <p class="muted" id="status"><span class="spinner"></span></p>
+  <div class="chips classes" id="classes" hidden></div>
+  <p id="reopen" hidden><label class="btn sec small">📂 <span data-t="tOpenClass"></span><input type="file" id="classFile" accept=".json,application/json" hidden></label> <span class="err" id="reopenMsg" role="status"></span></p>
+
+  <details class="card" id="setup" open>
+    <summary><h2>🏫 <span data-t="tSetup"></span> <small id="setupName"></small></h2></summary>
+    <form id="setupForm">
+      <label class="f" for="place" data-t="tPlace"></label>
+      <div class="muni-pick">
+        <input class="t" id="place" required maxlength="80" autocomplete="off" data-t="tPlaceEx" data-t-attr="placeholder">
+        <div class="muni-ac" id="muniAc" hidden></div>
+      </div>
+      <label class="f" for="school" data-t="tSchool"></label>
+      <input class="t" id="school" maxlength="120" data-t="tSchoolEx" data-t-attr="placeholder">
+      <div class="row" style="margin-top:6px">
+        <div><label class="f" for="age" data-t="tAge"></label>
+          <select class="t" id="age"><option>6-9</option><option>10-12</option><option selected>13-15</option><option>16-19</option></select></div>
+        <div><label class="f" data-t="tLang"></label><div class="seg" id="worldLang"><button type="button" data-v="de">Deutsch</button><button type="button" data-v="it">Italiano</button><button type="button" data-v="en">English</button></div></div>
+      </div>
+      <label class="f" data-t="tQuestions"></label>
+      <div class="seg" id="qset"><button type="button" data-v="mini" data-t="tMini"></button><button type="button" data-v="short" data-t="tShort"></button><button type="button" data-v="long" data-t="tLong"></button><button type="button" data-v="custom" data-t="tCustom"></button></div>
+      <p class="muted" id="qcount" style="margin:6px 0"></p>
+      <details id="qbox"><summary data-t="tQShow"></summary><div class="qlist" id="qlist"></div></details>
+      <div id="own">
+        <label class="f" for="own1" data-t="tOwn"></label>
+        <input class="t" id="own1" maxlength="240" data-t="tOwnEx" data-t-attr="placeholder">
+        <input class="t" maxlength="240" aria-label="2">
+        <input class="t" maxlength="240" aria-label="3">
+      </div>
+      <label class="f" data-t="tMap"></label>
+      <div class="mapbox"><canvas id="map" aria-label="Karte"></canvas></div>
+      <p class="muted" id="where"></p>
+      <div id="exact" hidden>
+        <p class="muted" data-t="tMapExact"></p>
+        <div class="photobox"><img id="photo" alt="" draggable="false"><i id="pin"></i><div id="schoolPins"></div></div>
+        <div class="chips" id="schools"></div>
+        <label class="row" style="margin-top:10px"><input type="checkbox" id="realMap" checked> <span data-t="tRealMap"></span></label>
+        <p class="muted small" data-t="tRealMapHelp"></p>
+      </div>
+      <label class="row muted"><input type="checkbox" id="outside"> <span data-t="tNoMap"></span></label>
+      <div id="terrainBox" hidden>
+        <label class="f" for="terrain" data-t="tTerrain"></label>
+        <select class="t" id="terrain">
+          <option value="valley">Tal / valle / valley</option><option value="slope">Hang / pendio / slope</option>
+          <option value="basin">Talkessel / conca / basin</option><option value="plateau">Hochebene / altopiano / plateau</option>
+          <option value="lake">See / lago / lake</option><option value="city">Stadt in der Ebene / città in pianura / city on a plain</option>
+        </select>
+      </div>
+      <label class="row" style="margin-top:14px"><input type="checkbox" id="dictation"> <span data-t="tDictate"></span></label>
+      <p class="muted small" style="margin:2px 0 0" data-t="tDictateHelp"></p>
+      <p class="row" style="margin-top:16px"><button class="btn" id="saveSetup"></button> <button type="button" class="btn ghost" id="newClass" hidden data-t="tNewClass"></button><span class="grow"></span><button type="button" class="btn ghost small" id="deleteClass" hidden data-t="tDeleteClass"></button></p>
+    </form>
+  </details>
+  <p id="setupMsg" role="status"></p>
+  <p class="muted" id="siteMsg" role="status"></p>
+
+  <section class="card" id="invite" hidden>
+    <h2>📣 <span data-t="tShare"></span></h2>
+    <div id="inviteBody"></div>
+  </section>
+
+  <section class="card" id="answersCard" hidden>
+    <h2>📝 <span data-t="tAnswers"></span> <span class="pill" id="count">0</span></h2>
+    <p class="muted" data-t="tAnswersHelp"></p>
+    <div id="collect" hidden>
+      <p class="row"><button type="button" class="btn" id="scanIn">📷 <span data-t="tCollect"></span></button><input class="t grow" id="pasteIn" autocomplete="off" data-t="tPasteAnswer" data-t-attr="placeholder"></p>
+      <p id="collectMsg" role="status"></p>
+    </div>
+    <p class="row">
+      <button type="button" class="btn sec small" id="exampleIn" data-t="tExample"></button>
+      <button type="button" class="btn sec small" id="exampleOut" hidden data-t="tExampleOut"></button>
+      <button type="button" class="btn sec small" id="refresh" data-t="tRefresh"></button>
+      <label class="btn sec small"><span data-t="tImport"></span><input type="file" id="importFiles" accept=".json,application/json" multiple hidden></label>
+      <button type="button" class="btn ghost small" id="exportAnswers"></button>
+      <span class="ok" id="importMsg" role="status"></span>
+    </p>
+    <div class="seg" id="answerView" hidden><button type="button" data-v="pupil" data-t="tByPupil"></button><button type="button" data-v="question" data-t="tByQuestion"></button><button type="button" data-v="map" data-t="tByMap"></button></div>
+    <div id="answersMap" hidden>
+      <div class="pinmap"><canvas id="pinCanvas"></canvas><div class="zoom" id="pinZoom"><button type="button" data-z=".6" data-t="kZoomIn" data-t-attr="aria-label">+</button><button type="button" data-z="1.7" data-t="kZoomOut" data-t-attr="aria-label">−</button></div></div>
+      <p id="pinText" role="status"></p>
+    </div>
+    <div class="answer-list" id="answers"></div>
+  </section>
+
+  <section class="card" id="generate" hidden>
+    <h2>✨ <span data-t="tGenerate"></span></h2>
+    <p class="muted" id="genHelp"></p>
+    <p class="row"><button class="btn big" id="genBtn" data-t="tGenerateBtn"></button> <button type="button" class="btn sec big" id="instantBtn">⚡ <span data-t="tInstantBtn"></span></button></p>
+    <p id="genNote"></p>
+    <p id="genMsg" role="status"></p>
+    <p class="muted" id="noAnswers" data-t="tNoAnswersNote"></p>
+    <p class="muted small" data-t="tInstantHelp"></p>
+    <details id="manual">
+      <summary id="manualTitle"></summary>
+      <p class="muted" data-t="tManualHelp"></p>
+      <p><button type="button" class="btn sec" id="copyPrompt" data-t="tCopyPrompt"></button> <span id="copyMsg" class="ok"></span></p>
+      <textarea class="plan" id="pasted" data-t="tPastePlan" data-t-attr="placeholder"></textarea>
+      <p><button type="button" class="btn" id="usePlan" data-t="tUsePlan"></button></p>
+      <p id="pasteMsg"></p>
+    </details>
+    <div id="done" hidden>
+      <p class="ok" data-t="tWorldReady"></p>
+      <p class="row"><a class="btn big" id="openWorld" data-t="tOpenWorld"></a><button type="button" class="btn sec" id="dlPlan" data-t="tDownloadPlan"></button></p>
+      <div id="shareWorld" hidden>
+        <h3 data-t="tShareWorld"></h3>
+        <p class="row"><button type="button" class="btn sec" id="worldLink">🔗 <span data-t="tWorldLink"></span></button><button type="button" class="btn sec" id="worldQr">▦ <span data-t="tWorldQr"></span></button> <span class="ok" id="worldMsg" role="status"></span></p>
+        <p class="muted small" data-t="tWorldHelp"></p>
+      </div>
+    </div>
+    <p class="muted" id="privacy"></p>
+  </section>
+</div>
+<dialog id="big"></dialog>
+<script type="module" src="js/lehrer.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Pfalzen / Falzes auf dem sonnigen Pustertaler Hochplateau – St. Cyriak, Rathaus, Bibliothek, Puppenmuseum, Pfalzner Sonnenstadion, 7,5 ha Solar-Handwerkerzone, Pfalznerbach und 676 ha Bergwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:44:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Pfalzen",
+  "school": "Grundschule Pfalzen (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1018,
+  "terrain": "plateau",
+  "E": 720020,
+  "N": 5188310,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Pfalzen 2050 – Sonnenplateau der Energie, Schule & Bergwiesen",
+  "tagline": "Autofreier Kirch- & Schulplatz, 7,5 ha Solar-Handwerk, entsiegelter Dorfpark, E-Shuttle nach Bruneck und 676 ha Wald",
+  "summary": "Im Pfalzen von 2050 nutzt das sonnenverwöhnte Hochplateau oberhalb von Bruneck seine ganze Sonnenkraft für ein klimaneutrales, ruhiges Familien- und Bauerndorf. Rund um St. Cyriak, Rathausplatz, Schulplatz, Bibliothek und den Park beim Alten Kindergarten gehen Kinder auf komplett autofreien Wegen zur Schule und zu den großen Spielplätzen. Über 8.000 Quadratmeter ehemalige Asphalt-Parkplätze verwandeln sich in schattige Obstbaum- und Blumenparks, während leise Elektro-Busse im 15-Minuten-Takt Pfalzen mit dem Bahnhof Bruneck und dem Natur-Badesee Issinger Weiher verbinden. 7,5 Hektar Solardächer in der Handwerkerzone, heimische Holz-Fernwärme, 268 Hektar blühende Bergwiesen und 676 Hektar gesunder Wald machen Pfalzen zu einem grünen Leuchtturm im Pustertal.",
+  "setting": {"terrain": "plateau", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorfherz, Kirch- & Schulplatz", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Kirchplatz St. Cyriak, Rathausplatz, Schulplatz, Bibliothek, Puppenmuseum und Park Alter Kindergarten.", "anchor": "q1"},
+   {"id": "d2", "name": "7,5 ha Solar-Handwerk & Spielpark Ost", "kind": "energy", "direction": "e", "size": "large", "features": ["solar_roofs", "green_roofs", "bike_lanes"], "description": "Handwerkerzone Pfalzen (7,5 ha), Spielplatz Bachla, entsiegelter Park Greinwaldner Straße und blühende Felder.", "anchor": "a3"},
+   {"id": "d3", "name": "Sonnenstadion, Pfalznerbach & Wald Süd", "kind": "leisure", "direction": "s", "size": "large", "features": ["bike_lanes", "flower_strips", "street_trees"], "description": "Pfalzner Sonnenstadion, Trainingsplatz, lebendiger Pfalznerbach und 403 Hektar Südwald Richtung Bruneck.", "anchor": "a8"},
+   {"id": "d4", "name": "Blühende Sonnenwiesen & Bio-Höfe West", "kind": "farm", "direction": "w", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Über 180 Hektar sonnige Wiesen und Urkorn-Felder Richtung Issing, Issinger Weiher und Sichelburg.", "anchor": "a2"},
+   {"id": "d5", "name": "Lupwald & Bergwald-Schutzgebiet Nord", "kind": "nature", "direction": "n", "size": "large", "features": ["flower_strips"], "description": "127 Hektar Bergwiesen am Riedinger Weg und 253 Hektar gesunder Gebirgswald rund um Lupwald.", "anchor": "a6"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Autofreier Bildungs-Campus Schule, KIGA & Bibliothek", "description": "Schulplatz, Kindergarten, Garten KIGA und Bibliothek Pfalzen verschmelzen zu einem blühenden, sicheren Kinder-Campus mit Schulgarten und Solardach.", "why": "Kinder bewegen sich sicher, kreativ und naturnah mitten im Ort.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "a16"},
+   {"id": "p2", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Kirch- & Rathausplatz mit Widum-Garten", "description": "Zwischen St. Cyriak, Rathaus, Puppenmuseum und dem Park Alter Kindergarten entstehen Schattenbäume, Trinkbrunnen und Wochenmarkt.", "why": "Verwandelt das historische Zentrum in einen kühlen Begegnungsort für alle.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "a10"},
+   {"id": "p3", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Park Alter Kindergarten & Kultur-Stube", "description": "Der zentrale grüne Dorfpark und das historische Puppenmuseum laden Familien, Senioren und Schulklassen zum Verweilen unter Bäumen ein.", "why": "Bewahrt Kultur und grüne Oasen mitten im Dorf.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "a7"},
+   {"id": "p4", "district": "d2", "type": "solar_field", "shape": "none", "color": null, "name": "7,5 Hektar Solar-Handwerkerzone Pfalzen", "description": "Das sonnige Hochplateau macht die 7,5 Hektar großen Dächer der Handwerkerzone zum stärksten Sonnenkraftwerk rund um Bruneck – samt Bürger-Energiegemeinschaft.", "why": "Nutzt die berühmte Pfalzner Sonne sauber und ohne neuen Bodenverbrauch.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 3"], "anchor": "a3"},
+   {"id": "p5", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Blühender Ostpark statt 5.540 m² Asphaltparkplatz", "description": "Über ein halber Hektar Parkplatz an der Greinwaldner Straße wird entsiegelt und mit Obstbäumen, Blumenwiesen und schattigen Wegen gestaltet.", "why": "Kühlt die Sommerluft und versickert Regenwasser direkt im Boden.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 4"], "anchor": "a31"},
+   {"id": "p6", "district": "d2", "type": "playground", "shape": "none", "color": null, "name": "Natur-Abenteuerspielplatz Bachla", "description": "Fast 2.000 Quadratmeter Spielplatz im Osten werden mit Wasserspiel, Kletterholz und Naschhecken zum Lieblingsort aller Pfalzner Kinder.", "why": "Fördert Bewegung und freies Spielen in der Natur.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 5"], "anchor": "a12"},
+   {"id": "p7", "district": "d3", "type": "sports_field", "shape": "none", "color": null, "name": "Pfalzner Sonnenstadion & Grüner Sportpark", "description": "Sonnenstadion und Trainingsplatz werden mit Solardach, Trinkwasser und schattigem Park statt Parkplatz zum klimafreundlichen Sportzentrum.", "why": "Lebendiger Treffpunkt für Vereine, Jugend und Familien.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 5"], "anchor": "a8"},
+   {"id": "p8", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendiger Pfalznerbach & Kühler Uferpfad", "description": "2,7 Kilometer Gebirgsbach erhalten naturnahe Ufer, Weiden und kleine Rückhaltebecken für sicheres Wasser-Management am Hochplateau.", "why": "Sichert Artenvielfalt und Schutz vor Starkregen.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w1"},
+   {"id": "p9", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "403 Hektar Klimawald Süd Richtung Bruneck", "description": "Der riesige Mischwald südlich von Pfalzen bindet CO₂, liefert nachhaltiges Bau- und Brennholz und schützt die sonnige Terrasse.", "why": "Grünes Rückgrat für Klima, Wasser und heimische Holz-Fernwärme.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 7"], "anchor": "a4"},
+   {"id": "p10", "district": "d4", "type": "bus_stop", "shape": "none", "color": null, "name": "15-Minuten-E-Shuttle Bruneck – Pfalzen – Issinger Weiher", "description": "Leise Elektro-Busse und ein sicherer E-Bike-Weg verbinden Pfalzen im engen Takt mit dem Bahnhof Bruneck und dem Natur-Badesee Issinger Weiher.", "why": "Ersetzt hunderte tägliche Pendler- und Ausflugsfahrten ins Tal.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 8"], "anchor": "s1"},
+   {"id": "p11", "district": "d4", "type": "park", "shape": "none", "color": null, "name": "Sonnen-Empfangspark statt Parkplatz Pfalzner Straße", "description": "2.579 Quadratmeter Parkplatz im Westen verwandeln sich in eine grüne E-Mobilitäts-Oase mit Bäumen, Trinkbrunnen und E-Bike-Ladestation.", "why": "Freundlicher, grüner Dorfeingang statt Asphaltfläche.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 4"], "anchor": "a25"},
+   {"id": "p12", "district": "d4", "type": "farm", "shape": "none", "color": null, "name": "140 Hektar Sonnen-Bauernhöfe & Urkorn-Felder West", "description": "Regionale Bio-Bauern bauen auf den weiten Feldern und Wiesen Berggetreide, Kartoffeln, Gemüse und duftende Heumilch an.", "why": "Stärkt Selbstversorgung, Bienen und stolze Pustertaler Landwirtschaft.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 9"], "anchor": "a2"},
+   {"id": "p13", "district": "d5", "type": "meadow", "shape": "none", "color": null, "name": "127 Hektar Blühende Bergwiesen am Riedinger Weg", "description": "Offene, artenreiche Bergwiesen nördlich des Dorfes bleiben frei von Verbauung voller Wildblumen und Insekten.", "why": "Bewahrt den freien Blick vom Sonnenplateau zu den Dolomiten.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 9"], "anchor": "a1"},
+   {"id": "p14", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "253 Hektar Schutz- & Erholungswald Lupwald", "description": "Gesunder Lärchen- und Fichtenwald rund um Lupwald speichert Wasser, liefert Fernwärme-Holz und bietet ruhige Naturwege.", "why": "Nachhaltiger Wald für Generationen.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 7"], "anchor": "a6"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "tower", "color": "#e0ae4f", "name": "Pfalzner Sonnen- & Dolomiten-Holzturm", "description": "Ein sonnengelber Holz-Aussichtsturm am Rande der Bergwiesen zeigt Kindern live den erzeugten Sonnenstrom des Dorfes und öffnet ein 360°-Panorama zu den Dolomiten.", "why": "Feiert Pfalzen als stolzes Sonnen- und Energiedorf im Pustertal 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 3", "🦉 Uhu 2"], "anchor": "a24"}
+  ],
+  "energy": [{"source": "solar", "share": 48}, {"source": "biomass", "share": 30}, {"source": "hydro", "share": 16}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Pfalzen 2050! Rund um Schule, Kindergarten, Bibliothek und Kirchplatz gehen Kinder komplett autofrei durchs Dorf."},
+   {"place": "p4", "text": "Auf 7,5 Hektar Dächern in der Handwerkerzone erzeugt die Pfalzner Sonne sauberen Gemeinschaftsstrom für tausende Haushalte."},
+   {"place": "p5", "text": "Über 8.000 Quadratmeter frühere Parkplätze blühen heute als schattige Obstbaum- und Blumenparks."},
+   {"place": "p7", "text": "Am Sonnenstadion, Spielplatz Bachla und dem lebendigen Pfalznerbach treffen sich Familien und Jugendliche."},
+   {"place": "p12", "text": "Und 268 Hektar blühende Bergwiesen plus 676 Hektar Bergwald machen Pfalzen zum grünen Sonnenplateau."}
+  ],
+  "voices": [
+   {"from": "🐐 Steinbock 3", "text": "Auf unserem Sonnenplateau sollte jedes Dach in der Handwerkerzone und im Dorf sauberen Sonnenstrom ernten!"},
+   {"from": "🦅 Adler 8", "text": "Mit dem 15-Minuten-E-Bus hinunter nach Bruneck zum Zug sparen wir jeden Tag hunderte Autofahrten!"},
+   {"from": "🦊 Fuchs 1", "text": "Gebt unseren Kindern sichere, autofreie Wege zwischen Schule, Spielplatz und Sonnenstadion!"}
+  ],
+  "tensions": [
+   {"topic": "Starkes Bevölkerungswachstum & Schutz der Wiesen", "sides": ["Viele junge Familien möchten im sonnigen Pfalzen nahe an Bruneck wohnen und bauen.", "Neubauten auf der grünen Wiese zersiedeln die fruchtbaren Äcker und Bergwiesen."], "question": "Wie schaffen wir bezahlbare, mehrgeschossige Holz-Wohnungen im bestehenden Dorf statt auf neuen Wiesen?"}
+  ],
+  "missing": ["Wie fördern wir lokale Direktvermarktung und kleine Läden, damit man für den Alltag gar nicht erst ins Tal fahren muss?"],
+  "changes": [
+   {"id": "c1", "feature": "s12", "change": "car_free", "title": "Autofreier Schulweg & Kirchplatz", "text": "Sichere Fußgängerzone rund um Schule, Kindergarten, Bibliothek und Kirche.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a31", "change": "depave_park", "title": "Blühender Ostpark statt Parkplatz", "text": "5.540 m² Asphalt an der Greinwaldner Straße werden zum Obstbaum-Park.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 4"]},
+   {"id": "c3", "feature": "a25", "change": "depave_park", "title": "Sonnen-Park statt Parkplatz West", "text": "2.579 m² Parkfläche verwandeln sich in eine grüne E-Mobilitäts-Oase.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 4"]},
+   {"id": "c4", "feature": "a3", "change": "solar_roofs", "title": "7,5 ha Solar-Handwerkerzone", "text": "Alle Betriebsdächer speisen die Pfalzner Bürger-Energiegemeinschaft.", "theme": "energy", "contributors": ["🐐 Steinbock 3"]},
+   {"id": "c5", "feature": "w1", "change": "river_restore", "title": "Lebendiger Pfalznerbach", "text": "Naturnahe Ufer sichern Wasserhaushalt und Artenvielfalt.", "theme": "nature", "contributors": ["🐟 Forelle 6"]},
+   {"id": "c6", "feature": "a4", "change": "keep", "title": "403 ha Klimawald Süd bleiben", "text": "Der große Gebirgswald bleibt als grüner CO₂-Speicher erhalten.", "theme": "climate", "contributors": ["🦌 Hirsch 7"]}
+  ]
+ },
+ "siteUrl": "demo/pfalzen-site.json"
+}

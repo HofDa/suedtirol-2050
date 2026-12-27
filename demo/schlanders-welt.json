@@ -1,0 +1,78 @@
+{
+ "note": "Beispielwelt für Schlanders / Silandro – Vinschgau. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-26T20:00:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Schlanders / Silandro",
+  "school": "Mittelschule Dr. Fritz Ebner (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "col": 158.4,
+  "row": 292.4,
+  "elevation": 729,
+  "terrain": "valley",
+  "E": 635687,
+  "N": 5165515,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Schlanders 2050 – Sonnen- & Wassertal im Vinschgau",
+  "tagline": "Lebendige Waale, blühende Apfelwiesen mit Agri-PV, Vinschgerbahn im Takt und Schutz vor Trockenheit",
+  "summary": "Im Schlanders von 2050 nutzt das sonnenreichste Tal Südtirols seine Stärke für eine grüne Zukunft. Die historischen Waale und der Schlandraunbach bringen kühles Wasser bis in die schattige Fußgängerzone rund um den höchsten Kirchturm Südtirols. Zwischen den Apfelwiesen blühen Wildblumen und stehen hohe Solar-Agri-PV-Anlagen, während die elektrische Vinschgerbahn alle Dörfer klimafreundlich verbindet.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Zentrum & Schlandersburg", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Rund um Hauptstraße, Schlandersburg, Kulturhaus und den 97 Meter hohen Kirchturm plätschern Wasserrinnen unter schattigen Bäumen.", "anchor": "q1"},
+   {"id": "d2", "name": "Grüner Schulcampus & Kastanienpark", "kind": "school", "direction": "nw", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Mittelschule, Grundschule, Realgymnasium und Kestenegert-Park bilden einen schattigen Campus mit Regenwasserspeichern.", "anchor": "l1"},
+   {"id": "d3", "name": "Blühende Obstwiesen & Etsch-Auen", "kind": "farm", "direction": "s", "size": "large", "features": ["flower_strips", "solar_roofs"], "description": "Im weiten Talboden wachsen Bio-Äpfel und Gemüse unter Agri-PV-Dächern, und die Etsch bekommt wieder breite Auen.", "anchor": "a4"},
+   {"id": "d4", "name": "Holz-Wohnen Göflan & Bahnhof", "kind": "housing", "direction": "sw", "size": "medium", "features": ["solar_roofs", "wooden_buildings", "bike_lanes"], "description": "Bezahlbare Holzhäuser rund um den Bahnhof Schlanders und das Marmordorf Göflan, direkt am Vinschger Radweg.", "anchor": "q2"},
+   {"id": "d5", "name": "Sonnenberg – Energie & Wasser", "kind": "energy", "direction": "n", "size": "large", "features": ["flower_strips"], "description": "Am trockenen Sonnenberg schützen hitzefeste Wälder, Wasserspeicher und Höhenwindräder den Ort.", "anchor": "a2"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Pfarrkirche Schlanders (97 m Turm)", "description": "Der höchste Kirchturm Südtirols überragt weiter das autofreie Zentrum von Schlanders.", "why": "Wahrzeichen des ganzen Vinschgaus.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "l6"},
+   {"id": "p2", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Bibliothek Schlandersburg & Lesehof", "description": "Die historische Schlandersburg bleibt offener Kultur- und Lernort mit schattigem Innenhof.", "why": "Wissen, Geschichte und Treffpunkt für alle Generationen.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l3"},
+   {"id": "p3", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Waal-Wasserspiele im Plawennpark", "description": "Ein flacher Wasserspielplatz mit frischem Bergwasser und Trinkbrunnen mitten im Ort.", "why": "Kühlt die Luft an heißen, trockenen Vinschger Sommertagen.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 1"], "anchor": "a5"},
+   {"id": "p4", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Vinschger Bauern- & Marillenmarkt", "description": "Marillen, Äpfel, Ur-Roggenbrot und Bergkäse direkt von Höfen aus dem Tal.", "why": "Regionale Landwirtschaft fair unterstützt.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 5"], "anchor": "a30"},
+   {"id": "p5", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Grüne Mittelschule Dr. Fritz Ebner", "description": "Ein schattiger Schulhof mit Obstbäumen, Regenwasser-Zisterne und Solardach.", "why": "Spart kostbares Wasser und macht Unterricht draußen möglich.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 4"], "anchor": "l1"},
+   {"id": "p6", "district": "d2", "type": "rain_garden", "shape": "none", "color": null, "name": "Schwammgarten im Kestenegert", "description": "Tiefe Pflanzbeete im Kastanienpark fangen jedes Gewitter auf und versorgen die alten Bäume.", "why": "Im trockenen Vinschgau ist jeder Regentropfen wertvoll.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 1"], "anchor": "a7"},
+   {"id": "p7", "district": "d2", "type": "youth_center", "shape": "none", "color": null, "name": "Vinschger Jugend-Werkstatt & Kino", "description": "Offene Werkstatt, Proberaum und Filmclub neben dem Kulturhaus Karl Schönherr.", "why": "Jugendliche aus dem ganzen Tal treffen sich hier abends.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l11"},
+   {"id": "p8", "district": "d3", "type": "orchard", "shape": "none", "color": null, "name": "Blühende Bio-Apfelwiesen", "description": "Zwischen den Apfelreihen summen Wildbienen in breiten Blumenstreifen, bewässert mit sparsamer Tröpfchentechnik.", "why": "Schützt Insekten und spart bis zur Hälfte Wasser.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 5"], "anchor": "a4"},
+   {"id": "p9", "district": "d3", "type": "agri_pv", "shape": "none", "color": null, "name": "Sonnen-Agri-PV über den Feldern", "description": "Hohe Solarpaneele schützen Obst und Gemüse vor Hagel und Sonnenbrand und liefern gleichzeitig Strom.", "why": "Nutzt die starke Vinschger Sonne doppelt – für Essen und Energie.", "theme": "energy", "wild": false, "size": "large", "count": 2, "contributors": ["🦅 Adler 3", "🐝 Biene 5"], "anchor": "a8"},
+   {"id": "p10", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Etsch-Auen", "description": "Statt gerader Dämme bekommt die Etsch wieder Kiesbänke, Weiden und kleine Seitenarme.", "why": "Hilft Fischen, Vögeln und dem Grundwasser im Talboden.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w1"},
+   {"id": "p11", "district": "d3", "type": "swimming_pond", "shape": "none", "color": null, "name": "Natur-Badeteich an der Sportzone", "description": "Ein klarer, pflanzengefilterter Schwimmteich mit Schattenbäumen neben den Sportplätzen.", "why": "Erfrischung für alle Kinder und Sportler im Sommer.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "a12"},
+   {"id": "p12", "district": "d3", "type": "beehives", "shape": "none", "color": null, "name": "Vinschger Bienen- & Falterstation", "description": "Bunte Bienenstöcke und Trockenrasen-Inseln für seltene Schmetterlinge des Sonnenbergs.", "why": "Bewahrt die einzigartige Artenvielfalt des Vinschgaus.", "theme": "nature", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 5"], "anchor": "a15"},
+   {"id": "p13", "district": "d4", "type": "train_station", "shape": "none", "color": null, "name": "Elektro-Vinschgerbahn & Rad-Hub", "description": "Die elektrische Vinschgerbahn fährt im 15-Minuten-Takt bis Mals und Meran – mit großem Fahrradverleih.", "why": "Die Hauptstraße wird frei von Durchzugsverkehr.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 4", "🦅 Adler 3"], "anchor": "l12"},
+   {"id": "p14", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Holz- & Marmor-Wohnhof Göflan", "description": "Heimisches Holz und Göflaner Marmor schaffen leistbare Wohnungen für Jung und Alt.", "why": "Handwerk aus dem Dorf für bezahlbares Wohnen.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 4"], "anchor": "q2"},
+   {"id": "p15", "district": "d4", "type": "custom", "shape": "dome", "color": "#4f9ac7", "name": "Sonnen-Wasser-Kuppel", "description": "Eine schimmernde Glaskuppel sammelt Tau und Regenwasser und erzeugt mit Solarzellen grünen Strom für die Bewässerung.", "why": "Sichert Wasser im trockensten Tal der Alpen.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 1"], "anchor": "a16"},
+   {"id": "p16", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Trockenresistenter Schutzwald Sonnenberg", "description": "Flaumeichen, Kiefern und Lärchen halten den steilen Sonnenberg stabil und verhindern Steinschlag.", "why": "Schützt Schlanders vor Waldbränden und Muren.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a2"},
+   {"id": "p17", "district": "d5", "type": "wind_turbine", "shape": "none", "color": null, "name": "Vinschger Windräder", "description": "Nutzen den ständigen Vinschger Talwind für sauberen Strom Tag und Nacht.", "why": "Der Vinschger Wind ist eine riesige, saubere Energiequelle.", "theme": "energy", "wild": false, "size": "medium", "count": 3, "contributors": ["🦅 Adler 3"], "anchor": null},
+   {"id": "p18", "district": "d5", "type": "cable_car", "shape": "none", "color": null, "name": "Seilbahn zum Sonnenberg", "description": "Leise Solar-Gondeln bringen Wanderer und Bauern schnell und autofrei auf die Höfe am Sonnenberg.", "why": "Hält die engen Bergstraßen ruhig.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a19"}
+  ],
+  "energy": [{"source": "solar", "share": 44}, {"source": "hydro", "share": 24}, {"source": "wind", "share": 18}, {"source": "biomass", "share": 8}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Start unter dem 97 Meter hohen Turm der Pfarrkirche Schlanders – das Zentrum rund um die Hauptstraße ist autofrei und grün."},
+   {"place": "c2", "text": "Der frühere Steiner Parkplatz mitten im Ort ist heute ein schattiger Treffpunkt mit Bäumen."},
+   {"place": "p9", "text": "In den Obstwiesen liefert Agri-PV Strom und schützt die Äpfel gleichzeitig vor Hagel und Hitze."},
+   {"place": "p10", "text": "Unten im Tal darf die Etsch wieder frei über Kiesbänke fließen."},
+   {"place": "p13", "text": "Am Bahnhof bringt die elektrische Vinschgerbahn alle schnell und staufrei durch das ganze Tal."}
+  ],
+  "voices": [
+   {"from": "🦎 Salamander 1", "text": "Geht sparsam mit unserem Wasser um – im Vinschgau zählt jeder Tropfen."},
+   {"from": "🐝 Biene 5", "text": "Blühstreifen zwischen den Apfelbäumen retten unsere Bienen."},
+   {"from": "🦅 Adler 3", "text": "Wir haben so viel Sonne und Wind – nutzen wir sie klug!"}
+  ],
+  "tensions": [
+   {"topic": "Wasser für Obstbau oder Natur?", "sides": ["Die Apfelwiesen sichern viele Familienbetriebe im Vinschgau.", "Trockene Sommer lassen Bäche und Grundwasser sinken."], "question": "Wie teilen wir das Wasser im Vinschgau 2050 fair zwischen Landwirtschaft, Natur und Haushalten?"}
+  ],
+  "missing": ["Wie schützen wir die historischen Waalwege auch bei extremen Hitzewellen?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreies Zentrum Schlanders", "text": "Die Hauptstraße und Plätze im Ortskern gehören Fußgängern, Kindern und Fahrrädern.", "theme": "mobility", "contributors": ["🦊 Fuchs 4"]},
+   {"id": "c2", "feature": "a3", "change": "depave_park", "title": "Steiner Parkplatz wird Dorfpark", "text": "Statt heißem Asphalt spenden hier große Bäume Schatten direkt bei Schule und Zentrum.", "theme": "climate", "contributors": ["🦎 Salamander 1"]},
+   {"id": "c3", "feature": "w1", "change": "river_restore", "title": "Renaturierte Etsch", "text": "Breite Auen und Weiden geben der Etsch Raum und stärken das Grundwasser.", "theme": "nature", "contributors": ["🐟 Forelle 6"]},
+   {"id": "c4", "feature": "s15", "change": "bike_street", "title": "Fahrradstraße zur Schule", "text": "Die Schlandersburgstraße wird zur sicheren Fahrradstraße für alle Kinder.", "theme": "mobility", "contributors": ["🦊 Fuchs 4"]},
+   {"id": "c5", "feature": "a16", "change": "solar_roofs", "title": "Solardächer im Gewerbegebiet", "text": "Alle Werkstätten am Protzenweg erzeugen ihren eigenen Sonnenstrom.", "theme": "energy", "contributors": ["🦅 Adler 3"]},
+   {"id": "c6", "feature": "a4", "change": "keep", "title": "Vinschger Obstwiesen bleiben", "text": "Die Apfelwiesen werden nicht verbaut und blühen artenreicher denn je.", "theme": "food", "contributors": ["🐝 Biene 5"]}
+  ]
+ },
+ "siteUrl": "demo/schlanders-site.json"
+}

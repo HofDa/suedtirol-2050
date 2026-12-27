@@ -1,0 +1,323 @@
+{
+ "kind": "zukunft-klasse",
+ "note": "Erfundene Beispielantworten zum Ausprobieren, keine echten Schülerinnen und Schüler.",
+ "settings": {
+  "place": {
+   "name": "Brixen",
+   "school": "Mittelschule Michael Pacher (Beispielklasse)",
+   "region": "South Tyrol (Alps)",
+   "col": 495.1,
+   "row": 235.3,
+   "elevation": 558,
+   "terrain": "valley",
+   "terrainHint": "The school is at about 560 m on a valley floor. Within 5 km the mountains rise to about 2100 m. The open valley runs north-northeast–south-southwest.",
+   "E": 702925,
+   "N": 5176182,
+   "realMap": true
+  },
+  "age": "13-15",
+  "lang": "de",
+  "questions": "short"
+ },
+ "answers": [
+  {
+   "id": "a1",
+   "nick": "🦊 Fuchs 3",
+   "answers": {
+    "love": "Die Altstadt mit den Lauben und dass man im Sommer an der Eisack sitzen kann.",
+    "bother": "Am Bahnhof und auf der Brennerstraße sind so viele Autos und LKW, man hört es überall.",
+    "morning": "Es ist ruhig, man hört nur Fahrräder und Vögel. Auf allen Dächern glänzen Solarzellen.",
+    "move": "Mit dem Rad auf breiten Radwegen, die Straßenbahn fährt alle 5 Minuten bis Vahrn und Milland.",
+    "climate": "Viel mehr Bäume in der Stadt, damit es im Sommer nicht so heiß ist.",
+    "together": "Ein Jugendtreff mit Werkstatt, wo man auch abends hin darf.",
+    "wild": "Eine Rutsche von der Plose bis in die Stadt!",
+    "message": "Hört auf, alles zuzubetonieren. Wir müssen hier noch lange leben.",
+    "care": "Leute, die in kleinen, heißen Wohnungen wohnen. Die Stadt macht kühle Räume auf, die nichts kosten.",
+    "decide": "Ein Kinder- und Jugendrat, der sich jeden Monat trifft. Die Stadt muss auf jeden Vorschlag antworten.",
+    "ai": "Sie soll die Ampeln und die Straßenbahn planen. Über Menschen soll sie nie bestimmen.",
+    "dilemma": "Zuerst reden alle, die dort wohnen. Dann wird ein Jahr lang ausprobiert, wie ein Park wäre."
+   },
+   "spots": {
+    "love": {
+     "x": 225,
+     "z": -60
+    },
+    "bother": {
+     "x": -390,
+     "z": -190
+    },
+    "together": {
+     "x": -185,
+     "z": 45
+    }
+   }
+  },
+  {
+   "id": "a2",
+   "nick": "🐿️ Eichhörnchen 5",
+   "answers": {
+    "love": "Die Berge und den Dom.",
+    "bother": "Es gibt keinen Platz, wo Jugendliche einfach chillen dürfen, ohne was zu kaufen.",
+    "morning": "Ich rieche frisches Brot vom Bäcker und Blumen. Kinder spielen auf der Straße, weil keine Autos fahren.",
+    "move": "Zu Fuß, die Altstadt ist ganz autofrei.",
+    "climate": "Wasserspiele auf dem Domplatz zum Abkühlen und grüne Dächer.",
+    "together": "Bänke unter Bäumen, ein Fest für alle im Sommer, wo auch die neuen Familien mitmachen.",
+    "wild": "Ein schwebender Garten über der Eisack, wo Bienen wohnen.",
+    "message": "Fragt uns öfter, was wir wollen.",
+    "care": "Kinder, die neu sind und noch kein Deutsch können. Jemand zeigt ihnen alles und übersetzt.",
+    "decide": "Eine Wand, wo jeder seine Idee hinhängt. Die besten kommen in den Gemeinderat.",
+    "ai": "Übersetzen, damit im Sprachencafé alle mitreden können.",
+    "data": "Man darf Nein sagen, und dann wird alles gelöscht."
+   },
+   "spots": {
+    "love": {
+     "x": 196,
+     "z": -841
+    },
+    "bother": {
+     "x": 116,
+     "z": -906
+    },
+    "climate": {
+     "x": 150,
+     "z": -850
+    }
+   }
+  },
+  {
+   "id": "a3",
+   "nick": "🐐 Steinbock 2",
+   "answers": {
+    "love": "Skifahren auf der Plose und die Seilbahn.",
+    "bother": "Es gibt immer weniger Schnee und die Kunstschnee-Pisten brauchen so viel Wasser.",
+    "morning": "Die Seilbahn fährt mit Strom von der Sonne.",
+    "move": "Seilbahn hinauf, Zug ins Pustertal. Autos nur noch geteilt.",
+    "climate": "Schutzwald pflegen, damit keine Muren kommen. Im Sommer Wandern und Mountainbike statt nur Skifahren.",
+    "together": "Ein Sportplatz mit Kletterwand.",
+    "wild": "Ein Turm aus Holz, auf dem Windräder und Gärten sind.",
+    "message": "Denkt an die Berge, nicht nur an Touristen.",
+    "care": "Die Bergbauern, wenn ein Hang rutscht. Dann helfen alle zusammen.",
+    "decide": "Bei wichtigen Sachen stimmen alle ab, auch die im Tal und die am Berg.",
+    "ai": "Vor Lawinen und Muren warnen. Ob gesperrt wird, entscheiden die Leute von der Feuerwehr."
+   }
+  },
+  {
+   "id": "a4",
+   "nick": "🐝 Biene 7",
+   "answers": {
+    "love": "Die Apfelwiesen und die Weinberge bei Neustift.",
+    "bother": "Es wird viel gespritzt und es gibt weniger Insekten.",
+    "morning": "Summen von Bienen, überall Blumenstreifen zwischen den Obstwiesen.",
+    "move": "Mit dem E-Bus und dem Rad.",
+    "climate": "Bäume, die Hitze aushalten, und Regenwasser sammeln für die Gärten.",
+    "together": "Ein Gemeinschaftsgarten, wo Alt und Jung zusammen Gemüse anbauen.",
+    "wild": "Bienenhotels so groß wie Häuser.",
+    "message": "Rettet die Bienen, ohne sie gibt es keine Äpfel.",
+    "care": "Alle, die draußen arbeiten, zum Beispiel bei der Ernte. Mittags ist Pause, wenn es zu heiß ist.",
+    "decide": "Jemand muss auch für die Bienen und den Fluss reden.",
+    "ai": "Zählen, wie viele Insekten es noch gibt."
+   },
+   "spots": {
+    "love": {
+     "x": -56,
+     "z": 1107
+    }
+   }
+  },
+  {
+   "id": "a5",
+   "nick": "🦉 Uhu 4",
+   "answers": {
+    "love": "Die Bibliothek und dass alles nah ist.",
+    "bother": "Die Wohnungen sind zu teuer, meine große Schwester findet keine.",
+    "morning": "Alte Häuser sind renoviert und haben Holzbalkone mit Pflanzen.",
+    "move": "Ich gehe zu Fuß, meine Oma fährt mit dem Bus ohne Fahrer.",
+    "climate": "Häuser sind gut gedämmt, man braucht fast keine Heizung.",
+    "together": "Ein Mehrgenerationenhaus, wo Studenten und Senioren zusammen wohnen.",
+    "wild": "Eine Bibliothek in einem riesigen Baum.",
+    "message": "Baut Wohnungen für junge Leute, nicht nur Ferienwohnungen.",
+    "care": "Meine Oma. Jeden heißen Tag klingelt jemand und fragt, ob sie etwas braucht.",
+    "decide": "Ein Bürgerrat, der ausgelost wird, mit Jungen und Alten.",
+    "ai": "Beim Lernen helfen. Aber Noten und wer Hilfe bekommt, das entscheiden Menschen.",
+    "data": "Eine KI muss erklären können, warum sie etwas sagt. Sonst darf man sie nicht verwenden.",
+    "home": "In den Ferienwohnungen wohnen wieder Leute von hier. Die Miete darf nur einen Teil vom Lohn kosten."
+   },
+   "spots": {
+    "love": {
+     "x": 626,
+     "z": 19
+    }
+   }
+  },
+  {
+   "id": "a6",
+   "nick": "🐻 Bär 8",
+   "answers": {
+    "love": "Mein Fußballverein.",
+    "bother": "Der Sportplatz ist im Sommer viel zu heiß und hat keinen Schatten.",
+    "morning": "Ich fahre mit dem Rad zum Training, es gibt einen Radweg bis zum Platz.",
+    "move": "Rad, Rad, Rad.",
+    "climate": "Schattenbäume an den Sportplätzen und Trinkbrunnen.",
+    "together": "Ein großer Park mit Skatepark, Fußballkäfig und Grillplatz.",
+    "wild": "Ein Stadion mit einem Dach aus Solarzellen, das sich öffnen kann.",
+    "message": "Mehr Sport für alle, umsonst.",
+    "care": "Mein Freund im Rollstuhl. Alles muss ohne Stufen gehen, auch der Sportplatz.",
+    "decide": "Jugendliche bekommen eigenes Geld und stimmen ab, was gebaut wird.",
+    "ai": "Roboter mähen den Platz.",
+    "dilemma": "Halb Park, halb Wohnungen, und unten drin eine Garage."
+   },
+   "spots": {
+    "bother": {
+     "x": -120,
+     "z": 298
+    },
+    "climate": {
+     "x": -130,
+     "z": 290
+    }
+   }
+  },
+  {
+   "id": "a7",
+   "nick": "🦎 Salamander 1",
+   "answers": {
+    "love": "Die Eisack und die Rienz.",
+    "bother": "Der Fluss ist in Beton eingesperrt.",
+    "morning": "Der Fluss hat wieder Kiesbänke und man kann hinunter zum Wasser.",
+    "move": "Am Fluss entlang mit dem Rad.",
+    "climate": "Platz für Hochwasser, Wiesen die Wasser aufnehmen.",
+    "together": "Am Fluss eine Badestelle für alle.",
+    "wild": "Kleine Kraftwerke im Fluss, die wie Fische aussehen und die Fische nicht stören.",
+    "message": "Gebt den Flüssen ihren Platz zurück.",
+    "care": "Die Leute direkt am Fluss, wenn Hochwasser kommt.",
+    "decide": "Fachleute erklären es so, dass wir es verstehen. Dann reden wir.",
+    "ai": "Das Wasser messen und früh Alarm geben."
+   },
+   "spots": {
+    "love": {
+     "x": 235,
+     "z": 56
+    },
+    "bother": {
+     "x": 230,
+     "z": -120
+    },
+    "together": {
+     "x": 170,
+     "z": 240
+    }
+   }
+  },
+  {
+   "id": "a8",
+   "nick": "🦌 Hirsch 6",
+   "answers": {
+    "love": "Den Wald und die Tiere.",
+    "bother": "Die Autobahn trennt den Wald, die Tiere kommen nicht drüber.",
+    "morning": "Ein Reh steht am Waldrand und keiner erschrickt.",
+    "move": "Weniger Autos, mehr Zug.",
+    "climate": "Mehr Mischwald statt nur Fichten, wegen dem Borkenkäfer.",
+    "together": "",
+    "wild": "Eine grüne Brücke für Tiere über die Autobahn.",
+    "message": "Die Natur gehört allen.",
+    "care": "Tiere können nicht um Hilfe rufen. Darum müssen wir hinschauen.",
+    "decide": "Einen Platz im Rat für jemanden, der für die Tiere spricht.",
+    "ai": "Gar nicht. Im Wald braucht es keine KI.",
+    "data": "Keine Kameras im Wald und keine, die Gesichter erkennen."
+   },
+   "spots": {
+    "bother": {
+     "x": -571,
+     "z": -233
+    }
+   }
+  },
+  {
+   "id": "a9",
+   "nick": "🐟 Forelle 9",
+   "answers": {
+    "love": "Das Schwimmbad Acquarena.",
+    "bother": "Zu viele Touristen im Sommer in der Altstadt.",
+    "morning": "Es ist warm, aber in den Gassen ist Schatten durch Sonnensegel und Bäume.",
+    "move": "Straßenbahn.",
+    "climate": "Hitzeschutz mit Sonnensegeln und kühlen Plätzen.",
+    "together": "Ein Platz mit Musik und kleinen Konzerten für Jugendliche.",
+    "wild": "Ein Glaskuppel-Garten mit tropischen Pflanzen, geheizt mit Abwärme.",
+    "message": "Macht euch nicht so viele Sorgen, wir haben Ideen!",
+    "care": "Kleine Kinder in der Hitze. Es braucht überall Schatten und Wasser.",
+    "decide": "Mit dem Handy abstimmen, aber auch auf Papier für die Omas.",
+    "ai": "Sagen, wo es gerade kühl ist und wo weniger Leute sind."
+   },
+   "spots": {
+    "love": {
+     "x": 183,
+     "z": -1220
+    }
+   }
+  },
+  {
+   "id": "a10",
+   "nick": "🦔 Igel 2",
+   "answers": {
+    "love": "Die Märkte, vor allem den Weihnachtsmarkt.",
+    "bother": "Es gibt wenig Läden für Sachen aus der Gegend.",
+    "morning": "Am Markt verkaufen Bauern Käse, Brot und Gemüse aus dem Tal.",
+    "move": "Lastenräder liefern alles aus.",
+    "climate": "Weniger Plastik, alles reparieren.",
+    "together": "Ein Repair-Café, wo Opa zeigt, wie man Fahrräder flickt.",
+    "wild": "Ein Roboter, der Müll sammelt und daraus Sachen druckt.",
+    "message": "Kauft weniger, repariert mehr.",
+    "care": "Leute mit wenig Geld. Im Tauschladen kostet nichts etwas.",
+    "decide": "Die Bürgermeisterin kommt einmal im Monat ins Repair-Café und hört zu.",
+    "ai": "Sie soll sagen, wie man etwas repariert. Reparieren tun wir selber.",
+    "start": "Ein Tauschregal im Schulhaus. Unsere Klasse baut es, und Opa hilft."
+   }
+  },
+  {
+   "id": "a11",
+   "nick": "🦅 Adler 5",
+   "answers": {
+    "love": "Die Aussicht vom Hügel.",
+    "bother": "Im Winter riecht es nach Holzrauch und Abgasen.",
+    "morning": "Die Luft ist klar, die Heizungen laufen mit Fernwärme und Wärmepumpen.",
+    "move": "Autos gibt es noch, aber nur elektrisch und wenige.",
+    "climate": "Fernwärme aus Holzabfällen, Solar auf allen Schulen.",
+    "together": "",
+    "wild": "Windräder, die wie Blumen aussehen, auf den Bergen.",
+    "message": "Fangt jetzt an, nicht erst morgen.",
+    "care": "Alle zahlen für die Wärme, aber wer wenig verdient, zahlt weniger.",
+    "decide": "Die Anlagen gehören allen in der Stadt, dann entscheiden auch alle.",
+    "ai": "Strom sparen helfen. Aber KI braucht selber viel Strom, darum nur mit Sonne.",
+    "data": "Die Computer stehen bei uns in der Industriezone, und mit der Wärme heizt man ein Glashaus."
+   }
+  },
+  {
+   "id": "a12",
+   "nick": "🐱 Luchs 3",
+   "answers": {
+    "love": "Meine Freunde und die Schule.",
+    "bother": "Unsere Schule hat keinen Garten und der Pausenhof ist nur Asphalt.",
+    "morning": "In der Schule gibt es einen Garten und wir haben draußen Unterricht.",
+    "move": "Mit dem Schulbus, der mit Strom fährt.",
+    "climate": "Grüner Schulhof mit Bäumen und Wasser.",
+    "together": "Die Schule ist nachmittags offen für alle, mit Werkstatt und Küche.",
+    "wild": "Eine Schule auf einer schwebenden Insel.",
+    "message": "Hört uns zu, wir sind die Zukunft.",
+    "care": "Kinder, die am Nachmittag allein sind. Die Schule bleibt offen.",
+    "decide": "Klassenrat, und was wir beschließen, gilt auch wirklich.",
+    "ai": "Hausaufgaben erklären. Trösten kann nur ein Mensch.",
+    "start": "Den Asphalt im Pausenhof aufbrechen und zwei Bäume pflanzen. Wir fragen den Direktor und die Gemeinde."
+   },
+   "spots": {
+    "love": {
+     "x": 0,
+     "z": 0
+    },
+    "bother": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  }
+ ]
+}

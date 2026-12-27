@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für St. Lorenzen / San Lorenzo di Sebato im Pustertal – Römermuseum Mansio Sebatum, Sonnenburg, Rienz & Gader und Pustertalbahn. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:15:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "St. Lorenzen",
+  "school": "Grundschule Vinzenz Goller St. Lorenzen (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 810,
+  "terrain": "valley",
+  "E": 721539,
+  "N": 5185169,
+  "realMap": true
+ },
+ "plan": {
+  "title": "St. Lorenzen 2050 – Römer-, Fluss- & Bahndorf an Rienz und Gader",
+  "tagline": "Autofreier Franz-Hellweger-Platz am Mansio Sebatum, lebendige Rienz- & Gader-Ufer und 19 Hektar Solar-Handwerk",
+  "summary": "Im St. Lorenzen von 2050 treffen 2.000 Jahre römische Geschichte von Sebatum auf eine moderne, klimafreundliche Gemeinde am Zusammenfluss von Rienz und Gader. Rund um Franz-Hellweger-Platz, Rathaus, Pfarrkirche, Grundschule und das Museum Mansio Sebatum gehört das historische Zentrum ganz den Menschen. Am Bahnhof St. Lorenzen halten schnelle Pustertalbahn-Züge im Halbstundentakt und schließen direkt an E-Shuttles ins Gadertal und den Pustertalradweg an. Die großen Asphaltparkplätze am Bahnhof werden zu schattigen Parks, Rienz und Gader fließen naturnah durch grüne Auen, und 19 Hektar Gewerbe-Solardächer erzeugen Strom für das ganze Tal.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Römer-Zentrum Sebatum", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Franz-Hellweger-Platz, Mansio Sebatum, Pfarrkirche, Bibliothek und Grundschule Vinzenz Goller.", "anchor": "q1"},
+   {"id": "d2", "name": "Bahnhof-Drehscheibe & Gader-Auen", "kind": "mixed", "direction": "s", "size": "large", "features": ["bike_lanes", "solar_roofs", "rain_gardens"], "description": "Bahnhof St. Lorenzen, entsiegelte Bahnhofsparks, St. Martin und der grüne Zugang ins Gadertal.", "anchor": "l6"},
+   {"id": "d3", "name": "Freie Rienz, Sportpark & Spielbichl", "kind": "water", "direction": "ne", "size": "large", "features": ["street_trees", "bike_lanes", "benches"], "description": "Rienz-Ufer, Sportplätze, Spielplatz an der Hl.-Kreuz-Straße und sichere Radwege Richtung Bruneck.", "anchor": "w1"},
+   {"id": "d4", "name": "Sonnenburg, Klosterwald & Gader-Tor", "kind": "nature", "direction": "w", "size": "large", "features": ["flower_strips", "benches"], "description": "Historische Sonnenburg, 51 Hektar Klosterwald, Gaderfluss und Pustertalradweg.", "anchor": "q7"},
+   {"id": "d5", "name": "Solar-Handwerk & grüne Felder Ost", "kind": "energy", "direction": "e", "size": "large", "features": ["solar_roofs", "green_roofs", "wooden_buildings"], "description": "19 Hektar Solardächer in der Gewerbezone Ost, bezahlbare Holzhäuser und regionale Bio-Äcker.", "anchor": "a7"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Museum Mansio Sebatum & Römerplatz", "description": "Der autofreie Franz-Hellweger-Platz wird zum grünen Kultur- und Lernplatz mit schattigen Bäumen und historischem Römer-Brunnen.", "why": "Verbindet 2.000 Jahre Pustertaler Geschichte mit kühler Lebensqualität.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1", "🦊 Fuchs 2"], "anchor": "l2"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Klima-Grundschule Vinzenz Goller", "description": "Schulgarten, Solardach, Bibliothek und autofreie Wege direkt im historischen Dorfkern.", "why": "Kinder erreichen Schule, Sport und Bibliothek sicher zu Fuß.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "l5"},
+   {"id": "p3", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Sebatum-Quellbrunnen & Dorfanger", "description": "Klares Bergwasser und Holzbänke laden am Platz vor Rathaus und Bibliothek zum Ausruhen ein.", "why": "Schenkt Familien im Sommer Abkühlung ohne Autolärm.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🦎 Salamander 3"], "anchor": "a2"},
+   {"id": "p4", "district": "d2", "type": "train_station", "shape": "none", "color": null, "name": "Mobilitäts-Bahnhof St. Lorenzen & Gadertal-Shuttle", "description": "Pustertalbahn im dichten Takt mit nahtlosem E-Bus-Umstieg ins gesamte Gadertal und zur Kronplatz-Bahn.", "why": "Befreit St. Lorenzen vom täglichen Ausflugs- und Pendlerstau.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "l6"},
+   {"id": "p5", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Grüner Bahnhofspark statt Großparkplatz", "description": "Über 7.700 Quadratmeter Asphalt an der Bahnhofstraße verwandeln sich in einen schattigen Bürgerpark mit Fahrradgarage.", "why": "Entsiegelt das Dorf und speichert sommerliche Starkregen.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 5"], "anchor": "a17"},
+   {"id": "p6", "district": "d2", "type": "bike_station", "shape": "none", "color": null, "name": "Pustertal- & Gadertal-Radknoten", "description": "Überdachte E-Bike-Ladestation, Werkstatt und direkte Rad-Allee nach Bruneck und ins Gadertal.", "why": "Macht das Fahrrad zur schnellsten Verbindung im Brunecker Becken.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "s6"},
+   {"id": "p7", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Rienz- & Ahr-Promenade", "description": "Naturnahe Kiesbänke, Weiden und schattige Spazierwege verbinden St. Lorenzen direkt mit Bruneck.", "why": "Schützt vor Hochwasser und schenkt kühle Natur mitten im Tal.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w1"},
+   {"id": "p8", "district": "d3", "type": "playground", "shape": "none", "color": null, "name": "Familien- & Sportpark Hl.-Kreuz-Straße", "description": "Spielplatz, Sportfelder, Kletterwand und Jugend-Hütte wachsen zu einer grünen Bewegungszone zusammen.", "why": "Treffpunkt für Kinder und Jugendliche direkt am Ortsrand.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "a32"},
+   {"id": "p9", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilder Gader-Mündungspark & Sonnenburg", "description": "Unterhalb der historischen Sonnenburg fließt die Gader mit geschützten Naturufern in die Rienz.", "why": "Einzigartiger Lebensraum für Fische, Vögel und Libellen.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w3"},
+   {"id": "p10", "district": "d4", "type": "protection_forest", "shape": "none", "color": null, "name": "Geschützter Klosterwald & Sonnenhänge", "description": "Über 90 Hektar artenreicher Mischwald rund um Sonnenburg und Pflaurenz schützen Hänge und Trinkwasserquellen.", "why": "Grünes Rückgrat für Klima und Artenvielfalt.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a4"},
+   {"id": "p11", "district": "d4", "type": "park", "shape": "none", "color": null, "name": "Renzler-Garten statt Parkplatz", "description": "2.000 Quadratmeter Asphalt an der Josef-Renzler-Straße werden zum blühenden Nachbarschaftsgarten.", "why": "Mehr Schatten und Platz zum Spielen im Westen des Dorfes.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 5"], "anchor": "a35"},
+   {"id": "p12", "district": "d5", "type": "solar_field", "shape": "none", "color": null, "name": "Sonnenkraftwerk Gewerbezone Ost", "description": "Über 19 Hektar Hallendächer an der Brunecker Straße liefern Bürger-Sonnenstrom für das ganze westliche Brunecker Becken.", "why": "Riesiges Energiepotenzial ohne einen einzigen Meter Acker zu verbauen.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a7"},
+   {"id": "p13", "district": "d5", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Pustertaler Holz-Wohnquartier Ost", "description": "Auf dem bestehenden Baugrund entstehen bezahlbare, energiepositive Holzwohnungen für junge Familien.", "why": "Nachhaltiges Wohnen mit schnellem Weg zu Zug und Radweg.", "theme": "housing", "wild": false, "size": "large", "count": 2, "contributors": ["🦉 Uhu 1"], "anchor": "a34"},
+   {"id": "p14", "district": "d5", "type": "farm", "shape": "none", "color": null, "name": "Bio-Getreide-, Kartoffel- & Wiesenbauern", "description": "Über 170 Hektar sonnige Wiesen und Felder rund um St. Lorenzen sichern Pustertaler Roggen, Milch und Gemüse.", "why": "Regionale Ernährungssicherheit direkt im Tal.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 10"], "anchor": "a1"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "arch", "color": "#d4a862", "name": "Römischer Sonnen- & Friedensbogen Sebatum", "description": "Ein mit Solar-Glas geschmückter Holzbogen über der alten Römerstraße verbindet die Geschichte von Sebatum mit dem sauberen Strom des Jahres 2050.", "why": "Macht Vergangenheit und Klimazukunft mitten im Dorf sichtbar.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1", "🐐 Steinbock 9"], "anchor": "a29"}
+  ],
+  "energy": [{"source": "solar", "share": 42}, {"source": "hydro", "share": 30}, {"source": "biomass", "share": 20}, {"source": "heat_pump", "share": 8}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in St. Lorenzen 2050! Rund um Mansio Sebatum und Franz-Hellweger-Platz ist der historische Kern autofrei."},
+   {"place": "p4", "text": "Am Bahnhof St. Lorenzen treffen Pustertalbahn, Gadertal-E-Shuttles und der grüne Bahnhofspark perfekt zusammen."},
+   {"place": "p7", "text": "Entlang von Rienz und Gader führen schattige Promenaden und Radwege sicher bis nach Bruneck und zur Sonnenburg."},
+   {"place": "p12", "text": "19 Hektar Solardächer in der Gewerbezone Ost versorgen das Dorf und die Züge mit sauberer Energie."},
+   {"place": "p14", "text": "Und weite, offene Pustertaler Wiesen und Äcker bleiben die grüne Vorratskammer der Gemeinde."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 4", "text": "Gute Anschlüsse zwischen Pustertalbahn und Gadertal-Bus befreien St. Lorenzen endlich vom Stau!"},
+   {"from": "🐟 Forelle 6", "text": "Rienz und Gader sollen wieder natürliche Ufer bekommen, an denen Kinder ans Wasser können."},
+   {"from": "🐐 Steinbock 9", "text": "Nutzt die riesigen Dächer in der Gewerbezone für Bürger-Sonnenstrom statt grüne Wiesen zu verbauen!"}
+  ],
+  "tensions": [
+   {"topic": "Gadertal-Verkehr & ruhiges Dorf", "sides": ["Alle Besucher ins Gadertal und zum Kronplatz passieren St. Lorenzen.", "Verkehrslärm und Parkplatzsuche belasten Zentrum und Schulwege."], "question": "Wie machen wir den Bahnhof St. Lorenzen zum bequemsten autofreien Umstieg ins ganze Gadertal?"}
+  ],
+  "missing": ["Wie verbinden wir alle kleinen Weiler wie Lothen, Sonnenburg und Pflaurenz abends sicher ohne Privatauto?"],
+  "changes": [
+   {"id": "c1", "feature": "s26", "change": "car_free", "title": "Autofreier Franz-Hellweger-Platz", "text": "Die historische Mitte rund um Sebatum und Kirche gehört Fußgängern.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "a17", "change": "depave_park", "title": "Bahnhofspark statt Parkplatz", "text": "4.610 m² Asphalt werden entsiegelt und zum grünen Bürgerpark.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 5"]},
+   {"id": "c3", "feature": "a20", "change": "flower_meadow", "title": "Blumenwiese an der Bahnhofstraße", "text": "3.103 m² Parkplatz blühen für Wildbienen und Schmetterlinge.", "theme": "nature", "contributors": ["🐝 Biene 10"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Lebendige Rienz-Auen", "text": "Naturnahe Kiesbänke und Rad-Promenade bis nach Bruneck.", "theme": "nature", "contributors": ["🐟 Forelle 6"]},
+   {"id": "c5", "feature": "a7", "change": "solar_roofs", "title": "19 Hektar Solardächer Gewerbezone Ost", "text": "Alle Betriebsdächer liefern sauberen Pustertaler Sonnenstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 9"]},
+   {"id": "c6", "feature": "a34", "change": "new_housing", "title": "Holz-Wohnquartier Ost", "text": "Bezahlbare Familienwohnungen auf bestehendem Baugrund.", "theme": "housing", "contributors": ["🦉 Uhu 1"]}
+  ]
+ },
+ "siteUrl": "demo/st_lorenzen-site.json"
+}

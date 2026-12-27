@@ -1,0 +1,77 @@
+{
+ "note": "Mondo di esempio per Laives / Leifers – Oltradige-Bassa Atesina (4a città dell'Alto Adige). Ancorato ai dati reali di OpenStreetMap e della Provincia di Bolzano.",
+ "lang": "it",
+ "generatedAt": "2026-12-27T04:58:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Laives / Leifers",
+  "school": "Scuola Media F. Filzi & MS J.K. Franzelin",
+  "region": "South Tyrol (Alps)",
+  "elevation": 247,
+  "terrain": "valley",
+  "E": 679402,
+  "N": 5143676,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Laives 2050 – Città fresca tra mele e montagne",
+  "tagline": "Via Kennedy alberata con tram, piazze fresche, scuole bilingui nel verde e 40 ettari di tetti solari",
+  "summary": "Nella Laives / Leifers del 2050 il traffico di attraversamento lascia finalmente spazio al tram silenzioso e a lunghi viali ombreggiati lungo via Kennedy. Piazza Municipio e il Passaggio Maria Damian sono liberi dalle auto, rinfrescati da giochi d’acqua e grandi alberi contro le estati calde della Val d’Adige. Le scuole italiane e tedesche condividono cortili verdi, la zona produttiva di via Nobel produce energia solare per tutta la città e il Rio Vallarsa e l’Adige tornano a scorrere tra rive naturali.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "city", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": true, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Centro pedonale & Piazza Municipio", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Tra Piazza Municipio, Teatro Gino Coseri e via Broger: piazze fresche, mercati e incontri senza auto.", "anchor": "a11"},
+   {"id": "d2", "name": "Campus scolastico bilingue", "kind": "school", "direction": "e", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Scuole medie e primarie italiane e tedesche, biblioteche e centri giovani (Fly & Beehive) uniti da parchi e piste ciclabili.", "anchor": "a21"},
+   {"id": "d3", "name": "Rio Vallarsa, Adige & Parchi freschi", "kind": "water", "direction": "nw", "size": "large", "features": ["flower_strips", "benches"], "description": "Parco Baden Powell, Centro Sportivo Galizia, Lido di Laives e le rive rinaturalizzate del Rio Vallarsa e dell’Adige.", "anchor": "w1"},
+   {"id": "d4", "name": "Zona solare Via Nobel & Stazione", "kind": "energy", "direction": "sw", "size": "large", "features": ["solar_roofs", "green_roofs", "bike_lanes"], "description": "Oltre 40 ettari di tetti fotovoltaici in zona industriale e la stazione ferroviaria collegata in pochi minuti a Bolzano.", "anchor": "a4"},
+   {"id": "d5", "name": "Meleti fioriti & Bosco del Monte", "kind": "nature", "direction": "se", "size": "large", "features": ["flower_strips"], "description": "Meleti biologici ricchi di fiori per le api e boschi freschi lungo i pendii di Pietralba e Montelargo.", "anchor": "a5"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Piazza Municipio & Chiesa di Sant’Antonio", "description": "Il cuore civico di Laives rinasce come salotto verde ombreggiato da alberi e libero dal rumore delle auto.", "why": "Un centro bello e fresco dove incontrarsi a tutte le età.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "l4"},
+   {"id": "p2", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Giochi d’acqua in Piazza Municipio", "description": "Fontane a raso, nebulizzatori e sedute all’ombra abbassano la temperatura estiva nel centro cittadino.", "why": "In Val d’Adige d’estate fa sempre più caldo: acqua e ombra proteggono tutti.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 1", "🦊 Fuchs 4"], "anchor": "a11"},
+   {"id": "p3", "district": "d1", "type": "stage", "shape": "none", "color": null, "name": "Piazza culturale & Teatro Gino Coseri", "description": "Spettacoli all’aperto, musica, cinema estivo e feste bilingui davanti al teatro.", "why": "Cultura viva e aperta a entrambe le comunità linguistiche.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 5"], "anchor": "l3"},
+   {"id": "p4", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Mercato contadino di Laives", "description": "Mele, verdura di stagione, pane fresco e formaggi locali ogni settimana nel centro pedonale.", "why": "Cibo sano a chilometro zero per tutte le famiglie.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 2"], "anchor": "s22"},
+   {"id": "p5", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Campus verde Filzi, Franzelin & Gandhi", "description": "Cortili scolastici senza asfalto, orti didattici, aule all’aperto e tetti solari condivisi tra scuole italiane e tedesche.", "why": "Crescere insieme nel verde costruisce amicizie e futuro.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 4", "🦉 Uhu 5"], "anchor": "l6"},
+   {"id": "p6", "district": "d2", "type": "youth_center", "shape": "none", "color": null, "name": "Centri Giovani Fly & Beehive nel parco", "description": "Sala musica, ciclofficina, spazio creativo e giardino aperto dove ragazze e ragazzi progettano eventi.", "why": "Dare ai giovani luoghi gratuiti e vivi in città.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 6"], "anchor": "l7"},
+   {"id": "p7", "district": "d2", "type": "library", "shape": "none", "color": null, "name": "Biblioteche aperte nel giardino", "description": "Le biblioteche di Laives si aprono su una terrazza di lettura fresca con libri in italiano, tedesco e inglese.", "why": "Spazio gratuito di studio, pace e dialogo.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 5"], "anchor": "l1"},
+   {"id": "p8", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Rio Vallarsa & Rive verdi dell’Adige", "description": "Al posto dei canali di cemento nascono sponde verdi, alberi di salice e bacini sicuri contro le piene.", "why": "Sicurezza idraulica e un corridoio verde per uccelli e pesci.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "w1"},
+   {"id": "p9", "district": "d3", "type": "swimming_pond", "shape": "none", "color": null, "name": "Biolago & Lido verde di Laives", "description": "Acqua depurata da piante acquatiche e grandi prati alberati accanto al Lido per rinfrescarsi tutta l’estate.", "why": "Refrigerio naturale vicino a casa senza usare l’auto.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 7", "🦎 Salamander 1"], "anchor": "a19"},
+   {"id": "p10", "district": "d3", "type": "skate_park", "shape": "none", "color": null, "name": "Parco Sport & Skate Galizia", "description": "Rampe, campi aperti, parete boulder e fontanelle all’ombra dei grandi alberi della zona sportiva.", "why": "Sport gratuito e inclusivo per tutta la città.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 8"], "anchor": "a2"},
+   {"id": "p11", "district": "d3", "type": "park", "shape": "none", "color": null, "name": "Parco spugna Baden Powell", "description": "Alberi ad alto fusto, prati fioriti e giardini della pioggia che assorbono i nubifragi estivi.", "why": "Riduce le isole di calore nel cuore residenziale.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 1"], "anchor": "a16"},
+   {"id": "p12", "district": "d4", "type": "tram_stop", "shape": "none", "color": null, "name": "Tram metro Laives – Bolzano", "description": "Un tram silenzioso ogni 6 minuti lungo via Kennedy collega Laives al centro di Bolzano senza traffico.", "why": "Elimina le code quotidiane e ripulisce l’aria della città.", "theme": "mobility", "wild": false, "size": "medium", "count": 3, "contributors": ["🦅 Adler 3", "🦊 Fuchs 4"], "anchor": "s1"},
+   {"id": "p13", "district": "d4", "type": "train_station", "shape": "none", "color": null, "name": "Stazione mobilità Laives", "description": "Treni regionali frequenti, velostazione coperta e collegamento diretto con la ciclabile della Val d’Adige.", "why": "Rende treno e bicicletta più veloci dell’automobile.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "l13"},
+   {"id": "p14", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Comunità Energetica Via Nobel", "description": "Oltre 40 ettari di capannoni e magazzini frutta coperti di pannelli fotovoltaici alimentano tutta Laives.", "why": "Energia pulita sui tetti esistenti senza consumare suolo agricolo.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "a4"},
+   {"id": "p15", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Case in legno a prezzi equi", "description": "Nuovi quartieri in legno locale con facciate verdi, tetti giardino e affitti accessibili per giovani e anziani.", "why": "Case fresche d’estate e accessibili per chi cresce a Laives.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 5"], "anchor": "a3"},
+   {"id": "p16", "district": "d5", "type": "orchard", "shape": "none", "color": null, "name": "Meleti fioriti & biodiversi", "description": "Strisce di fiori selvatici, siepi per gli uccelli e irrigazione intelligente tra i famosi meleti di Laives.", "why": "Agricoltura sostenibile in armonia con la città e le api.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 2"], "anchor": "a8"},
+   {"id": "p17", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Bosco fresco di Pietralba e Montelargo", "description": "Bosco misto sui pendii sopra Laives che protegge dalle frane e porta brezza fresca la sera.", "why": "Climatizzatore naturale per tutta la città.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a5"},
+   {"id": "p18", "district": "d3", "type": "custom", "shape": "floating_island", "color": "#6bc48c", "name": "Giardino sospeso delle due lingue", "description": "Un’isola fiorita fluttua sopra il parco con biblioteche all’aperto e alberi da frutto per tutti i bambini.", "why": "Simbolo creativo di amicizia e natura a Laives.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 6", "🐝 Biene 2"], "anchor": "a23"}
+  ],
+  "energy": [{"source": "solar", "share": 54}, {"source": "hydro", "share": 26}, {"source": "heat_pump", "share": 12}, {"source": "biomass", "share": 8}],
+  "tour": [
+   {"place": "p2", "text": "Benvenuti a Laives 2050! In Piazza Municipio fontane fresche e alberi proteggono dal caldo estivo."},
+   {"place": "p12", "text": "Lungo via Kennedy scorre il nuovo tram silenzioso verso Bolzano circondato da viali alberati."},
+   {"place": "p5", "text": "Le scuole italiane e tedesche condividono cortili verdi, orti e piste ciclabili sicure."},
+   {"place": "p14", "text": "In zona industriale via Nobel 40 ettari di tetti solari producono elettricità pulita per tutta la città."},
+   {"place": "p9", "text": "Al biolago e lungo il Rio Vallarsa la natura regala frescura gratuita a tutte le famiglie."}
+  ],
+  "voices": [
+   {"from": "🦎 Salamander 1", "text": "Più alberi e fontane in tutta Laives: d’estate l’asfalto scotta troppo!"},
+   {"from": "🦅 Adler 3", "text": "Vogliamo un tram veloce fino a Bolzano così le strade restano libere e silenziose."},
+   {"from": "🦉 Uhu 5", "text": "Parchi, feste e scuole sempre più vicini tra italiano e tedesco!"}
+  ],
+  "tensions": [
+   {"topic": "Crescita urbana & meleti", "sides": ["Tante giovani famiglie cercano casa vicino a Bolzano.", "I meleti e gli spazi verdi sono vitali per il clima fresco e il paesaggio."], "question": "Come costruire nuove case accessibili riqualificando edifici esistenti senza consumare nuovo suolo?"}
+  ],
+  "missing": ["Come rendere più fresche e ombreggiate tutte le fermate e i percorsi pedonali per le persone anziane?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Centro pedonale Laives", "text": "Piazza Municipio, via Broger e zona scolastica libere dalle auto.", "theme": "mobility", "contributors": ["🦊 Fuchs 4"]},
+   {"id": "c2", "feature": "s1", "change": "tram", "title": "Tram alberato su Via Kennedy", "text": "Il tram silenzioso e filari d’alberi trasformano l’asse principale della città.", "theme": "mobility", "contributors": ["🦅 Adler 3"]},
+   {"id": "c3", "feature": "a4", "change": "solar_roofs", "title": "Tetti solari zona Via Nobel", "text": "Tutti i capannoni industriali producono energia rinnovabile per la comunità.", "theme": "energy", "contributors": ["🦅 Adler 3"]},
+   {"id": "c4", "feature": "a35", "change": "depave_park", "title": "Parco ombroso Via dei Vigneti", "text": "Il parcheggio asfaltato diventa un piccolo parco fresco di quartiere.", "theme": "climate", "contributors": ["🦎 Salamander 1"]},
+   {"id": "c5", "feature": "w1", "change": "river_restore", "title": "Rio Vallarsa rinaturalizzato", "text": "Sponde naturali con alberi e spazio sicuro contro le piene improvvise.", "theme": "nature", "contributors": ["🐟 Forelle 7"]},
+   {"id": "c6", "feature": "s14", "change": "bike_street", "title": "Ciclovia Via Stazione", "text": "Collegamento sicuro e ombreggiato dal centro alla stazione e alla ciclabile dell’Adige.", "theme": "mobility", "contributors": ["🐿️ Eichhörnchen 6"]},
+   {"id": "c7", "feature": "a8", "change": "keep", "title": "Meleti verdi protetti", "text": "I grandi frutteti verso l’Adige restano verdi e si arricchiscono di siepi fiorite.", "theme": "food", "contributors": ["🐝 Biene 2"]}
+  ]
+ },
+ "siteUrl": "demo/leifers-site.json"
+}

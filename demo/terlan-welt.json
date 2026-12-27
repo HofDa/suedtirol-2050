@@ -1,0 +1,74 @@
+{
+ "note": "Beispielwelt für Terlan / Terlano im Etschtal mit Ruine Neuhaus (Maultasch), Bahnhof Terlan, Spargel- und Weingärten und Etsch-Radweg. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:35:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Terlan",
+  "school": "Grundschule & Mittelschule Terlan (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 248,
+  "terrain": "valley",
+  "E": 672450,
+  "N": 5155316,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Terlan 2050 – Kühles Bahn-, Spargel- & Weindorf an der Etsch",
+  "tagline": "Schattiger Dr.-Weiser- & Maultasch-Platz, 15-Minuten-Bahn nach Bozen/Meran, Bio-Spargel und freie Etsch",
+  "summary": "Im Terlan von 2050 leuchtet das grüne Dach der gotischen Pfarrkirche über einem angenehm kühlen, autofreien Dorfzentrum zwischen Bozen und Meran. Direkt am Bahnhof Terlan halten zweigleisige Schnell-Regionalzüge alle 15 Minuten, sodass Familien und Pendler staufrei ans Ziel kommen. Der große Asphaltparkplatz an der Jakobistraße wird zum grünen Bürger- und Spielpark, unter der Burg Neuhaus wachsen Bio-Wein und berühmter Terlaner Spargel zwischen blühenden Hecken, und der Etsch-Radweg glänzt als schattige Allee am renaturierten Fluss.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Zentrum & Maultasch-Platz", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Dr.-Weiser-Platz, Margarethe-Maultasch-Platz, Rathaus, Pfarrkirche und Bahnhof auf kurzen Fußwegen.", "anchor": "q1"},
+   {"id": "d2", "name": "Schul-, Musik- & Jugendcampus", "kind": "school", "direction": "e", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Grundschule, Mittelschule, Musikschule, Bibliothek, Spielplatz und Jugendraum als grünes Lernviertel.", "anchor": "l6"},
+   {"id": "d3", "name": "Burg Neuhaus, Weinberge & Schutzwald", "kind": "nature", "direction": "ne", "size": "large", "features": ["flower_strips", "benches"], "description": "Ruine Neuhaus, sonnige Porphyr-Weinhänge, altes Silberbergwerk und über 330 Hektar Bergwald Richtung Mölten.", "anchor": "l13"},
+   {"id": "d4", "name": "Etsch-Auen, Spargel & Rad-Allee", "kind": "water", "direction": "w", "size": "large", "features": ["bike_lanes", "flower_strips", "street_trees"], "description": "Renaturierte Etsch, Radschnellweg Bozen–Meran und artenreiche Bio-Spargel- und Obstfelder.", "anchor": "w1"},
+   {"id": "d5", "name": "Grüner Park & Solar-Gewerbe Süd", "kind": "energy", "direction": "se", "size": "medium", "features": ["solar_roofs", "green_roofs"], "description": "Entsiegelter Bürgerpark an der Jakobistraße, Sportzone und Solardächer für die Terlaner Energiegemeinschaft.", "anchor": "a7"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Schattiger Dr.-Weiser- & Maultasch-Platz", "description": "Große Bäume, Trinkbrunnen und ein kühler Bachlauf vom Petersbach verwandeln beide Plätze in grüne Sommer-Treffpunkte.", "why": "Kühlt das heiße Etschtal auf 248 Metern Höhe wirksam ab.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦎 Salamander 2"], "anchor": "a1"},
+   {"id": "p2", "district": "d1", "type": "train_station", "shape": "none", "color": null, "name": "Doppelspur-Bahnhof Terlan", "description": "Moderne Züge alle 15 Minuten nach Bozen (8 Min.) und Meran (15 Min.) plus Fahrradgarage und E-Bus nach Mölten.", "why": "Macht das Auto im Etschtal überflüssig.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "l4"},
+   {"id": "p3", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Terlaner Spargel-, Obst- & Bauernmarkt", "description": "Frischer Margarete-Spargel, Äpfel, Trauben, Brot und Gemüse direkt von den umliegenden Höfen auf dem Dorfplatz.", "why": "Feiert die berühmte regionale Esskultur mit Null-Kilometer-Wegen.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 4"], "anchor": "a4"},
+   {"id": "p4", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Klima- & Musik-Schulcampus Terlan", "description": "Grundschule, Mittelschule, Musikschule und Bibliothek mit begrünten Dächern, Schulgarten und Solar-Schatten.", "why": "Bildung, Musik und Naturschutz vereint auf kurzen Wegen.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 5"], "anchor": "l6"},
+   {"id": "p5", "district": "d2", "type": "youth_center", "shape": "none", "color": null, "name": "Offener Jugendraum & Kletter-Garten", "description": "Der Jugendraum öffnet sich mit Gartenbühne, Spielplatz und Repair-Café für Räder.", "why": "Ein lebendiger Treffpunkt für Jugendliche nach der Schule.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 6"], "anchor": "l11"},
+   {"id": "p6", "district": "d2", "type": "playground", "shape": "none", "color": null, "name": "Schattiger Natur-Spielplatz Kirchgasse", "description": "Wasserspiele, Holzhütten und schattige Bäume für Kinder mitten im Wohnviertel.", "why": "Sichere Bewegung im Schatten selbst im Hochsommer.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 7"], "anchor": "a28"},
+   {"id": "p7", "district": "d3", "type": "landmark", "shape": "none", "color": null, "name": "Burg Neuhaus (Maultasch) & Porphyr-Pfad", "description": "Der autofreie Kulturpfad führt durch blühende Weinberge hinauf zur sagenumwobenen Ruine hoch über dem Etschtal.", "why": "Bewahrt Terlans Wahrzeichen und die Geschichte des Silberbergbaus.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 5"], "anchor": "l13"},
+   {"id": "p8", "district": "d3", "type": "vineyard", "shape": "none", "color": null, "name": "Artenreiche Terlaner Porphyr-Weinberge", "description": "Kräuterstreifen, Trockenmauern und biologischer Weinbau schützen Böden und Eidechsen an den Sonnenhängen.", "why": "Weltklasse-Wein im Einklang mit Natur und Klima.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 4"], "anchor": "a9"},
+   {"id": "p9", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Porphyr-Bergwald Tschögglberg", "description": "Über 330 Hektar artenreicher Mischwald speichern Regenwasser und schützen Terlan vor Steinschlag und Hitze.", "why": "Kühle grüne Lunge direkt über dem Dorf.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a5"},
+   {"id": "p10", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Etsch-Auen & Fluss-Oase", "description": "Naturnahe Kiesbänke, Schilfgürtel und schattige Rastplätze machen die Etsch wieder zum Naturerlebnis.", "why": "Schützt das flache Etschtal vor Hochwasser und Hitze.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 9"], "anchor": "w1"},
+   {"id": "p11", "district": "d4", "type": "bike_station", "shape": "none", "color": null, "name": "Radschnellweg-Station Bozen – Meran", "description": "Schattige Allee, Trinkbrunnen, Solar-Ladestation und sichere Etsch-Brücke Richtung Andrian.", "why": "Tausende Pendler und Schüler radeln entspannt statt auf der MeBo im Stau zu stehen.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "s7"},
+   {"id": "p12", "district": "d4", "type": "agri_pv", "shape": "none", "color": null, "name": "Bio-Obstgärten & Spargelfelder mit Blühstreifen", "description": "Sandige Spargelböden, bunte Bienenhecken und hagelsichere Agri-PV prägen das sonnige Etschtal.", "why": "Verbindet Ernährungssicherheit, Energie und Artenvielfalt.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 4"], "anchor": "a2"},
+   {"id": "p13", "district": "d5", "type": "park", "shape": "none", "color": null, "name": "Bürgerpark statt Parkplatz Jakobistraße", "description": "Fast 4.800 Quadratmeter Asphalt verwandeln sich in einen kühlen Park mit Bäumen, Wasserbecken und Spielwiese.", "why": "Entsiegelt das Zentrum und schluckt Starkregen.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 7"], "anchor": "a11"},
+   {"id": "p14", "district": "d5", "type": "solar_field", "shape": "none", "color": null, "name": "Bürger-Solardächer & Batterie-Speicher", "description": "Alle Gewerbedächer an der Jakobistraße und am Talboden liefern sauberen Sonnenstrom für Terlan, Siebeneich und Vilpian.", "why": "100 % regionale Sonnenenergie ohne Flächenverlust.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 10"], "anchor": "a7"},
+   {"id": "p15", "district": "d5", "type": "water_retention", "shape": "none", "color": null, "name": "Offener Petersbach & Schwamm-Garten", "description": "Der Petersbach fließt mit bepflanzten Rückhaltebecken sicher durch das Dorf und kühlt die Straßen.", "why": "Schützt vor Sommergewittern und Trockenheit.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 9"], "anchor": "w2"},
+   {"id": "p16", "district": "d1", "type": "custom", "shape": "tower", "color": "#4ea878", "name": "Grüner Silber- & Spargel-Gartenturm", "description": "Ein begrünter Holzturm mit vertikalen Gemüsegärten erinnert an Terlans altes Silberbergwerk und kühlt mit Wassernebel den ganzen Platz.", "why": "Verbindet Vergangenheit, Vertical Farming und Sommerkühlung.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 2", "🦊 Fuchs 1"], "anchor": "a19"}
+  ],
+  "energy": [{"source": "solar", "share": 52}, {"source": "hydro", "share": 24}, {"source": "heat_pump", "share": 14}, {"source": "biomass", "share": 10}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Terlan 2050! Dr.-Weiser- und Margarethe-Maultasch-Platz sind schattig, grün und autofrei."},
+   {"place": "p2", "text": "Direkt daneben rollen am modernen Bahnhof Terlan alle 15 Minuten Züge zwischen Bozen und Meran."},
+   {"place": "p13", "text": "Wo früher Autos an der Jakobistraße in der Hitze standen, kühlt heute ein großer Bürgerpark das Dorf."},
+   {"place": "p7", "text": "Am Porphyrhang wacht Burg Neuhaus über blühende Bio-Weinberge und über 330 Hektar Mischwald."},
+   {"place": "p10", "text": "Und im Talboden verbindet der schattige Etsch-Radweg alle Nachbarorte entlang einer lebendigeren Etsch."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 3", "text": "Mit der schnellen Bahn im 15-Minuten-Takt braucht niemand mehr im MeBo-Stau stehen!"},
+   {"from": "🦎 Salamander 2", "text": "Im Sommer wird es im Etschtal super heiß – wir brauchen viele Bäume und Wasser auf den Plätzen!"},
+   {"from": "🐝 Biene 4", "text": "Bewahrt unsere Spargel- und Weinböden vor noch mehr Asphalt."}
+  ],
+  "tensions": [
+   {"topic": "Schnellstraße MeBo vs. ruhiges Dorf", "sides": ["Zehntausende Pendler nutzen täglich das Etschtal zwischen Meran und Bozen.", "Verkehrslärm und Hitze belasten Anwohner und Natur in Terlan."], "question": "Wie machen wir Zug und Radschnellweg so unwiderstehlich, dass die MeBo spürbar leerer und leiser wird?"}
+  ],
+  "missing": ["Wie schaffen wir sichere, kühle Unterführungen und Brücken über Bahn und Schnellstraße Richtung Etsch-Radweg?"],
+  "changes": [
+   {"id": "c1", "feature": "s5", "change": "car_free", "title": "Autofreies Dorfzentrum Kirchgasse", "text": "Rund um Schule, Kirche und Plätze fahren keine Durchgangsautos mehr.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a11", "change": "depave_park", "title": "Bürgerpark statt Parkplatz Jakobistraße", "text": "4.789 m² Asphalt werden entsiegelt und zum schattigen Park.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 7"]},
+   {"id": "c3", "feature": "s7", "change": "bike_street", "title": "Schattiger Radschnellweg Bozen – Meran", "text": "Bäume, Trinkbrunnen und sichere Kreuzungen entlang der Etsch.", "theme": "mobility", "contributors": ["🦅 Adler 3"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Naturnahe Etsch-Auen", "text": "Flache Ufer und grüne Hochwasserräume kühlen das Etschtal.", "theme": "nature", "contributors": ["🐟 Forelle 9"]},
+   {"id": "c5", "feature": "a7", "change": "solar_roofs", "title": "Solardächer Gewerbezone Jakobistraße", "text": "Alle Dächer erzeugen Sonnenstrom für die Dorfgemeinschaft.", "theme": "energy", "contributors": ["🐐 Steinbock 10"]},
+   {"id": "c6", "feature": "a5", "change": "keep", "title": "Bergwald am Tschögglberg bleibt", "text": "338 Hektar Wald schützen das Dorf vor Hitze und Steinschlag.", "theme": "climate", "contributors": ["🦌 Hirsch 8"]}
+  ]
+ },
+ "siteUrl": "demo/terlan-site.json"
+}

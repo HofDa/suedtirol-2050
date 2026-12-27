@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Lüsen / Luson – stilles Natur- & Almtal oberhalb von Brixen mit Grundschule Anton Kuen, Bibliothek, Naturbadeteich Lüsen, Skatepark, Imkerei Mair, wilder Lasanke und 873 ha Bergwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:22:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Lüsen",
+  "school": "Grundschule Anton Kuen Lüsen (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 972,
+  "terrain": "valley",
+  "E": 710899,
+  "N": 5180693,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Lüsen 2050 – Stilles Naturbad-, Bienen- & Almtal an der Lasanke",
+  "tagline": "Naturbadeteich & wilde Lasanke, autofreie Dorfgasse, 873 ha Bergwald, Bienenwiesen und E-Shuttle zur Lüsner Alm",
+  "summary": "Im Lüsner Tal von 2050 gilt das grüne Seitental oberhalb von Brixen als stille Modellgemeinde für nachhaltigen Berg-Alltag und sanften Urlaub. Durch die Dorfgasse rund um Grundschule Anton Kuen, Bibliothek, Festplatz und St. Georg flanieren Familien ohne Autolärm, während leise Elektro-Busse Brixen, das Dorf und die sonnige Lüsner Alm im Takt verbinden. Der kristallklare Naturbadeteich Lüsen, der Skatepark und die unverbaute Lasanke bilden einen kühlen Erholungsraum mitten im Tal. Über 120 Hektar blühende Bienen- und Bergwiesen rund um die heimischen Imkereien und Bergbauernhöfe, 873 Hektar intakter Bergwald, Wasserkraft und Holz-Fernwärme machen Lüsen komplett klimaneutral.",
+  "setting": {"terrain": "valley", "river": true, "lake": true, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorfherz, Schule & Naturbad", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Grundschule Anton Kuen, Bibliothek, Festplatz, Dorfgasse, Skatepark und Naturbadeteich Lüsen.", "anchor": "q1"},
+   {"id": "d2", "name": "Wilde Lasanke & Energie West", "kind": "water", "direction": "w", "size": "large", "features": ["bike_lanes", "solar_roofs", "flower_strips"], "description": "Lasanke-Bach, Paragleiter-Wiese, Solardächer am Gewerbegebiet Lüsener Straße und E-Bus-Tor nach Brixen.", "anchor": "w1"},
+   {"id": "d3", "name": "Bienenwiesen & Almtor Rungg-Flitt", "kind": "farm", "direction": "e", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Über 84 Hektar sonnige Bergwiesen rund um Rungg, Imkerei Mair und das Tor zur Lüsner Alm.", "anchor": "a1"},
+   {"id": "d4", "name": "Sonnenhänge & Bergwald Nord", "kind": "nature", "direction": "n", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Berger Straße, 62 Hektar Wiesen am Burger Weg und 371 Hektar gesunder Bergwald.", "anchor": "a4"},
+   {"id": "d5", "name": "Großer Schutzwald Südwest", "kind": "nature", "direction": "sw", "size": "large", "features": ["flower_strips"], "description": "419 Hektar urwüchsiger Gebirgswald als Klimaschutz, Holzspeicher und Wildtierparadies.", "anchor": "a3"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Waldschule Anton Kuen & Öffentliche Bibliothek", "description": "Grundschule und Bibliothek wachsen zu einem offenen Lernhaus mit Schulgarten, Holzwerkstatt und Solardach zusammen.", "why": "Verbindet Lernen, Lesen und direkte Naturerfahrung mitten im Dorf.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "l4"},
+   {"id": "p2", "district": "d1", "type": "swimming_pond", "shape": "none", "color": null, "name": "Kristallklarer Naturbadeteich Lüsen", "description": "Der beliebte Naturbadeteich ohne Chlor wird von heimischen Schilfgürteln gereinigt und um schattige Holzdecks und Bäume erweitert.", "why": "Erfrischender Sommer-Treffpunkt mitten in den Bergen ganz ohne Chemie.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 3"], "anchor": "a5"},
+   {"id": "p3", "district": "d1", "type": "skate_park", "shape": "none", "color": null, "name": "Jugend-Skatepark & Grüner Dorfpark", "description": "Der Skatepark Lüsen / Luson und die angrenzenden Parks an der Berger Straße bieten Kletterfelsen, Musikbühne und Treffpunkte für Jugendliche.", "why": "Gibt Kindern und Jugendlichen viel eigenen Raum mitten im Ort.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 4"], "anchor": "a19"},
+   {"id": "p4", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreie Dorfgasse & Festplatz Lüsen", "description": "Festplatz, St. Georg und Dorfgasse blühen mit Trinkbrunnen, Holzbänken und Wochenmarkt ganz ohne Durchgangsautos.", "why": "Macht den Ortskern sicher für Kinder und lebendig für alle Generationen.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "a6"},
+   {"id": "p5", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilde Lasanke & Natur-Erlebnispfad", "description": "4,6 Kilometer klarer Gebirgsbach bleiben naturnah mit Holzstegen, Wasserspielstellen und kühlen Ufergehölzen.", "why": "Lebensader für Hochwasserschutz, Bachforellen und frische Sommerluft.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 3"], "anchor": "w1"},
+   {"id": "p6", "district": "d2", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Handwerk & Holz-Fernwärme Lüsener Straße", "description": "2 Hektar Gewerbedächer liefern Sonnenstrom, während ein gemeindeeigenes Holz-Heizwerk fast jedes Haus sauber mit Wärme versorgt.", "why": "Nutzt heimische Sonne und Waldholz für 100 % saubere Energie.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a24"},
+   {"id": "p7", "district": "d2", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Taktbus Brixen – Lüsen – Lüsner Alm", "description": "Leise Elektro-Busse fahren im 20-Minuten-Takt vom Bahnhof Brixen bis ins Dorf und weiter auf die autofreie Lüsner Alm.", "why": "Macht das ganze Tal stressfrei ohne eigenes Auto erreichbar.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "s1"},
+   {"id": "p8", "district": "d2", "type": "meadow", "shape": "none", "color": null, "name": "Offene Gleitschirm- & Sommerwiese West", "description": "Die sonnige Landewiese westlich des Dorfes bleibt eine unverbaute Blumenwiese für sanften Flugsport und Picknicks.", "why": "Verbindet Naturerlebnis und Freiraum am Dorfeingang.", "theme": "nature", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "a20"},
+   {"id": "p9", "district": "d3", "type": "farm", "shape": "none", "color": null, "name": "Lüsner Honig- & Bienenwiesen-Netz", "description": "Rund um die heimische Imkerei und 61 Hektar sonnige Wiesen bei Rungg blühen Klee, Thymian und Bergblumen für Bienen und Schmetterlinge.", "why": "Schützt Bestäuber und sichert berühmten Lüsner Berghonig und Heumilch.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 7"], "anchor": "a26"},
+   {"id": "p10", "district": "d3", "type": "playground", "shape": "none", "color": null, "name": "Familien-Waldspielplatz & Holz-Wohnen Rungg", "description": "Der große Natur-Spielplatz an der Lüsener Straße und bezahlbare Holzhäuser stärken das Familienleben in den Lüsner Fraktionen.", "why": "Lässt junge Generationen im schönen Heimattal bleiben.", "theme": "housing", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 4"], "anchor": "a22"},
+   {"id": "p11", "district": "d3", "type": "hydro_plant", "shape": "none", "color": null, "name": "Kleinkraftwerk am Masserbach & Kaserbach", "description": "Naturverträgliche Bergbach-Turbinen liefern das ganze Jahr verlässlichen Ökostrom für die Lüsner Energiegemeinschaft.", "why": "Ergänzt Sonne und Holz perfekt an Winter- und Regentagen.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "w3"},
+   {"id": "p12", "district": "d4", "type": "meadow", "shape": "none", "color": null, "name": "63 Hektar Sonnenwiesen am Burger Weg", "description": "Gepflegte Bergbauernwiesen am sonnigen Nordhang versorgen Kühe mit artenreichem Bergheu ohne Kunstdünger.", "why": "Bewahrt das offene Panorama Richtung Peitlerkofel und Dolomiten.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 7"], "anchor": "a2"},
+   {"id": "p13", "district": "d4", "type": "protection_forest", "shape": "none", "color": null, "name": "371 Hektar Klimawald Berger Straße", "description": "Ein vielfältiger Mischwald am Nordhang speichert Wasser, liefert nachhaltiges Bauholz und kühlt das Tal.", "why": "Stabiler Wald gegen Borkenkäfer, Stürme und Klimawandel.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a4"},
+   {"id": "p14", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "419 Hektar Ur- & Schutzwald Südwest", "description": "Riesige geschützte Waldflächen südwestlich der Lasanke bieten Auerhahn, Reh und Specht ungestörte Heimat.", "why": "Grünes Rückgrat des gesamten Lüsner Tals.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a3"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "dome", "color": "#e3b34c", "name": "Summender Bienen- & Alm-Holzpavillon", "description": "Ein sechseckiger Bienenwaben-Pavillon aus Lüsner Lärchenholz im Dorfpark lässt Kinder gefahrlos ein lebendiges Bienenvolk beobachten und Almkräuter riechen.", "why": "Feiert die Harmonie zwischen Bienen, Bergwiesen und Dorfgemeinschaft.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐝 Biene 7", "🦉 Uhu 2"], "anchor": "a11"}
+  ],
+  "energy": [{"source": "hydro", "share": 42}, {"source": "biomass", "share": 32}, {"source": "solar", "share": 22}, {"source": "heat_pump", "share": 4}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Lüsen 2050! Rund um die Grundschule Anton Kuen, die Bibliothek und die Dorfgasse herrscht ruhiges, autofreies Dorfleben."},
+   {"place": "p2", "text": "Der chlorfreie Naturbadeteich Lüsen und der Jugend-Skatepark machen den Sommer mitten im Tal zum Erlebnis."},
+   {"place": "p5", "text": "Unten fließt die wilde Lasanke naturbelassen vorbei, während leise E-Busse Brixen, Dorf und Lüsner Alm verbinden."},
+   {"place": "p9", "text": "Auf über 120 Hektar blühenden Bergwiesen summen Bienen und wachsen aromatische Almkräuter."},
+   {"place": "p14", "text": "Und 873 Hektar intakter Bergwald, Holz-Fernwärme und Wasserkraft machen Lüsen stark für die Zukunft."}
+  ],
+  "voices": [
+   {"from": "🐟 Forelle 3", "text": "Unser Naturbadeteich und die klare Lasanke sind das Schönste an Lüsen – haltet unser Wasser sauber!"},
+   {"from": "🐝 Biene 7", "text": "Mäht die Wiesen nicht alle gleichzeitig, damit Wildbienen und Schmetterlinge den ganzen Sommer Blüten finden!"},
+   {"from": "🦅 Adler 6", "text": "Ein guter E-Bus-Takt bis Brixen und rauf zur Lüsner Alm spart tausende Autofahrten in unserem engen Tal!"}
+  ],
+  "tensions": [
+   {"topic": "Beliebte Lüsner Alm & schmale Bergstraße", "sides": ["Die Lüsner Alm ist eines der schönsten Ausflugsziele Südtirols und wichtig für Hütten und Tourismus.", "An schönen Wochenenden verstopfen hunderte Ausflugsautos die engen Bergstraßen."], "question": "Wie machen wir den E-Alm-Shuttle so bequem und häufig, dass alle das Auto im Tal stehen lassen?"}
+  ],
+  "missing": ["Wie schaffen wir sichere, beleuchtete Rad- und Fußwege zwischen den weit verstreuten Lüsner Weilern?"],
+  "changes": [
+   {"id": "c1", "feature": "s10", "change": "car_free", "title": "Autofreie Dorfgasse Lüsen", "text": "Schule, Festplatz und St. Georg gehören Fußgängern und spielenden Kindern.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "w1", "change": "river_restore", "title": "Wilde Lasanke erhalten", "text": "4,6 km naturnaher Gebirgsbach mit Erlebnis-Ufern und Hochwasserschutz.", "theme": "nature", "contributors": ["🐟 Forelle 3"]},
+   {"id": "c3", "feature": "a24", "change": "solar_roofs", "title": "Solar-Handwerk Lüsener Straße", "text": "2 Hektar Gewerbedächer liefern sauberen Sonnenstrom für das Tal.", "theme": "energy", "contributors": ["🐐 Steinbock 5"]},
+   {"id": "c4", "feature": "a1", "change": "flower_meadow", "title": "Blühende Bienenwiesen Rungg", "text": "61 Hektar artenreiche Bergwiesen mit bunten Blühstreifen.", "theme": "nature", "contributors": ["🐝 Biene 7"]},
+   {"id": "c5", "feature": "a3", "change": "keep", "title": "419 ha Schutzwald Südwest bleiben", "text": "Der riesige Bergwald bleibt als grüner Klimaschutz erhalten.", "theme": "climate", "contributors": ["🦌 Hirsch 8"]},
+   {"id": "c6", "feature": "a4", "change": "keep", "title": "371 ha Bergwald Nord bleiben", "text": "Gesunder Mischwald schützt Hänge, Quellen und Wildtiere.", "theme": "climate", "contributors": ["🦌 Hirsch 8"]}
+  ]
+ },
+ "siteUrl": "demo/luesen-site.json"
+}

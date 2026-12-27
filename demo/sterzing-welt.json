@@ -1,0 +1,77 @@
+{
+ "note": "Beispielwelt für Sterzing / Vipiteno – Wipptal. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-26T20:00:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Sterzing / Vipiteno",
+  "school": "Mittelschule Vigil Raber (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "col": 404.7,
+  "row": 135.7,
+  "elevation": 959,
+  "terrain": "valley",
+  "E": 684936,
+  "N": 5196861,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Sterzing 2050 – Leises Alpentor im Wipptal",
+  "tagline": "Grüne Brücken statt Transitlärm, autofreie Neustadt, Rosskopf mit Sonnenstrom und wilde Eisack-Auen",
+  "summary": "Im Sterzing von 2050 ist die nördlichste Stadt Südtirols wieder still und klar. Der Güterverkehr rollt durch den Brenner-Basistunnel unter der Erde, über der Autobahn verbinden grüne Tierbrücken und Wiesen das Tal. Rund um den Zwölferturm und die Altstadt spielen Kinder auf autofreien Plätzen, die Rosskopf-Seilbahn fährt mit Bergstrom, und am oberen Eisack entstehen lebendige Naturufer und Parks.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreie Alt- & Neustadt", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Zwischen Zwölferturm, Stadtplatz, Rathaus und Untertorplatz: leise Gassen, Märkte und frisches Bergwasser.", "anchor": "q1"},
+   {"id": "d2", "name": "Campus Vigil Raber & Rosskopf", "kind": "school", "direction": "n", "size": "medium", "features": ["solar_roofs", "bike_lanes", "street_trees"], "description": "Schulen, Hochseilgarten Skytrek und die Talstation der Rosskopf-Seilbahn rücken autofrei zusammen.", "anchor": "l1"},
+   {"id": "d3", "name": "Freier Eisack & Sportzone Balneum", "kind": "water", "direction": "se", "size": "large", "features": ["flower_strips", "benches", "rain_gardens"], "description": "Entlang des jungen Eisack, rund um das Balneum und den Bahnhof Sterzing-Pfitsch entstehen Naturufer, Parks und sichere Radwege.", "anchor": "w1"},
+   {"id": "d4", "name": "Holz-Wohnen & Wipptaler Handwerk", "kind": "housing", "direction": "s", "size": "large", "features": ["solar_roofs", "green_roofs", "wooden_buildings"], "description": "Bezahlbare Holzhäuser auf alten Brachflächen und Solardächer über der Gewerbezone an der Jaufenstraße.", "anchor": "a18"},
+   {"id": "d5", "name": "Schutzwald & Bergwind am Rosskopf", "kind": "energy", "direction": "w", "size": "large", "features": ["flower_strips"], "description": "Mischwälder, Bergwiesen und saubere Wind- und Wasserkraft rund um Rosskopf, Thuins und Pfitsch.", "anchor": "a7"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Zwölferturm & Stadtplatz", "description": "Der berühmte 46 Meter hohe Zwölferturm wacht weiter über eine ruhige, grüne Alt- und Neustadt.", "why": "Wahrzeichen Sterzings mitten in der autofreien Stadt.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "l20"},
+   {"id": "p2", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Wipptaler Milch- & Bauernmarkt", "description": "Joghurt, Bergkäse, Brot und Gemüse direkt von den Bergbauernhöfen aus Pfitsch, Ridnaun und Pflersch.", "why": "Direkte Wege und starke Berglandwirtschaft.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 4"], "anchor": "a5"},
+   {"id": "p3", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Offene Stadtbibliothek & Jugend-Lounge", "description": "Warmer Treffpunkt im Winter und schattiger Lesehof im Sommer neben dem Stadttheater.", "why": "Kultur und Lernen ohne Konsumzwang für Jugendliche aus dem ganzen Wipptal.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 7"], "anchor": "l13"},
+   {"id": "p4", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Bergwasser-Brunnen am Stadtplatz", "description": "Klares Trinkwasser und flache Wasserbecken laden Kinder zum Spielen ein.", "why": "Belebt den Platz und macht klares Bergwasser sichtbar.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 2"], "anchor": "a6"},
+   {"id": "p5", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Grüne Mittelschule Vigil Raber", "description": "Begrünter Pausenhof mit Werkstatt, Schulgarten und Solarzellen auf allen Schuldächern.", "why": "Schule für beide Sprachgruppen mitten im Grünen.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "l1"},
+   {"id": "p6", "district": "d2", "type": "cable_car", "shape": "none", "color": null, "name": "Solar-Rosskopfbahn", "description": "Die echte Rosskopf-Seilbahn fährt mit 100 % erneuerbarem Bergstrom – im Sommer für Wanderer, Biker und die lange Sommerrodelbahn.", "why": "Ganzjähriger Bergspaß ohne Autoverkehr am Hang.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 3"], "anchor": "l10"},
+   {"id": "p7", "district": "d2", "type": "climbing_wall", "shape": "none", "color": null, "name": "Kletter- & Abenteuerpark Skytrek", "description": "Kletterturm, Seilgarten und schattiger Jugendtreff direkt am Waldrand.", "why": "Kostenlose Bewegung für alle Kinder im Wipptal.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 5"], "anchor": "a1"},
+   {"id": "p8", "district": "d2", "type": "wildlife_bridge", "shape": "none", "color": null, "name": "Grünbrücke über die Brennerautobahn", "description": "Breite, bewaldete Brücke über die A22 – Rehe, Füchse und Wanderer überqueren das Tal sicher und leise.", "why": "Heilt die Narbe der Autobahn mitten durch das Wipptal.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8", "🐐 Steinbock 3"], "anchor": "s1"},
+   {"id": "p9", "district": "d3", "type": "train_station", "shape": "none", "color": null, "name": "Brenner-Basistunnel-Bahnhof Sterzing", "description": "Schnelle Regionalzüge Richtung Innsbruck und Bozen, großes Fahrradparkhaus und E-Busse in alle Seitentäler.", "why": "Güter und Reisende fahren auf der Schiene statt im Stau.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 6", "🦊 Fuchs 1"], "anchor": "l17"},
+   {"id": "p10", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendiger oberer Eisack", "description": "Kiesbänke, Weiden und ein langer Radweg am klaren Bergfluss.", "why": "Schützt vor Hochwasser und bringt Forellen und Vögel zurück.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 9"], "anchor": "w1"},
+   {"id": "p11", "district": "d3", "type": "hydro_plant", "shape": "none", "color": null, "name": "Fischfreundliches Eisack-Kraftwerk", "description": "Saubere Wasserkraft mit Fischtreppe liefert rund um die Uhr regionalen Strom.", "why": "Stabile Grundlast aus dem eigenen Tal.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 9"], "anchor": "w1"},
+   {"id": "p12", "district": "d3", "type": "skate_park", "shape": "none", "color": null, "name": "Jugend- & Sportpark beim Balneum", "description": "Skatepark, offene Fußball- und Basketballfelder und grüne Liegewiesen neben dem Schwimmbad.", "why": "Ein lebendiger Treffpunkt für alle Jugendlichen im Tal.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 5"], "anchor": "a12"},
+   {"id": "p13", "district": "d3", "type": "custom", "shape": "floating_island", "color": "#74c290", "name": "Schwebende Alpenwiese über dem Eisack", "description": "Ein blühender Garten schwebt über dem Fluss und reinigt die Tal-Luft mit tausenden Bergpflanzen.", "why": "Symbol für saubere Luft im Wipptal.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐝 Biene 4"], "anchor": "w1"},
+   {"id": "p14", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Wipptaler Holzhof für Jung & Alt", "description": "Klimafreundliche Holzhäuser mit günstigen Mieten auf ehemaligen Brachflächen – ohne neue Wiesen zu verbauen.", "why": "Bezahlbarer Wohnraum für junge Wipptaler Familien.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 7"], "anchor": "a22"},
+   {"id": "p15", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Holz-Fernwärme Sterzing", "description": "Heimische Holzreste versorgen alle Häuser im kalten Wipptaler Winter sauber mit Wärme.", "why": "Saubere Winterluft ohne Öl und Gas.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 3"], "anchor": "a18"},
+   {"id": "p16", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Misch-Schutzwald am Rosskopf", "description": "Lärchen, Zirben, Fichten und Laubbäume schützen Sterzing vor Lawinen und Muren.", "why": "Starker, gesunder Wald im Klimawandel.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a7"},
+   {"id": "p17", "district": "d5", "type": "wind_turbine", "shape": "none", "color": null, "name": "Brenner-Windräder", "description": "Nutzen den kräftigen Passwind am Brenner für klimafreundlichen Winterstrom.", "why": "Liefert Energie genau dann, wenn die Tage kurz sind.", "theme": "energy", "wild": false, "size": "medium", "count": 3, "contributors": ["🦅 Adler 6"], "anchor": null}
+  ],
+  "energy": [{"source": "hydro", "share": 38}, {"source": "solar", "share": 26}, {"source": "biomass", "share": 18}, {"source": "wind", "share": 12}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Sterzing 2050! Rund um den Zwölferturm und die Altstadt ist es still und autofrei."},
+   {"place": "p8", "text": "Über die Brennerautobahn führt jetzt eine breite grüne Brücke für Wildtiere und Wanderer."},
+   {"place": "c2", "text": "Große Parkplätze an der Brennerstraße wurden zu grünen Parks mit schattigen Bäumen entsiegelt."},
+   {"place": "p9", "text": "Am Bahnhof rollt der Güterverkehr leise durch den Brenner-Basistunnel, und Züge fahren im dichten Takt."},
+   {"place": "p6", "text": "Zum Abschluss geht es mit der Rosskopf-Seilbahn hinauf über den Mischwald und die blühenden Bergwiesen."}
+  ],
+  "voices": [
+   {"from": "🦌 Hirsch 8", "text": "Verbindet die beiden Talseiten wieder für Tiere und Menschen!"},
+   {"from": "🦅 Adler 6", "text": "Endlich raus aus dem Brenner-Lärm – mehr Züge statt Lkw."},
+   {"from": "🐝 Biene 4", "text": "Bewahrt unsere Bergwiesen rund um Sterzing."}
+  ],
+  "tensions": [
+   {"topic": "Brenner-Transit", "sides": ["Das Wipptal ist eine der wichtigsten Nord-Süd-Verbindungen Europas.", "Lärm und Abgase belasten seit Jahrzehnten Mensch und Natur."], "question": "Wie stellen wir sicher, dass der Brenner-Basistunnel das Tal wirklich spürbar entlastet?"}
+  ],
+  "missing": ["Wie erreichen ältere Menschen aus kleinen Bergweilern wie Thuins oder Tschöfs ohne eigenes Auto die Stadt?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreie Alt- & Neustadt", "text": "Altstadt, Stadtplatz und Neustadt sind vollständig autofrei und begrünt.", "theme": "mobility", "contributors": ["🐿️ Eichhörnchen 2"]},
+   {"id": "c2", "feature": "a19", "change": "depave_park", "title": "Parkplatz Brennerstraße wird Park", "text": "Der große Asphaltparkplatz wird entsiegelt und wird zum schattigen Stadtpark.", "theme": "climate", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c3", "feature": "a8", "change": "depave_park", "title": "Grüne Sportzone statt Parkfläche", "text": "Bäume und Wiesen ersetzen einen Großteil der Asphaltfläche an der Sportzone.", "theme": "climate", "contributors": ["🐻 Bär 5"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Renaturierter Eisack", "text": "Naturnahe Ufer mit Weiden und Kiesbänken entlang des oberen Eisack.", "theme": "nature", "contributors": ["🐟 Forelle 9"]},
+   {"id": "c5", "feature": "a18", "change": "solar_roofs", "title": "Solardächer Gewerbezone Süd", "text": "Die Hallen an der Jaufenstraße liefern sauberen Sonnenstrom für Sterzing.", "theme": "energy", "contributors": ["🦅 Adler 6"]},
+   {"id": "c6", "feature": "a2", "change": "keep", "title": "Wipptaler Talwiesen bleiben", "text": "Die weiten grünen Wiesen bleiben unverbaut für Landwirtschaft und Artenvielfalt.", "theme": "nature", "contributors": ["🐝 Biene 4"]}
+  ]
+ },
+ "siteUrl": "demo/sterzing-site.json"
+}

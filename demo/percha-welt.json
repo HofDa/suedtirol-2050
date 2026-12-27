@@ -1,0 +1,74 @@
+{
+ "note": "Beispielwelt für Percha / Perca im Pustertal – Vorzeige-Umsteigeknoten Bahn-zu-Gondel (Bahnhof Percha/Kronplatz direkt an der Ried-Gondelbahn!), Erdpyramiden Platten, Grundschule & Bibliothek, Kräutergarten Hauser, Rienz und 711 ha Wald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:44:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Percha",
+  "school": "Grundschule Percha (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1008,
+  "terrain": "valley",
+  "E": 727600,
+  "N": 5186626,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Percha 2050 – Europas grünes Zug-zur-Gondel-Dorf",
+  "tagline": "Bahnhof Percha direkt an der Ried-Kronplatz-Gondel, autofreier Engelbergerplatz, Erdpyramiden und 711 ha Wald",
+  "summary": "Im Percha von 2050 gilt die Pustertaler Gemeinde europaweit als Paradebeispiel für klimafreundliche Alpen-Mobilität: Direkt aus dem elektrischen Regionalzug am Bahnhof Percha/Kronplatz steigen Menschen in wenigen Schritten in die solarbetriebene Ried-Gondelbahn auf den Kronplatz um – tausende Autos bleiben zu Hause! Weil der Durchgangsverkehr beruhigt und gebündelt ist, blühen Engelbergerplatz, Grundschule, Bibliothek und der Kräutergarten Hauser in ruhiger Bergluft. Entlang der renaturierten Rienz laden grüne Parks, 4,3 Hektar Solardächer und ein durchgehender Radweg Richtung Bruneck und Olang ein, während 711 Hektar Bergwald und die Natur-Erdpyramiden von Platten das sonnige Dorf umgeben.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Dorfkern Percha & Engelbergerplatz", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Engelbergerplatz, Rathaus Percha, entsiegelte Dorfparks und ruhige Wohnstraßen.", "anchor": "q1"},
+   {"id": "d2", "name": "Mobilitäts-Wunder Bahnhof & Ried-Gondelbahn", "kind": "mixed", "direction": "sw", "size": "large", "features": ["bike_lanes", "solar_roofs", "street_trees"], "description": "Bahnhof Percha/Kronplatz, Ried-Gondelbahn, lebendige Rienz und nachhaltiges Holz-Wohnquartier.", "anchor": "l2"},
+   {"id": "d3", "name": "Schulcampus, Sportpark & Unterwielenbach", "kind": "school", "direction": "se", "size": "large", "features": ["bike_lanes", "flower_strips", "wooden_buildings"], "description": "Grundschule, Kindergarten, Bibliothek Percha, Sportfeld In der Aue und Rio di Vila.", "anchor": "l7"},
+   {"id": "d4", "name": "Solar-Kreislauf & Energie West", "kind": "energy", "direction": "w", "size": "large", "features": ["solar_roofs", "green_roofs"], "description": "4,3 Hektar Solardächer im Gewerbegebiet, Kreislauf-Recycling und grüne Energie-Drehscheibe Richtung Bruneck.", "anchor": "a15"},
+   {"id": "d5", "name": "Erdpyramiden-Wald & Kräuterhänge Nord", "kind": "nature", "direction": "n", "size": "large", "features": ["flower_strips"], "description": "443 Hektar gesunder Bergwald Richtung Erdpyramiden Platten, Kräutergarten Hauser und Sonnenwiesen.", "anchor": "a1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Engelbergerplatz & Rathaus Percha", "description": "Der zentrale Platz von Percha wird mit Bäumen, Trinkbrunnen, Holzpergolen und sicherer Querung zum ruhigen Dorfmittelpunkt.", "why": "Schenkt Percha nach Jahren des Durchgangsverkehrs wieder eine echte Mitte.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "a7"},
+   {"id": "p2", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Grünes Dorftor statt Parkplätze Pustertaler Straße", "description": "Über 2.700 Quadratmeter Parkplätze an der Pustertaler Straße werden entsiegelt und mit Obstbäumen, Blumenwiesen und Radboxen bepflanzt.", "why": "Kühlt die Ortsdurchfahrt und begrüßt Gäste mit Natur statt Asphalt.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a24"},
+   {"id": "p3", "district": "d2", "type": "train_station", "shape": "none", "color": null, "name": "Bahnhof Percha/Kronplatz – Vorbild für ganz Europa", "description": "Im 15-Minuten-Takt verbinden elektrische Pustertaler Züge Percha mit Bruneck, Brixen und Innichen – barrierefrei direkt unter einem Solardach mit der Gondelbahn.", "why": "Beweist weltweit, wie Bahn und Bergbahn tausende Autos ersetzen.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "l2"},
+   {"id": "p4", "district": "d2", "type": "cable_car", "shape": "none", "color": null, "name": "100 % Ökostrom-Gondelbahn Ried auf den Kronplatz", "description": "Die leise Kabinenbahn schwebt ganzjährig mit heimischem Sonnen- und Wasserstrom direkt vom Bahnhof auf den Kronplatz – für Wanderer, Kinder und Wintersport.", "why": "Zero-Emission-Bergerlebnis ohne einen einzigen Parkplatz am Berg.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 4", "🐐 Steinbock 5"], "anchor": "l3"},
+   {"id": "p5", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Rienz & Pustertaler Rad-Aue", "description": "4,5 Kilometer Rienz bekommen naturnahe Kiesbänke, Auwälder und einen durchgehenden, autofreien Radweg zwischen Bruneck und Olang.", "why": "Verbindet Hochwasserschutz, Erholung und grüne Pendler-Mobilität.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w1"},
+   {"id": "p6", "district": "d2", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Klimaneutrales Holz-Wohnquartier am Bahnhof", "description": "Auf der bestehenden Baufläche am Gilbert-Wurzer-Weg entstehen autofreie, bezahlbare Lärchenholz-Wohnungen mit Solar- und Gründächern direkt am Zug.", "why": "Junge Familien wohnen nachhaltig mit 2 Minuten Fußweg zur Bahn.", "theme": "housing", "wild": false, "size": "large", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "a2"},
+   {"id": "p7", "district": "d3", "type": "school", "shape": "none", "color": null, "name": "Natur-Schulcampus Grundschule & Bibliothek Percha", "description": "Grundschule, Kindergarten und Bibliothek Percha erhalten einen grünen Bildungsgarten, sichere Radwege und ein eigenes Klassenzimmer im Freien.", "why": "Sichere Wege und lebendige Bildung für alle Kinder aus Percha und den Weilern.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l7"},
+   {"id": "p8", "district": "d3", "type": "sports_field", "shape": "none", "color": null, "name": "Familien- & Sportpark In der Aue", "description": "6.588 Quadratmeter Sport- und Bewegungspark am Rio di Vila bieten Fußball, Kletterwand, Trinkbrunnen und schattige Treffpunkte für Jugendliche.", "why": "Stärkt Vereinsleben, Gesundheit und Zusammenhalt im Dorf.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "a30"},
+   {"id": "p9", "district": "d3", "type": "meadow", "shape": "none", "color": null, "name": "Blühende Wielenberger & Perchaer Sonnenwiesen", "description": "Über 100 Hektar artenreiche Bergwiesen liefern Heumilch, Käse und Lebensraum für Bienen und Schmetterlinge.", "why": "Bewahrt den offenen, grünen Charakter rund um Wielenberg und Unterwielenbach.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 8"], "anchor": "a3"},
+   {"id": "p10", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "4,3 Hektar Solar-Gewerbe & Kreislauf-Hub West", "description": "Alle Betriebs- und Recycling-Dächer im Westen erzeugen Sonnenstrom und schließen regionale Stoffkreisläufe für das ganze Pustertal.", "why": "Macht aus Gewerbe- und Recyclingflächen saubere Zukunfts-Kraftwerke.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a15"},
+   {"id": "p11", "district": "d4", "type": "battery_storage", "shape": "none", "color": null, "name": "Pustertaler Ökostrom-Speicher & Netz-Hub", "description": "Beim Umspannwerk Bruneck-Percha speichern moderne Batterien überschüssigen Sonnen- und Wasserstrom für Bahn, Gondelbahn und Haushalte.", "why": "Stabilisiert das 100 % erneuerbare Stromnetz im ganzen Tal.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a11"},
+   {"id": "p12", "district": "d5", "type": "community_garden", "shape": "none", "color": null, "name": "Kräutergarten Hauser & Natur-Lernpfad", "description": "Der blühende Bergkräutergarten im Nordosten wächst zu einem offenen Treffpunkt für Schulklassen, Heilpflanzen und heimische Bienen.", "why": "Zeigt die ganze Vielfalt alpiner Kräuter direkt am sonnigen Hang.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 8"], "anchor": "a36"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "443 Hektar Wald- & Erdpyramiden-Schutzgebiet Nord", "description": "Der große Bergwald schützt die berühmten Natur-Erdpyramiden von Platten, speichert CO₂ und schenkt stille Wanderwege.", "why": "Bewahrt eines der schönsten Naturwunder Südtirols für künftige Generationen.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a1"},
+   {"id": "p14", "district": "d5", "type": "park", "shape": "none", "color": null, "name": "2 Hektar Grüner Waldrand- & Erholungspark", "description": "Ein ruhiger Naturpark im Nordwesten lädt Familien zum Entspannen, Spielen und Beobachten von Eichhörnchen und Waldvögeln ein.", "why": "Grünes Naherholungs-Juwel direkt oberhalb des Dorfes.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a10"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "pyramid", "color": "#c9966b", "name": "Erdpyramiden- & Mobilitäts-Pavillon am Bahnhof", "description": "Ein skulpturaler Holz-Pavillon in Form der berühmten Platten-Erdpyramiden begrüßt Zug- und Gondel-Reisende mit spannenden Geschichten über Geologie und grüne Alpen-Mobilität.", "why": "Verbindet Perchas Naturwunder und Europas beste Bahn-Seilbahn-Verbindung.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2", "🦅 Adler 4"], "anchor": "a25"}
+  ],
+  "energy": [{"source": "hydro", "share": 44}, {"source": "solar", "share": 34}, {"source": "biomass", "share": 16}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p3", "text": "Willkommen in Percha 2050 – Europas Vorbild für Zug-zur-Gondel! Direkt aus dem Regionalzug geht es in die solarbetriebene Ried-Gondelbahn."},
+   {"place": "p1", "text": "Im Ortskern blüht der autofreie Engelbergerplatz, flankiert von entsiegelten Obstbaum-Parks."},
+   {"place": "p5", "text": "Unten fließt die renaturierte Rienz neben neuen, klimaneutralen Holz-Wohnungen direkt am Bahnhof."},
+   {"place": "p7", "text": "Rund um Grundschule, Bibliothek und den Sportpark In der Aue spielen Kinder sicher im Grünen."},
+   {"place": "p13", "text": "Und 711 Hektar Bergwald, der Kräutergarten Hauser und die Erdpyramiden machen Percha einzigartig."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 4", "text": "Vom Zug in 2 Minuten direkt in die Kronplatz-Gondelbahn – so sieht klimafreundlicher Urlaub 2050 aus!"},
+   {"from": "🦊 Fuchs 1", "text": "Endlich ist die Pustertaler Straße ruhiger und unser Dorfplatz sicher für Kinder und ältere Menschen!"},
+   {"from": "🦌 Hirsch 9", "text": "Schützt unseren großen Bergwald und die magischen Erdpyramiden von Platten!"}
+  ],
+  "tensions": [
+   {"topic": "Stark befahrene Pustertaler Staatsstraße mitten durch Percha", "sides": ["Die Straße ist die Hauptlebensader zwischen Bruneck und dem Hochpustertal.", "Lärm, Abgase und Staus zerschneiden das Dorf zwischen Wohngebiet, Schule und Bahnhof."], "question": "Wie sorgen Umfahrung, Tempo-Beruhigung und der starke Bahntakt für dauerhafte Stille im Ortskern?"}
+  ],
+  "missing": ["Wie verknüpfen wir die hochgelegenen Fraktionen Oberwielenbach, Platten und Aschbach mit häufigen E-Rufbussen zum Bahnhof?"],
+  "changes": [
+   {"id": "c1", "feature": "a7", "change": "car_free", "title": "Autofreier Engelbergerplatz", "text": "Das Dorfzentrum wird zum sicheren, begrünten Treffpunkt für alle.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "s1", "change": "tree_avenue", "title": "Begrünte Pustertaler Straße", "text": "Bäume, Lärmschutz und sichere Übergänge beruhigen die Ortsdurchfahrt.", "theme": "climate", "contributors": ["🦅 Adler 4"]},
+   {"id": "c3", "feature": "a24", "change": "depave_park", "title": "Grünes Dorftor statt Parkplatz", "text": "1.323 m² Asphalt verwandeln sich in einen kühlen Obstbaum-Garten.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Lebendige Rienz-Auen", "text": "4,5 km Fluss erhalten grüne Ufer und sicheren Hochwasserschutz.", "theme": "nature", "contributors": ["🐟 Forelle 6"]},
+   {"id": "c5", "feature": "a15", "change": "solar_roofs", "title": "4,3 ha Solar-Gewerbe West", "text": "Sauberer Sonnenstrom auf allen bestehenden Betriebsdächern.", "theme": "energy", "contributors": ["🐐 Steinbock 5"]},
+   {"id": "c6", "feature": "a2", "change": "new_housing", "title": "Holz-Wohnquartier am Bahnhof", "text": "Bezahlbare, autofreie Holz-Wohnungen auf bestehender Baufläche.", "theme": "housing", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c7", "feature": "a1", "change": "keep", "title": "443 ha Bergwald Nord bleiben", "text": "Der Schutzwald Richtung Erdpyramiden bleibt unberührt erhalten.", "theme": "nature", "contributors": ["🦌 Hirsch 9"]}
+  ]
+ },
+ "siteUrl": "demo/percha-site.json"
+}

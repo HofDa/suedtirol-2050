@@ -1,0 +1,74 @@
+{
+ "note": "Beispielwelt für Naturns / Naturno am Eingang zum Vinschgau mit echter Seilbahn Unterstell, Vinschger Bahn und St. Prokulus. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:35:00.000Z",
+ "answerCount": 10,
+ "place": {
+  "name": "Naturns",
+  "school": "Grundschule Anton Lintner & Mittelschule Simon Ybertracher Naturns (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 531,
+  "terrain": "valley",
+  "E": 653361,
+  "N": 5168209,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Naturns 2050 – Sonnen- & Seilbahndorf an der Etsch",
+  "tagline": "Autofreie Hauptstraße, Seilbahn Unterstell zum Sonnenberg, schnelle Vinschger Bahn und lebendige Etsch-Auen",
+  "summary": "Im Naturns von 2050 treffen mediterrane Sonnenhänge und Hochgebirge des Naturparks Texelgruppe auf eine klimafreundliche Gemeinde. Rund um Rathaus, Bibliothek und Hauptstraße schlendern Familien unter schattigen Bäumen, während die elektrische Vinschger Bahn alle 15 Minuten Richtung Meran und Schlanders rollt. Die Seilbahn Unterstell schwebt mit Sonnenstrom hinauf auf den Sonnenberg, das Naturparkhaus Texelgruppe und das uralte Kirchlein St. Prokulus erzählen Geschichte und Natur, und entlang der Etsch und des Biotops Aiele blühen neue Wasser- und Erholungsräume.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Zentrum & Rathausplatz", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Rathausstraße, Hauptstraße, Bibliothek und Wochenmarkt als schattige, ruhige Begegnungszone.", "anchor": "q1"},
+   {"id": "d2", "name": "Schul-, Bad- & Burg-Campus", "kind": "school", "direction": "n", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Grundschule, Mittelschule, Musikschule, Erlebnisbad und Schlossweg unterhalb von Burg Hochnaturns.", "anchor": "l4"},
+   {"id": "d3", "name": "Seilbahn Unterstell & Texelgruppe", "kind": "nature", "direction": "w", "size": "large", "features": ["flower_strips", "benches"], "description": "Naturparkhaus Texelgruppe, Biotop Aiele und die Seilbahn hinauf in die trockene Sonnenberg-Natur.", "anchor": "l12"},
+   {"id": "d4", "name": "Bahnhof-Drehscheibe & Etsch-Ufer", "kind": "water", "direction": "s", "size": "large", "features": ["bike_lanes", "street_trees", "solar_roofs"], "description": "Bahnhof Naturns, SSV-Sportpark, Etsch-Radweg und renaturierte Flussufer Richtung Tschirland.", "anchor": "l6"},
+   {"id": "d5", "name": "Sonnen-Handwerk & Bio-Obstgärten", "kind": "energy", "direction": "se", "size": "large", "features": ["solar_roofs", "green_roofs", "flower_strips"], "description": "Solardächer auf der gesamten Industriezone, Agri-PV über Apfelgärten und St. Prokulus am Ortsrand.", "anchor": "a6"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Kühler Rathaus- & Bürgerplatz", "description": "Schattige Bäume, ein plätschernder Waal-Wasserlauf und Sitzstufen machen das Zentrum von Naturns zum grünen Wohnzimmer.", "why": "Schützt an 35-Grad-Sommertagen vor Überhitzung.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦅 Adler 2"], "anchor": "a17"},
+   {"id": "p2", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Bibliothek & Repair-Werkstatt Naturns", "description": "Die öffentliche Bibliothek wächst um eine offene Jugend-Werkstatt, Tauschbörse und schattige Leseterrasse.", "why": "Stärkt Gemeinschaft und Teilen statt Wegwerfen.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 3"], "anchor": "l1"},
+   {"id": "p3", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Prokulus-Garten statt Parkplatz", "description": "Der große Parkplatz an der St.-Prokulus-Straße wird zum blühenden Obst- und Schattenpark neben dem weltberühmten Freskenkirchlein.", "why": "Verbindet 1.300 Jahre Kunstgeschichte mit kühler Natur.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 4"], "anchor": "a23"},
+   {"id": "p4", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Sonnen-Schulcampus Naturns", "description": "Grundschule, Mittelschule und Musikschule nutzen einen grünen Pausenhof, Schulgarten und sichere Fahrradstraßen.", "why": "Kinder lernen Klimaschutz und Musik direkt im autofreien Campus.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "l8"},
+   {"id": "p5", "district": "d2", "type": "swimming_pond", "shape": "none", "color": null, "name": "Solar- & Natur-Erlebnisbad Naturns", "description": "Das Erlebnisbad wird mit 100 % Sonnenwärme betrieben und bekommt einen großen biologischen Naturschwimmteich.", "why": "Kühle Sommer-Erholung mit minimalem Energieverbrauch.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 5"], "anchor": "a8"},
+   {"id": "p6", "district": "d2", "type": "landmark", "shape": "none", "color": null, "name": "Burg Hochnaturns & Wein-Terrassen", "description": "Historische Trockenmauern und Bio-Weingärten unter der Burg bleiben Lebensraum für Smaragdeidechsen und Wildbienen.", "why": "Bewahrt das historische Wahrzeichen und seltene Trockenbiotope.", "theme": "nature", "wild": false, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 6"], "anchor": "l5"},
+   {"id": "p7", "district": "d3", "type": "cable_car", "shape": "none", "color": null, "name": "Solar-Seilbahn Unterstell", "description": "Die Seilbahn schwebt lautlos mit Sonnenstrom auf den Sonnenberg – ganz ohne Bergstraßenverkehr.", "why": "Ermöglicht sanften Zugang zum Naturpark Texelgruppe.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 2", "🐐 Steinbock 7"], "anchor": "l12"},
+   {"id": "p8", "district": "d3", "type": "water_retention", "shape": "none", "color": null, "name": "Biotop Aiele & Naturparkhaus Texelgruppe", "description": "Das Feuchtgebiet Aiele wird erweitert – ein lebendiges Klassenzimmer direkt neben dem Naturparkhaus für Frösche, Libellen und Hochwasserschutz.", "why": "Feuchtgebiete sind unverzichtbare Klimaschwämme im Tal.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦎 Salamander 6", "🐟 Forelle 5"], "anchor": "a11"},
+   {"id": "p9", "district": "d3", "type": "park", "shape": "none", "color": null, "name": "Astfäller-Schattenpark & Jugendtreff", "description": "Der Bernadin-Astfäller-Platz bietet schattige Bäume, Trinkwasser und offene Treffpunkte am Ortsrand.", "why": "Freiraum für Jugendliche und Familien im Westen von Naturns.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 8"], "anchor": "a7"},
+   {"id": "p10", "district": "d4", "type": "train_station", "shape": "none", "color": null, "name": "Elektrische Vinschger Bahn Naturns", "description": "Moderne E-Züge alle 15 Minuten nach Meran, Bozen und Mals plus Fahrradparkhaus direkt am Bahnhof.", "why": "Macht den Zug zur ersten Wahl für Pendler und Schüler.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 2"], "anchor": "l6"},
+   {"id": "p11", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Etsch-Auen & Rad-Promenade", "description": "Aufgeweitete Flussufer mit Kiesbänken, Weiden und schattigem Etsch-Radweg laden zum Verweilen am Wasser ein.", "why": "Schützt vor Hochwasser und kühlt den ganzen Talboden.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 5"], "anchor": "w1"},
+   {"id": "p12", "district": "d4", "type": "sports_field", "shape": "none", "color": null, "name": "Grüner SSV-Sport- & Freizeitpark", "description": "Solardächer auf Tribünen, schattige Bäume rund um die Plätze und direkter Radweg-Anschluss.", "why": "Bewegung und Sport klimafreundlich im Freien.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 8"], "anchor": "a4"},
+   {"id": "p13", "district": "d5", "type": "solar_field", "shape": "none", "color": null, "name": "Sonnen-Kraftwerk Industriezone", "description": "Fast 9 Hektar Gewerbedächer an der Industriestraße liefern Bürger-Sonnenstrom und speichern ihn in Quartiersbatterien.", "why": "Saubere Energie ohne einen einzigen Quadratmeter Natur zu verbauen.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a6"},
+   {"id": "p14", "district": "d5", "type": "agri_pv", "shape": "none", "color": null, "name": "Bio-Obstgärten & Hagelschutz-Agri-PV", "description": "Zwischen den Apfelreihen blühen Kräuterstreifen für Wildbienen, während moderne Solar-Überdachungen vor Hagel schützen.", "why": "Sichert den Vinschger Obstbau im Klimawandel.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 9"], "anchor": "a3"},
+   {"id": "p15", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Trockenheits- & Klimawald am Sonnenberg", "description": "Über 200 Hektar widerstandsfähiger Flaumeichen-, Kiefern- und Lärchenwald halten Hitze und Trockenheit stand.", "why": "Schützt den steilen Sonnenberg vor Erosion und Waldbrand.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 10"], "anchor": "a5"},
+   {"id": "p16", "district": "d3", "type": "custom", "shape": "dome", "color": "#5cb892", "name": "Sonnenberg-Klima- & Sternenkuppel", "description": "Eine begehbare Glaskuppel neben dem Naturparkhaus zeigt, wie Pflanzen am trockensten Hang Südtirols überleben.", "why": "Verbindet Forschung im Naturpark Texelgruppe mit Staunen für Kinder.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 6", "🦉 Uhu 3"], "anchor": "l9"}
+  ],
+  "energy": [{"source": "solar", "share": 46}, {"source": "hydro", "share": 34}, {"source": "biomass", "share": 12}, {"source": "heat_pump", "share": 8}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Naturns 2050! Rund um Rathausplatz und Hauptstraße plätschern kühle Waale durch ein autofreies Zentrum."},
+   {"place": "p3", "text": "Neben St. Prokulus wächst statt grauem Parkplatz-Asphalt ein schattiger Obst- und Kulturgarten."},
+   {"place": "p7", "text": "Die Seilbahn Unterstell gleitet lautlos mit Sonnenstrom hinauf auf den Sonnenberg."},
+   {"place": "p8", "text": "Am Biotop Aiele und Naturparkhaus Texelgruppe erleben Schulklassen die ganze Vielfalt von Wasser und Gebirge."},
+   {"place": "p10", "text": "Und alle 15 Minuten bringt die elektrische Vinschger Bahn Menschen schnell und staufrei durchs ganze Tal."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 2", "text": "Die elektrische Vinschger Bahn und die Seilbahn machen Naturns auch ohne Zweitauto super erreichbar!"},
+   {"from": "🦎 Salamander 6", "text": "Schützt das Biotop Aiele und baut mehr Schattenbäume mitten ins Dorf."},
+   {"from": "🐝 Biene 9", "text": "Blühende Wiesenstreifen zwischen den Apfelbäumen helfen Bienen und Schmetterlingen."}
+  ],
+  "tensions": [
+   {"topic": "Wasser im trockenen Sonnen-Vinschgau", "sides": ["Obstgärten, Gärten und Tourismus brauchen im heißen Sommer viel Wasser.", "Quellen und Bäche am Sonnenberg führen in trockenen Jahren immer weniger Wasser."], "question": "Wie sparen wir Wasser klug durch Tröpfchenbewässerung, Speicherteiche und Schatten?"}
+  ],
+  "missing": ["Wie gestalten wir die Verbindung ins Schnalstal komplett mit leisen E-Bussen und sicheren Radwegen?"],
+  "changes": [
+   {"id": "c1", "feature": "s1", "change": "car_free", "title": "Autofreie Hauptstraße Naturns", "text": "Der Ortskern gehört Fußgängern, Kindern und Radfahrern.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a23", "change": "depave_park", "title": "Prokulus-Garten statt Parkplatz", "text": "3.129 m² Asphalt werden entsiegelt und zum blühenden Schattenpark.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 4"]},
+   {"id": "c3", "feature": "a15", "change": "flower_meadow", "title": "Blühender Seilbahn-Garten Unterstell", "text": "Wildblumen und E-Shuttle-Halt ersetzen versiegelten Parkplatz.", "theme": "nature", "contributors": ["🐝 Biene 9"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Lebendige Etsch-Auen", "text": "Naturnahe Flussufer kühlen das Tal und schützen vor Hochwasser.", "theme": "nature", "contributors": ["🐟 Forelle 5"]},
+   {"id": "c5", "feature": "a6", "change": "solar_roofs", "title": "Solar-Industriezone Naturns", "text": "8,9 Hektar Dächer liefern regionalen Sonnenstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 7"]},
+   {"id": "c6", "feature": "a5", "change": "keep", "title": "Sonnenberg-Schutzwald bleibt", "text": "Über 200 Hektar Bergwald schützen das Dorf langfristig.", "theme": "climate", "contributors": ["🦌 Hirsch 10"]}
+  ]
+ },
+ "siteUrl": "demo/naturns-site.json"
+}

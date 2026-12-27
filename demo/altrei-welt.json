@@ -1,0 +1,72 @@
+{
+ "note": "Beispielwelt für Altrei / Anterivo – die kleinste, sonnige Berggemeinde im Naturpark Trudner Horn und weltberühmte Heimat des Altreier Kaffees (Lupine), mit Rathaus, Bibliothek, Kindergarten, Bischof-Johannes-Zwerger-Platz, Kneipp-Erholungsraum, 120 ha Bergwiesen und 899 ha Wald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:58:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Altrei",
+  "school": "Grundschule & Kindergarten Altrei (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1215,
+  "terrain": "slope",
+  "E": 682341,
+  "N": 5127625,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Altrei 2050 – Stilles Lupinenkaffee-, Wald- & Naturparkdorf",
+  "tagline": "Weltberühmter Bio-Altreier Kaffee, autofreier Zwerger-Platz, Kneipp-Oase, 899 ha Naturparkwald & E-Shuttle",
+  "summary": "Im Altrei von 2050 leuchtet das sonnige, hochgelegene Naturparkdorf auf 1.215 Metern Höhe als Europas bekanntestes Vorbild für klimafreundliche regionale Landwirtschaft und Ruhe. Auf den sonnigen Hängen rund um Altrei, Eben, Pichl und Guggal blüht die kostbare Altreier Kaffeelupine – ein klimaneutraler, koffeinfreier Bergkaffee, der ohne Tropen-Transport auskommt und gleichzeitig den Boden natürlich düngt! Rund um Rathaus, Bibliothek, Kindergarten und Bischof-Johannes-Zwerger-Platz verwandeln sich über 1.100 Quadratmeter Parkplatz in einen blühenden Lupinen- und Kräutergarten, der Kneipp-Erholungsraum am Valgasbach kühlt Sommerwanderer, leise Elektro-Busse binden Altrei an das Fleims- und Etschtal an, und 899 Hektar gesunder Naturparkwald plus Holz-Fernwärme sichern 100 % saubere Energie.",
+  "setting": {"terrain": "slope", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorfherz, Bibliothek & Zwerger-Platz", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Rathaus, Bischof-Johannes-Zwerger-Platz, Kirche Hl. Katharina, Bibliothek, Kindergarten und Lupinen-Garten.", "anchor": "q1"},
+   {"id": "d2", "name": "Kneipp-Erholungsraum, Spielplatz & Valgas West", "kind": "leisure", "direction": "w", "size": "large", "features": ["flower_strips", "benches"], "description": "Kneipp Erholungsraum, großer Wald-Spielplatz Gottschalkstraße, Valgasbach und Dürrer Boden.", "anchor": "a7"},
+   {"id": "d3", "name": "775 ha Ur- & Naturparkwald Trudner Horn Nordost", "kind": "nature", "direction": "ne", "size": "large", "features": ["flower_strips"], "description": "Gewaltiger Misch- und Lärchenwald im Naturpark Trudner Horn mit klaren Quellen und St. Katharina.", "anchor": "a1"},
+   {"id": "d4", "name": "Altreier-Kaffee-Hänge & Bergwiesen Südost", "kind": "farm", "direction": "se", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "120 Hektar sonnige Bergwiesen und Bio-Felder für die berühmte Altreier Kaffeelupine und Bergkäse.", "anchor": "a2"},
+   {"id": "d5", "name": "Wilder Torrente Avisio & Energie-Kreislauf Süd", "kind": "water", "direction": "s", "size": "large", "features": ["solar_roofs", "bike_lanes"], "description": "3,4 Kilometer wilder Avisio im Tal, kleine Bio-Weinhänge, Holz-Fernwärme und E-Bus-Anbindung.", "anchor": "w1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Bischof-Johannes-Zwerger- & Rathausplatz", "description": "Zwischen Rathaus, Kirche Hl. Katharina, Bibliothek und Kindergarten entsteht ein ruhiger Dorfplatz mit Schattenbäumen, Trinkbrunnen und kleinem Altreier-Kaffee-Röstcafé.", "why": "Hält die kleine Dorfgemeinschaft mitten im Ort lebendig und autofrei.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "a4"},
+   {"id": "p2", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Blühender Lupinen-Dorfgarten statt 1.176 m² Parkplatz", "description": "Der zentrale Parkplatz an der Dr.-Josef-Noldin-Straße wird entsiegelt und mit blau blühenden Altreier Lupinen, Kräutern und Bäumen in einen Schaugarten verwandelt.", "why": "Begrüßt Gäste mit dem lebendigen Wahrzeichen von Altrei statt Asphalt.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3", "🐝 Biene 4"], "anchor": "a6"},
+   {"id": "p3", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Lern- & Kulturnest Bibliothek, Kindergarten & Schule", "description": "Bibliothek, Kindergarten und Dorfschule teilen sich Schulgarten, Vorlese-Stube und digitale Lernräume mit Solardach.", "why": "Stärkt Bildung und Zukunftschancen auch in Südtirols kleinsten Berggemeinden.", "theme": "work", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l3"},
+   {"id": "p4", "district": "d2", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Kneipp-Erholungsraum & Klarer Valgasbach", "description": "Der idyllische Kneipp-Erholungsraum am kühlen Valgasbach lädt mit Barfußpfad, Kräuterbeeten und Quellwasser zum Durchatmen ein.", "why": "Natürliche Gesundheit und Abkühlung direkt am Rand des Naturparks.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 5"], "anchor": "a7"},
+   {"id": "p5", "district": "d2", "type": "playground", "shape": "none", "color": null, "name": "Natur-Abenteuerspielplatz Gottschalkstraße", "description": "Über 1.100 Quadratmeter Wald- und Holzspielplatz bieten Kindern Kletterstämme, Wasserspiel und blühende Naschhecken.", "why": "Gibt den Kindern von Altrei einen zauberhaften Platz zum Toben in der Natur.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 6"], "anchor": "a17"},
+   {"id": "p6", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Blühender Naturpark-Eingang statt Parkplatz West", "description": "865 Quadratmeter Parkplatz am Waldrand werden entsiegelt und zum grünen Rast- und E-Shuttle-Halt Richtung Dürrer Boden.", "why": "Schützt den empfindlichen Naturpark Trudner Horn vor parkenden Autos.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a19"},
+   {"id": "p7", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "775 Hektar Ur- & Schutzwald Trudner Horn", "description": "Ein riesiger, artenreicher Mischwald umschließt Altrei im Norden und Osten – Heimat für Auerhahn, Hirsch, Eulen und seltene Orchideen.", "why": "Gewaltiger CO₂-Speicher und Garant für glasklare Bergluft.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 7"], "anchor": "a1"},
+   {"id": "p8", "district": "d3", "type": "biomass_heating", "shape": "none", "color": null, "name": "Altreier Holz-Fernwärme & Höhen-Solar", "description": "Nachhaltiges Pflegeholz aus 899 Hektar Wald und sonnige Haus-Solardächer versorgen alle Häuser in Altrei, Pichl und Eben sauber mit Wärme und Strom.", "why": "100 % regionale, CO₂-neutrale Energie im Bergwinter.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a8"},
+   {"id": "p9", "district": "d4", "type": "farm", "shape": "none", "color": null, "name": "Bio-Altreier-Kaffee-Äcker & Lupinen-Rösterei", "description": "Auf den 120 Hektar sonnigen Südosthängen wächst die wiederentdeckte, weltberühmte Altreier Kaffeelupine – bodenverbessernd, bienenfreundlich und klimaneutral vor Ort geröstet!", "why": "Weltweites Vorbild für genussvollen Klimaschutz ohne Regenwald-Abholzung.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 4", "🦊 Fuchs 1"], "anchor": "a2"},
+   {"id": "p10", "district": "d4", "type": "meadow", "shape": "none", "color": null, "name": "Blühende Bergwiesen Guggal & Karnatsch", "description": "Ungedüngte Bergwiesen voller Bergblumen, Heilkräuter und Heumilch-Bauernhöfe prägen den sonnigen Südhang bis zum Guggaler Bach.", "why": "Sichert Artenvielfalt und offene Kulturlandschaft über dem Cembratal.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 4"], "anchor": "a9"},
+   {"id": "p11", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Bezahlbares Holz-Wohnen & Co-Working in Altrei", "description": "Sanierte historische Häuser aus heimischem Lärchenholz und ein gemeinsamer Glasfaser-Arbeitsraum helfen jungen Familien, im Dorf zu leben.", "why": "Gegen Abwanderung – Arbeiten in der Welt, Leben mitten im Naturpark.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "q2"},
+   {"id": "p12", "district": "d5", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilder Torrente Avisio & Grenz-Naturkorridor", "description": "Unten im tiefen Tal rauscht der wilde Avisio an der Sprach- und Provinzgrenze zum Trentino durch unberührte Wälder.", "why": "Verbindet Südtirol und Trentino über einen gemeinsamen, freien Wildfluss.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 5"], "anchor": "w1"},
+   {"id": "p13", "district": "d5", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Naturpark-Shuttle Altrei – Truden – Auer & Cavalese", "description": "Leise Elektro-Busse und E-Rufbusse verbinden das Bergdorf im Takt mit dem Etschtal-Bahnhof Auer und dem benachbarten Fleimstal.", "why": "Sichert autofreie Mobilität für Senioren, Schüler und Wanderer.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 9"], "anchor": "s1"},
+   {"id": "p14", "district": "d5", "type": "hydro_plant", "shape": "none", "color": null, "name": "Klein-Wasserkraft am Guggaler & Valgasbach", "description": "Naturverträgliche Bergbach-Turbinen liefern das ganze Jahr verlässlichen Ökostrom für die kleine Gemeinde.", "why": "Ergänzt Sonne und Waldholz perfekt in allen vier Jahreszeiten.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "w3"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "dome", "color": "#5872c4", "name": "Lupinen-Blüten- & Kaffeekuppel Altrei", "description": "Eine tiefblau schimmernde Holz- und Glaskuppel im neuen Lupinen-Dorfgarten feiert die Blüte des Altreier Kaffees – mit gläserner Schaurösterei und Klimaforschungs-Station für Schulklassen.", "why": "Macht Altreis einzigartiges Klimaprodukt zum stolzen Wahrzeichen für 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐝 Biene 4", "🦉 Uhu 2"], "anchor": "l5"}
+  ],
+  "energy": [{"source": "biomass", "share": 42}, {"source": "solar", "share": 34}, {"source": "hydro", "share": 18}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Altrei 2050 – dem sonnigen Naturparkdorf des weltberühmten Altreier Kaffees! Der Dorfplatz ist autofrei und grün."},
+   {"place": "p2", "text": "Wo früher Autos parkten, blüht heute ein tiefblauer Lupinen- und Kräutergarten direkt vor Rathaus und Bibliothek."},
+   {"place": "p4", "text": "Am kühlen Valgasbach erfrischen der Kneipp-Erholungsraum und der große Wald-Spielplatz Kinder und Wanderer."},
+   {"place": "p9", "text": "Auf 120 Hektar sonnigen Hängen wächst klimaneutraler Bio-Altreier-Kaffee zusammen mit Bergwiesen und Wildbienen."},
+   {"place": "p7", "text": "Und fast 900 Hektar gesunder Naturparkwald, Holz-Fernwärme und leise E-Busse bewahren Altreis besondere Ruhe."}
+  ],
+  "voices": [
+   {"from": "🐝 Biene 4", "text": "Unser Altreier Kaffee aus blauen Lupinen wächst ohne Tropenholz und macht die Bienen glücklich – das ist Zukunft!"},
+   {"from": "🦊 Fuchs 1", "text": "Schnelles Glasfaser, leistbare Holzhäuser und gute E-Busse lassen auch unsere kleinste Gemeinde lebendig bleiben!"},
+   {"from": "🦌 Hirsch 7", "text": "899 Hektar gesunder Wald rund um Altrei sind unser größter Schatz für Klima und reine Luft!"}
+  ],
+  "tensions": [
+   {"topic": "Kleine Berggemeinde & Erhalt der Infrastruktur", "sides": ["Mit weniger als 400 Einwohnern lebt Altrei von außergewöhnlicher Ruhe, Nähe und Natur.", "Schule, Laden und Busverbindungen brauchen Zusammenhalt und neue Ideen gegen Abwanderung."], "question": "Wie machen wir Altrei mit regionalen Spezialitäten, Co-Working und E-Mobilität zum Modell für kleine Bergdörfer?"}
+  ],
+  "missing": ["Wie vertiefen wir die freundschaftliche Zusammenarbeit über die Provinzgrenze mit den Nachbarn im Trentiner Cembra- und Fleimstal?"],
+  "changes": [
+   {"id": "c1", "feature": "s12", "change": "car_free", "title": "Autofreier Rathaus- & Zwerger-Platz", "text": "Das Dorfherz gehört Fußgängern, Kindern und dem Lupinen-Café.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a6", "change": "depave_park", "title": "Lupinen-Dorfgarten statt Parkplatz", "text": "1.176 m² Asphalt verwandeln sich in einen blühenden Schaugarten.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c3", "feature": "a19", "change": "depave_park", "title": "Grüner Naturpark-Eingang West", "text": "865 m² Parkplatz am Waldrand werden entsiegelt und begrünt.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Wilder Torrente Avisio", "text": "Unberührter Wildfluss an der Südtiroler Südgrenze.", "theme": "nature", "contributors": ["🐟 Forelle 5"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "775 ha Naturparkwald bleiben", "text": "Der gewaltige Bergwald am Trudner Horn bleibt geschützt.", "theme": "climate", "contributors": ["🦌 Hirsch 7"]}
+  ]
+ },
+ "siteUrl": "demo/altrei-site.json"
+}

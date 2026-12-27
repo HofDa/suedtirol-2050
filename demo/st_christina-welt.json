@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für St. Christina in Gröden / Santa Cristina Valgardena auf 1.425 m Höhe unter dem Langkofel mit 13 echten Seilbahnen (Saslong, Monte Pana, Monte Seura), Scola Elementèra Ladina und Rodaval. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:18:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "St. Christina (Gröden)",
+  "school": "Scola Elementèra Ladina Santa Cristina (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1425,
+  "terrain": "valley",
+  "E": 708135,
+  "N": 5159750,
+  "realMap": true
+ },
+ "plan": {
+  "title": "St. Christina 2050 – Autofreies Dolomitendorf unterm Langkofel",
+  "tagline": "Elektrische Saslong- & Monte-Pana-Seilbahnen, grüne Rodaval-Promenade, ladinische Schule und blühende Almwiesen",
+  "summary": "Im St. Christina (Santa Cristina) von 2050 erhebt sich der mächtige Langkofel über einem stillen, grünen Herzen des Grödnertals. Rund um Dlieja de Santa Cristina, Bibliothek Tresl Gruber, Scola Elementèra Ladina und Chemun gehört das Dorfzentrum Fußgängern, Kindern und der ladinischen Sprache. Die riesigen Parkplätze an der Saslong und auf dem Monte Pana wurden entsiegelt und blühen als duftende Dolomiten-Wiesen, denn 100 % elektrische Seilbahnen (Saslong, Monte Pana, Monte Seura) und leise E-Shuttles auf der alten Bahntrasse verbinden das gesamte Tal. Der klare Derjon und fast 700 Hektar Bergwald schützen das Dorf auf 1.425 Metern Höhe.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorfzentrum Santa Cristina", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "water_channels"], "description": "Dlieja de Santa Cristina, Scola Elementèra Ladina, Bibliothek Tresl Gruber und Chemun ohne Autolärm.", "anchor": "q1"},
+   {"id": "d2", "name": "Saslong-Gondel & Wiesenpark Ost", "kind": "leisure", "direction": "e", "size": "large", "features": ["solar_roofs", "flower_strips", "benches"], "description": "Gondelbahn Saslong, Fischburg (L Ciastel), Ruacia und entsiegelte Blumenparks statt Großparkplätzen.", "anchor": "l10"},
+   {"id": "d3", "name": "Monte Pana & blühende Hochwiesen Süd", "kind": "nature", "direction": "s", "size": "large", "features": ["flower_strips", "benches"], "description": "Seilbahn Monte Pana & Monte Seura, 44 Hektar Wiesen von Ciandevaves und Naturkino Dolomiten.", "anchor": "l5"},
+   {"id": "d4", "name": "Derjon, Rodaval-Radweg & Holz-Wohnen West", "kind": "water", "direction": "w", "size": "large", "features": ["bike_lanes", "wooden_buildings", "solar_roofs"], "description": "Renaturierter Grödnerbach Derjon, historische Bahnpromenade Rodaval und leistbare Holzhäuser.", "anchor": "w2"},
+   {"id": "d5", "name": "Plesdinaz-Sonnenhänge & Schutzwald Nord", "kind": "energy", "direction": "n", "size": "large", "features": ["solar_roofs", "flower_strips"], "description": "Über 275 Hektar klimafitter Bergwald Richtung Seceda, blühende Berghöfe und Holz- & Sonnenenergie.", "anchor": "a2"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Scola Elementèra Ladina & Bibliothek Tresl Gruber", "description": "Dreisprachige Grundschule und Bibliothek öffnen einen gemeinsamen Schulgarten, Holz-Schnitzwerkstatt und autofreien Dorfplatz.", "why": "Hält die ladinische Sprache, Kultur und Kunst von Tresl Gruber lebendig.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1", "🦊 Fuchs 2"], "anchor": "l3"},
+   {"id": "p2", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Stiller Dorf- & Rathausplatz Santa Cristina", "description": "Schattige Lärchen, Dolomiten-Quellbrunnen und Bänke machen die Streda Chemun zur grünen Begegnungszone.", "why": "Schenkt Familien mitten im Tal Ruhe statt Durchgangsverkehr.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "l4"},
+   {"id": "p3", "district": "d2", "type": "cable_car", "shape": "none", "color": null, "name": "Öko-Gondelbahn Saslong & Plan da Tieja", "description": "Elektrische Kabinenbahnen schweben mit 100 % eigenem Wasser- und Sonnenstrom lautlos in die Dolomiten – ganz ohne Autos.", "why": "Klimaneutrale Bergmobilität Sommer wie Winter.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3", "🐐 Steinbock 4"], "anchor": "l10"},
+   {"id": "p4", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Dolomiten-Wiesenpark statt Saslong-Parkplatz", "description": "Über 9.000 Quadratmeter Asphalt bei Saslong und Central verwandeln sich in blühende Bergwiesen, Bäume und E-Shuttle-Tore.", "why": "Verwandelt die größten Parkplatzflächen des Dorfes in lebendige Natur.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 5", "🐝 Biene 6"], "anchor": "a6"},
+   {"id": "p5", "district": "d2", "type": "landmark", "shape": "none", "color": null, "name": "Fischburg (L Ciastel) & Kulturpfad Ruacia", "description": "Rund um das historische Renaissanceschloss führen stille Wanderwege durch blühende Wiesen Richtung Wolkenstein.", "why": "Bewahrt eines der schönsten Baudenkmäler Grödens in autofreier Umgebung.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1"], "anchor": "l17"},
+   {"id": "p6", "district": "d3", "type": "cable_car", "shape": "none", "color": null, "name": "Solar-Bahn Monte Pana & Naturkino", "description": "Vom Ortskern schwebt die Bahn direkt hinauf zur stillen Hochalm Monte Pana und zum offenen Dolomiten-Naturkino.", "why": "Das Hochplateau bleibt vollkommen autofrei und friedlich.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "l5"},
+   {"id": "p7", "district": "d3", "type": "meadow", "shape": "none", "color": null, "name": "Blühende Hochwiesen Ciandevaves & Mont de Sot", "description": "Über 43 Hektar sonnige Almwiesen voller Orchideen, Enzian und Wildbienen am Fuße des Langkofels.", "why": "Schatzkammer alpiner Artenvielfalt und offener Dolomitenlandschaft.", "theme": "nature", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 6"], "anchor": "a1"},
+   {"id": "p8", "district": "d3", "type": "park", "shape": "none", "color": null, "name": "Natur-Garten statt Parkplatz Monte Pana P1", "description": "3.324 Quadratmeter Parkplatz-Asphalt werden entsiegelt und zum grünen Spiel- und Rastplatz auf der Alm.", "why": "Mehr Natur direkt unter den Wänden des Langkofels.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 5"], "anchor": "a10"},
+   {"id": "p9", "district": "d4", "type": "bike_station", "shape": "none", "color": null, "name": "Grödnerbahn-Promenade Rodaval & E-Shuttle", "description": "Die historische Bahntrasse Rodaval verbindet St. Christina autofrei per Rad und leisen E-Shuttles mit St. Ulrich und Wolkenstein.", "why": "Sichere, abgasfreie Tal-Achse für Schule, Alltag und Gäste.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "s8"},
+   {"id": "p10", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilder Derjon & Ruf da Pilon", "description": "Kristallklare Gebirgsbäche bekommen breite Naturufer, Holzstege und sichere Hochwasserräume.", "why": "Schützt das Dorf bei Starkregen und erhält kühle Bergbach-Natur.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "w2"},
+   {"id": "p11", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Leistbare Grödner Lärchenholz-Wohnungen", "description": "Bezahlbare Familienwohnungen aus heimischem Holz sichern jungen ladinischen Familien ihre Heimat mitten im Dorf.", "why": "Hält St. Christina das ganze Jahr über lebendig.", "theme": "housing", "wild": false, "size": "large", "count": 2, "contributors": ["🦉 Uhu 1"], "anchor": "a18"},
+   {"id": "p12", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Seceda- & Cisles-Schutzwald", "description": "Über 380 Hektar artenreicher Zirben-, Lärchen- und Fichtenwald schützen St. Christina vor Lawinen und Muren.", "why": "Unverzichtbare grüne Lebensversicherung auf 1.425 Metern Höhe.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a2"},
+   {"id": "p13", "district": "d5", "type": "farm", "shape": "none", "color": null, "name": "Sonnige Plesdinaz-Berghöfe & Direktmarkt", "description": "Bergbauernhöfe am sonnigen Nordhang pflegen über 50 Hektar blühende Wiesen und liefern Käse, Milch und Honig.", "why": "Lebendige Berglandwirtschaft sichert das Panorama über Gröden.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 6"], "anchor": "a9"},
+   {"id": "p14", "district": "d5", "type": "biomass_heating", "shape": "none", "color": null, "name": "Grödner Holz-Fernwärme, Wasser & Solar", "description": "Heimisches Holz, Kleinwasserkraft aus den Bergbächen und gebäudeintegrierte Solardächer liefern 100 % saubere Energie.", "why": "Klimaneutrales Bergdorf in allen vier Jahreszeiten.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 4"], "anchor": "a14"},
+   {"id": "p15", "district": "d3", "type": "custom", "shape": "arch", "color": "#d88a96", "name": "Langkofel-Klang- & Sonnenuhr-Bogen", "description": "Ein begehbarer Holzbogen auf den Wiesen am Monte Pana rahmt den Langkofel wie ein lebendes Gemälde und zeigt mit Sonnenlicht die Tages- und Jahreszeiten.", "why": "Feiert die Schönheit der Dolomiten und das ladinische Kunsthandwerk.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1", "🐻 Bär 9"], "anchor": "l18"}
+  ],
+  "energy": [{"source": "hydro", "share": 40}, {"source": "biomass", "share": 30}, {"source": "solar", "share": 24}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Bënunì a Santa Cristina 2050! Rund um Scola Elementèra Ladina, Bibliothek und Kirche ist das Dorf still und autofrei."},
+   {"place": "p3", "text": "Die elektrischen Seilbahnen Saslong und Monte Pana schweben mit 100 % Ökostrom lautlos in die Dolomiten."},
+   {"place": "p4", "text": "Wo früher 9.000 m² Asphaltparkplätze lagen, blühen heute duftende Bergwiesen und E-Shuttle-Gärten."},
+   {"place": "p9", "text": "Auf der historischen Bahntrasse Rodaval radeln Kinder und Familien sicher durch das ganze Grödnertal."},
+   {"place": "p12", "text": "Und fast 700 Hektar Zirben- und Lärchenwald sowie blühende Plesdinaz-Wiesen bewahren das Welterbe für 2050."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 3", "text": "Mehr E-Busse und autofreie Ortskerne – im engen Grödnertal ist kein Platz für endlose Autoschlangen!"},
+   {"from": "🦉 Uhu 1", "text": "Leistbare Wohnungen für junge Familien halten unsere ladinische Sprache und Gemeinschaft lebendig."},
+   {"from": "🐝 Biene 6", "text": "Entsiegelt die großen Parkplätze an der Saslong und schenkt den Blumenwiesen ihren Platz zurück!"}
+  ],
+  "tensions": [
+   {"topic": "Weltcup-Ruhm & ruhiger Dorfalltag", "sides": ["Saslong und Wintersport machen St. Christina weltweit bekannt und sichern Arbeitsplätze.", "Großparkplätze, Kunstschnee und Durchzugsverkehr belasten Dorf und Natur."], "question": "Wie machen wir 100 % Ökostrom, autofreie Anreise und Ganzjahres-Naturangebote zum neuen Standard in Gröden?"}
+  ],
+  "missing": ["Wie machen wir die steilen Wege hinauf nach Plesdinaz für ältere Menschen und Kinder mit E-Shuttles leicht erreichbar?"],
+  "changes": [
+   {"id": "c1", "feature": "s9", "change": "car_free", "title": "Autofreie Streda Chemun & Zentrum", "text": "Rund um Schule, Kirche und Rathaus gehören die Wege den Menschen.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "a6", "change": "depave_park", "title": "Wiesenpark statt Saslong-Parkplatz", "text": "6.369 m² Asphalt werden entsiegelt und zum blühenden Dolomitenpark.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 5"]},
+   {"id": "c3", "feature": "a10", "change": "flower_meadow", "title": "Blumenwiese statt Monte-Pana-Parkplatz", "text": "3.324 m² Asphalt verwandeln sich in hochalpine Blumenwiesen.", "theme": "nature", "contributors": ["🐝 Biene 6"]},
+   {"id": "c4", "feature": "s8", "change": "bike_street", "title": "Grüne Bahnpromenade Rodaval", "text": "Sichere Rad- und Fuß-Allee quer durch das Grödnertal.", "theme": "mobility", "contributors": ["🦅 Adler 3"]},
+   {"id": "c5", "feature": "w2", "change": "river_restore", "title": "Kristallklarer Grödnerbach Derjon", "text": "Naturnahe Ufer verbinden Hochwasserschutz und Natur.", "theme": "nature", "contributors": ["🐟 Forelle 7"]},
+   {"id": "c6", "feature": "a1", "change": "keep", "title": "Ciandevaves-Wiesen bleiben offen", "text": "32 Hektar sonnige Hochwiesen bleiben für immer unverbaut.", "theme": "nature", "contributors": ["🐝 Biene 6"]}
+  ]
+ },
+ "siteUrl": "demo/st_christina-site.json"
+}

@@ -1,0 +1,72 @@
+{
+ "note": "Beispielwelt für Rodeneck / Rodengo im Eisacktal – Schloss Rodenegg mit den berühmten Iwein-Fresken, wilde Rienzschlucht, Grundschule & Bibliothek Vill, Park Trogggraben, 179 ha Sonnenwiesen Richtung Rodenecker-Lüsner Alm und 653 ha Bergwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:55:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Rodeneck",
+  "school": "Grundschule Rodeneck (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 887,
+  "terrain": "plateau",
+  "E": 705397,
+  "N": 5183946,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Rodeneck 2050 – Schloss-, Alm- & Rienzschlucht-Plateau",
+  "tagline": "Schloss Rodenegg mit Iwein-Kultur, autofreies Dorfherz Vill, E-Shuttle zur Rodenecker Alm & Bahnhof Mühlbach",
+  "summary": "Im Rodeneck von 2050 blüht das sonnige Hochplateau hoch über der tiefen Rienzschlucht als stilles Natur- und Kulturjuwel zwischen Eisack- und Pustertal. Über dem wilden Fluss thront das 800 Jahre alte Schloss Rodenegg mit seinem grünen Schlossgarten und den weltberühmten mittelalterlichen Iwein-Fresken, autofrei verbunden mit Grundschule, Bibliothek und dem Park Trogggraben. Leise Elektro-Busse im 20-Minuten-Takt bringen Einheimische und Wanderer vom Bahnhof Mühlbach durch die verstreuten Rodenecker Fraktionen bis hinauf auf die weite, autofreie Rodenecker-Lüsner Alm, während 179 Hektar blühende Bergwiesen, 653 Hektar Bergwald, Holz-Fernwärme und Höhen-Solar Rodeneck klimaneutral halten.",
+  "setting": {"terrain": "plateau", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Dorfkern Vill, Schule & Park Trogggraben", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Grundschule, Öffentliche Bibliothek Rodeneck, St. Blasius, Park Trogggraben und entsiegelter Dorfgarten.", "anchor": "q1"},
+   {"id": "d2", "name": "Schloss Rodenegg & Wilde Rienzschlucht", "kind": "water", "direction": "sw", "size": "large", "features": ["benches", "flower_strips", "wooden_buildings"], "description": "Schloss Rodenegg, Schlossgarten, 5,5 Kilometer wilde Rienzschlucht und 209 Hektar Südwest-Wald.", "anchor": "l8"},
+   {"id": "d3", "name": "Sonnenwiesen Nauders & St. Pauls Nord", "kind": "farm", "direction": "n", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "179 Hektar blühende Wiesen und Äcker rund um Nauders, St. Pauls und Gifen mit Bio-Bergbauernhöfen.", "anchor": "a1"},
+   {"id": "d4", "name": "Almtor Spisses, Energie & Bergwald Ost", "kind": "energy", "direction": "e", "size": "large", "features": ["solar_roofs", "bike_lanes", "flower_strips"], "description": "E-Shuttle-Achse hinauf zur Rodenecker-Lüsner Alm, Solardächer, Holz-Fernwärme und 192 Hektar Ostwald.", "anchor": "a5"},
+   {"id": "d5", "name": "Rienz-Hänge & Obstgärten West", "kind": "nature", "direction": "w", "size": "large", "features": ["flower_strips"], "description": "79 Hektar gesunder Mischwald, alte Obstgärten und ruhige Verbindung Richtung Mühlbach und Brixen.", "anchor": "a6"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Grüne Grundschule & Bibliothek Rodeneck", "description": "Grundschule und Bibliothek Vill bilden ein autofreies Bildungs-Herz mit Schulgarten, Holzwerkstatt und Solardach.", "why": "Sichere Wege und lebendiges Lernen für alle Kinder der weit verstreuten Fraktionen.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "l2"},
+   {"id": "p2", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Naturpark Trogggraben & Dorfgarten statt Parkplatz", "description": "Der fast 4.000 m² große Park Trogggraben und 991 m² entsiegelter Parkplatz in Vill wachsen zu schattigen Familien- und Spielgärten zusammen.", "why": "Schenkt Familien und Senioren kühles Dorfgrün statt Asphalt.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a3"},
+   {"id": "p3", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Ruhiger Dorf- & Schul-Treffpunkt Vill", "description": "Bäume, Trinkbrunnen, Holzbänke und ein kleiner regionaler Bauernmarkt beleben die verkehrsberuhigte Mitte rund um St. Blasius.", "why": "Stärkt Nachbarschaft und kurze Wege mitten auf dem Plateau.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 4"], "anchor": "a25"},
+   {"id": "p4", "district": "d2", "type": "landmark", "shape": "none", "color": null, "name": "Schloss Rodenegg, Iwein-Fresken & Schlossgarten", "description": "Das stolze mittelalterliche Schloss auf dem Felssporn über der Rienz bewahrt Europas älteste weltliche Wandmalereien und öffnet seinen 3.500 m² großen Schlossgarten für Kultur und Schulklassen.", "why": "Verbindet 800 Jahre europäische Kulturgeschichte mit lebendiger Bildung.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l8"},
+   {"id": "p5", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilde Rienzschlucht & Natur-Aussichtspunkt", "description": "5,5 Kilometer der wilden Rienz rauschen tief unten durch eine unverbaute Felsschlucht – geschützt als wilder Naturkorridor mit sanften Aussichtspfaden.", "why": "Bewahrt die ungezähmte Schönheit der Rienz und schützt Wasserlebewesen.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 5"], "anchor": "w1"},
+   {"id": "p6", "district": "d2", "type": "protection_forest", "shape": "none", "color": null, "name": "209 Hektar Schlucht- & Schutzwald Südwest", "description": "Dichte Wälder rund um Schloss Rodenegg und Viums stabilisieren die steilen Schluchthänge und kühlen das Tal.", "why": "Natürlicher Klimaschild über der Rienz.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 6"], "anchor": "a2"},
+   {"id": "p7", "district": "d3", "type": "meadow", "shape": "none", "color": null, "name": "179 Hektar Blühende Sonnenwiesen Nauders & Gifen", "description": "Weite, sonnige Wiesen rund um Nauders, St. Pauls und Gifen blühen voller Bergblumen, Bienen und Heumilch-Höfe.", "why": "Bewahrt den offenen, weiten Landschaftscharakter von Rodeneck.", "theme": "nature", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 7"], "anchor": "a1"},
+   {"id": "p8", "district": "d3", "type": "farm", "shape": "none", "color": null, "name": "Bio-Urkorn-Äcker & Rodenecker Bergbauernhöfe", "description": "Auf über 35 Hektar sonnigen Äckern wachsen alte Getreidesorten, Kartoffeln und Gemüse – direkt vermarktet im Dorfladen und auf der Alm.", "why": "Regionale Ernährungssicherheit direkt vom eigenen Hochplateau.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 7"], "anchor": "a8"},
+   {"id": "p9", "district": "d3", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Rodenecker Lärchenholz-Wohnen für junge Familien", "description": "Sanierte historische Höfe und kompakte Holzhäuser in den gewachsenen Weilern helfen jungen Rodeneckern, daheim zu bleiben.", "why": "Stärkt die Dorfgemeinschaft ohne wertvolle Wiesen zu versiegeln.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "a7"},
+   {"id": "p10", "district": "d4", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Alm- & Bahn-Express Mühlbach – Rodeneck – Rodenecker Alm", "description": "Leise Elektro-Busse im 20-Minuten-Takt bringen Pendler zum Bahnhof Mühlbach und Wanderer ganz ohne Autostau hinauf zur Rodenecker-Lüsner Alm.", "why": "Befreit die engen Bergstraßen von Wochenend-Autolawinen.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 8"], "anchor": "s1"},
+   {"id": "p11", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Rodenecker Holz-Fernwärme & Höhen-Solar", "description": "Nachhaltiges Pflegeholz aus 653 Hektar Gemeindewald und sonnige Hof- und Schuldächer liefern 100 % erneuerbare Wärme und Strom.", "why": "Energie-Unabhängigkeit aus Sonne und eigenem Wald.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a4"},
+   {"id": "p12", "district": "d4", "type": "protection_forest", "shape": "none", "color": null, "name": "192 Hektar Schutz- & Almwald Spisses", "description": "Gesunde Fichten- und Lärchenwälder sichern steile Hänge, Quellen und stille Wanderwege Richtung Hochalm.", "why": "Grünes Rückgrat für Klima, Holz und Artenvielfalt.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 6"], "anchor": "a5"},
+   {"id": "p13", "district": "d4", "type": "hydro_plant", "shape": "none", "color": null, "name": "Öko-Wasserkraft am Locher- & Schanner Bach", "description": "Naturverträgliche Klein-Wasserkraft ergänzt die Sonnenenergie verlässlich bei Regen und im Winter.", "why": "Sichert 100 % grüne Grundlast-Energie für die Energiegemeinschaft.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "w2"},
+   {"id": "p14", "district": "d5", "type": "orchard", "shape": "none", "color": null, "name": "Sonnige Bio-Obstgärten & Rienz-Wälder West", "description": "Alte Apfel- und Birnensorten rund um Viums und St. Pauls wachsen pestizidfrei neben blühenden Hecken und 79 Hektar Westwald.", "why": "Verbindet gesundes Obst mit lebendigem Vogelschutz.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 7"], "anchor": "a32"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "arch", "color": "#c99757", "name": "Iwein-Märchen- & Dolomiten-Bogen am Schlossgarten", "description": "Ein feiner Lärchenholz-Bogen neben Schloss Rodenegg und dem Aussichtspunkt Rienzschlucht erzählt Kindern mit modernen Holzschnitzereien die mittelalterliche Ritter-Sage von Iwein und dem Löwen.", "why": "Verbindet Rodenecks berühmteste Kunstgeschichte mit Natur-Begeisterung 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2", "🐻 Bär 4"], "anchor": "a19"}
+  ],
+  "energy": [{"source": "biomass", "share": 38}, {"source": "solar", "share": 34}, {"source": "hydro", "share": 22}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Rodeneck 2050! Rund um Grundschule, Bibliothek und Park Trogggraben genießt das Dorf autofreie Ruhe."},
+   {"place": "p4", "text": "Über der wilden Rienzschlucht thront Schloss Rodenegg mit seinen berühmten Iwein-Fresken und dem blühenden Schlossgarten."},
+   {"place": "p7", "text": "Auf über 179 Hektar blühenden Sonnenwiesen und Bio-Äckern wachsen Heumilch, Urkorn und regionale Lebensmittel."},
+   {"place": "p10", "text": "Leise Elektro-Busse im 20-Minuten-Takt verbinden Bahnhof Mühlbach, alle Rodenecker Weiler und die Rodenecker-Lüsner Alm."},
+   {"place": "p12", "text": "Und 653 Hektar gesunder Wald, Holz-Fernwärme und Solardächer machen das Hochplateau klimaneutral."}
+  ],
+  "voices": [
+   {"from": "🦉 Uhu 2", "text": "Schloss Rodenegg und unsere wilde Rienzschlucht sind weltweite Kulturschätze – schützt ihre Ruhe!"},
+   {"from": "🦅 Adler 8", "text": "Mit dem 20-Minuten-E-Bus hinunter zum Bahnhof Mühlbach und rauf zur Alm brauchen wir keinen Autostau mehr!"},
+   {"from": "🐝 Biene 7", "text": "Unsere weiten Wiesen zwischen Vill, Nauders und Gifen gehören den Bauern, Blumen und Bienen!"}
+  ],
+  "tensions": [
+   {"topic": "Ausflugsverkehr zur Rodenecker-Lüsner Alm", "sides": ["Die Hochalm ist eines der beliebtesten Wander- und Langlaufziele und sichert Einkommen für Almen und Gasthöfe.", "An schönen Wochenenden drängen sich hunderte Autos durch die schmalen Dorfstraßen Richtung Parkplatz Zumis."], "question": "Wie machen wir den E-Alm-Express ab Bahnhof Mühlbach zur bequemsten, selbstverständlichsten Anreise?"}
+  ],
+  "missing": ["Wie vernetzen wir die vielen kleinen, verstreuten Rodenecker Weiler wie Spisses, Gifen und St. Pauls mit sicheren Fuß- und Radwegen?"],
+  "changes": [
+   {"id": "c1", "feature": "s18", "change": "car_free", "title": "Autofreies Dorfherz Vill", "text": "Schule, Bibliothek und Widumgasse gehören Fußgängern und Kindern.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a25", "change": "depave_park", "title": "Dorfgarten Vill statt Parkplatz", "text": "991 m² Asphalt werden entsiegelt und zum kühlen Treffpunkt.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c3", "feature": "w1", "change": "river_restore", "title": "Wilde Rienzschlucht geschützt", "text": "5,5 km unberührte Felsschlucht bleiben wilder Naturkorridor.", "theme": "nature", "contributors": ["🐟 Forelle 5"]},
+   {"id": "c4", "feature": "a1", "change": "keep", "title": "179 ha Sonnenwiesen Nauders bleiben", "text": "Die weiten Bergwiesen bleiben unverbaut voller Wildblumen.", "theme": "nature", "contributors": ["🐝 Biene 7"]},
+   {"id": "c5", "feature": "a2", "change": "keep", "title": "209 ha Schlucht- & Schutzwald bleiben", "text": "Der gesunde Bergwald schützt Hänge und speichert CO₂.", "theme": "climate", "contributors": ["🦌 Hirsch 6"]}
+  ]
+ },
+ "siteUrl": "demo/rodeneck-site.json"
+}

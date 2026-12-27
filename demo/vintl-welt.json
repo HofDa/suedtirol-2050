@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Vintl / Vandoies (Niedervintl) am Eingang des Pustertals – Bahnhof Vintl mitten im Dorf, Grund- & Mittelschule, Bibliothek, 9,8 ha Solar-Gewächshäuser, Pfunderer Bach, Rienz und 901 ha Bergwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:44:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Vintl",
+  "school": "Grundschule & Mittelschule Josef Mayr-Nusser Vintl (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 757,
+  "terrain": "valley",
+  "E": 707556,
+  "N": 5188221,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Vintl 2050 – Grünes Bahn-, Gewächshaus- & Waldtor ins Pustertal",
+  "tagline": "Bahnhof Vintl mitten im Ort, autofreier Schulcampus, 9,8 ha Solar-Gewächshäuser, wilder Pfunderer Bach und 901 ha Wald",
+  "summary": "Im Vintl von 2050 empfängt Niedervintl Reisende am Eingang des Pustertals als leises, blühendes Bahn- und Energiedorf. Nur 170 Meter von Grundschule, Mittelschule Josef Mayr-Nusser, Bibliothek und Rathaus entfernt halten dank neuer Riggertal-Schleife schnelle elektrische Züge direkt im Ortskern – perfekt verknüpft mit leisen Elektro-Shuttles ins stille Pfunderer Tal und hinauf nach Weitental. Entlang des wilden Pfunderer Bachs und der renaturierten Rienz laden kühle Uferparks und der Pustertaler Radweg ein, fast 10 Hektar solar- und abwärmebeheizte Gewächshäuser versorgen das Tal ganzjährig mit regionalem Bio-Gemüse, und über 900 Hektar urwüchsiger Bergwald schützen die steilen Hänge.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Dorfherz Niedervintl, Schulen & Bahnhof", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Grundschule, Mittelschule Josef Mayr-Nusser, Kindergarten, Bibliothek, Rathaus, Bahnhof Vintl und Kirchweg.", "anchor": "q1"},
+   {"id": "d2", "name": "9,8 ha Bio-Gewächshäuser & Solar-Ost", "kind": "farm", "direction": "e", "size": "large", "features": ["solar_roofs", "flower_strips", "bike_lanes"], "description": "Große moderne Gewächshäuser (9,8 ha) mit Agri-Solar, entsiegelter Dorfpark und Sonnenwiesen Richtung Terenten.", "anchor": "a8"},
+   {"id": "d3", "name": "Wilde Rienz, Pfunderer Bach & Energie West", "kind": "water", "direction": "w", "size": "large", "features": ["bike_lanes", "solar_roofs", "flower_strips"], "description": "4 Kilometer Rienz, Pfunderer Bach, Öko-Wasserkraft, Solar-Handwerk und E-Shuttle ins Pfunderer Tal.", "anchor": "w1"},
+   {"id": "d4", "name": "Sergs-Wiesen & Bergwald Nord", "kind": "nature", "direction": "nw", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Über 440 Hektar gesunder Gebirgswald am Nordhang und sonnige Bergbauernwiesen bei Untersergs.", "anchor": "a2"},
+   {"id": "d5", "name": "Großer Schutzwald Priel & Süd", "kind": "nature", "direction": "s", "size": "large", "features": ["flower_strips"], "description": "444 Hektar dichter Bergwald südlich der Rienz rund um Priel und Sohlern.", "anchor": "a3"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Grüner Bildungs-Campus Grund- & Mittelschule Vintl", "description": "Grundschule, Mittelschule Josef Mayr-Nusser, Kindergarten und Bibliothek teilen sich autofreie Wege, Schulgarten, Holzwerkstatt und Solardach.", "why": "Macht Vintl zum starken, sicheren Bildungszentrum für das ganze Pfunderer und untere Pustertal.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "l4"},
+   {"id": "p2", "district": "d1", "type": "train_station", "shape": "none", "color": null, "name": "Schneller E-Bahnhof Vintl & Pfunderer E-Shuttle", "description": "Dank Riggertal-Schleife fahren Züge im 15-Minuten-Takt direkt nach Brixen, Bozen und Bruneck – mit nahtlosem Umstieg in den leisen E-Bus nach Weitental und Pfunders.", "why": "Bietet schnelle Bahn-Mobilität mitten im Dorfzentrum ohne Auto-Stau.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "l5"},
+   {"id": "p3", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Rathaus- & Kirchweg-Garten statt Parkplätze", "description": "Fast 3.000 Quadratmeter Parkplätze am Kirchweg, Raiffeisenplatz und an der Staatsstraße werden entsiegelt und zu schattigen Treffpunkten mit Bäumen.", "why": "Mehr kühles Grün und Lebensqualität im engen Talboden.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 4"], "anchor": "a26"},
+   {"id": "p4", "district": "d1", "type": "sports_field", "shape": "none", "color": null, "name": "Bewegungs- & Jugendpark Gruibnfeld", "description": "Die Sport- und Rasenflächen am Gruibnfeld neben dem Pfunderer Bach wachsen zum grünen Spiel-, Sport- und Jugendtreff.", "why": "Freiraum für Kinder und Jugendliche direkt neben Schule und Bach.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 5"], "anchor": "a12"},
+   {"id": "p5", "district": "d2", "type": "greenhouse", "shape": "none", "color": null, "name": "9,8 Hektar Klimaneutrale Bio-Gewächshäuser", "description": "Fast 10 Hektar moderne Gewächshäuser östlich des Dorfes werden mit Abwärme, Holz-Biomasse und Regenwasser betrieben und liefern knackiges Bio-Gemüse und Kräuter fürs ganze Pustertal.", "why": "Ersetzt lange Lkw-Importe aus Südeuropa durch frisches, regionales Gemüse.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 6"], "anchor": "a8"},
+   {"id": "p6", "district": "d2", "type": "meadow", "shape": "none", "color": null, "name": "Blühende Sonnenwiesen Richtung Weitental & Terenten", "description": "Über 55 Hektar artenreiche Bergwiesen und Heumilch-Höfe rahmen das Dorf im Osten und Norden ein.", "why": "Bewahrt blühende Artenvielfalt und starke Berglandwirtschaft.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 6"], "anchor": "a13"},
+   {"id": "p7", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Rienz & Pustertaler Rad-Magistrale", "description": "Über 4 Kilometer Rienz erhalten natürliche Auen, Kiesbänke und einen durchgehenden, schattigen Radweg zwischen Mühlbach und Kiens.", "why": "Verbindet Hochwasserschutz, Natur-Lebensraum und sicheres Radfahren.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "w1"},
+   {"id": "p8", "district": "d3", "type": "hydro_plant", "shape": "none", "color": null, "name": "Wilder Pfunderer Bach & Öko-Wasserkraft", "description": "Kristallklares Gebirgswasser aus den Pfunderer Bergen fließt durch kühle Uferzonen und liefert verlässlichen Ökostrom mit Fischaufstieg.", "why": "Saubere Gebirgs-Energie und Schutz vor Starkregen aus dem Seitental.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8", "🐟 Forelle 7"], "anchor": "w2"},
+   {"id": "p9", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Handwerk & Loden-Tradition West", "description": "2,4 Hektar Gewerbedächer westlich des Dorfes erzeugen Sonnenstrom und verbinden traditionelle Pustertaler Woll- und Handwerkskunst mit moderner Nachhaltigkeit.", "why": "Regionale Wertschöpfung und saubere Energie Hand in Hand.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a15"},
+   {"id": "p10", "district": "d3", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Bezahlbares Holz-Wohnen am Sonnenhang", "description": "Sanierte Dorfhäuser und neue kompakte Lärchenholz-Wohnungen nahe am Bahnhof ermöglichen jungen Familien ein autofreies Leben in Vintl.", "why": "Wohnen mit direktem Bahnanschluss nach Brixen und Bruneck.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "a6"},
+   {"id": "p11", "district": "d4", "type": "protection_forest", "shape": "none", "color": null, "name": "441 Hektar Pfunderer Berg- & Schutzwald Nord", "description": "Ausgedehnte Mischwälder rund um Untersergs und Troyenbach sichern steile Berghänge, speichern CO₂ und liefern nachhaltiges Fernwärme-Holz.", "why": "Natürlicher Klimaschutz am Eingang der Pfunderer Berge.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a2"},
+   {"id": "p12", "district": "d4", "type": "farm", "shape": "none", "color": null, "name": "Pfunderer Bergbauernhöfe & Almkäse-Wiesen", "description": "Steile Bergwiesen bei Untersergs und Haslach bewahren die berühmte Pfunderer Bergkäse- und Schafwoll-Kultur.", "why": "Hält die hochgelegenen Fraktionen und Berghöfe lebendig.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 6"], "anchor": "a10"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "444 Hektar Schutzwald Priel & Sohlern Süd", "description": "Ein riesiges, zusammenhängendes Waldgebiet südlich der Rienz kühlt das Tal und schützt seltene Waldtiere.", "why": "Unberührtes grünes Rückgrat für die gesamte Gemeinde.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a3"},
+   {"id": "p14", "district": "d5", "type": "meadow", "shape": "none", "color": null, "name": "Blühende Rienz-Auenwiesen Süd", "description": "Über 20 Hektar grüne Talwiesen zwischen Rienz und Priel bleiben frei von Verbauung als blühender Puffer für Insekten und Vögel.", "why": "Sichert grüne Vielfalt mitten im engen Pustertaler Talboden.", "theme": "nature", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 6"], "anchor": "a1"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "dome", "color": "#6ac283", "name": "Solar-Gemüse- & Kräuter-Glaskuppel Vintl", "description": "Eine begehbare gläserne Forschungs- und Naschkuppel neben den Gewächshäusern zeigt Schulklassen, wie man im Alpenklima das ganze Jahr über klimaneutral Gemüse erntet.", "why": "Macht regionale Ernährungssicherheit und Kreislauf-Wärme für Kinder erlebbar.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐝 Biene 6", "🦉 Uhu 2"], "anchor": "a17"}
+  ],
+  "energy": [{"source": "hydro", "share": 48}, {"source": "solar", "share": 26}, {"source": "biomass", "share": 20}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Vintl 2050! Grundschule, Mittelschule, Bibliothek und der Bahnhof liegen mitten im ruhigen, grünen Dorfzentrum."},
+   {"place": "p2", "text": "Dank Riggertal-Schleife fahren Züge alle 15 Minuten nach Brixen und Bruneck, perfekt verknüpft mit dem E-Shuttle nach Pfunders."},
+   {"place": "p5", "text": "Fast 10 Hektar klimaneutrale Bio-Gewächshäuser versorgen das ganze Pustertal mit frischem regionalem Gemüse."},
+   {"place": "p7", "text": "Die renaturierte Rienz und der wilde Pfunderer Bach liefern saubere Wasserkraft und kühle Rad- und Wanderwege."},
+   {"place": "p11", "text": "Und über 900 Hektar gesunder Bergwald machen Vintl zum grünen Tor ins Pustertal."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 3", "text": "Mit dem Bahnhof mitten im Dorf und der Riggertal-Schleife sind wir schneller in Brixen und Bruneck als jedes Auto!"},
+   {"from": "🐝 Biene 6", "text": "Unsere Gewächshäuser und Bergbauern zeigen, wie gesundes, klimafreundliches Essen direkt aus dem Pustertal kommt!"},
+   {"from": "🐟 Forelle 7", "text": "Schützt den klaren Pfunderer Bach und gebt der Rienz wieder grüne Ufer!"}
+  ],
+  "tensions": [
+   {"topic": "Enger Talboden mit Staatsstraße, Bahn & Dorfzentrum", "sides": ["Staatsstraße und Eisenbahn machen Vintl hervorragend erreichbar.", "Der enge Talboden rund um Niedervintl lässt kaum Platz zwischen Straße, Siedlung und Fluss."], "question": "Wie beruhigen wir den Autoverkehr durch Vintl zugunsten von Riggertal-Bahn, Radweg und ruhigen Schulwegen?"}
+  ],
+  "missing": ["Wie sichern wir schnellen, verlässlichen Nahverkehr auch für das abgelegene Hochtal Pfunders im Winter?"],
+  "changes": [
+   {"id": "c1", "feature": "s12", "change": "car_free", "title": "Autofreier Kirchweg & Schulcampus", "text": "Schulen, Kindergarten, Bibliothek und Rathaus gehören Fußgängern und Kindern.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "s1", "change": "tree_avenue", "title": "Begrünte Pustertaler Straße", "text": "Bäume, Tempo 30 und sichere Querungen am Bahnhof Vintl.", "theme": "climate", "contributors": ["🦅 Adler 3"]},
+   {"id": "c3", "feature": "a26", "change": "depave_park", "title": "Dorfgarten statt Parkplatz", "text": "1.776 m² Asphalt verwandeln sich in eine kühle Baum- und Blumen-Oase.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 4"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Lebendige Rienz-Auen", "text": "4 km Fluss erhalten natürliche Ufer und sicheren Hochwasserschutz.", "theme": "nature", "contributors": ["🐟 Forelle 7"]},
+   {"id": "c5", "feature": "a15", "change": "solar_roofs", "title": "Solar-Handwerk West", "text": "Bestehende Betriebsdächer liefern sauberen Gemeinschaftsstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 8"]},
+   {"id": "c6", "feature": "a2", "change": "keep", "title": "250 ha Schutzwald Nordwest bleiben", "text": "Der große Bergwald schützt Hänge, Quellen und Artenvielfalt.", "theme": "climate", "contributors": ["🦌 Hirsch 9"]}
+  ]
+ },
+ "siteUrl": "demo/vintl-site.json"
+}

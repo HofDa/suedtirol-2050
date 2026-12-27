@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unser Ort 2050</title>
+<meta name="description" content="Schulklassen in Südtirol beantworten offene Fragen über die Zukunft ihres Ortes: Klima, Zusammenleben, Mitbestimmen, KI. Daraus entsteht eine 3D-Welt des echten Ortes im Jahr 2050.">
+<meta property="og:title" content="Unser Ort 2050">
+<meta property="og:description" content="Schulklassen in Südtirol beantworten offene Fragen über die Zukunft ihres Ortes: Klima, Zusammenleben, Mitbestimmen, KI. Daraus entsteht eine 3D-Welt des echten Ortes im Jahr 2050.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hofda.github.io/suedtirol-2050/">
+<meta property="og:image" content="https://hofda.github.io/suedtirol-2050/img/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏡</text></svg>">
+<link rel="stylesheet" href="css/app.css">
+<link rel="modulepreload" href="js/fragen.js">
+<link rel="modulepreload" href="js/texts.js">
+<link rel="modulepreload" href="js/texts-klasse.js">
+<link rel="modulepreload" href="js/questions.js">
+<link rel="modulepreload" href="js/orte.js">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./"><b>2050</b><span data-t="appName"></span></a>
+    <div class="langs" id="langs"></div>
+  </div>
+  <main id="view"></main>
+</div>
+<dialog id="mapDialog"></dialog>
+
+<template id="tpl-start">
+  <div class="hero" aria-hidden="true">
+    <svg viewBox="0 0 760 170" preserveAspectRatio="xMidYMax slice">
+      <circle cx="640" cy="48" r="26" fill="#ffcf5c"/>
+      <path d="M0 140 L120 50 L200 110 L300 30 L420 120 L520 60 L640 130 L760 70 L760 170 L0 170Z" fill="#a9c9b5"/>
+      <path d="M280 48 L300 30 L322 50 L306 46 L300 52 L292 46Z" fill="#fff"/>
+      <path d="M0 150 Q190 118 380 140 T760 136 L760 170 L0 170Z" fill="#6fae7f"/>
+      <g fill="#fff" stroke="#1d3b30" stroke-width="2">
+        <rect x="300" y="118" width="34" height="26"/><path d="M296 120 L317 102 L338 120Z" fill="#e8725f"/>
+        <rect x="350" y="112" width="40" height="32"/><path d="M346 114 L370 94 L394 114Z" fill="#2f7d55"/>
+        <rect x="406" y="122" width="30" height="22"/><path d="M402 124 L421 108 L440 124Z" fill="#e8725f"/>
+      </g>
+      <path d="M352 105 L388 105" stroke="#3c6fd6" stroke-width="5"/>
+      <g stroke="#1d3b30" stroke-width="2.5"><line x1="520" y1="140" x2="520" y2="88"/></g>
+      <g fill="#fff" stroke="#1d3b30" stroke-width="1.5"><path d="M520 88 l3 -22 l-6 0Z"/><path d="M520 88 l19 11 l3 -5Z"/><path d="M520 88 l-19 11 l-3 -5Z"/></g>
+      <circle cx="230" cy="140" r="12" fill="#2f7d55"/><circle cx="250" cy="136" r="15" fill="#3d8f62"/><circle cx="470" cy="140" r="11" fill="#2f7d55"/>
+    </svg>
+  </div>
+  <h1 data-t="appName"></h1>
+  <p class="lead" data-t="appTag"></p>
+  <div class="card">
+    <h2 data-t="roleStudent"></h2>
+    <form id="join" class="row">
+      <input class="t code grow" id="code" maxlength="8" autocomplete="off" data-t="classCode" data-t-attr="placeholder" aria-label="Klassencode">
+      <button class="btn big" data-t="join"></button>
+    </form>
+    <p class="muted" id="joinMsg" data-t="noCode"></p>
+  </div>
+  <div class="roles">
+    <a class="role" href="lehrer.html"><span class="ic">🧑‍🏫</span><div><b data-t="roleTeacher"></b><span data-t="roleTeacherSub"></span></div></a>
+    <a class="role" href="unterricht.html"><span class="ic">📚</span><div><b data-t="tMaterial"></b><span data-t="tMaterialSub"></span></div></a>
+    <a class="role" href="suedtirol.html"><span class="ic">🏔️</span><div><b data-t="roleSouthTyrol"></b><span data-t="roleSouthTyrolSub"></span></div></a>
+    <a class="role" href="welt.html?ort=bozen"><span class="ic">🏙️</span><div><b data-t="roleBozen"></b><span data-t="roleBozenSub"></span></div></a>
+    <a class="role" href="welt.html?ort=brixen"><span class="ic">🏘️</span><div><b data-t="roleBrixen"></b><span data-t="roleBrixenSub"></span></div></a>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <p class="muted" style="margin:0 0 8px;font-weight:700">✨ <span data-t="stDemos"></span></p>
+    <div class="valley-strip" id="valleyStrip"></div>
+  </div>
+</template>
+
+<script type="module" src="js/fragen.js"></script>
+</body>
+</html>

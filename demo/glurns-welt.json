@@ -1,0 +1,75 @@
+{
+ "note": "Beispielwelt für Glurns / Glorenza – kleinste vollständig ummauerte Stadt der Alpen im Obervinschgau mit drei mittelalterlichen Stadttoren, Laubengasse, Paul-Flora-Museum, Etsch, Punibach und 10 ha Solar-Gewerbe. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:22:00.000Z",
+ "answerCount": 10,
+ "place": {
+  "name": "Glurns",
+  "school": "Grundschule Glurns & Tartsch (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 911,
+  "terrain": "valley",
+  "E": 618858,
+  "N": 5169832,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Glurns 2050 – Autofreie kleinste Stadt der Alpen",
+  "tagline": "Stille mittelalterliche Stadtmauer & Laubengasse, lebendige Etsch, Paul-Flora-Kultur und 10 ha Solar-Handwerk",
+  "summary": "Im Glurns von 2050 gehört die kleinste vollständig erhaltene mittelalterliche Stadt der Alpen ganz den Menschen: Durch das Malser, Tauferer und Schludernser Tor rollen keine Autos mehr, sondern Kinder, Fahrräder und kleine Elektro-Rikschas. Unter den schattigen Lauben, am Stadtplatz und im Paul-Flora-Museum pulsiert Kultur und Handwerk, während Etsch und Punibach mit kühlen Uferparks rund um die Stadtmauer fließen. Vom nahen Bahnhof Mals der Vinschger Bahn bringen schnelle E-Shuttles und der Vinschgauer Radweg alle klimafreundlich ans Ziel, 10 Hektar Solardächer am Mühlbach speisen die Energiegemeinschaft, und ringsum blühen Bio-Getreidefelder und alte Vinschger Palabirnbäume.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreie Altstadt & Laubengasse", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "benches", "street_trees", "water_channels"], "description": "Rathausplatz, Stadtplatz, Laubengasse, Paul-Flora-Museum und alle drei Stadttore komplett ohne Autoverkehr.", "anchor": "q1"},
+   {"id": "d2", "name": "Etsch- & Punibach-Auenring", "kind": "water", "direction": "s", "size": "large", "features": ["bike_lanes", "flower_strips", "street_trees"], "description": "Renaturierte Etsch, Punibach, Rambach-Mündung, Tuchbleichplatz und Vinschgauer Radweg vor der Stadtmauer.", "anchor": "w2"},
+   {"id": "d3", "name": "Solar-Handwerk & Sportpark Ost", "kind": "energy", "direction": "e", "size": "large", "features": ["solar_roofs", "green_roofs", "bike_lanes"], "description": "Über 10 Hektar Solardächer im Gewerbegebiet Am Mühlbach, Stadthalle, Sportpark und schattige Florastraße.", "anchor": "a6"},
+   {"id": "d4", "name": "Bahnhof-Verbindung Tartsch & Mals", "kind": "school", "direction": "n", "size": "medium", "features": ["bike_lanes", "solar_roofs", "wooden_buildings"], "description": "Fraktion Tartsch mit Grundschule, Schülerheim, Vinschger Bahnhof Mals und E-Shuttle-Achse.", "anchor": "q2"},
+   {"id": "d5", "name": "Bio-Kornfelder & Palabirnen-Wiesen", "kind": "farm", "direction": "sw", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Über 300 Hektar blühende Äcker, Wiesen und alte Obstgärten zwischen Glurns, Münstertal und Etschtal.", "anchor": "a1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Stadtplatz & Laubengasse", "description": "Unter den jahrhundertealten Lauben und am Stadtplatz spielen Kinder sicher zwischen Trinkbrunnen, Bänken und Handwerksläden.", "why": "Schenkt der historischen Altstadt echte Ruhe und kühle Aufenthaltsqualität.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "a8"},
+   {"id": "p2", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Paul-Flora-Haus & Kunst-Stadttürme", "description": "Das Paul-Flora-Museum und die Ausstellung im Stadtturm öffnen offene Zeichen-, Druck- und Jugend-Ateliers rund um die Stadtmauer.", "why": "Hält die lebendige Kunst- und Kulturtradition von Glurns für junge Generationen wach.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l5"},
+   {"id": "p3", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Stadtmauer-Park Pausehof & Rathausplatz", "description": "Der Pausehof und Rathausplatz blühen als grünes Herz innerhalb der Mauern mit Obstbäumen, Schattenpergolen und Leseecken.", "why": "Verwandelt das historische Zentrum in eine blühende Klimaoase.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a3"},
+   {"id": "p4", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Malser-Tor-Garten statt Parkplatz", "description": "1.817 Quadratmeter Parkplatz direkt vor dem Malser Tor werden zum schattigen Empfangspark mit Trinkwasser und E-Shuttle-Halt.", "why": "Lässt Besucher die mittelalterliche Stadtmauer ohne Blechlawine erleben.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "a17"},
+   {"id": "p5", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Etsch & Tuchbleichplatz", "description": "Entlang der Etsch und beim Tuchbleichplatz entstehen Kiesbänke, Auwald, Natur-Badeplätze und grüne Damm-Spazierwege.", "why": "Verbindet Hochwasserschutz, Abkühlung und Artenvielfalt direkt am Stadtrand.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w2"},
+   {"id": "p6", "district": "d2", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Punibach- & Waal-Wasserspielplatz", "description": "Am klaren Punibach nördlich der Mauer lernen Kinder spielerisch die alte Vinschger Waal-Bewässerung kennen.", "why": "Macht nachhaltiges Wassermanagement im trockenen Vinschgau erlebbar.", "theme": "nature", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w1"},
+   {"id": "p7", "district": "d2", "type": "bike_station", "shape": "none", "color": null, "name": "Rad-Hub am Vinschgauer Radweg", "description": "Große Solar-Radstation mit E-Lastenrädern, Reparatur-Säule und Trinkbrunnen am Schludernser Tor und Vinschgauer Radweg.", "why": "Verbindet Glurns in wenigen Minuten mit Mals, Schluderns, Prad und dem Münstertal.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 5"], "anchor": "s7"},
+   {"id": "p8", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "10 Hektar Solar-Gewerbe Am Mühlbach", "description": "Alle Hallen und Werkstätten im Gewerbegebiet Am Mühlbach erzeugen Sonnenstrom und speisen Glurns sowie Tartsch mit sauberer Energie.", "why": "Deckt den Strombedarf der ganzen Gemeinde auf bereits versiegelten Dächern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 6"], "anchor": "a6"},
+   {"id": "p9", "district": "d3", "type": "sports_field", "shape": "none", "color": null, "name": "Sport- & Bewegungsring an der Florastraße", "description": "Der Sportplatz an der Florastraße wird um Pumptrack, Beachvolleyball, Kletterwand und schattige Bäume erweitert.", "why": "Ein offener Treffpunkt für Sport und Jugend im Obervinschgau.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "a22"},
+   {"id": "p10", "district": "d3", "type": "park", "shape": "none", "color": null, "name": "Blühender Moosanger-Park statt Asphalt", "description": "Über 2.000 Quadratmeter Parkplatz am Moosangerweg werden entsiegelt und mit alten Vinschger Obstbäumen bepflanzt.", "why": "Schafft kühlen Übergang zwischen Sportplatz und Altstadt.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a24"},
+   {"id": "p11", "district": "d4", "type": "train_station", "shape": "none", "color": null, "name": "Schneller E-Shuttle zur Vinschger Bahn Mals", "description": "Leise Elektro-Shuttles im 10-Minuten-Takt und ein beleuchteter Radweg verknüpfen Glurns nahtlos mit der elektrischen Vinschger Bahn in Mals.", "why": "Ersetzt tausende Autofahrten ins ganze Etschtal bis Meran und Bozen.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 5"], "anchor": "l13"},
+   {"id": "p12", "district": "d4", "type": "school", "shape": "none", "color": null, "name": "Klima- & Natur-Schulcampus Tartsch-Glurns", "description": "Die Grundschule Tartsch und die Glurnser Kindergärten teilen sich Schulgärten, Solardächer und lebendige Freiluftklassen.", "why": "Kurze, sichere Schulwege und praxisnahes Lernen für die ganze Gemeinde.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l17"},
+   {"id": "p13", "district": "d5", "type": "farm", "shape": "none", "color": null, "name": "Bio-Urkorn & Glurnser Palabirnen-Gärten", "description": "Über 180 Hektar sonnige Äcker und alte Obstgärten bauen pestizidfrei Vinschger Roggen, Dinkel, Gemüse und berühmte Palabirnen an.", "why": "Bewahrt Kulturlandschaft, Bienen und gesunde Ernährung direkt vor den Stadttoren.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 8"], "anchor": "a1"},
+   {"id": "p14", "district": "d5", "type": "meadow", "shape": "none", "color": null, "name": "Schmetterlings- & Trockenwiesen Nordost", "description": "Fast 130 Hektar blühende Obervinschger Wiesen am Tartscher Bichl bleiben unverbaut für seltene Insekten und Vögel.", "why": "Artenreicher Schatz der trockenen Alpensüdseite.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a2"},
+   {"id": "p15", "district": "d1", "type": "community_garden", "shape": "none", "color": null, "name": "Historische Stadtgärten am Dammweg", "description": "1,2 Hektar liebevoll gepflegte Nutz- und Gemeinschaftsgärten direkt an der nordöstlichen Stadtmauer versorgen Familien mit frischem Gemüse.", "why": "Grünes Selbstversorger-Juwel in Gehweite der Altstadt.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 8"], "anchor": "a10"},
+   {"id": "p16", "district": "d2", "type": "custom", "shape": "tower", "color": "#d8a35d", "name": "Paul-Flora-Wind- & Sternenturm an der Etsch", "description": "Ein luftiger, künstlerisch gestalteter Holz-Aussichtsturm nach Zeichnungen von Paul Flora bietet Ausblick auf Stadtmauer, Ortler und Sternenhimmel.", "why": "Setzt dem größten Künstler der Stadt ein spielerisches Denkmal für 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2", "🦅 Adler 5"], "anchor": "a13"}
+  ],
+  "energy": [{"source": "solar", "share": 44}, {"source": "hydro", "share": 30}, {"source": "wind", "share": 14}, {"source": "biomass", "share": 12}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Glurns 2050! Die kleinste vollständig ummauerte Stadt der Alpen ist jetzt komplett autofrei."},
+   {"place": "p2", "text": "Rund um das Paul-Flora-Museum und die mittelalterlichen Stadttürme blühen Kunst, Werkstätten und kühle Gärten."},
+   {"place": "p5", "text": "Vor dem Tauferer Tor laden die renaturierte Etsch, der Punibach und der Vinschgauer Radweg zum Spielen und Entdecken ein."},
+   {"place": "p8", "text": "Über 10 Hektar Solardächer Am Mühlbach erzeugen saubere Energie für die ganze Stadt und Tartsch."},
+   {"place": "p13", "text": "Und vor den Stadttoren duften 180 Hektar Bio-Urkornfelder und alte Vinschger Palabirnbäume."}
+  ],
+  "voices": [
+   {"from": "🦊 Fuchs 1", "text": "Unsere historische Stadtmauer und die Laubengasse sind tausendmal schöner ohne Autos und Parkplätze!"},
+   {"from": "🐟 Forelle 4", "text": "Gebt der Etsch und dem Punibach wieder Platz mit schattigen Bäumen und klaren Kiesbänken!"},
+   {"from": "🐝 Biene 8", "text": "Bewahrt die alten Glurnser Palabirnen und unsere pestizidfreien Urkornfelder für die Zukunft!"}
+  ],
+  "tensions": [
+   {"topic": "Durchgangsverkehr ins Münstertal & Denkmalschutz", "sides": ["Viele Pendler und Urlauber nutzen die Straße zwischen Mals und dem Schweizer Münstertal.", "Abgase, Lärm und Erschütterungen belasten die engen mittelalterlichen Stadttore und Wohnhäuser."], "question": "Wie leiten wir den Verkehr um Glurns herum und stärken Bahn, Radweg und leise E-Shuttles?"}
+  ],
+  "missing": ["Wie machen wir historische Wohnungen innerhalb der Stadtmauer bezahlbar und altersgerecht für Einheimische?"],
+  "changes": [
+   {"id": "c1", "feature": "s11", "change": "car_free", "title": "Autofreie Laubengasse & Stadtplatz", "text": "Die historische Altstadt innerhalb der Mauern gehört Fußgängern und Kindern.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "s1", "change": "tree_avenue", "title": "Schattige Florastraße", "text": "Allee mit sicherem Radweg Richtung Sportpark und Schluderns.", "theme": "climate", "contributors": ["🦅 Adler 5"]},
+   {"id": "c3", "feature": "a17", "change": "depave_park", "title": "Malser-Tor-Garten statt Parkplatz", "text": "1.817 m² Asphalt vor dem Malser Tor werden zum schattigen Empfangspark.", "theme": "climate", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c4", "feature": "a24", "change": "depave_park", "title": "Moosanger-Park statt Parkplatz", "text": "2.095 m² Parkfläche verwandeln sich in eine kühle Obstbaumwiese.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c5", "feature": "w2", "change": "river_restore", "title": "Lebendige Etsch vor der Stadtmauer", "text": "Naturnahe Ufer, Auwald und kühle Plätze entlang des Flusses.", "theme": "nature", "contributors": ["🐟 Forelle 4"]},
+   {"id": "c6", "feature": "a6", "change": "solar_roofs", "title": "10 ha Solar-Gewerbe Am Mühlbach", "text": "Alle Betriebsdächer produzieren grünen Strom für die Gemeinde.", "theme": "energy", "contributors": ["🐐 Steinbock 6"]},
+   {"id": "c7", "feature": "a2", "change": "keep", "title": "130 ha Obervinschger Wiesen bleiben", "text": "Blühende Bergwiesen und Felder bleiben unverbaut erhalten.", "theme": "nature", "contributors": ["🦌 Hirsch 9"]}
+  ]
+ },
+ "siteUrl": "demo/glurns-site.json"
+}

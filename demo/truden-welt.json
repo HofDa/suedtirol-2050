@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Truden im Naturpark / Trodena nel Parco Naturale – das stille Walddorf mitten im Naturpark Trudner Horn mit Naturparkhaus, St. Blasius, Kindergarten, Bibliothek, Kalkbrennofen, Sportzone Runggen, Trudnerbach und 996 ha Naturparkwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:58:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Truden im Naturpark",
+  "school": "Grundschule Truden im Naturpark (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1133,
+  "terrain": "valley",
+  "E": 680890,
+  "N": 5132524,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Truden 2050 – Stilles Naturpark- & Urwalddorf am Trudner Horn",
+  "tagline": "Autofreier Kirchplatz & Naturparkhaus Trudner Horn, 996 ha artenreichster Wald, wilder Trudnerbach & E-Shuttle",
+  "summary": "Im Truden im Naturpark von 2050 lebt das hochgelegene Walddorf auf 1.133 Metern im perfekten Einklang mit dem artenreichsten Naturpark Südtirols. Rund um das Naturparkhaus Trudner Horn, Rathaus, Kirche St. Blasius, Kindergarten und Bibliothek gehören die schmalen Dorfgassen ganz den Kindern, Wanderern und dem Duft der Wälder. Fast 1.000 Hektar uriger Buchen-, Lärchen- und Fichtenwald beherbergen seltene Orchideen, Eulen und Moore, während 153 Hektar blühende Bergwiesen und alte Kalkbrennöfen lebendige Kulturgeschichte erzählen. Leise Elektro-Busse verbinden Truden, Kaltenbrunn, Mühlen und Altrei im Halbstundentakt mit dem Bahnhof Auer im Etschtal, und Holz-Fernwärme plus Höhen-Solar und Wasserkraft halten das ganze Naturpark-Dorf CO₂-frei.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorfherz & Naturparkhaus", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Kirchplatz St. Blasius, Naturparkhaus Trudner Horn, Rathaus, Kindergarten, Bibliothek und entsiegelter Dorfplatz.", "anchor": "q1"},
+   {"id": "d2", "name": "Blühende Bergwiesen & Ostwald", "kind": "farm", "direction": "e", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "153 Hektar blühende Bergwiesen am Pichalaweg, 204 Hektar Nordost-Wald und leise E-Bus-Achse.", "anchor": "a1"},
+   {"id": "d3", "name": "Trudnerbach, Sportpark Runggen & Südwald", "kind": "water", "direction": "sw", "size": "large", "features": ["flower_strips", "benches"], "description": "4,9 Kilometer klarer Trudnerbach, Sportzone Runggen, alter Kalkbrennofen und 373 Hektar Südwald.", "anchor": "w1"},
+   {"id": "d4", "name": "414 ha Ur- & Naturparkwald Nordwest", "kind": "nature", "direction": "nw", "size": "large", "features": ["flower_strips"], "description": "Der artenreichste Naturpark-Mischwald Richtung Hochwand, Cislon und Kaltenbrunn.", "anchor": "a2"},
+   {"id": "d5", "name": "Holz-Wärme, Handwerk & Sägeweg", "kind": "energy", "direction": "se", "size": "medium", "features": ["solar_roofs", "wooden_buildings"], "description": "Nachhaltiges Sägewerk, Holz-Fernwärme und Solardächer am Sägeweg.", "anchor": "s4"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Naturparkhaus Trudner Horn – Forschungs-Tor 2050", "description": "Das in einer alten elektrischen Mühle untergebrachte Naturparkhaus erforscht mit Schulklassen seltene Orchideen, Eulen, Moore und die Zukunft der Alpenwälder.", "why": "Macht den artenreichsten Naturpark Südtirols für jede Generation begreifbar.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1", "🦊 Fuchs 2"], "anchor": "l3"},
+   {"id": "p2", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Kirchplatz St. Blasius & Dorfgarten", "description": "Rund um Kirche, Rathaus und Kindergarten wachsen Bäume, Holzbänke und ein plätschernder Naturpark-Trinkbrunnen ohne Durchgangsautos.", "why": "Schenkt dem Bergdorf Stille und sichere Wege für Kinder.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "l2"},
+   {"id": "p3", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Waldschule, Kindergarten & Bibliothek Truden", "description": "Kindergarten, Schule und Bibliothek teilen sich einen Waldgarten mit Kräuterbeeten, Solardach und Vorlese-Stube.", "why": "Kinder wachsen als junge Naturpark-Ranger mitten im Dorf auf.", "theme": "work", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1"], "anchor": "l5"},
+   {"id": "p4", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Blühender Hauptstraßen-Park statt Parkplatz", "description": "Über 1.000 Quadratmeter Parkplatz an der Hauptstraße werden entsiegelt und zum freundlichen E-Shuttle- und Wander-Eingang.", "why": "Empfängt Gäste mit Bergwiesen-Duft statt Asphalt.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a11"},
+   {"id": "p5", "district": "d2", "type": "meadow", "shape": "none", "color": null, "name": "153 Hektar Blühende Berg- & Orchideenwiesen", "description": "Ungedüngte, sonnige Wiesen am Pichalaweg voller seltener Orchideen, Arnika und Wildbienen prägen das offene Dorfpanorama.", "why": "Schatzkammer für bedrohte Berginsekten und Artenvielfalt.", "theme": "nature", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 4"], "anchor": "a1"},
+   {"id": "p6", "district": "d2", "type": "protection_forest", "shape": "none", "color": null, "name": "204 Hektar Bergwald Nordost & Brantenbach", "description": "Gesunder Buchen- und Lärchenwald sichert Quellen und bietet ruhige Naturwege Richtung Cislon und Kaltenbrunn.", "why": "Stabiler Mischwald gegen Klimawandel und Stürme.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 5"], "anchor": "a5"},
+   {"id": "p7", "district": "d2", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Naturpark-Shuttle Bahnhof Auer – Montan – Truden – Altrei", "description": "Leise Elektro-Busse im 30-Minuten-Takt verbinden alle Naturpark-Dörfer bequem mit dem Zug im Etschtal.", "why": "Macht den Ausflug in den Naturpark komplett ohne eigenes Auto möglich.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "s2"},
+   {"id": "p8", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilder Trudnerbach & Alter Kalkbrennofen", "description": "Fast 5 Kilometer klarer Bergbach fließen frei vorbei am historischen Kalkbrennofen durch schattige Waldschluchten.", "why": "Verbindet altes Handwerkserbe mit lebendiger Wassernatur.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "w1"},
+   {"id": "p9", "district": "d3", "type": "sports_field", "shape": "none", "color": null, "name": "Grüner Sport- & Bewegungspark Runggen", "description": "2,1 Hektar Sportzone Runggen plus 1.800 m² begrünte Parkflächen bieten Fußball, Spielplatz und Jugendtreff am Waldrand.", "why": "Stärkt Gesundheit, Jugend und Vereine in der kleinen Berggemeinde.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 8"], "anchor": "a4"},
+   {"id": "p10", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "373 Hektar Naturpark-Wald Süd Richtung Trudner Horn", "description": "Ein riesiger geschützter Mischwald voller Feuchtmoore, Spechte und Rotwild bildet das grüne Herz des Naturparks.", "why": "Einer der wertvollsten Ur- und Naturwälder des gesamten Alpenraums.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 5"], "anchor": "a3"},
+   {"id": "p11", "district": "d4", "type": "protection_forest", "shape": "none", "color": null, "name": "414 Hektar Schutz- & Klimawald Nordwest zur Hochwand", "description": "Ausgedehnte Buchen- und Fichtenwälder bis zum Aussichtspunkt Hochwand speichern tausende Tonnen CO₂ und kühlen das Tal.", "why": "Mächtiger Klimaschild und stilles Wanderparadies.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 5"], "anchor": "a2"},
+   {"id": "p12", "district": "d4", "type": "farm", "shape": "none", "color": null, "name": "Naturpark-Bergbauernhöfe & Bergkäse-Direktvermarktung", "description": "Kleine Bergbauern erzeugen Bio-Heumilch, Käse, Honig und Bergkräuter – verkauft direkt im Dorfladen und auf den Almen.", "why": "Bewahrt kleinstrukturierte Landwirtschaft im Einklang mit dem Naturpark.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 4"], "anchor": "a6"},
+   {"id": "p13", "district": "d5", "type": "biomass_heating", "shape": "none", "color": null, "name": "Trudner Holz-Fernwärme & Sägeweg-Solar", "description": "Nachhaltiges Pflegeholz aus fast 1.000 Hektar Wald und Solardächer am Sägeweg versorgen ganz Truden sauber mit Wärme und Strom.", "why": "100 % regionale, CO₂-neutrale Energie aus eigener Hand.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "s4"},
+   {"id": "p14", "district": "d5", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Bezahlbares Holz-Wohnen im Dorf Truden", "description": "Sanierte alte Bauernhäuser und kompakte Lärchenholz-Wohnungen mit Glasfaser-Anschluss lassen junge Trudner im Heimatdorf bleiben.", "why": "Hält die kleine Naturpark-Gemeinde auch 2050 jung und lebendig.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 2"], "anchor": "a9"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "giant_tree", "color": "#588c52", "name": "Trudner-Horn-Wald- & Eulen-Baumkrone", "description": "Ein begehbarer Holz-Baumkronenturm nahe beim Naturparkhaus führt Kinder auf Augenhöhe mit Waldkauz, Specht und alten Buchenkronen – mit Fernblick ins Etschtal.", "why": "Feiert Trudens 996 Hektar artenreichen Naturparkwald im Jahr 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1", "🦌 Hirsch 5"], "anchor": "a8"}
+  ],
+  "energy": [{"source": "biomass", "share": 44}, {"source": "solar", "share": 30}, {"source": "hydro", "share": 20}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Truden im Naturpark 2050! Rund um das Naturparkhaus Trudner Horn, Kirche und Kindergarten herrscht autofreie Wald-Stille."},
+   {"place": "p5", "text": "153 Hektar blühende Orchideen- und Bergwiesen laden Bienen, Schmetterlinge und stille Wanderer ein."},
+   {"place": "p8", "text": "Unten rauscht der wilde Trudnerbach vorbei am historischen Kalkbrennofen und dem grünen Sportpark Runggen."},
+   {"place": "p11", "text": "Fast 1.000 Hektar urwüchsiger Naturparkwald schützen Truden, liefern Holz-Fernwärme und schenken reinste Bergluft."},
+   {"place": "p7", "text": "Und leise Elektro-Busse verbinden das ganze Naturpark-Plateau bequem mit dem Bahnhof Auer im Tal."}
+  ],
+  "voices": [
+   {"from": "🦉 Uhu 1", "text": "Unser Naturpark Trudner Horn ist die artenreichste Schatzkammer Südtirols – schützen wir jeden Hektar Wald und Moor!"},
+   {"from": "🦅 Adler 6", "text": "Mit dem leisen E-Bus ab Bahnhof Auer und Montan kommen alle Wanderer ganz ohne Autostau zu uns herauf!"},
+   {"from": "🦊 Fuchs 2", "text": "Sanierte Holzhäuser und schnelles Internet helfen jungen Trudnern, in unserem schönen Dorf zu leben und zu arbeiten!"}
+  ],
+  "tensions": [
+   {"topic": "Abgelegene Berggemeinde & Erhalt von Schule und Nahversorgung", "sides": ["Die ruhige Lage mitten im Naturpark macht Truden zu einem einmaligen Lebens- und Erholungsort.", "Lange Wege zu Arbeitsplätzen und weiterführenden Schulen erschweren es jungen Familien zu bleiben."], "question": "Wie stärken wir E-Bus-Takt, Dorfladen, Co-Working und leistbares Wohnen mitten im Naturpark?"}
+  ],
+  "missing": ["Wie schaffen wir sichere, autofreie Wander- und Radverbindungen zwischen Truden, San Lugano, Mühlen und Altrei?"],
+  "changes": [
+   {"id": "c1", "feature": "s13", "change": "car_free", "title": "Autofreier Kirchplatz & Naturparkhaus", "text": "Das Dorfzentrum gehört Kindern, Wanderern und dem Naturparkhaus.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "a11", "change": "depave_park", "title": "Blühender Dorfeingang statt Parkplatz", "text": "1.032 m² Asphalt an der Hauptstraße werden zum grünen E-Shuttle-Park.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c3", "feature": "a20", "change": "depave_park", "title": "Grüner Sportpark-Rand Runggen", "text": "1.076 m² Parkplatz werden entsiegelt und begrünt.", "theme": "climate", "contributors": ["🐻 Bär 8"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Wilder Trudnerbach", "text": "4,9 km klarer Bergbach bleiben unverbaut und geschützt.", "theme": "nature", "contributors": ["🐟 Forelle 7"]},
+   {"id": "c5", "feature": "a2", "change": "keep", "title": "414 ha Naturpark-Wald Nordwest bleiben", "text": "Der artenreiche Mischwald bleibt unberührtes Schutzgebiet.", "theme": "climate", "contributors": ["🦌 Hirsch 5"]},
+   {"id": "c6", "feature": "a3", "change": "keep", "title": "373 ha Naturpark-Wald Süd bleiben", "text": "Urwald und Moore am Trudner Horn bleiben vollständig geschützt.", "theme": "nature", "contributors": ["🦌 Hirsch 5"]}
+  ]
+ },
+ "siteUrl": "demo/truden-site.json"
+}

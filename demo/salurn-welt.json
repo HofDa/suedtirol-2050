@@ -1,0 +1,76 @@
+{
+ "note": "Mondo di esempio in italiano per Salorno sulla Strada del Vino / Salurn – porta meridionale dell'Alto Adige. Basato su dati reali OpenStreetMap e Provincia di Bolzano.",
+ "lang": "it",
+ "generatedAt": "2026-12-27T05:18:00.000Z",
+ "answerCount": 10,
+ "place": {
+  "name": "Salorno / Salurn",
+  "school": "Scuola Media & Elementare Salorno (classe di esempio)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 216,
+  "terrain": "valley",
+  "E": 670466,
+  "N": 5123046,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Salorno 2050 – Porta verde e bilingue sull'Adige",
+  "tagline": "Piazza Cesare Battisti fresca d'ombra, ferrovia veloce, cascata viva, Castel Haderburg e ciclabile dell'Adige",
+  "summary": "Nella Salorno del 2050 il borgo più a sud dell'Alto Adige è un giardino fresco e bilingue abbracciato dai vigneti, dal bosco di Monte Corno e dal fiume Adige. Intorno a Palazzo della Signoria, Piazza Municipio e Via Schiller non passano più auto: alberi secolari, la Fontana dei delfini e canali d'acqua rinfrescano l'estate della Bassa Atesina. Dalla stazione ferroviaria partono treni regionali ogni 15 minuti verso Bolzano e Trento, la Pista Ciclabile dell'Adige brilla tra prati fioriti, e sotto Castel Haderburg si respira aria pulita grazie al tunnel di base del Brennero.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Centro storico fresco & Piazza Battisti", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels", "facade_greening"], "description": "Via Schiller, Piazza Cesare Battisti, Piazza Municipio e Palazzo della Signoria senza traffico e ricchi d'ombra.", "anchor": "q1"},
+   {"id": "d2", "name": "Campus scolastico bilingue & Lido", "kind": "school", "direction": "ne", "size": "large", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Scuole elementari e medie, giardini, parco Lido e campi sportivi collegati da piste ciclabili sicure.", "anchor": "a23"},
+   {"id": "d3", "name": "Stazione, Adige & Ciclabile verde", "kind": "water", "direction": "nw", "size": "large", "features": ["bike_lanes", "street_trees", "flower_strips"], "description": "Stazione ferroviaria di Salorno, rive rinaturalizzate dell'Adige e Pista Ciclabile Valle dell'Adige.", "anchor": "l17"},
+   {"id": "d4", "name": "Castel Haderburg, Cascata & Bosco", "kind": "nature", "direction": "se", "size": "large", "features": ["flower_strips", "benches"], "description": "La storica rocca di Haderburg, la cascata del Rio Tigia, il percorso Kneipp e 365 ettari di bosco protettivo.", "anchor": "l18"},
+   {"id": "d5", "name": "Vigneti bio & Zona solare Ischia", "kind": "energy", "direction": "w", "size": "medium", "features": ["solar_roofs", "green_roofs"], "description": "Tetti solari su Ischia Nord, agricoltura biologica e nuove case in legno al posto delle aree dismesse.", "anchor": "a3"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Piazza Cesare Battisti & Piazza Municipio", "description": "Piazze pedonali piene di alberi d'ombra, panchine e giochi d'acqua davanti al Palazzo della Signoria e alla Biblioteca Comunale.", "why": "Abbassa la temperatura estiva nella valle più calda dell'Alto Adige.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Volpe 1", "🦉 Gufo 2"], "anchor": "a4"},
+   {"id": "p2", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Fontana dei Delfini & Oasi Fresca", "description": "Acqua pura di sorgente del Rio Tigia e nebulizzatori naturali rinfrescano Piazza Sant'Andrea e Via Schiller.", "why": "Rende piacevoli anche i pomeriggi di luglio a 216 metri di quota.", "theme": "climate", "wild": false, "size": "small", "count": 2, "contributors": ["🦎 Salamandra 3"], "anchor": "l7"},
+   {"id": "p3", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Casa delle Lingue & Biblioteca", "description": "La Biblioteca Comunale diventa uno spazio aperto dove italiano, tedesco e nuove lingue si incontrano tra libri, laboratori e giardino.", "why": "Salorno è il ponte culturale tra Alto Adige e Trentino.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Gufo 2"], "anchor": "l1"},
+   {"id": "p4", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Scuola Verde di Salorno", "description": "Scuola Elementare e Scuola Media con tetto fotovoltaico, aule all'aperto, orto didattico e percorso bici sicuro su Via Aldo Moro.", "why": "Imparare il futuro insieme, a piedi e in bicicletta.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Volpe 1", "🦔 Riccio 4"], "anchor": "a23"},
+   {"id": "p5", "district": "d2", "type": "swimming_pond", "shape": "none", "color": null, "name": "Biolago & Parco Lido Salorno", "description": "Il Lido si trasforma in un parco balneare naturale con alberi secolari, prato fiorito e spazio giovani per l'estate.", "why": "Rifugio fresco per tutte le famiglie della Bassa Atesina.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Trota 5"], "anchor": "a5"},
+   {"id": "p6", "district": "d2", "type": "playground", "shape": "none", "color": null, "name": "Parco giochi Perkeolino & Giovani", "description": "Giochi in legno, percorso arrampicata e officina bici comunitaria vicino al centro e agli asili.", "why": "Spazio sicuro dove bambini e ragazzi si incontrano ogni giorno.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Scoiattolo 6"], "anchor": "a13"},
+   {"id": "p7", "district": "d3", "type": "train_station", "shape": "none", "color": null, "name": "Stazione Veloce Salorno & E-Navetta", "description": "Treni ogni 15 minuti per Bolzano e Trento e bus elettrici silenziosi collegano la stazione al paese e a Pochi e Cauria.", "why": "Riduce il traffico su gomma lungo la valle dell'Adige.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Aquila 7"], "anchor": "l17"},
+   {"id": "p8", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Adige vivo & spiagge naturali", "description": "Lungo il fiume nascono golene naturali, salici e punti di osservazione per aironi, castori e ciclisti.", "why": "Protegge dalle piene e restituisce il grande fiume al paese.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Trota 5", "🦎 Salamandra 3"], "anchor": "w1"},
+   {"id": "p9", "district": "d3", "type": "bike_station", "shape": "none", "color": null, "name": "Stazione Bici sulla Ciclabile dell'Adige", "description": "Noleggio cargo-bike, ricarica solare, fontanella e punto sosta ombreggiato sulla grande ciclabile europea.", "why": "Fa della bici il mezzo più comodo per tutta la valle.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Aquila 7"], "anchor": "s5"},
+   {"id": "p10", "district": "d4", "type": "landmark", "shape": "none", "color": null, "name": "Castel Haderburg & Sentiero della Cascata", "description": "Il sentiero verde tra il borgo, la spettacolare cascata del Rio Tigia e la rocca di Haderburg è un museo vivo della natura.", "why": "Valorizza la storia e il paesaggio unico della Chiusa di Salorno.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Gufo 2"], "anchor": "l18"},
+   {"id": "p11", "district": "d4", "type": "protection_forest", "shape": "none", "color": null, "name": "Bosco del Parco Naturale Monte Corno", "description": "Oltre 360 ettari di bosco misto a sud-est rinfrescano l'aria, trattengono l'acqua e proteggono le case dalle frane.", "why": "Scudo climatico naturale sopra il paese.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Cervo 8"], "anchor": "a1"},
+   {"id": "p12", "district": "d4", "type": "water_retention", "shape": "none", "color": null, "name": "Parco Spugna del Rio Tigia & Kneipp", "description": "Vasche verdi e il percorso Kneipp raccolgono i temporali estivi e mantengono umido e verde il fondovalle.", "why": "Difesa naturale contro nubifragi e siccità.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦎 Salamandra 3"], "anchor": "w3"},
+   {"id": "p13", "district": "d5", "type": "solar_field", "shape": "none", "color": null, "name": "Comunità Energetica Ischia Nord", "description": "Tetti fotovoltaici e batterie condivise nella zona produttiva forniscono energia solare pulita a tutte le famiglie.", "why": "Bollette leggere ed energia locale al 100 % rinnovabile.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Stambecco 9"], "anchor": "a3"},
+   {"id": "p14", "district": "d5", "type": "vineyard", "shape": "none", "color": null, "name": "Vigneti Bio & Siepi per le Api", "description": "Oltre 300 ettari di vigneti e meleti biologici con corridoi fioriti, alberi da frutto antichi e irrigazione a goccia.", "why": "Agricoltura sana che rispetta api, acqua e suolo.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Ape 10"], "anchor": "a2"},
+   {"id": "p15", "district": "d5", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Case in Legno & Giardini su Via Nazionale", "description": "Nuovi alloggi freschi, accessibili e verdi per giovani coppie e anziani vicini ai servizi e alla stazione.", "why": "Rigenera aree già costruite senza consumare nuovo suolo.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦔 Riccio 4"], "anchor": "a25"},
+   {"id": "p16", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Mercato Contadino della Bassa Atesina", "description": "Uva, mele, pane, formaggi di Cauria e verdure fresche ogni settimana in Piazza Municipio.", "why": "Sostiene i contadini locali e anima il centro.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Ape 10"], "anchor": "a8"},
+   {"id": "p17", "district": "d4", "type": "custom", "shape": "spiral", "color": "#45b5a8", "name": "Torre-Cascata Fresca della Chiusa", "description": "Una spirale verde coperta di edera e nebbia d'acqua trasforma la brezza serale della valle in una doccia di aria fresca per tutto il borgo.", "why": "Un'invenzione poetica contro le estati torride del 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦎 Salamandra 3", "🦊 Volpe 1"], "anchor": "a21"}
+  ],
+  "energy": [{"source": "solar", "share": 48}, {"source": "hydro", "share": 26}, {"source": "biomass", "share": 14}, {"source": "heat_pump", "share": 12}],
+  "tour": [
+   {"place": "p1", "text": "Benvenuti a Salorno 2050! Piazza Cesare Battisti e Via Schiller sono fresche, alberate e libere dalle auto."},
+   {"place": "p4", "text": "Al campus scolastico i ragazzi studiano all'aperto tra orti, pannelli solari e piste ciclabili."},
+   {"place": "p5", "text": "Il parco Lido è diventato un biolago naturale pieno di ombra per le estati calde della Bassa Atesina."},
+   {"place": "p7", "text": "Dalla stazione i treni collegano in pochi minuti Bolzano e Trento, mentre la ciclabile corre lungo un Adige più verde."},
+   {"place": "p10", "text": "Sotto Castel Haderburg e la cascata del Rio Tigia il bosco di Monte Corno protegge e rinfresca tutto il paese."}
+  ],
+  "voices": [
+   {"from": "🦊 Volpe 1", "text": "Vogliamo più alberi e fontane in piazza: d'estate a Salorno fa caldissimo!"},
+   {"from": "🦅 Aquila 7", "text": "Più treni e navette frequenti tra il paese e la stazione, così nessuno usa la macchina."},
+   {"from": "🦉 Gufo 2", "text": "Salorno unisce italiano e tedesco: costruiamo spazi dove crescere insieme!"}
+  ],
+  "tensions": [
+   {"topic": "Autostrada del Brennero & qualità dell'aria", "sides": ["La valle dell'Adige è un grande corridoio commerciale tra Italia e Austria.", "Il traffico pesante porta rumore e polveri sottili vicino alle case e alle scuole."], "question": "Come spostiamo sempre più merci e viaggiatori sui treni del tunnel del Brennero?"}
+  ],
+  "missing": ["Come proteggiamo i terreni agricoli di fondovalle sia dalle piene dell'Adige che dalla siccità estiva?"],
+  "changes": [
+   {"id": "c1", "feature": "s4", "change": "car_free", "title": "Via Schiller & centro pedonale", "text": "Il cuore storico di Salorno diventa un salotto verde senz'auto.", "theme": "mobility", "contributors": ["🦊 Volpe 1"]},
+   {"id": "c2", "feature": "s5", "change": "bike_street", "title": "Ciclabile verde dell'Adige", "text": "Alberi da ombra, fontanelle e aree sosta lungo la pista ciclabile.", "theme": "mobility", "contributors": ["🦅 Aquila 7"]},
+   {"id": "c3", "feature": "w1", "change": "river_restore", "title": "Rive naturali dell'Adige", "text": "Spazi di espansione verde e natura lungo il fiume.", "theme": "nature", "contributors": ["🐟 Trota 5"]},
+   {"id": "c4", "feature": "a21", "change": "depave_park", "title": "Parco fresco al posto del parcheggio", "text": "3.500 m² di asfalto su Via Nazionale diventano un giardino ombreggiato.", "theme": "climate", "contributors": ["🦎 Salamandra 3"]},
+   {"id": "c5", "feature": "a3", "change": "solar_roofs", "title": "Tetti solari Ischia Nord", "text": "Tutti i capannoni producono energia solare per il paese.", "theme": "energy", "contributors": ["🐐 Stambecco 9"]},
+   {"id": "c6", "feature": "a25", "change": "new_housing", "title": "Case accessibili in legno", "text": "Rigenerazione del cantiere su Via Nazionale con abitazioni sostenibili.", "theme": "housing", "contributors": ["🦔 Riccio 4"]},
+   {"id": "c7", "feature": "a1", "change": "keep", "title": "Bosco di Monte Corno intatto", "text": "365 ettari di bosco protettivo restano intatti per il clima e gli animali.", "theme": "climate", "contributors": ["🦌 Cervo 8"]}
+  ]
+ },
+ "siteUrl": "demo/salurn-site.json"
+}

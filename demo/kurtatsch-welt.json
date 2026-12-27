@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Kurtatsch an der Weinstraße / Cortaccia – kühles Weindorf im Unterland mit Hauptmann-Schweiggl-Platz, Museum Zeitreise Mensch, Volksschule Angela Nikoletti, Bibliothek, Kulturhaus, Handwerkerzone Breitbach, 320 ha Weinbergen und 435 ha Obstgärten. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:55:00.000Z",
+ "answerCount": 10,
+ "place": {
+  "name": "Kurtatsch an der Weinstraße",
+  "school": "Volksschule Angela Nikoletti Kurtatsch (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 339,
+  "terrain": "slope",
+  "E": 671194,
+  "N": 5131280,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Kurtatsch 2050 – Kühles Wein-, Zeitreise- & Schatten-Dorf",
+  "tagline": "Autofreier Schweiggl-Platz, Museum Zeitreise Mensch, 6,7 ha Solar-Gewerbe, Bio-Weinterrassen & E-Shuttle zum Zug",
+  "summary": "Im Kurtatsch an der Weinstraße von 2050 trotzt das malerische Weindorf der sommerlichen Unterland-Hitze mit kluger Begrünung, kühlenden Wasserläufen und autofreier Ruhe. Rund um den Hauptmann-Schweiggl-Platz, Rathaus, Volksschule Angela Nikoletti, Bibliothek, Kulturhaus und das Museum Zeitreise Mensch verwandeln sich 1.600 Quadratmeter zentrale Parkplätze in schattige Pergolen, Trinkbrunnen und Spielgärten. Leise Elektro-Busse und ein sicherer Radweg verbinden Kurtatsch, Graun, Penon und Fennberg im 15-Minuten-Takt mit dem Bahnhof Margreid-Kurtatsch im Tal, während 6,7 Hektar Solardächer in der Handwerkerzone Breitbach und bei der Kläranlage, klimafitte Bio-Weinterrassen und 308 Hektar Bergwald das Dorf nachhaltig tragen.",
+  "setting": {"terrain": "slope", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorfherz, Schule & Zeitreise-Museum", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Hauptmann-Schweiggl-Platz, Rathaus, Museum Zeitreise Mensch, Volksschule Angela Nikoletti, Bibliothek und Kulturhaus.", "anchor": "q1"},
+   {"id": "d2", "name": "Kühle Bio-Weinterrassen & Schutzwald Nordwest", "kind": "nature", "direction": "nw", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "277 Hektar kühler Bergwald Richtung Graun und Fennberg plus steile Bio-Weinberge am Sonnenhang.", "anchor": "a3"},
+   {"id": "d3", "name": "Brenntal-Wein, Obstgärten & Solar-Energie Ost", "kind": "farm", "direction": "e", "size": "large", "features": ["solar_roofs", "flower_strips", "bike_lanes"], "description": "Über 250 Hektar Obstgärten und Spitzen-Weinberge am Brenntal, Fossa Grande und Solar-Kläranlage.", "anchor": "a1"},
+   {"id": "d4", "name": "Solar-Handwerk & Sportpark Breitbach Süd", "kind": "energy", "direction": "s", "size": "large", "features": ["solar_roofs", "bike_lanes", "street_trees"], "description": "Handwerkerzone Breitbach (3,3 ha) mit Solardächern, Sportfeld Breitbach und lebendiger Breitbach.", "anchor": "a8"},
+   {"id": "d5", "name": "Sonnen-Weinhänge Rain & Penon Südwest", "kind": "farm", "direction": "sw", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Über 70 Hektar Terrassenweinberge mit Trockenmauern, Bienenhecken und Tropfbewässerung.", "anchor": "a4"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Kühler, autofreier Hauptmann-Schweiggl-Platz", "description": "Schattige Bäume, Wein-Pergolen, kühlende Wasserläufe und 904 m² entsiegelter Parkplatz machen den historischen Dorfplatz zur frischen Sommer-Oase.", "why": "Senkt die sommerliche Hitze mitten im historischen Ortskern spürbar.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦎 Salamandra 1", "🦊 Fuchs 2"], "anchor": "a9"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Zukunftscampus Volksschule, Bibliothek & Spielplatz", "description": "Volksschule Angela Nikoletti, Bibliothek, Kulturhaus, Ansitz Freienfeld und der 1.339 m² große Spielplatz Obergasse wachsen zu einer autofreien Bildungs- und Kinder-Zone zusammen.", "why": "Sichere Wege, Schatten und kreatives Lernen mitten im Dorf.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "l5"},
+   {"id": "p3", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Museum Zeitreise Mensch – Klima-Edition 2050", "description": "Das faszinierende Kurtatscher Museum erweitert seine Reise von der Altsteinzeit bis in das klimaneutrale Südtirol von 2050.", "why": "Zeigt Kindern und Gästen, wie Menschen schon immer klug mit Natur und Wandel umgingen.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 3"], "anchor": "l2"},
+   {"id": "p4", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Obergassen-Schattengarten statt Parkplatz", "description": "703 Quadratmeter Parkplatz neben dem Spielplatz Obergasse werden begrünt und spenden mit Obstbäumen kühle Luft.", "why": "Mehr Schatten und Spielraum direkt neben Schule und Kulturhaus.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 4"], "anchor": "a23"},
+   {"id": "p5", "district": "d2", "type": "protection_forest", "shape": "none", "color": null, "name": "277 Hektar Kühler Schutzwald Richtung Graun & Fennberg", "description": "Der ausgedehnte Mischwald über Kurtatsch bremst Steinschlag, speichert Regenwasser und sendet abends kühle Fallwinde ins warme Weindorf.", "why": "Natürliche Klimaanlage für die heißen Unterland-Sommer.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 5"], "anchor": "a3"},
+   {"id": "p6", "district": "d2", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Weinstraßen- & Berg-Shuttle Bahnhof – Kurtatsch – Fennberg", "description": "Leise Elektro-Busse im 15-Minuten-Takt verbinden den Bahnhof im Tal, Kurtatsch, Graun, Penon und den idyllischen Fennberger See.", "why": "Befreit die Weinstraße und steile Bergstraßen von Pendler- und Ausflugs-Staus.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "s1"},
+   {"id": "p7", "district": "d3", "type": "vineyard", "shape": "none", "color": null, "name": "101 Hektar Bio-Spitzenweinberge am Brenntal", "description": "Weltberühmte Kurtatscher Weinlagen setzen auf pilzresistente Reben, begrünte Gassen, Eidechsen-Trockenmauern und sparsame Tröpfchenbewässerung.", "why": "Sichert den stolzen Weinbau im wärmeren Klima von 2050 ohne Pestizide.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 7"], "anchor": "a2"},
+   {"id": "p8", "district": "d3", "type": "agri_pv", "shape": "none", "color": null, "name": "Blühende Bio-Obstgärten & Agri-Solar im Talboden", "description": "In den 110 Hektar Obstgärten östlich der Weinstraße verbinden sich Bienen-Blühstreifen, Nistkästen und schattenspendende Solar-Hageldächer.", "why": "Schützt Äpfel vor Sonnenbrand und Hagel und erzeugt gleichzeitig Ökostrom.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 7", "🐐 Steinbock 8"], "anchor": "a1"},
+   {"id": "p9", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "Energie-Kläranlage & Biogas Kurtatsch-Tramin", "description": "Die 3,4 Hektar große Anlage im Nordosten gewinnt aus Klärgas und Solardächern mehr saubere Energie, als sie selbst verbraucht.", "why": "Vorzeige-Kreislaufwirtschaft für sauberes Wasser und grünen Strom.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a7"},
+   {"id": "p10", "district": "d3", "type": "bike_station", "shape": "none", "color": null, "name": "Weinstraßen- & Bahnhofs-Radstation Ost", "description": "Sicherer, schattiger Radweg entlang der Bahnhofstraße verbindet Kurtatsch in 8 Minuten direkt mit der Etschtal-Bahn und der Radroute Bozen-Trient.", "why": "Schnell, sicher und klimafreundlich zur Bahn und ins ganze Unterland.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "s18"},
+   {"id": "p11", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "3,3 Hektar Solar-Handwerkerzone Breitbach", "description": "Alle Gewerbebetriebe in Breitbach tragen Photovoltaik und begrünte Fassaden für die Kurtatscher Bürger-Energiegemeinschaft.", "why": "Grüner Strom direkt von bestehenden Hallendächern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a8"},
+   {"id": "p12", "district": "d4", "type": "sports_field", "shape": "none", "color": null, "name": "Schattiger Sport- & Jugendpark Breitbach", "description": "Über 7.000 Quadratmeter Sport- und Freizeitpark mit Trinkbrunnen, Schattenbäumen und Solardach laden Kinder und Vereine ein.", "why": "Bewegung und Gemeinschaft auch an warmen Sommertagen.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 9"], "anchor": "a33"},
+   {"id": "p13", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendiger Kurtatscher Bach & Fossa Grande", "description": "Renaturierte Bachläufe mit Bäumen und Feuchtzonen schützen vor Starkregen und bringen frische Verdunstungskühlung ins Tal.", "why": "Wichtige Wasser-Korridore für Libellen, Vögel und ein angenehmes Mikroklima.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 10"], "anchor": "w3"},
+   {"id": "p14", "district": "d5", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Kühle, begrünte Holz-Wohnungen an den Weinterrassen", "description": "Sanierte Ansitze und neue kühle Holzhäuser mit Schattenpergolen sichern bezahlbares Wohnen im Dorf ohne fruchtbare Weinberge zu verbauen.", "why": "Erhält lebendige Nachbarschaft in allen Fraktionen.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 2"], "anchor": "a13"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "spiral", "color": "#8f5f9e", "name": "Zeitreise-Wein- & Klima-Spirale Kurtatsch", "description": "Eine begehbare, weinberankte Holz-Spirale beim Museum Zeitreise Mensch verbindet 10.000 Jahre Menschheitsgeschichte mit den 2050-Klima-Ideen der Kurtatscher Jugend.", "why": "Verknüpft Kurtatschs berühmtes Museum und Weinkultur mit Aufbruch in die Zukunft.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 3", "🦎 Salamandra 1"], "anchor": "a19"}
+  ],
+  "energy": [{"source": "solar", "share": 58}, {"source": "hydro", "share": 20}, {"source": "biomass", "share": 14}, {"source": "heat_pump", "share": 8}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Kurtatsch 2050! Der Hauptmann-Schweiggl-Platz vor Rathaus, Schule und Museum Zeitreise Mensch ist autofrei und herrlich schattig."},
+   {"place": "p5", "text": "Über dem Weindorf schützen 277 Hektar kühler Bergwald den Hang und schicken abends frische Brisen ins Tal."},
+   {"place": "p7", "text": "In den Spitzen-Weinlagen am Brenntal und den Obstgärten im Tal wachsen Bio-Trauben und Äpfel neben Bienenhecken und Agri-Solar."},
+   {"place": "p11", "text": "6,7 Hektar Solardächer in Breitbach und der Energie-Kläranlage machen Kurtatsch zur sonnigen Energiegemeinde."},
+   {"place": "p6", "text": "Und leise 15-Minuten-E-Busse plus Radwege verbinden das ganze Weindorf bequem mit der Etschtal-Bahn."}
+  ],
+  "voices": [
+   {"from": "🦎 Salamandra 1", "text": "Pflanzt Schattenbäume, Pergolen und Wasserläufe am Dorfplatz – im Unterland zählt im Sommer jedes Grad!"},
+   {"from": "🦅 Adler 6", "text": "Mit dem 15-Minuten-E-Bus zum Bahnhof im Tal und rauf nach Graun und Fennberg bleiben unsere Straßen ruhig!"},
+   {"from": "🐝 Biene 7", "text": "Bio-Weinberge voller blühender Kräuter und Trockenmauern machen die Südtiroler Weinstraße noch schöner!"}
+  ],
+  "tensions": [
+   {"topic": "Sommerhitze, Wasserknappheit & Wein- und Obstbau", "sides": ["Wein- und Obstbau sind der Stolz und die wirtschaftliche Basis von Kurtatsch.", "Heißere, trockenere Sommer verlangen kluges Wassermanagement und weniger Pestizide."], "question": "Wie stärken wir pilzresistente Sorten, Tropfbewässerung und kühlende Begrünung in Dorf und Flur gemeinsam?"}
+  ],
+  "missing": ["Wie vernetzen wir die hochgelegenen Bergfraktionen Graun, Penon und Fennberg noch besser mit kleinen E-Rufbussen?"],
+  "changes": [
+   {"id": "c1", "feature": "s19", "change": "car_free", "title": "Autofreier Hauptmann-Schweiggl-Platz", "text": "Das historische Zentrum rund um Schule, Bibliothek und Museum gehört Fußgängern.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "a19", "change": "depave_park", "title": "Schattengarten statt Parkplatz", "text": "904 m² Asphalt am Dorfplatz werden entsiegelt und begrünt.", "theme": "climate", "contributors": ["🦎 Salamandra 1"]},
+   {"id": "c3", "feature": "a23", "change": "depave_park", "title": "Spielgarten Obergasse statt Parkplatz", "text": "703 m² Parkplatz erweitern den schattigen Kinderspielplatz.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 4"]},
+   {"id": "c4", "feature": "w3", "change": "river_restore", "title": "Lebendiger Kurtatscher Bach", "text": "Naturnahe Ufer spenden Kühle und sicheren Schutz vor Starkregen.", "theme": "nature", "contributors": ["🐟 Forelle 10"]},
+   {"id": "c5", "feature": "a8", "change": "solar_roofs", "title": "3,3 ha Solar-Handwerkerzone Breitbach", "text": "Alle bestehenden Hallendächer erzeugen sauberen Sonnenstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 8"]},
+   {"id": "c6", "feature": "a3", "change": "keep", "title": "277 ha Kühler Bergwald bleiben", "text": "Der Schutzwald über Kurtatsch bleibt intakter Klimapuffer.", "theme": "climate", "contributors": ["🦌 Hirsch 5"]}
+  ]
+ },
+ "siteUrl": "demo/kurtatsch-site.json"
+}

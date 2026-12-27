@@ -1,0 +1,210 @@
+// The world plan: what Claude returns and what the 3D world is built from.
+// PLAN_SCHEMA goes to the API as a structured-output schema, so it keeps to the
+// subset the API accepts: no min/max, no string lengths, additionalProperties:false
+// on every object and every property required (optional values are nullable).
+// validatePlan() checks the same schema here, for pasted plans and server replies.
+
+export const THEMES = ['climate', 'energy', 'mobility', 'community', 'democracy', 'digital', 'nature', 'food', 'housing', 'work', 'culture', 'fantasy'];
+
+export const PLACE_TYPES = [
+  // wohnen
+  'house', 'row_houses', 'apartment_block', 'multigenerational_house', 'tiny_houses', 'tree_house',
+  // gemeinschaft
+  'plaza', 'market', 'school', 'kindergarten', 'library', 'youth_center', 'community_center', 'health_center',
+  'cafe', 'repair_cafe', 'makerspace', 'stage', 'landmark', 'neighbour_help',
+  // mitbestimmen
+  'council_circle', 'idea_wall',
+  // ki und technik
+  'digital_lab', 'data_center',
+  // natur und essen
+  'park', 'forest', 'protection_forest', 'orchard', 'vineyard', 'meadow', 'community_garden', 'farm',
+  'greenhouse', 'vertical_farm', 'beehives', 'flower_strip', 'pond', 'river_restoration', 'wildlife_bridge',
+  // energie
+  'solar_field', 'agri_pv', 'wind_turbine', 'hydro_plant', 'biomass_heating', 'geothermal', 'battery_storage',
+  // mobilität
+  'train_station', 'tram_stop', 'bus_stop', 'cable_car', 'bike_station', 'car_sharing', 'cargo_bike_hub',
+  // klima
+  'water_retention', 'rain_garden', 'shade_trees', 'cooling_fountain', 'mudflow_barrier',
+  // freizeit
+  'playground', 'sports_field', 'swimming_pond', 'skate_park', 'climbing_wall', 'bike_park',
+  // arbeit
+  'workshop', 'coworking', 'factory',
+  // eigene erfindung
+  'custom',
+];
+
+export const SHAPES = ['none', 'tower', 'dome', 'sphere', 'arch', 'floating_island', 'giant_tree', 'pyramid', 'spiral', 'bridge'];
+export const DISTRICT_KINDS = ['center', 'housing', 'mixed', 'school', 'nature', 'farm', 'energy', 'work', 'leisure', 'water'];
+export const DIRECTIONS = ['center', 'n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
+export const DISTRICT_FEATURES = ['solar_roofs', 'green_roofs', 'facade_greening', 'street_trees', 'rain_gardens',
+  'bike_lanes', 'car_free', 'wooden_buildings', 'flower_strips', 'benches', 'water_channels'];
+// what the class agrees on for 2050: rules rather than buildings
+export const AGREEMENT_TOPICS = ['together', 'decisions', 'ai', 'climate'];
+export const ENERGY_SOURCES = ['solar', 'wind', 'hydro', 'biomass', 'geothermal', 'heat_pump', 'other'];
+// what can happen to a real street, area or river (only with a real map)
+export const CHANGE_KINDS = ['car_free', 'tram', 'bike_street', 'tree_avenue', 'depave_park', 'flower_meadow', 'new_housing', 'solar_roofs', 'green_roofs', 'river_restore', 'keep'];
+
+const str = {type: 'string'};
+const nstr = {type: ['string', 'null']};
+const bool = {type: 'boolean'};
+const int = {type: 'integer'};
+const enm = values => ({type: 'string', enum: values});
+const arr = (items, description) => ({type: 'array', items, ...(description ? {description} : {})});
+const obj = (properties, description) => ({
+  type: 'object', ...(description ? {description} : {}),
+  properties, required: Object.keys(properties), additionalProperties: false,
+});
+
+export const PLAN_SCHEMA = obj({
+  title: {...str, description: 'Titel der Welt, z. B. "Klausen 2050 – Ort der kurzen Wege"'},
+  tagline: {...str, description: 'Ein kurzer Satz unter dem Titel'},
+  summary: {...str, description: '3 bis 5 einfache Sätze für Kinder: wie es sich anfühlt, hier 2050 zu leben'},
+  setting: obj({
+    terrain: enm(['valley', 'slope', 'basin', 'plateau', 'lake', 'city']),
+    river: bool,
+    lake: bool,
+    size: enm(['village', 'town', 'city']),
+    season: enm(['spring', 'summer', 'autumn', 'winter']),
+    weather: enm(['sunny', 'cloudy', 'rain', 'snow']),
+  }),
+  streets: obj({
+    car_level: {...enm(['none', 'few', 'some']), description: 'Wie viele Autos fahren noch durch den Ort'},
+    car_free_center: bool,
+    tram: bool,
+    cable_car: bool,
+    bike_paths: bool,
+    e_buses: bool,
+  }),
+  districts: arr(obj({
+    id: {...str, description: 'kurze Kennung, z. B. "d1"'},
+    name: str,
+    kind: enm(DISTRICT_KINDS),
+    direction: {...enm(DIRECTIONS), description: 'Lage vom Ortszentrum aus gesehen; genau ein Viertel hat "center"'},
+    size: enm(['small', 'medium', 'large']),
+    features: arr(enm(DISTRICT_FEATURES)),
+    description: str,
+    anchor: {...nstr, description: 'Nur mit echter Karte: id eines Ortsteils, Platzes oder Gebiets aus der Liste, wo das Viertel liegt; sonst null'},
+  })),
+  places: arr(obj({
+    id: {...str, description: 'kurze Kennung, z. B. "p1"'},
+    district: {...str, description: 'id des Viertels, in dem der Ort liegt'},
+    type: enm(PLACE_TYPES),
+    shape: {...enm(SHAPES), description: 'nur für type "custom": die Grundform der Erfindung, sonst "none"'},
+    color: {...nstr, description: 'nur für type "custom": Farbe als #rrggbb, sonst null'},
+    name: str,
+    description: {...str, description: 'Was man hier sieht und tut, 1 bis 3 Sätze'},
+    why: {...str, description: 'Warum das gut für den Ort ist (Klima, Zusammenleben, Natur …), 1 bis 2 Sätze'},
+    theme: enm(THEMES),
+    wild: {...bool, description: 'true für Fantasie-Ideen, die es heute technisch noch nicht gibt'},
+    size: enm(['small', 'medium', 'large']),
+    count: {...int, description: 'wie oft das Ding im Ort vorkommt, 1 bis 6'},
+    contributors: arr({...str, description: 'Spitznamen der Kinder, von denen die Idee stammt'}),
+    anchor: {...nstr, description: 'Nur mit echter Karte: id des echten Ortes aus der Liste, an dem die Idee steht (z. B. der Parkplatz, der zum Park wird); sonst null'},
+  })),
+  changes: arr(obj({
+    id: {...str, description: 'kurze Kennung, z. B. "c1"'},
+    feature: {...str, description: 'id einer echten Straße, eines Gebiets, Ortsteils, Gewässers oder Wahrzeichens aus der Liste'},
+    change: enm(CHANGE_KINDS),
+    title: {...str, description: 'kurzer Name der Veränderung, z. B. "Autofreie Brennerstraße"'},
+    text: {...str, description: 'Was sich dort bis 2050 ändert und warum, 1 bis 3 Sätze'},
+    theme: enm(THEMES),
+    contributors: arr(str),
+  }), 'Nur mit echter Karte: Veränderungen an echten Straßen und Flächen; ohne Karte leer'),
+  energy: arr(obj({
+    source: enm(ENERGY_SOURCES),
+    share: {...int, description: 'Anteil am Strom und an der Wärme in Prozent; alle zusammen ergeben 100'},
+  })),
+  tour: arr(obj({
+    place: {...str, description: 'id eines Ortes aus places oder einer Veränderung aus changes'},
+    text: {...str, description: 'Was die Führung an diesem Halt erzählt, 2 bis 3 Sätze'},
+  })),
+  voices: arr(obj({
+    from: str,
+    text: {...str, description: 'Botschaft an die Erwachsenen, nah am Original, nur sanft geglättet'},
+  })),
+  tensions: arr(obj({
+    topic: str,
+    sides: arr(str),
+    question: {...str, description: 'Eine offene Frage, über die die Klasse reden kann'},
+  })),
+  agreements: arr(obj({
+    topic: enm(AGREEMENT_TOPICS),
+    title: {...str, description: 'kurze Regel in den Worten der Klasse, z. B. "Noten geben nur Menschen"'},
+    text: {...str, description: 'Was das 2050 im Alltag bedeutet, 1 bis 2 Sätze'},
+    contributors: arr(str),
+  }), 'Regeln und Abmachungen: wie man zusammenlebt, entscheidet und mit KI umgeht'),
+  first_steps: arr(obj({
+    title: {...str, description: 'ein kleiner Schritt, der noch in diesem Schuljahr anfangen kann'},
+    text: {...str, description: 'Wie man anfängt, 1 bis 2 Sätze'},
+    who: {...str, description: 'Wer etwas tun müsste, z. B. "eure Klasse und die Gemeinde"'},
+    contributors: arr(str),
+  }), 'Erste Schritte, zu denen die Klasse selbst etwas beitragen kann'),
+  missing: arr({...str, description: 'Ein wichtiges Thema, das niemand angesprochen hat, als freundliche Frage'}),
+});
+
+// --- a small validator for exactly the schema subset used above ---
+export function validate(schema, value, path = 'plan', errors = []) {
+  const types = [].concat(schema.type);
+  const kind = value === null ? 'null' : Array.isArray(value) ? 'array'
+    : Number.isInteger(value) ? 'integer' : typeof value;
+  const ok = types.some(t => t === kind || (t === 'number' && kind === 'integer'));
+  if (!ok) { errors.push(`${path}: ${types.join('|')} erwartet, ${kind} gefunden`); return errors; }
+  if (schema.enum && !schema.enum.includes(value)) errors.push(`${path}: "${value}" ist nicht erlaubt`);
+  if (kind === 'array') value.forEach((v, i) => validate(schema.items, v, `${path}[${i}]`, errors));
+  if (kind === 'object') {
+    for (const key of schema.required || []) if (!(key in value)) errors.push(`${path}.${key} fehlt`);
+    for (const [key, v] of Object.entries(value)) {
+      if (!schema.properties[key]) { errors.push(`${path}.${key} ist unbekannt`); continue; }
+      validate(schema.properties[key], v, `${path}.${key}`, errors);
+    }
+  }
+  return errors;
+}
+
+// Checks a plan and repairs what the world builder can repair on its own.
+// Returns {plan, errors, warnings}; errors mean the plan cannot be shown.
+export function checkPlan(input) {
+  let plan = input;
+  if (typeof plan === 'string') {
+    const text = plan.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+    try { plan = JSON.parse(text); } catch (e) { return {plan: null, errors: ['Kein gültiges JSON: ' + e.message], warnings: []}; }
+  }
+  // older plans: no anchors and changes (before real maps), no agreements and first steps
+  if (plan && typeof plan === 'object' && !Array.isArray(plan)) {
+    plan = {...plan};
+    for (const k of ['changes', 'agreements', 'first_steps']) if (!(k in plan)) plan[k] = [];
+    if (Array.isArray(plan.places)) plan.places = plan.places.map(p => p && typeof p === 'object' && !('anchor' in p) ? {...p, anchor: null} : p);
+    if (Array.isArray(plan.districts)) plan.districts = plan.districts.map(d => d && typeof d === 'object' && !('anchor' in d) ? {...d, anchor: null} : d);
+  }
+  const errors = validate(PLAN_SCHEMA, plan);
+  if (errors.length) return {plan: null, errors: errors.slice(0, 12), warnings: []};
+  const warnings = [];
+  plan = structuredClone(plan);
+  const ids = new Set();
+  plan.districts = plan.districts.filter(d => {
+    if (ids.has(d.id)) { warnings.push(`Viertel ${d.id} doppelt`); return false; }
+    ids.add(d.id); return true;
+  });
+  if (!plan.districts.length) plan.districts.push({id: 'center', name: 'Zentrum', kind: 'center', direction: 'center', size: 'medium', features: [], description: ''});
+  if (!plan.districts.some(d => d.direction === 'center')) plan.districts[0].direction = 'center';
+  const placeIds = new Set();
+  plan.places = plan.places.filter(p => {
+    if (placeIds.has(p.id)) { warnings.push(`Ort ${p.id} doppelt`); return false; }
+    placeIds.add(p.id);
+    if (!ids.has(p.district)) { warnings.push(`${p.name}: Viertel ${p.district} fehlt, kommt ins Zentrum`); p.district = plan.districts.find(d => d.direction === 'center').id; }
+    p.count = Math.max(1, Math.min(6, p.count | 0 || 1));
+    if (p.color && !/^#[0-9a-f]{6}$/i.test(p.color)) p.color = null;
+    if (p.type !== 'custom') p.shape = 'none';
+    else if (p.shape === 'none') p.shape = 'tower';
+    return true;
+  });
+  const changeIds = new Set();
+  plan.changes = plan.changes.filter(c => {
+    if (placeIds.has(c.id) || changeIds.has(c.id)) { warnings.push(`Veränderung ${c.id} doppelt`); return false; }
+    changeIds.add(c.id); return true;
+  });
+  plan.tour = plan.tour.filter(t => placeIds.has(t.place) || changeIds.has(t.place));
+  const total = plan.energy.reduce((s, e) => s + Math.max(0, e.share), 0);
+  if (total > 0) plan.energy = plan.energy.filter(e => e.share > 0).map(e => ({...e, share: Math.round(100 * e.share / total)}));
+  return {plan, errors: [], warnings};
+}

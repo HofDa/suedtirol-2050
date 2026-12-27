@@ -1,0 +1,1106 @@
+{
+ "note": "Beispielwelt für Bozen / Bolzano aus den Antworten in bozen-antworten.json. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-26T18:00:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Bozen / Bolzano",
+  "school": "Mittelschule „Josef von Aufschnaiter“ (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "col": 381.5,
+  "row": 359.2,
+  "elevation": 267,
+  "terrain": "basin",
+  "E": 680297,
+  "N": 5152156,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Bozen 2050 – Kühle Stadt der zwei Flüsse",
+  "tagline": "Schattige Plätze, leise Straßenbahnen, grüne Talferwiesen und Strom von Sonne, Wasser und Bergwind",
+  "summary": "Im Bozen von 2050 ist der einstige Hitzekessel eine kühle, grüne Alpenstadt geworden. Unter dem bunten Domdach und auf dem Waltherplatz sprudeln Wasserspiele unter großen Schattenbäumen, während leise Straßenbahnen durch die Drususallee und Freiheitsstraße gleiten. Talfer und Eisack fließen wieder über lebendige Kiesbänke mit Badestellen, und Seilbahnen verbinden die Stadt klimafreundlich mit dem Ritten, Kohlern und dem grünen Virgl.",
+  "setting": {
+   "terrain": "basin",
+   "river": true,
+   "lake": false,
+   "size": "city",
+   "season": "summer",
+   "weather": "sunny"
+  },
+  "streets": {
+   "car_level": "few",
+   "car_free_center": true,
+   "tram": true,
+   "cable_car": true,
+   "bike_paths": true,
+   "e_buses": true
+  },
+  "districts": [
+   {
+    "id": "d1",
+    "name": "Autofreie Altstadt & Waltherplatz",
+    "kind": "center",
+    "direction": "center",
+    "size": "medium",
+    "features": [
+     "car_free",
+     "street_trees",
+     "benches",
+     "water_channels"
+    ],
+    "description": "Rund um den Dom, die Lauben und den Obstmarkt gehören alle Gassen den Fußgängern, Kindern und Lastenrädern – gekühlt von Brunnen, Bäumen und Wasserrinnen.",
+    "anchor": "q2"
+   },
+   {
+    "id": "d2",
+    "name": "Talferwiesen & Grüne Flüsse",
+    "kind": "water",
+    "direction": "n",
+    "size": "large",
+    "features": [
+     "flower_strips",
+     "benches"
+    ],
+    "description": "Bozen grüne Lunge zwischen Schloss Maretsch, Talfer und Eisack: wilde Kiesbänke, Badestellen, Schattenbäume, Sport für alle und eine Bühne für Musik in allen Sprachen.",
+    "anchor": "a1"
+   },
+   {
+    "id": "d3",
+    "name": "Campus Aufschnaiter & Museion",
+    "kind": "school",
+    "direction": "w",
+    "size": "medium",
+    "features": [
+     "solar_roofs",
+     "street_trees",
+     "rain_gardens",
+     "bike_lanes"
+    ],
+    "description": "Rund um die Mittelschule Aufschnaiter, die Universität, die Bibliothek und das Museion entsteht ein autofreier Lern-, Kultur- und Jugendcampus.",
+    "anchor": "l1"
+   },
+   {
+    "id": "d4",
+    "name": "Gries & St. Quirein – Bezahlbares Wohnen",
+    "kind": "housing",
+    "direction": "w",
+    "size": "large",
+    "features": [
+     "solar_roofs",
+     "green_roofs",
+     "wooden_buildings",
+     "facade_greening",
+     "bike_lanes"
+    ],
+    "description": "Zwischen Siegesplatz, Gerichtsplatz und den historischen Weinbergen von Muri-Gries wachsen Holzhäuser für Jung und Alt mit fairen Mieten und begrünten Höfen.",
+    "anchor": "q1"
+   },
+   {
+    "id": "d5",
+    "name": "Bahnhof & Sonnen-Bozner Boden",
+    "kind": "work",
+    "direction": "e",
+    "size": "large",
+    "features": [
+     "solar_roofs",
+     "green_roofs",
+     "bike_lanes"
+    ],
+    "description": "Vom Bahnhof Bozen über den grünen Berloffapark bis zum Bozner Boden: Mobilitätsdrehscheibe mit Rittner Seilbahn, begrünten Gewerbedächern, Vertical Farming und sauberer Abwärme.",
+    "anchor": "q5"
+   },
+   {
+    "id": "d6",
+    "name": "Eisack-Park & Sportzone Drusus",
+    "kind": "leisure",
+    "direction": "s",
+    "size": "medium",
+    "features": [
+     "street_trees",
+     "rain_gardens",
+     "benches"
+    ],
+    "description": "Rund um das Bozner Lido, das Drususstadion und die Eisack-Promenade entsteht ein kühler Sport-, Kletter- und Hochwasserpark für alle Viertel.",
+    "anchor": "a9"
+   },
+   {
+    "id": "d7",
+    "name": "Grüner Virgl & Energiehänge",
+    "kind": "energy",
+    "direction": "se",
+    "size": "medium",
+    "features": [],
+    "description": "Die Hänge über Bozen schützen die Stadt mit hitzefestem Mischwald, erzeugen Bergwind- und Sonnenstrom und sind mit Seilbahnen autofrei erreichbar.",
+    "anchor": "q6"
+   }
+  ],
+  "places": [
+   {
+    "id": "p1",
+    "district": "d1",
+    "type": "landmark",
+    "shape": "none",
+    "color": null,
+    "name": "Bozner Dom Maria Himmelfahrt",
+    "description": "Der Dom mit seinem glasierten Dach und dem gotischen Turm bleibt das Wahrzeichen im Herzen der Stadt.",
+    "why": "Historische Schönheit und Klimazukunft gehören in Bozen zusammen.",
+    "theme": "culture",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐿️ Eichhörnchen 1",
+     "🦅 Adler 2"
+    ],
+    "anchor": "l13"
+   },
+   {
+    "id": "p2",
+    "district": "d1",
+    "type": "cooling_fountain",
+    "shape": "none",
+    "color": null,
+    "name": "Kühler Waltherplatz mit Wasserspielen",
+    "description": "Feiner Wassernebel, flache Wasserbecken und große Bäume machen den Waltherplatz zur kühlen Oase mitten in der Altstadt.",
+    "why": "Im heißen Bozner Sommer sinkt die Temperatur am Platz um mehrere Grad.",
+    "theme": "climate",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦎 Salamander 4",
+     "🐿️ Eichhörnchen 1"
+    ],
+    "anchor": "s6"
+   },
+   {
+    "id": "p3",
+    "district": "d1",
+    "type": "market",
+    "shape": "none",
+    "color": null,
+    "name": "Obstmarkt & Tausch-Tische",
+    "description": "Unter schattigen Schirmen gibt es Obst, Gemüse und Brot aus dem Etschtal, daneben lange Tische zum Zusammensitzen und ein Tauschregal.",
+    "why": "Kurze Wege für gutes Essen und ein offener Treffpunkt für alle.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦎 Salamander 4",
+     "🐿️ Eichhörnchen 1"
+    ],
+    "anchor": "a14"
+   },
+   {
+    "id": "p4",
+    "district": "d1",
+    "type": "cargo_bike_hub",
+    "shape": "none",
+    "color": null,
+    "name": "Lastenrad-Station unter den Lauben",
+    "description": "Geschäfte, Cafés und Familien holen sich hier Elektro-Lastenräder statt Lieferwagen.",
+    "why": "Die engen Gassen der Altstadt bleiben ruhig, sauber und sicher für Kinder.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "small",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 7"
+    ],
+    "anchor": "a4"
+   },
+   {
+    "id": "p5",
+    "district": "d3",
+    "type": "school",
+    "shape": "none",
+    "color": null,
+    "name": "Grüne Mittelschule Aufschnaiter",
+    "description": "Unsere Schule hat einen begrünten Hof mit Schattenbäumen, Hochbeeten und Klassenzimmern im Freien.",
+    "why": "Im Grünen lernt man entspannter, und der Schulhof heizt sich nicht mehr auf.",
+    "theme": "work",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🐝 Biene 6"
+    ],
+    "anchor": "l1"
+   },
+   {
+    "id": "p6",
+    "district": "d3",
+    "type": "custom",
+    "shape": "giant_tree",
+    "color": "#4f9a3f",
+    "name": "Wunderbaum-Campus an der Schule",
+    "description": "Ein riesiger begehbarer Schattenbaum mit Holzplattformen in den Ästen zum Lesen, Lernen und Chillen.",
+    "why": "Der schönste Platz für Unterricht im Freien – und im Sommer herrlich kühl.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐿️ Eichhörnchen 1",
+     "🦊 Fuchs 7"
+    ],
+    "anchor": "a6"
+   },
+   {
+    "id": "p7",
+    "district": "d3",
+    "type": "library",
+    "shape": "none",
+    "color": null,
+    "name": "Offene Bibliothek & Lernterrasse",
+    "description": "Die Stadtbibliothek öffnet sich nach draußen mit schattigen Lesebänken, gratis WLAN und Büchern in Deutsch, Italienisch und vielen Sprachen.",
+    "why": "Ein ruhiger Ort für alle Jugendlichen – ganz ohne Konsumzwang.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 9"
+    ],
+    "anchor": "l6"
+   },
+   {
+    "id": "p8",
+    "district": "d3",
+    "type": "youth_center",
+    "shape": "none",
+    "color": null,
+    "name": "Jugendhaus & Makerspace",
+    "description": "Werkstatt, Musik-Proberaum, 3D-Drucker und offenes Kino am Abend – von Jugendlichen selbst mitgestaltet.",
+    "why": "Endlich ein eigener, lebendiger Treffpunkt mitten in Bozen.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 9"
+    ],
+    "anchor": "l15"
+   },
+   {
+    "id": "p9",
+    "district": "d3",
+    "type": "custom",
+    "shape": "dome",
+    "color": "#58a8cc",
+    "name": "Fluss-Pavillon am Museion-Platz",
+    "description": "Ein leuchtender Glas-Pavillon direkt neben dem Museion zeigt live Wasserstand, Temperatur und Fische in Talfer und Eisack.",
+    "why": "Macht Natur und Klima mitten in der Stadt spürbar.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "small",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 3"
+    ],
+    "anchor": "a8"
+   },
+   {
+    "id": "p10",
+    "district": "d3",
+    "type": "bike_station",
+    "shape": "none",
+    "color": null,
+    "name": "Rad-Hub Sparkassenstraße",
+    "description": "Überdachte Fahrrad-Parkplätze mit Solardach, Luftpumpe, Werkzeug und Leihrädern direkt an der Schule und der Uni.",
+    "why": "Alle kommen schnell und trocken mit dem Rad zur Schule.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "small",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 6"
+    ],
+    "anchor": "s36"
+   },
+   {
+    "id": "p11",
+    "district": "d2",
+    "type": "stage",
+    "shape": "none",
+    "color": null,
+    "name": "Talfer-Bühne für alle Sprachen",
+    "description": "Eine offene Holzbühne mitten in den Talferwiesen für Konzerte, Theater und Sommerfeste auf Deutsch, Italienisch, Ladinisch und allen Sprachen.",
+    "why": "Musik und Kultur bringen ganz Bozen unter den Bäumen zusammen.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦎 Salamander 4"
+    ],
+    "anchor": "a1"
+   },
+   {
+    "id": "p12",
+    "district": "d2",
+    "type": "river_restoration",
+    "shape": "none",
+    "color": null,
+    "name": "Lebendige Talfer mit Naturufer",
+    "description": "Stufen aus Naturstein, flache Kiesbänke und Weiden führen direkt ans klare Bergwasser der Talfer.",
+    "why": "Kühlt die ganze Innenstadt und schafft Lebensraum für Vögel und Fische.",
+    "theme": "nature",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 3",
+     "🦎 Salamander 4"
+    ],
+    "anchor": "w2"
+   },
+   {
+    "id": "p13",
+    "district": "d2",
+    "type": "swimming_pond",
+    "shape": "none",
+    "color": null,
+    "name": "Natur-Badestelle an der Talfer",
+    "description": "Ein ruhiges Seitenbecken mit sauberem Flusswasser, Holzsteg und schattiger Liegewiese – kostenlos für alle.",
+    "why": "Abkühlung an Hitzetagen mitten in der Stadt ohne Eintritt.",
+    "theme": "climate",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 3"
+    ],
+    "anchor": "w2"
+   },
+   {
+    "id": "p14",
+    "district": "d2",
+    "type": "custom",
+    "shape": "floating_island",
+    "color": "#64b878",
+    "name": "Schwebender Schattengarten über der Talfer",
+    "description": "Eine begrünte schwebende Garteninsel über der Talfer sammelt Regenwasser und spendet an Hitzetagen feinen kühlen Sprühnebel.",
+    "why": "Kühlt den Bozner Kessel von oben und bietet Bienen ein Blütenparadies.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦎 Salamander 4",
+     "🐝 Biene 6"
+    ],
+    "anchor": "w2"
+   },
+   {
+    "id": "p15",
+    "district": "d2",
+    "type": "skate_park",
+    "shape": "none",
+    "color": null,
+    "name": "Talfer Skate- & Bike-Park",
+    "description": "Bowls, Rampen und Pumptrack im Schatten hoher Bäume neben der Talfer-Sportzone, mit Trinkbrunnen.",
+    "why": "Kostenlose Bewegung und Treffpunkt für Jugendliche aus allen Vierteln.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 2"
+    ],
+    "anchor": "a15"
+   },
+   {
+    "id": "p16",
+    "district": "d2",
+    "type": "landmark",
+    "shape": "none",
+    "color": null,
+    "name": "Schloss Maretsch im Grünen",
+    "description": "Das alte Schloss steht weiter mitten in Weinbergen und blühenden Wiesen – ohne Autos direkt vor den Mauern.",
+    "why": "Geschichte und Natur bleiben hier eng verbunden.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 2",
+     "🐿️ Eichhörnchen 1"
+    ],
+    "anchor": "l27"
+   },
+   {
+    "id": "p17",
+    "district": "d2",
+    "type": "beehives",
+    "shape": "none",
+    "color": null,
+    "name": "Bienen- & Schmetterlingswiesen",
+    "description": "Bunte Bienenstöcke und wilde Blumeninseln entlang der Talferwiesen und am Alexander-Langer-Platz.",
+    "why": "Bringt Wildbienen, Hummeln und Schmetterlinge zurück in die Stadt.",
+    "theme": "nature",
+    "wild": false,
+    "size": "medium",
+    "count": 2,
+    "contributors": [
+     "🐝 Biene 6"
+    ],
+    "anchor": "a31"
+   },
+   {
+    "id": "p18",
+    "district": "d4",
+    "type": "shade_trees",
+    "shape": "none",
+    "color": null,
+    "name": "Schattenhain am Gerichtsplatz",
+    "description": "Der früher heiße Steinplatz bekommt große Schattenbäume, Trinkbrunnen und schattige Bänke.",
+    "why": "Macht den größten Platz im Westen zu einem angenehmen Aufenthaltsort.",
+    "theme": "climate",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐿️ Eichhörnchen 1"
+    ],
+    "anchor": "a17"
+   },
+   {
+    "id": "p19",
+    "district": "d4",
+    "type": "multigenerational_house",
+    "shape": "none",
+    "color": null,
+    "name": "Mehrgenerationenhaus Gries",
+    "description": "Ein helles Holzhaus mit begrünten Balkonen, geteilter Werkstatt und Dachterrasse für Familien, Studierende und Seniorinnen.",
+    "why": "Günstigeres Wohnen und gelebte Nachbarschaft.",
+    "theme": "housing",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 7"
+    ],
+    "anchor": "q7"
+   },
+   {
+    "id": "p20",
+    "district": "d4",
+    "type": "apartment_block",
+    "shape": "none",
+    "color": null,
+    "name": "Holz-Wohnungen mit fairen Mieten",
+    "description": "Klimafreundliche Holzhäuser mit dicker Dämmung, Nachtlüftung und kühlen Innenhöfen für Einheimische.",
+    "why": "Junge Familien und Jugendliche können in Bozen bleiben.",
+    "theme": "housing",
+    "wild": false,
+    "size": "medium",
+    "count": 2,
+    "contributors": [
+     "🦊 Fuchs 7"
+    ],
+    "anchor": "q8"
+   },
+   {
+    "id": "p21",
+    "district": "d4",
+    "type": "vineyard",
+    "shape": "none",
+    "color": null,
+    "name": "Weinberge von Muri-Gries",
+    "description": "Die traditionsreichen Lagrein-Weinberge mitten in Gries bleiben unverbaut und bekommen Blühstreifen zwischen den Reihen.",
+    "why": "Sie gehören zu Bozen und liefern kühle Frischluft für das Viertel.",
+    "theme": "food",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 6"
+    ],
+    "anchor": "a36"
+   },
+   {
+    "id": "p22",
+    "district": "d4",
+    "type": "tram_stop",
+    "shape": "none",
+    "color": null,
+    "name": "Bozner Straßenbahn (4-Minuten-Takt)",
+    "description": "Leise Niederflur-Straßenbahnen fahren über Rasengleise vom Bahnhof über Freiheitsstraße und Drususallee bis nach Gries und Europa-Neustift.",
+    "why": "Ersetzt tausende Autofahrten jeden Tag und hält die Luft sauber.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "medium",
+    "count": 4,
+    "contributors": [
+     "🦎 Salamander 4",
+     "🦅 Adler 2",
+     "🦉 Uhu 9"
+    ],
+    "anchor": "s5"
+   },
+   {
+    "id": "p23",
+    "district": "d4",
+    "type": "car_sharing",
+    "shape": "none",
+    "color": null,
+    "name": "E-Carsharing am Siegesplatz",
+    "description": "Statt hunderter parkender Privatwagen stehen hier geteilte Elektroautos für Ausflüge oder schwere Transporte bereit.",
+    "why": "Wenige geteilte Autos schaffen enorm viel Raum für Bäume und Menschen.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "small",
+    "count": 1,
+    "contributors": [
+     "🐐 Steinbock 5"
+    ],
+    "anchor": "s11"
+   },
+   {
+    "id": "p24",
+    "district": "d5",
+    "type": "train_station",
+    "shape": "none",
+    "color": null,
+    "name": "Mobilitäts-Bahnhof Bozen",
+    "description": "Schnelle Regionalzüge ins ganze Land, direkter Umstieg auf Straßenbahn, E-Busse, Rittner Seilbahn und ein großes Fahrradparkhaus.",
+    "why": "Macht den öffentlichen Verkehr in ganz Südtirol schneller als das Auto.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 2",
+     "🐐 Steinbock 5"
+    ],
+    "anchor": "l29"
+   },
+   {
+    "id": "p25",
+    "district": "d5",
+    "type": "repair_cafe",
+    "shape": "none",
+    "color": null,
+    "name": "Repair-Café & Garten im Bahnhofspark",
+    "description": "Im neugestalteten Berloffapark reparieren Nachbarn Fahrräder und Geräte, nebenan wachsen Gemüsebeete für alle.",
+    "why": "Belebt den Bahnhofspark mit Gemeinschaft, weniger Müll und schattigem Grün.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 9",
+     "🐝 Biene 6"
+    ],
+    "anchor": "a5"
+   },
+   {
+    "id": "p26",
+    "district": "d5",
+    "type": "community_garden",
+    "shape": "none",
+    "color": null,
+    "name": "Stadtgarten im Berloffapark",
+    "description": "Hochbeete, Obststräucher und Regentonnen laden zum gemeinsamen Gärtnern mitten im Zentrum ein.",
+    "why": "Frisches Essen vor der Haustür und ein freundlicher Treffpunkt für alle.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 6"
+    ],
+    "anchor": "a5"
+   },
+   {
+    "id": "p27",
+    "district": "d5",
+    "type": "vertical_farm",
+    "shape": "none",
+    "color": null,
+    "name": "Gewächshaus-Turm Bozner Boden",
+    "description": "Ein gläserner Vertical-Farming-Turm zieht das ganze Jahr Kräuter, Salate und Tomaten mit Regenwasser und Solarstrom.",
+    "why": "Viel frisches Gemüse auf kleinster Fläche ohne weite Lkw-Fahrten.",
+    "theme": "food",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 6"
+    ],
+    "anchor": "q9"
+   },
+   {
+    "id": "p28",
+    "district": "d5",
+    "type": "geothermal",
+    "shape": "none",
+    "color": null,
+    "name": "Erdwärme- & Speicherzentrum",
+    "description": "Tiefbohrungen, Wärmepumpen und große Batteriespeicher versorgen Bozen im Winter mit sauberer Wärme und im Sommer mit umweltfreundlicher Kühlung.",
+    "why": "Macht Öl- und Gasheizungen im Talkessel überflüssig und hält die Winterluft klar.",
+    "theme": "energy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 9",
+     "🐐 Steinbock 5"
+    ],
+    "anchor": "q9"
+   },
+   {
+    "id": "p29",
+    "district": "d6",
+    "type": "water_retention",
+    "shape": "none",
+    "color": null,
+    "name": "Eisack-Schwammwiese",
+    "description": "Eine sanft abgesenkte grüne Parkwiese an der Eisack, auf der man spielt und die bei Starkregen sicher Hochwasser auffängt.",
+    "why": "Schützt Bozen vor Sturzfluten und kühlt die Südseite der Stadt.",
+    "theme": "climate",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 3"
+    ],
+    "anchor": "a11"
+   },
+   {
+    "id": "p30",
+    "district": "d6",
+    "type": "hydro_plant",
+    "shape": "none",
+    "color": null,
+    "name": "Fischfreundliches Eisack-Kraftwerk",
+    "description": "Moderne Turbinen nutzen die Kraft der Eisack für sauberen Dauerstrom – eine natürliche Fischtreppe lässt Forellen frei wandern.",
+    "why": "Wasserkraft liefert verlässlich Strom, auch nachts und im Winter.",
+    "theme": "energy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 3"
+    ],
+    "anchor": "w1"
+   },
+   {
+    "id": "p31",
+    "district": "d6",
+    "type": "climbing_wall",
+    "shape": "none",
+    "color": null,
+    "name": "Kletter- & Sportpark Drusus",
+    "description": "Hohe Außen-Kletterwand, offene Sportplätze und Trinkbrunnen direkt beim Drususstadion und Lido.",
+    "why": "Gemeinsamer Sport ohne Gebühren verbindet Jugendliche aus allen Stadtteilen.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐐 Steinbock 5",
+     "🐟 Forelle 3"
+    ],
+    "anchor": "a9"
+   },
+   {
+    "id": "p32",
+    "district": "d6",
+    "type": "rain_garden",
+    "shape": "none",
+    "color": null,
+    "name": "Kühler Rosegger-Regengarten",
+    "description": "Tiefe Pflanzbeete im Roseggerpark speichern Regenwasser für trockene Sommerwochen und lassen schattige Bäume kräftig wachsen.",
+    "why": "Jeder Tropfen Regen bleibt im Boden statt im Kanal zu verschwinden.",
+    "theme": "climate",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐿️ Eichhörnchen 1"
+    ],
+    "anchor": "a10"
+   },
+   {
+    "id": "p33",
+    "district": "d7",
+    "type": "cable_car",
+    "shape": "none",
+    "color": null,
+    "name": "Neue Virgl-Seilbahn",
+    "description": "Neben der Rittner Seilbahn und der Kohlernbahn bringt eine solarbetriebene Seilbahn die Menschen in wenigen Minuten hinauf in den kühlen Wald am Virgl.",
+    "why": "Naherholung und Aussicht über Bozen ganz ohne Auto.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 2",
+     "🐐 Steinbock 5"
+    ],
+    "anchor": "q6"
+   },
+   {
+    "id": "p34",
+    "district": "d7",
+    "type": "protection_forest",
+    "shape": "none",
+    "color": null,
+    "name": "Hitzefester Schutzwald am Virgl",
+    "description": "Eichen, Kastanien, Kiefern und Lärchen bilden einen widerstandsfähigen Mischwald an den steilen Hängen über Bozen.",
+    "why": "Schützt vor Steinschlag, Muren und Waldbrand und liefert kühle Nachtluft ins Tal.",
+    "theme": "climate",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 2",
+     "🐐 Steinbock 5"
+    ],
+    "anchor": "a32"
+   },
+   {
+    "id": "p35",
+    "district": "d7",
+    "type": "wildlife_bridge",
+    "shape": "none",
+    "color": null,
+    "name": "Grünbrücke über die Brennerautobahn",
+    "description": "Eine breite, mit Büschen und Wiesen bewachsene Brücke spannt sich über die A22 – Rehe, Füchse und Dachse queren sicher den Hang.",
+    "why": "Verbindet die Lebensräume am Virgl wieder mit dem Eisacktal.",
+    "theme": "nature",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐐 Steinbock 5"
+    ],
+    "anchor": "s1"
+   },
+   {
+    "id": "p36",
+    "district": "d7",
+    "type": "wind_turbine",
+    "shape": "none",
+    "color": null,
+    "name": "Bergwind-Räder über dem Kessel",
+    "description": "Drei leise Windräder nutzen den starken Höhenwind auf den Bergrücken über Bozen.",
+    "why": "Liefert sauberen Strom besonders im Winter und bei Föhn.",
+    "theme": "energy",
+    "wild": false,
+    "size": "medium",
+    "count": 3,
+    "contributors": [
+     "🐐 Steinbock 5"
+    ],
+    "anchor": null
+   },
+   {
+    "id": "p37",
+    "district": "d7",
+    "type": "custom",
+    "shape": "spiral",
+    "color": "#e8725f",
+    "name": "Virgl-Aussichtsturm mit Riesenrutsche",
+    "description": "Vom hölzernen Aussichtsturm am Virgl schaut man bis zum Rosengarten – und saust über eine lange Spiralrutsche zurück in den Park.",
+    "why": "Macht den Hausberg von Bozen zum Lieblingsabenteuer für alle Kinder.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 2",
+     "🐐 Steinbock 5"
+    ],
+    "anchor": "q6"
+   }
+  ],
+  "energy": [
+   {
+    "source": "solar",
+    "share": 40
+   },
+   {
+    "source": "hydro",
+    "share": 28
+   },
+   {
+    "source": "geothermal",
+    "share": 14
+   },
+   {
+    "source": "heat_pump",
+    "share": 10
+   },
+   {
+    "source": "wind",
+    "share": 8
+   }
+  ],
+  "tour": [
+   {
+    "place": "p2",
+    "text": "Willkommen auf dem Waltherplatz 2050! Wo sich im Sommer früher die Hitze staute, sprudeln heute Wasserspiele unter großen Bäumen vor dem bunten Domdach."
+   },
+   {
+    "place": "c1",
+    "text": "Die ganze Bozner Altstadt ist autofrei: Zwischen Lauben, Obstmarkt und Dominikanerplatz fahren nur noch Lastenräder und spielende Kinder."
+   },
+   {
+    "place": "p5",
+    "text": "Das ist unsere Mittelschule Aufschnaiter – mit grünem Hof, Rad-Hub in der Sparkassenstraße und dem großen Wunderbaum-Campus gleich nebenan."
+   },
+   {
+    "place": "p12",
+    "text": "Hier rauscht die Talfer wieder frei über Kiesbänke. Über ihr schwebt unser kühler Schattengarten, und in den Talferwiesen treffen sich alle Sprachen auf der offenen Bühne."
+   },
+   {
+    "place": "c4",
+    "text": "Schau genau hin: Wo heute der Maretsch-Parkplatz glüht, wächst 2050 ein schattiger Park direkt vor Schloss Maretsch."
+   },
+   {
+    "place": "c2",
+    "text": "Über die Drususallee und Freiheitsstraße gleitet alle vier Minuten die leise Bozner Straßenbahn – ein großer Schritt raus aus dem Stau."
+   },
+   {
+    "place": "p21",
+    "text": "Die Weinberge von Muri-Gries bleiben erhalten! Gleich nebenan entstehen bezahlbare Holzhäuser für Familien, Studierende und Seniorinnen."
+   },
+   {
+    "place": "p24",
+    "text": "Am Bahnhof Bozen greift alles ineinander: Regionalzug, Tram, Rittner Seilbahn, begrünter Berloffapark und die Solardächer über dem Bozner Boden."
+   },
+   {
+    "place": "c6",
+    "text": "Auch die Eisack bekommt ihr lebendiges Ufer zurück – mit Schwammwiesen gegen Starkregen und sauberer Wasserkraft."
+   },
+   {
+    "place": "p33",
+    "text": "Zum Schluss fahren wir hoch auf den Virgl: Mischwald schützt die Stadt, eine Grünbrücke hilft den Wildtieren über die A22, und wer mag, rutscht zurück ins Tal!"
+   }
+  ],
+  "voices": [
+   {
+    "from": "🦎 Salamander 4",
+    "text": "Pflanzt die Bäume jetzt, damit sie groß sind, wenn wir erwachsen sind!"
+   },
+   {
+    "from": "🦅 Adler 2",
+    "text": "Weniger Parkplätze, mehr Platz zum Atmen und Bewegen."
+   },
+   {
+    "from": "🦊 Fuchs 7",
+    "text": "Bozen soll für alle bezahlbar bleiben, nicht nur für Reiche."
+   },
+   {
+    "from": "🐟 Forelle 3",
+    "text": "Lasst unsere beiden Flüsse wieder lebendig werden!"
+   },
+   {
+    "from": "🐝 Biene 6",
+    "text": "Schützt die letzten Gärten und Weinberge in der Stadt."
+   },
+   {
+    "from": "🦉 Uhu 9",
+    "text": "Nehmt unsere Ideen ernst – wir sind Bozen 2050!"
+   },
+   {
+    "from": "🐐 Steinbock 5",
+    "text": "Baut Brücken für Mensch und Natur, nicht noch mehr Straßen."
+   },
+   {
+    "from": "🐿️ Eichhörnchen 1",
+    "text": "Macht die Plätze kühl, grün und offen für alle!"
+   }
+  ],
+  "tensions": [
+   {
+    "topic": "Parkplätze oder Bäume?",
+    "sides": [
+     "Viele Plätze wie Siegesplatz und Maretsch sollen Parks und schattige Treffpunkte werden.",
+     "Pendler aus den Seitentälern und ältere Menschen brauchen gute Anbindungen, bevor Parkplätze verschwinden."
+    ],
+    "question": "Wie sorgen wir dafür, dass alle bequem nach Bozen kommen, auch wenn die Stadt viel weniger Parkplätze hat?"
+   },
+   {
+    "topic": "Neue Wohnungen oder grüne Wiesen?",
+    "sides": [
+     "Bozen braucht dringend bezahlbare Wohnungen für junge Leute und Familien.",
+     "Die letzten Weinberge, Obstwiesen und Parks dürfen nicht verbaut werden."
+    ],
+    "question": "Wo in Bozen können wir neue Wohnungen bauen – zum Beispiel durch Aufstocken oder auf alten Baustellen – ohne Grünflächen zu verlieren?"
+   },
+   {
+    "topic": "Schneller Verkehr oder Ruhe am Hang?",
+    "sides": [
+     "Die Brennerautobahn und Hauptstraßen sind wichtige Verbindungen durch Südtirol.",
+     "Lärm, Abgase und zerschnittene Tierwege belasten Mensch und Natur im Bozner Kessel."
+    ],
+    "question": "Wie kann der Transit durch das Eisacktal leiser und umweltfreundlicher werden?"
+   }
+  ],
+  "missing": [
+   "Wie bleiben auch die südlichen Stadtteile wie Don Bosco und Oberau im Sommer kühl?",
+   "Wie werden Krankenhäuser, Pflegeheime und ältere Menschen bei Hitzewellen gut geschützt?",
+   "Welche Berufe entstehen 2050 in Bozen in Handwerk, Forschung und grüner Technik?"
+  ],
+  "changes": [
+   {
+    "id": "c1",
+    "feature": "q2",
+    "change": "car_free",
+    "title": "Autofreie Altstadt Bozen",
+    "text": "Rund um Waltherplatz, Lauben, Obstmarkt und Dominikanerplatz fahren keine Privatwagen mehr – dafür kühle Brunnen, Lastenräder und Platz für Kinder.",
+    "theme": "mobility",
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🐿️ Eichhörnchen 1"
+    ]
+   },
+   {
+    "id": "c2",
+    "feature": "s5",
+    "change": "tram",
+    "title": "Straßenbahn durch die Drususallee",
+    "text": "Die neue Bozner Straßenbahn gleitet auf Rasengleisen mitten durch die Drususallee und verbindet Westen, Zentrum und Bahnhof im 4-Minuten-Takt.",
+    "theme": "mobility",
+    "contributors": [
+     "🦎 Salamander 4",
+     "🦅 Adler 2"
+    ]
+   },
+   {
+    "id": "c3",
+    "feature": "s29",
+    "change": "tram",
+    "title": "Straßenbahn in der Freiheitsstraße",
+    "text": "Auch durch den Corso della Libertà fährt die leise Tram Richtung Gries – begleitet von schattigen Bäumen und breiten Gehsteigen.",
+    "theme": "mobility",
+    "contributors": [
+     "🦎 Salamander 4",
+     "🦉 Uhu 9"
+    ]
+   },
+   {
+    "id": "c4",
+    "feature": "a19",
+    "change": "depave_park",
+    "title": "Maretsch-Parkplatz wird Schattenpark",
+    "text": "Der heiße Asphaltparkplatz neben Schloss Maretsch wird entsiegelt und wird Teil der grünen Talferwiesen mit Bäumen und Bänken.",
+    "theme": "climate",
+    "contributors": [
+     "🐿️ Eichhörnchen 1",
+     "🦅 Adler 2"
+    ]
+   },
+   {
+    "id": "c5",
+    "feature": "a26",
+    "change": "depave_park",
+    "title": "Grüner Siegesplatz statt Parkplatz",
+    "text": "Die Parkfläche am Siegesplatz weicht großen Schattenbäumen, Trinkbrunnen und einer kleinen E-Carsharing-Station.",
+    "theme": "climate",
+    "contributors": [
+     "🐿️ Eichhörnchen 1",
+     "🐐 Steinbock 5"
+    ]
+   },
+   {
+    "id": "c6",
+    "feature": "w1",
+    "change": "river_restore",
+    "title": "Renaturierte Eisack",
+    "text": "Die Eisack bekommt flache Kiesbänke, Weiden und Uferwege statt grauer Betonmauern – sicherer bei Hochwasser und kühl im Sommer.",
+    "theme": "nature",
+    "contributors": [
+     "🐟 Forelle 3"
+    ]
+   },
+   {
+    "id": "c7",
+    "feature": "w2",
+    "change": "river_restore",
+    "title": "Naturnahe Talfer",
+    "text": "Zwischen Schloss Maretsch und Museion darf die Talfer wieder mäandrieren, mit Naturufern, Weiden und einer kostenlosen Badestelle.",
+    "theme": "nature",
+    "contributors": [
+     "🐟 Forelle 3",
+     "🦎 Salamander 4"
+    ]
+   },
+   {
+    "id": "c8",
+    "feature": "s36",
+    "change": "bike_street",
+    "title": "Fahrradstraße Sparkassenstraße",
+    "text": "Direkt vor unserer Schule und dem Ötzi-Museum haben Fahrräder Vorrang – sicher für alle Kinder auf dem Schulweg.",
+    "theme": "mobility",
+    "contributors": [
+     "🐝 Biene 6"
+    ]
+   },
+   {
+    "id": "c9",
+    "feature": "s23",
+    "change": "tree_avenue",
+    "title": "Schatten-Allee Corso Italia",
+    "text": "Große, hitzefeste Bäume verwandeln die Italienallee in einen grünen Boulevard, der im Sommer Schatten spendet.",
+    "theme": "climate",
+    "contributors": [
+     "🦎 Salamander 4"
+    ]
+   },
+   {
+    "id": "c10",
+    "feature": "q9",
+    "change": "green_roofs",
+    "title": "Grüne & Solar-Dächer am Bozner Boden",
+    "text": "Die großen Hallendächer am Bozner Boden werden begrünt oder mit Solarzellen bestückt – das kühlt die Luft und liefert sauberen Strom.",
+    "theme": "energy",
+    "contributors": [
+     "🦎 Salamander 4",
+     "🦅 Adler 2"
+    ]
+   },
+   {
+    "id": "c11",
+    "feature": "q1",
+    "change": "solar_roofs",
+    "title": "Solardächer in St. Quirein",
+    "text": "Die Dächer rund um St. Quirein erzeugen Sonnenstrom, der direkt in der Nachbarschaft geteilt wird.",
+    "theme": "energy",
+    "contributors": [
+     "🦅 Adler 2",
+     "🦉 Uhu 9"
+    ]
+   },
+   {
+    "id": "c12",
+    "feature": "a12",
+    "change": "new_housing",
+    "title": "Holz-Wohnungen am Virgl-Areal",
+    "text": "Statt ewiger Baustelle entstehen hier bezahlbare, klimafreundliche Holzhäuser mit begrünten Höfen, ohne neue Wiesen zu verbauen.",
+    "theme": "housing",
+    "contributors": [
+     "🦊 Fuchs 7"
+    ]
+   },
+   {
+    "id": "c13",
+    "feature": "a36",
+    "change": "keep",
+    "title": "Weinberge Muri-Gries bleiben",
+    "text": "Die historischen Weinberge in Gries bleiben geschützt und werden durch Blühstreifen noch artenreicher.",
+    "theme": "food",
+    "contributors": [
+     "🐝 Biene 6"
+    ]
+   }
+  ]
+ },
+ "siteUrl": "demo/bozen-site.json"
+}

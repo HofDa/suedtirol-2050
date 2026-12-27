@@ -1,0 +1,75 @@
+{
+ "note": "Beispielwelt für Corvara in Badia – Gadertal / Ladinische Dolomiten. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-26T21:58:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Corvara (Badia)",
+  "school": "Grundschule Corvara (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1536,
+  "terrain": "valley",
+  "E": 720325,
+  "N": 5159125,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Corvara 2050 – Autofreies Dolomitendorf im Gadertal",
+  "tagline": "Stille Dolomitenpässe, Solar-Gondeln am Boè & Col Alto, lebendige Gran Ega und ladinisches Holzdorf",
+  "summary": "Im Corvara von 2050 atmen das Gadertal und die ladinischen Dolomiten unter dem Sassongher auf. Die endlosen Motorrad- und Autokolonnen über Grödner- und Campolongopass gehören der Vergangenheit an: leise E-Shuttle-Busse und mit Sonnen- und Wasserkraft betriebene Seilbahnen (Boè, Col Alto, Arlara) verbinden Täler und Almen. Große Asphaltparkplätze im Ortskern werden zu grünen Bergwiesen und Parks, die Gran Ega und der Rü Tort fließen naturnah, und bezahlbare Holzhäuser sichern die Zukunft für junge ladinische Familien.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorfzentrum Corvara", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Rund um Dlijia Cör de Geju, den Dorfplatz und Strada Col Alt genießen Einheimische und Gäste Stille statt Pass-Stau.", "anchor": "a18"},
+   {"id": "d2", "name": "Scola Elementara & Ladinia-Campus", "kind": "school", "direction": "nw", "size": "medium", "features": ["solar_roofs", "bike_lanes", "rain_gardens"], "description": "Schule, Kindergarten Ladinia und Sportzone Burjé mit grünen Höfen, Garten und sicheren Fußwegen.", "anchor": "l3"},
+   {"id": "d3", "name": "Lebendige Gran Ega & Rü Tort", "kind": "water", "direction": "n", "size": "large", "features": ["flower_strips", "benches"], "description": "Naturnahe Bergbäche mit Kiesbänken, Blumenwiesen und Holzstegen mitten im Hochtal.", "anchor": "w3"},
+   {"id": "d4", "name": "Solar-Seilbahnen Boè & Col Alto", "kind": "leisure", "direction": "se", "size": "large", "features": ["solar_roofs", "green_roofs", "wooden_buildings"], "description": "Die echten Gondeln und Lifte fahren mit 100 % erneuerbarem Strom – direkt ab autofreien Mobilitätsknoten.", "anchor": "l4"},
+   {"id": "d5", "name": "Dolomiten-Schutzwald & Almwiesen", "kind": "nature", "direction": "ne", "size": "large", "features": ["flower_strips"], "description": "Gesunder Lärchen- und Zirben-Mischwald unter dem Sassongher schützt vor Lawinen und Muren.", "anchor": "a3"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Dlijia Cör de Geju & Santa Tarina", "description": "Die beiden Kirchen von Corvara stehen mitten in einem ruhigen, begrünten und autofreien Bergdorf.", "why": "Ladinische Kultur und Heimat im Herzen des Dorfes bewahren.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "l1"},
+   {"id": "p2", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Dolomiten-Brunnen am Dorfplatz", "description": "Kristallklares Quellwasser vom Sassongher plätschert über helle Dolomitblöcke, umgeben von Lärchenbänken.", "why": "Belebter Treffpunkt für Kinder, Einheimische und Wanderer.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 2"], "anchor": "a18"},
+   {"id": "p3", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Ladinischer Bauern- & Handwerksmarkt", "description": "Turtres, Bergkäse, Honig und Holzschnitzkunst direkt von den Viles und Höfen im Gadertal.", "why": "Unterstützt lokale Familienbetriebe statt anonymer Importware.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 5"], "anchor": "s5"},
+   {"id": "p4", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Grüne Scola Elementara Corvara", "description": "Dreisprachiges Lernen (Ladinisch, Deutsch, Italienisch) mit Solardach, Schulgarten und Klassenzimmer im Freien.", "why": "Schule mitten in der Natur mit Blick auf die Dolomiten.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "l3"},
+   {"id": "p5", "district": "d2", "type": "youth_center", "shape": "none", "color": null, "name": "Ciasa di Jogn – Jugendtreff Alta Badia", "description": "Offener Raum für Jugendliche mit Kletterbereich, Musikstudio und Fahrrad- & Skiwerkstatt.", "why": "Ein eigener Treffpunkt für Jugendliche aus Corvara und Colfosco.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "q2"},
+   {"id": "p6", "district": "d2", "type": "skate_park", "shape": "none", "color": null, "name": "Sport- & Bikepark Burjé", "description": "Pumptrack, Kletterblock und offene Spielwiesen direkt am Ortsrand ohne Durchgangsverkehr.", "why": "Kostenlose Bewegung für alle Kinder im Tal.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "a6"},
+   {"id": "p7", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilde Gran Ega & Rü Tort", "description": "Naturnahe Bachläufe mit Kiesbänken, Bergweiden und Fußwegen bis nach Pescosta und Colfosco.", "why": "Bremst Hochwasser und bringt seltene Gebirgs-Vögel und Forellen zurück.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w3"},
+   {"id": "p8", "district": "d3", "type": "swimming_pond", "shape": "none", "color": null, "name": "Bergwasser-Naturteich am Rü Tort", "description": "Ein von Wasserpflanzen geklärter kleiner Badeteich mit Holzsteg und sonniger Liegewiese.", "why": "Naturnahe Erholung mitten im Tal.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w2"},
+   {"id": "p9", "district": "d3", "type": "hydro_plant", "shape": "none", "color": null, "name": "Fischfreundliches Bergbach-Kraftwerk", "description": "Erzeugt sauber und leise Strom aus dem Gefälle der Dolomitenbäche – auch im tiefen Winter.", "why": "Unabhängige Energie direkt aus dem Gadertal.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "w4"},
+   {"id": "p10", "district": "d4", "type": "cable_car", "shape": "none", "color": null, "name": "Solar-Gondelbahn Boè & Col Alto", "description": "Die echten Seilbahnen von Corvara schweben mit 100 % erneuerbarem Strom hinauf auf die Dolomiten-Hochebenen.", "why": "Ersetzt tausende Autos auf den Bergpässen und schont das UNESCO-Welterbe.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 3", "🦅 Adler 4"], "anchor": "l4"},
+   {"id": "p11", "district": "d4", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Pass-Shuttle-Drehscheibe", "description": "Leise Elektro-Busse im 10-Minuten-Takt über Grödnerjoch, Campolongo und hinunter ins Pustertal zur Bahn.", "why": "Macht die Dolomitenpässe endlich leise und abgasfrei.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "s1"},
+   {"id": "p12", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Ladinische Holz-Wohnhäuser", "description": "Bezahlbare Wohnungen aus heimischem Lärchenholz für einheimische Familien statt ungenutzter Zweitwohnungen.", "why": "Damit Corvara ein echtes, lebendiges Dorf bleibt.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 8"], "anchor": "q6"},
+   {"id": "p13", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Holz-Fernwärme Alta Badia", "description": "Nutzt Restholz aus den umliegenden Wäldern für saubere Wärme auf 1.540 Metern Seehöhe.", "why": "Klare, reine Winterluft im Hochgebirge.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 3"], "anchor": "q7"},
+   {"id": "p14", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Lärchen- & Zirben-Schutzwald", "description": "Gemischter Bergwald an den steilen Hängen unter dem Sassongher schützt Dorf und Wege vor Lawinen und Muren.", "why": "Nach Windwurf und Klimawandel stärker und vielfältiger.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a3"},
+   {"id": "p15", "district": "d5", "type": "beehives", "shape": "none", "color": null, "name": "Alpenblumen- & Bienenwiesen Arlara", "description": "Artenreiche Bergwiesen voller Arnika, Enzian und Wildbienen rund um die Almen.", "why": "Bewahrt die einzigartige Alpenflora der Dolomiten.", "theme": "nature", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 5"], "anchor": "a1"},
+   {"id": "p16", "district": "d5", "type": "climbing_wall", "shape": "none", "color": null, "name": "Natur-Klettergarten am Sassongher-Fuß", "description": "Übungsfelsen und schattige Aussichtsplattform für junge Bergsteigerinnen und Bergsteiger.", "why": "Begeistert Kinder für respektvolles Bergsteigen.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 3"], "anchor": "a8"},
+   {"id": "p17", "district": "d3", "type": "custom", "shape": "floating_island", "color": "#6ac498", "name": "Schwebender Dolomiten-Sternengarten", "description": "Eine blühende Aussichtsplattform schwebt über Corvara – abends gedimmt für einen klaren Blick in die Milchstraße.", "why": "Schützt den dunklen Nachthimmel der Dolomiten.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 8", "🐿️ Eichhörnchen 2"], "anchor": "w3"}
+  ],
+  "energy": [{"source": "hydro", "share": 38}, {"source": "solar", "share": 32}, {"source": "biomass", "share": 20}, {"source": "heat_pump", "share": 10}],
+  "tour": [
+   {"place": "p1", "text": "Bëgnodüs a Corvara 2050! Das Dorf unter dem Sassongher ist still, grün und autofrei."},
+   {"place": "c2", "text": "Die großen Asphaltparkplätze an der Strada Burjé wurden entsiegelt und sind heute blühende Alpenparks."},
+   {"place": "p10", "text": "Die Gondelbahnen Boè und Col Alto schweben mit 100 % Sonnen- und Wasserkraft über das Tal."},
+   {"place": "p7", "text": "Entlang von Gran Ega und Rü Tort fließen naturnahe Bergbäche durch artenreiche Blumenwiesen."},
+   {"place": "p14", "text": "Hoch hinauf schützt ein vielfältiger Lärchen- und Zirbenwald das Tal vor Lawinen und Starkregen."}
+  ],
+  "voices": [
+   {"from": "🐐 Steinbock 3", "text": "Schluss mit dem Motorrad- und Autolärm auf den Dolomitenpässen – Stille gehört zu den Bergen!"},
+   {"from": "🦉 Uhu 8", "text": "Wir wollen, dass junge Ladinerinnen und Ladiner hier bezahlbar wohnen können."},
+   {"from": "🐝 Biene 5", "text": "Schützt unsere blühenden Bergwiesen und lasst nachts die Sterne leuchten."}
+  ],
+  "tensions": [
+   {"topic": "Welterbe Dolomiten & Klimawandel im Winter", "sides": ["Skifahren und Tourismus sichern viele Arbeitsplätze im Gadertal.", "Wärmere Winter, Kunstschnee-Wasserverbrauch und Verkehrsstaus belasten die sensible Hochgebirgsnatur."], "question": "Wie sieht nachhaltiger Vier-Jahreszeiten-Tourismus in den Dolomiten 2050 aus?"}
+  ],
+  "missing": ["Wie erreichen Gäste aus ganz Europa Corvara bequem per Bahn und Shuttle-Bus ganz ohne Auto?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreies Corvara", "text": "Im Dorfzentrum fahren nur noch leise E-Shuttles, Lastenräder und Anrainer.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a14", "change": "depave_park", "title": "Alpenpark statt Parkplatz Burjé", "text": "Der große Parkplatz wird entsiegelt und wird zum grünen Spiel- und Schattenpark.", "theme": "climate", "contributors": ["🐻 Bär 7"]},
+   {"id": "c3", "feature": "a19", "change": "flower_meadow", "title": "Bergblumenwiese Burjé", "text": "Wo heute Autos parken, blühen 2050 Arnika, Klee und Wildblumen.", "theme": "nature", "contributors": ["🐝 Biene 5"]},
+   {"id": "c4", "feature": "a23", "change": "depave_park", "title": "Dorfpark an der Strada Col Alt", "text": "Entsiegelter Platz mit Lärchenbänken und klarem Bergwasser.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 2"]},
+   {"id": "c5", "feature": "w3", "change": "river_restore", "title": "Renaturierte Gran Ega", "text": "Kiesbänke und natürliche Ufer entlang des Gadertaler Bergbachs.", "theme": "nature", "contributors": ["🐟 Forelle 6"]},
+   {"id": "c6", "feature": "a1", "change": "keep", "title": "Almwiesen Arlara bleiben", "text": "Die weiten, grünen Bergwiesen bleiben unverbaut für Natur und Almwirtschaft.", "theme": "nature", "contributors": ["🐝 Biene 5"]}
+  ]
+ },
+ "siteUrl": "demo/corvara-site.json"
+}

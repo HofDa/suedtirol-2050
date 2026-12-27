@@ -1,0 +1,77 @@
+{
+ "note": "Beispielwelt für Innichen / San Candido – Hochpustertal. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-26T21:35:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Innichen / San Candido",
+  "school": "Mittelschule Innichen (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1173,
+  "terrain": "valley",
+  "E": 750572,
+  "N": 5180719,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Innichen 2050 – Grünes Tor zu den Drei Zinnen",
+  "tagline": "Lebendige Drau, autofreie Stifts-Altstadt, Solar-Haunoldbahn, Bahn-Drehscheibe und klimafitte Bergwälder",
+  "summary": "Im Innichen von 2050 empfängt das Hochpustertal Gäste und Einheimische leise, grün und ohne Stau. Rund um die romanische Stiftskirche, den St.-Michaels-Platz und den Franziskanergarten ist das Zentrum autofrei. Die junge Drau und der Sextner Bach fließen wieder durch grüne Kiesbänke, die Züge am Bahnhof verbinden Südtirol und Osttirol im engen Takt, der Haunold-Sessellift läuft mit Sonnenstrom, und rundherum wächst ein gemischter Dolomiten-Schutzwald nach dem Borkenkäfer neu heran.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreie Stifts-Altstadt", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Zwischen Stiftskirche, St.-Michaels-Platz, Peter-Paul-Rainer-Straße und Franziskanergarten: still, grün und lebendig.", "anchor": "q1"},
+   {"id": "d2", "name": "Schulcampus & Haunold-Tor", "kind": "school", "direction": "se", "size": "medium", "features": ["solar_roofs", "bike_lanes", "rain_gardens"], "description": "Grundschule, Mittelschule, WFO, Josef-Resch-Haus und die Talstation der Haunoldbahn rücken autofrei zusammen.", "anchor": "l17"},
+   {"id": "d3", "name": "Lebendige Drau & Drauradweg", "kind": "water", "direction": "n", "size": "large", "features": ["flower_strips", "benches"], "description": "Naturnahe Ufer an der jungen Drau und am Sextner Bach, verbunden mit dem berühmten Drauradweg Richtung Lienz.", "anchor": "w1"},
+   {"id": "d4", "name": "Bahnhof-Drehscheibe & Holz-Wohnen", "kind": "housing", "direction": "w", "size": "large", "features": ["solar_roofs", "green_roofs", "wooden_buildings", "bike_lanes"], "description": "Grenzüberschreitender Bahn- und Radknoten am Bahnhof Innichen und leistbare Holzhäuser für junge Familien.", "anchor": "l14"},
+   {"id": "d5", "name": "Dolomiten-Schutzwald am Haunold", "kind": "energy", "direction": "s", "size": "large", "features": ["flower_strips"], "description": "Lärchen, Zirben, Fichten und Laubbäume bilden an den Hängen des Haunold einen widerstandsfähigen Mischwald.", "anchor": "a6"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Stiftskirche Innichen", "description": "Das bedeutendste romanische Bauwerk der Ostalpen steht in einer ruhigen, autofreien und grünen Altstadt.", "why": "Jahrhundertealte Geschichte schützen und erlebbar halten.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 1"], "anchor": "l6"},
+   {"id": "p2", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Dolomiten-Quellbrunnen am St.-Michaels-Platz", "description": "Frisches Bergwasser plätschert über helle Dolomitsteine, umgeben von Bäumen und Holzbänken.", "why": "Treffpunkt und kühle Erfrischung für Einheimische und Kinder.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "s11"},
+   {"id": "p3", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Hochpustertaler Bauernmarkt", "description": "Almkäse, Roggenbrot, Beeren und Holzhandwerk aus Sexten, Toblach und Innichen in der Peter-Paul-Rainer-Straße.", "why": "Stärkt Bergbauernhöfe und bringt echtes Handwerk ins Zentrum.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 6"], "anchor": "s4"},
+   {"id": "p4", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Offene Bibliothek Peter Paul Rainer", "description": "Warmer Lern- und Leseort mit digitaler Werkstatt, Lesegarten und Platz für junge Ideen.", "why": "Wissen, Ruhe und Gemeinschaft für alle Generationen.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l12"},
+   {"id": "p5", "district": "d1", "type": "community_garden", "shape": "none", "color": null, "name": "Blühender Franziskanergarten", "description": "Kräuterbeete, alte Obstbäume, Bienenstöcke und Schattenbänke mitten im historischen Ortskern.", "why": "Ein grünes Herz, das allen offensteht.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 6", "🦉 Uhu 2"], "anchor": "a7"},
+   {"id": "p6", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Grüner Schulcampus Innichen", "description": "Grundschule, Mittelschule und WFO teilen sich einen begrünten Campus mit Solardächern, Werkstätten und Freiluft-Klassen.", "why": "Modernes Lernen mitten in den Dolomiten.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 4"], "anchor": "l17"},
+   {"id": "p7", "district": "d2", "type": "youth_center", "shape": "none", "color": null, "name": "Jugend- & Kreativhaus beim Josef-Resch-Haus", "description": "Musikproberaum, Skaterampe, Repair-Café und offene Treffräume für Jugendliche aus dem ganzen Hochpustertal.", "why": "Damit Jugendliche im Tal bleiben und sich einbringen.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "l13"},
+   {"id": "p8", "district": "d2", "type": "cable_car", "shape": "none", "color": null, "name": "Solar-Haunoldbahn", "description": "Der echte Sessellift auf den Haunold (Monte Baranci) fährt mit 100 % Sonnen- und Wasserkraft – autofrei ins Wander- und Riesenreich.", "why": "Bergerlebnis direkt vom Ortsrand ohne Parkplatz-Stau.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "l10"},
+   {"id": "p9", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilde junge Drau & Sextner Bach", "description": "Wo Drau und Sextner Bach zusammenfließen, wachsen wieder Weiden, Kiesbänke und bunte Uferwiesen.", "why": "Schützt das Dorf vor Hochwasser und schenkt Forellen und Vögeln Heimat.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 8"], "anchor": "w1"},
+   {"id": "p10", "district": "d3", "type": "swimming_pond", "shape": "none", "color": null, "name": "Natur-Erfrischung am Sextner Bach", "description": "Flache Holzstege, klare Bergwasser-Becken und schattige Wiesen am Zusammenfluss.", "why": "Natürliche Sommer-Abkühlung kostenlos für Familien.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 8"], "anchor": "w2"},
+   {"id": "p11", "district": "d3", "type": "hydro_plant", "shape": "none", "color": null, "name": "Fischfreundliche Drau-Wasserkraft", "description": "Leise Kleinwasserkraft mit natürlicher Fischtreppe erzeugt rund um die Uhr sauberen Regionalstrom.", "why": "Verlässliche Energie auch im langen Hochpustertaler Winter.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 1"], "anchor": "w1"},
+   {"id": "p12", "district": "d3", "type": "bike_station", "shape": "none", "color": null, "name": "Drauradweg-Station Innichen", "description": "Überdachte E-Bike-Ladestation, Reparatur-Säule und Trinkbrunnen direkt am internationalen Drauradweg.", "why": "Macht Radreisen und Alltagsradeln zwischen Toblach, Innichen und Lienz noch leichter.", "theme": "mobility", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "s17"},
+   {"id": "p13", "district": "d4", "type": "train_station", "shape": "none", "color": null, "name": "Europa-Bahnhof Innichen", "description": "Direkte Züge im engen Takt nach Bruneck, Bozen, Innsbruck und Lienz, mit großem Fahrradparkhaus und Elektro-Bussen ins Sextental.", "why": "Gäste zu den Drei Zinnen reisen mit Bahn und Bus statt im Autostau an.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 1", "🦊 Fuchs 4"], "anchor": "l14"},
+   {"id": "p14", "district": "d4", "type": "skate_park", "shape": "none", "color": null, "name": "Sport- & Bewegungspark Im Pizanger", "description": "Offene Sportfelder, Skatepark, Kletterblock und schattige Bäume für alle Kinder und Jugendlichen.", "why": "Bewegung, Spiel und Begegnung mitten im Grünen.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "a15"},
+   {"id": "p15", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Hochpustertaler Holz-Wohnhäuser", "description": "Nachhaltige, bezahlbare Wohnungen aus heimischem Lärchen- und Fichtenholz für junge Einheimische und Senioren.", "why": "Damit Einheimische im Tourismusort bezahlbar wohnen können.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 2", "🦊 Fuchs 4"], "anchor": "a26"},
+   {"id": "p16", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Holz-Fernwärme Innichen", "description": "Schadholz und Restholz aus der Waldpflege heizen Schulen, Krankenhaus und Wohnhäuser rauchfrei durch den Winter.", "why": "Nützt lokales Holz sinnvoll und ersetzt Heizöl komplett.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a23"},
+   {"id": "p17", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Dolomiten-Mischwald", "description": "Nach Windwurf und Borkenkäfer wächst am Haunold und Innichberg ein gesunder Mischwald aus Lärchen, Zirben und Laubbäumen.", "why": "Schützt Innichen langfristig vor Lawinen, Muren und neuen Schädlingen.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 5", "🦌 Hirsch 9"], "anchor": "a6"},
+   {"id": "p18", "district": "d5", "type": "custom", "shape": "floating_island", "color": "#6cc494", "name": "Schwebender Dolomiten-Alpengarten", "description": "Eine blühende Insel mit seltenen Alpenblumen schwebt über der Drau und lädt zum Staunen über die Drei-Zinnen-Landschaft ein.", "why": "Erinnert alle daran, wie kostbar und verletzlich die Dolomiten sind.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐝 Biene 6", "🐿️ Eichhörnchen 3"], "anchor": "w1"}
+  ],
+  "energy": [{"source": "hydro", "share": 34}, {"source": "solar", "share": 30}, {"source": "biomass", "share": 24}, {"source": "heat_pump", "share": 8}, {"source": "wind", "share": 4}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Innichen 2050! Rund um die romanische Stiftskirche und den St.-Michaels-Platz ist es still und autofrei."},
+   {"place": "p9", "text": "Die junge Drau und der Sextner Bach haben wieder breite Kiesbänke, Weiden und lebendige Ufer."},
+   {"place": "c2", "text": "Aus dem großen Asphaltparkplatz Im Pizanger ist ein grüner Familienpark mit vielen Schattenbäumen geworden."},
+   {"place": "p13", "text": "Am Europa-Bahnhof Innichen kommen Züge aus West und Ost im engen Takt an – die Drei Zinnen sind ohne Autostau erreichbar."},
+   {"place": "p8", "text": "Mit der Solar-Haunoldbahn geht es zum Abschluss hinauf über den neuen Dolomiten-Mischwald."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 1", "text": "Schluss mit dem Sommerstau auf der Pustertaler Straße – Bahn und Bus machen das Tal frei!"},
+   {"from": "🐐 Steinbock 5", "text": "Pflanzt nach dem Borkenkäfer gemischte Wälder, die Wind und Wärme aushalten."},
+   {"from": "🦉 Uhu 2", "text": "Wir wollen leistbare Wohnungen in Innichen, nicht nur Ferienbetten."}
+  ],
+  "tensions": [
+   {"topic": "Weltnaturerbe Dolomiten & Tourismus", "sides": ["Gäste aus aller Welt bringen Arbeitsplätze und Lebendigkeit ins Hochpustertal.", "Verkehrsstaus, steigende Mieten und volle Wege belasten Dorf und Bergnatur."], "question": "Wie bleibt Innichen gastfreundlich und gleichzeitig ein bezahlbares, ruhiges Zuhause?"}
+  ],
+  "missing": ["Wie gestalten wir nachhaltigen Wintertourismus, wenn in tieferen Lagen künftig weniger Naturschnee fällt?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreie Altstadt Innichen", "text": "St.-Michaels-Platz, Peter-Paul-Rainer-Straße und Stiftsbezirk sind komplett autofrei.", "theme": "mobility", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c2", "feature": "a10", "change": "depave_park", "title": "Familienpark statt Parkplatz Im Pizanger", "text": "Fast ein Hektar heißer Asphalt wird entsiegelt und wird zum grünen Park für alle.", "theme": "climate", "contributors": ["🐻 Bär 7"]},
+   {"id": "c3", "feature": "a5", "change": "depave_park", "title": "Parkplatz West wird Bahnhofspark", "text": "Schattige Bäume und Wiesen empfangen Bahnreisende direkt beim Aussteigen.", "theme": "climate", "contributors": ["🦊 Fuchs 4"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Renaturierte Drau", "text": "Kiesbänke, Weiden und natürliche Hochwasser-Flächen entlang der jungen Drau.", "theme": "nature", "contributors": ["🐟 Forelle 8"]},
+   {"id": "c5", "feature": "s14", "change": "bike_street", "title": "Fahrradstraße Bahnhofstraße", "text": "Sichere, breite Radachse vom Bahnhof direkt ins Zentrum und zum Drauradweg.", "theme": "mobility", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c6", "feature": "a1", "change": "keep", "title": "Bergwiesen Prati di Raut bleiben", "text": "Die weiten offenen Wiesen im Osten von Innichen bleiben unverbaut für Landwirtschaft und Natur.", "theme": "nature", "contributors": ["🐝 Biene 6"]},
+   {"id": "c7", "feature": "a13", "change": "flower_meadow", "title": "Bergblumenwiese an der Botenbrücke", "text": "Ein alter Parkplatz verwandelt sich in eine farbenfrohe Alpenblumen-Wiese.", "theme": "nature", "contributors": ["🐝 Biene 6"]}
+  ]
+ },
+ "siteUrl": "demo/innichen-site.json"
+}

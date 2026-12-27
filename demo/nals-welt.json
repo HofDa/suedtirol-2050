@@ -1,0 +1,74 @@
+{
+ "note": "Beispielwelt für Nals / Nalles – das blühende Rosendorf an der Weinstraße zwischen Bozen und Meran mit Rathausplatz, Grundschule, Bibliothek, Schwanburg, Ansitz Stachelburg, Bildungshaus Lichtenburg, Schwimmbad Nals, 9,1 ha Solar-Gewerbe und 425 ha Wald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T07:03:00.000Z",
+ "answerCount": 10,
+ "place": {
+  "name": "Nals",
+  "school": "Grundschule Nals (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 293,
+  "terrain": "valley",
+  "E": 669028,
+  "N": 5156797,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Nals 2050 – Kühles Rosendorf der Burgen, Gärten & Solarkraft",
+  "tagline": "Rosengärten statt 3.000 m² Parkplätze P1/P2, Schwanburg & Lichtenburg, 9,1 ha Solar-Giessen & Etsch-Radweg",
+  "summary": "Im Nals von 2050 duftet das berühmte Rosendorf an der Südtiroler Weinstraße nach tausenden klimarobusten Wild- und Kletterrosen, die kühle Schattenpergolen und historische Ansitze wie Schwanburg und Stachelburg umranken. Die beiden großen zentralen Parkplätze P1 und P2 (über 3.000 Quadratmeter Asphalt mitten im Ort!) sind zu blühenden Rosen- und Wassergärten zwischen Rathausplatz, Spielplatz, Grundschule und Bibliothek geworden. Im Norden verbinden sich Festplatz, Solar-Schwimmbad, Fußballplatz und das Bildungshaus Lichtenburg zu einer grünen Freizeitmeile, während 9,1 Hektar Solardächer in der Gewerbezone Giessen und an der Vilpianerstraße sauberen Strom liefern und der schattige Radweg zum Bahnhof Vilpian-Nals schnelle 15-Minuten-Züge nach Bozen und Meran erschließt.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Rosendorf-Herz & Rathausplatz", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels", "facade_greening"], "description": "Rathausplatz, Haus der Vereine, Galerie Niedermair, Spielplatz, entsiegelte Rosengärten P1/P2 und Grundschule.", "anchor": "q1"},
+   {"id": "d2", "name": "Schwimmbad, Festplatz & Lichtenburg Nord", "kind": "leisure", "direction": "n", "size": "large", "features": ["street_trees", "bike_lanes", "flower_strips"], "description": "Schwimmbad Nals, Festplatz-Park, Fußballplatz, Bildungshaus Lichtenburg und Ruine Casatsch.", "anchor": "a10"},
+   {"id": "d3", "name": "9,1 ha Solar-Giessen, Etsch & Bahnhof-Link Ost", "kind": "energy", "direction": "ne", "size": "large", "features": ["solar_roofs", "bike_lanes", "green_roofs"], "description": "Gewerbezone Giessen (7,1 ha) & Gewerbe Vilpianerstraße (2,0 ha) mit Solardächern, Etsch und Radweg Bozen-Meran.", "anchor": "a4"},
+   {"id": "d4", "name": "Schwanburg, Bio-Weinberge & Wald Südwest", "kind": "nature", "direction": "sw", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Historische Schwanburg, Ansitz Stachelburg, Bio-Weinterrassen Sirmian und 420 Hektar kühler Bergwald.", "anchor": "a5"},
+   {"id": "d5", "name": "Blühende Bio-Obstgärten & Agri-Solar Ost", "kind": "farm", "direction": "e", "size": "large", "features": ["flower_strips", "solar_roofs"], "description": "Über 410 Hektar Obstgärten im Etschtal mit Bienenhecken, Tropfbewässerung und Solar-Hageldächern.", "anchor": "a1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Rathausplatz & Rosengarten statt P1 & P2", "description": "Über 3.011 Quadratmeter zentrale Parkplätze (P1 & P2) verwandeln sich in duftende Rosen- und Schattengärten mit Trinkbrunnen und Pergolen rund um Rathaus und Galerie Niedermair.", "why": "Bricht die Sommerhitze mitten im Rosendorf und schenkt Menschen Raum statt Blech.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦎 Salamandra 1", "🦊 Fuchs 2"], "anchor": "a3"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Grüner Bildungs-Campus Grundschule & Bibliothek Nals", "description": "Grundschule Nals, Bibliothek und der 1.672 m² große Spielplatz an der Dr.-Gregor-Gasser-Straße erhalten autofreie Schulwege, Rosengarten und Solardach.", "why": "Sichere Wege und lebendiges Lernen mitten im Dorf.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "l9"},
+   {"id": "p3", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Blühender Nalserbach- & Spielgarten Nordwest", "description": "Der entsiegelte Parkplatz P1 und der klare Nalserbach wachsen zu einer kühlen grünen Oase neben dem Haus der Vereine zusammen.", "why": "Bringt fließendes Wasser und Bienenblüten direkt vor die Haustür.", "theme": "nature", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a6"},
+   {"id": "p4", "district": "d2", "type": "swimming_pond", "shape": "none", "color": null, "name": "Solar-Schwimmbad, Festplatz-Park & Sportpark Nord", "description": "Schwimmbad Nals (6.816 m²), der grüne Festplatz-Park (4.514 m²) und der 1,3 Hektar große Fußballplatz bilden eine kühle, solarbeheizte Sommer-Freizeitwelt.", "why": "Bewegung, Abkühlung und Gemeinschaft für das ganze Dorf.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 4", "🐟 Forelle 5"], "anchor": "a10"},
+   {"id": "p5", "district": "d2", "type": "community_center", "shape": "none", "color": null, "name": "Bildungshaus Lichtenburg – Zukunfts- & Klima-Akademie", "description": "Das traditionsreiche Bildungshaus öffnet seine Gärten für Jugend-Klimacamps, Kulturabende und generationenübergreifende Werkstätten.", "why": "Stärkt Bildung, Dialog und Nachhaltigkeit im Herzen des Burggrafenamts.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 6"], "anchor": "l8"},
+   {"id": "p6", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "9,1 Hektar Solar-Gewerbe Giessen & Vilpianerstraße", "description": "Die großen Hallendächer der Gewerbezone Giessen (7,1 ha) und an der Vilpianerstraße (2,0 ha) produzieren sauberen Strom für Nals, Vilpian und Andrian.", "why": "Riesige grüne Stromproduktion komplett auf bestehenden Betriebsdächern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a4"},
+   {"id": "p7", "district": "d3", "type": "bike_station", "shape": "none", "color": null, "name": "Super-Radweg zum Bahnhof Vilpian-Nals & Bozen–Meran", "description": "Eine schattige Rad-Allee und 15-Minuten-E-Shuttles verknüpfen Nals in wenigen Minuten mit dem Bahnhof Vilpian-Nals und dem Etsch-Radweg.", "why": "Schneller, kühler und stressfreier als jeder Stau auf der MeBo.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 8"], "anchor": "s26"},
+   {"id": "p8", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Etsch & Renaturierter Giessengraben", "description": "Renaturierte Ufer an Etsch und Giessengraben schaffen kühle Wasser-Korridore, Hochwasserschutz und Lebensraum für Eisvogel und Libelle.", "why": "Bringt lebendige Flussnatur zurück in den fruchtbaren Talboden.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 5"], "anchor": "w3"},
+   {"id": "p9", "district": "d4", "type": "landmark", "shape": "none", "color": null, "name": "Burgen- & Rosenpfad Schwanburg – Stachelburg – Casatsch", "description": "Ein autofreier Spazierweg durch historische Weinberge verbindet die mittelalterliche Schwanburg, Ansitz Stachelburg und die Aussicht von Ruine Casatsch.", "why": "Macht Nals' reiche Burgen- und Weinkultur sanft und ruhig erlebbar.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 6"], "anchor": "l7"},
+   {"id": "p10", "district": "d4", "type": "vineyard", "shape": "none", "color": null, "name": "Nalser Bio-Weinberge & Sirmianer Weißburgunder", "description": "Berühmte Hanglagen rund um Sirmian und Schwanburg wachsen biologisch mit begrünten Rebzeilen, Wildrosen-Hecken und Trockenmauern.", "why": "Verbindet Spitzenweinbau mit lebendigem Natur- und Bienenschutz.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 9"], "anchor": "a12"},
+   {"id": "p11", "district": "d4", "type": "protection_forest", "shape": "none", "color": null, "name": "420 Hektar Kühler Sirmianer & Casatsch-Bergwald", "description": "Dichte Misch- und Kastanienwälder westlich des Dorfes schützen vor Starkregen und senden jeden Abend kühle Frischluft über das Rosendorf.", "why": "Die beste natürliche Klimaanlage für heiße Unterland- und Etschtal-Sommer.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 10"], "anchor": "a5"},
+   {"id": "p12", "district": "d5", "type": "agri_pv", "shape": "none", "color": null, "name": "410 Hektar Bio-Obstgärten & Agri-Solar im Talboden", "description": "Zwischen Nals und der Etsch wachsen Bio-Äpfel neben bunten Blühstreifen, Nistkästen und schattenspendenden Solar-Hagelschutz-Dächern.", "why": "Schützt Obst vor Hitze und Hagel und stärkt die Energiewende.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 9", "🐐 Steinbock 7"], "anchor": "a1"},
+   {"id": "p13", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Rosen-Nebelbrunnen am Rathausplatz", "description": "Kühle Trink- und Sprühnebel-Brunnen unter Rosenbögen machen den Spaziergang zwischen Rathaus, Galerie und Schule selbst im August angenehm.", "why": "Spürbare Abkühlung für Kinder, Senioren und Gäste.", "theme": "climate", "wild": false, "size": "small", "count": 2, "contributors": ["🦎 Salamandra 1"], "anchor": "a8"},
+   {"id": "p14", "district": "d1", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Kühle Holz-Wohnungen mit begrünten Rosenfassaden", "description": "Sanierte Dorfhäuser und klimafitte Holz-Wohnungen sichern bezahlbares Wohnen im Dorf ohne neue Obst- oder Weingärten anzutasten.", "why": "Hält junge Familien in einer lebendigen Dorfgemeinschaft.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 2"], "anchor": "a35"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "arch", "color": "#d96283", "name": "Blühender Rosen-Klima-Bogen im neuen Dorfgarten", "description": "Ein hoher, dicht mit duftenden historischen Nalser Kletterrosen bewachsener Holz- und Schattenbogen bildet den Eingang zum neuen autofreien Dorfgarten – voller Bienen, Schatten und kühlem Nebel.", "why": "Das blühende Wahrzeichen des Rosendorfs Nals im Jahr 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐝 Biene 9", "🦎 Salamandra 1"], "anchor": "a22"}
+  ],
+  "energy": [{"source": "solar", "share": 60}, {"source": "hydro", "share": 20}, {"source": "heat_pump", "share": 14}, {"source": "biomass", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen im Rosendorf Nals 2050! Die alten Parkplätze P1 und P2 mitten im Zentrum blühen heute als duftende Rosen- und Schattengärten."},
+   {"place": "p2", "text": "Rund um Grundschule, Bibliothek, Spielplatz und Rathausplatz gehen Kinder sicher unter grünen Rosenbögen."},
+   {"place": "p4", "text": "Im Norden laden das solarbeheizte Schwimmbad, der Festplatz-Park und das Bildungshaus Lichtenburg zum Erleben ein."},
+   {"place": "p6", "text": "9,1 Hektar Solardächer in der Gewerbezone Giessen machen Nals zur grünen Energiegemeinde, verbunden per Radweg mit dem Bahnhof Vilpian-Nals."},
+   {"place": "p9", "text": "Und Schwanburg, Stachelburg, Bio-Weinberge sowie 425 Hektar kühler Bergwald bewahren den ganzen Zauber von Nals."}
+  ],
+  "voices": [
+   {"from": "🦎 Salamandra 1", "text": "Macht aus P1 und P2 mitten im Dorf echte Rosengärten mit Schattenbäumen und kühlem Wasser!"},
+   {"from": "🦅 Adler 8", "text": "Eine sichere, schattige Rad-Allee zum Bahnhof Vilpian-Nals und nach Bozen macht das Auto überflüssig!"},
+   {"from": "🐐 Steinbock 7", "text": "Über 9 Hektar Gewerbedächer in der Zone Giessen reichen für sauberen Strom im ganzen Dorf!"}
+  ],
+  "tensions": [
+   {"topic": "Pendler- & MeBo-Verkehr vs. grünes Gartendorf", "sides": ["Die zentrale Lage zwischen Bozen und Meran zieht Betriebe und neue Bewohner an.", "Verkehr durch die Ortsdurchfahrt und große Parkplätze mindern Ruhe und kühles Mikroklima."], "question": "Wie verknüpfen wir den Bahnhof Vilpian-Nals, E-Shuttles und ein entsiegeltes, autofreies Dorfzentrum optimal?"}
+  ],
+  "missing": ["Wie verbinden wir den hochgelegenen Weiler Sirmian mit häufigen, leisen E-Rufbussen noch besser mit dem Dorfzentrum?"],
+  "changes": [
+   {"id": "c1", "feature": "a8", "change": "car_free", "title": "Autofreier Rathausplatz Nals", "text": "Das Dorfzentrum gehört Fußgängern, Kindern und duftenden Rosenbögen.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "a3", "change": "depave_park", "title": "Rosengarten statt Parkplatz P2", "text": "1.870 m² Asphalt mitten im Ort werden zum blühenden Schattengarten.", "theme": "climate", "contributors": ["🦎 Salamandra 1"]},
+   {"id": "c3", "feature": "a6", "change": "depave_park", "title": "Nalserbach-Garten statt Parkplatz P1", "text": "1.141 m² Parkplatz verwandeln sich in eine kühle grüne Oase.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c4", "feature": "s26", "change": "bike_street", "title": "Schattiger Rad-Express Bozen–Meran", "text": "Sichere Radverbindung direkt zum Bahnhof Vilpian-Nals.", "theme": "mobility", "contributors": ["🦅 Adler 8"]},
+   {"id": "c5", "feature": "a4", "change": "solar_roofs", "title": "7,1 ha Solar-Gewerbe Giessen", "text": "Alle bestehenden Hallendächer erzeugen sauberen Gemeinschaftsstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 7"]},
+   {"id": "c6", "feature": "w3", "change": "river_restore", "title": "Lebendige Etsch-Ufer", "text": "Grüne Auen sichern Biodiversität und Abkühlung im Tal.", "theme": "nature", "contributors": ["🐟 Forelle 5"]},
+   {"id": "c7", "feature": "a5", "change": "keep", "title": "277 ha Bergwald Sirmian bleiben", "text": "Der kühlende Hangwald bleibt unberührtes Klimaschutzgebiet.", "theme": "climate", "contributors": ["🦌 Hirsch 10"]}
+  ]
+ },
+ "siteUrl": "demo/nals-site.json"
+}

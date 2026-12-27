@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Algund / Lagundo bei Meran mit echtem Sessellift/Gondelbahn Vellau, Algunder Waal, Bahnhof Algund und Schloss Forst. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:35:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Algund",
+  "school": "Schulcampus Algund (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 340,
+  "terrain": "slope",
+  "E": 662359,
+  "N": 5172074,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Algund 2050 – Kühles Gartendorf am Waal & Vellau-Lift",
+  "tagline": "Grüne Gärten zwischen Meran und Vinschgau, schwebende Bahn nach Vellau, Vinschger Bahn und wilde Etsch",
+  "summary": "Im Algund von 2050 macht das Gartendorf seinem Namen alle Ehre: Zwischen Pfarrkirche, Rathaus, Bibliothek und Schulcampus flanieren Menschen unter schattigen Pergolen und plätschernden Waal-Rinnen. Vom Bahnhof Algund rollen elektrische Züge im 15-Minuten-Takt nach Meran, Bozen und ins Vinschgau, während die Seilbahn hinauf nach Vellau Ausflügler lautlos in die Bergluft trägt. Entlang der Etsch verbinden grüne Auen und der Abenteuerspielplatz alle Fraktionen von Forst bis Plars, die Brauerei Forst und alle Gewerbedächer liefern Sonnenstrom, und die sonnigen Wein- und Apfelhänge blühen biologisch.",
+  "setting": {"terrain": "slope", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Garten-Zentrum Algund", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels", "facade_greening"], "description": "Pfarrkirche St. Josef, Rathaus, Bibliothek und Schulcampus mit schattigen Gärten und Trinkbrunnen.", "anchor": "q1"},
+   {"id": "d2", "name": "Vellau-Seilbahn, Waalweg & Weinberge", "kind": "nature", "direction": "nw", "size": "large", "features": ["flower_strips", "benches"], "description": "Algunder Waalweg, sonnige Weinberge, Bergwald und die schwebende Seilbahn hinauf nach Vellau.", "anchor": "w4"},
+   {"id": "d3", "name": "Etsch-Auen, Freibad & Forst", "kind": "water", "direction": "sw", "size": "large", "features": ["bike_lanes", "solar_roofs", "street_trees"], "description": "Schloss Forst, Natur-Freibad, großer Etsch-Park, Abenteuerspielplatz und Sonnenkraftwerk Forst.", "anchor": "q4"},
+   {"id": "d4", "name": "Bahnhof Algund & grüne Mobilität", "kind": "mixed", "direction": "se", "size": "large", "features": ["solar_roofs", "bike_lanes", "green_roofs"], "description": "Bahnhof Algund, Radschnellweg nach Meran, Solardächer in der Handwerkerzone und blühende Obstgärten.", "anchor": "l8"},
+   {"id": "d5", "name": "Dorf, Thurnstein & Sonnengärten", "kind": "farm", "direction": "ne", "size": "medium", "features": ["flower_strips", "wooden_buildings"], "description": "Altes Algunder Dorf, Schloss Thurnstein, St. Hippolyt und artenreiche Bio-Obst- und Weingärten.", "anchor": "q2"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Kühler Kirch- & Rathausgarten Algund", "description": "Weinlauben, Kastanienbäume und kühle Wasserläufe machen das Zentrum rund um St. Josef zur grünen Sommer-Oase.", "why": "Senkt die Sommerhitze im Meraner Becken spürbar.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦎 Salamander 2"], "anchor": "l1"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Garten-Schulcampus Steinachstraße", "description": "Großer begrünter Schulhof mit Schulgarten, Solardach, Außen-Klassenzimmer und sicherem Radweg aus allen Fraktionen.", "why": "Lernen im Grünen ohne Elterntaxis.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "a16"},
+   {"id": "p3", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Bibliothek & Nachbarschafts-Treff", "description": "Die Bibliothek wird zum zweisprachigen Treffpunkt mit Saatgut-Bibliothek, Repair-Café und schattigem Garten.", "why": "Stärkt Gemeinschaft zwischen Deutsch und Italienisch.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 3"], "anchor": "l4"},
+   {"id": "p4", "district": "d2", "type": "cable_car", "shape": "none", "color": null, "name": "Öko-Seilbahn & Korblift Vellau", "description": "Lautlos und elektrisch schwebt man über Weinberge und Kastanienwälder hinauf nach Vellau und in die Texelgruppe.", "why": "Ersetzt Autos auf der steilen Vellauer Bergstraße.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 4", "🐐 Steinbock 5"], "anchor": "a11"},
+   {"id": "p5", "district": "d2", "type": "water_retention", "shape": "none", "color": null, "name": "Lebendiger Algunder Waalweg", "description": "Der historische Bewässerungskanal spendet kühle Luft, speist die Trockenmauern und bleibt autofreier Lieblings-Spazierweg.", "why": "Traditionelle Südtiroler Klimaanpassung seit Jahrhunderten.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦎 Salamander 2"], "anchor": "w4"},
+   {"id": "p6", "district": "d2", "type": "protection_forest", "shape": "none", "color": null, "name": "Texelgruppe-Schutzwald über Algund", "description": "Über 250 Hektar klimafitter Kastanien- und Mischwald schützen die Hänge und schenken abends kühle Fallluft.", "why": "Kühle grüne Lunge direkt über dem Talkessel.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 6"], "anchor": "a2"},
+   {"id": "p7", "district": "d3", "type": "swimming_pond", "shape": "none", "color": null, "name": "Natur-Freibad & Etsch-Bürgerpark", "description": "Freibad und der 2,5 Hektar große Park werden zur zusammenhängenden grünen Sommer-Erholungszone am Wasser.", "why": "Abkühlung für Familien und Jugendliche an heißen Tagen.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "a4"},
+   {"id": "p8", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Renaturierte Etsch & Rad-Allee", "description": "Mehr Raum für Kiesbänke, Weiden und schattige Radwege entlang der Etsch Richtung Töll und Meran.", "why": "Schützt vor Hochwasser und verbindet den ganzen Burggrafenamt-Radweg.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "w1"},
+   {"id": "p9", "district": "d3", "type": "playground", "shape": "none", "color": null, "name": "Großer Abenteuerspielplatz Mitterplars", "description": "Kletterlandschaft aus Holz, Wasserspiel und Jugend-Sportfelder im grünen Westen von Algund.", "why": "Ein Paradies für Kinder aus Algund und Meran.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 8"], "anchor": "a20"},
+   {"id": "p10", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "Grüne Solar-Brauerei & Wärmenetz Forst", "description": "Fast 6 Hektar Brauerei-Dächer erzeugen Sonnenstrom und speisen Abwärme direkt ins Algunder Fernwärmenetz.", "why": "Traditionsbetrieb wird zum Vorbild für Kreislaufwirtschaft.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a1"},
+   {"id": "p11", "district": "d4", "type": "train_station", "shape": "none", "color": null, "name": "Schnell-Bahnhof Algund & E-Shuttle", "description": "Alle 15 Minuten Züge nach Meran, Bozen und ins Vinschgau – nahtlos verknüpft mit E-Bussen und Leihrädern.", "why": "Befreit die Mebo- und Vinschgauer Straße vom Stau.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "l8"},
+   {"id": "p12", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Handwerkerzone Langgasse", "description": "Begrünte Solardächer auf allen Gewerbehallen produzieren sauberen Bürgerstrom.", "why": "Nutzt bestehende Dächer für die Energiewende.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a25"},
+   {"id": "p13", "district": "d5", "type": "vineyard", "shape": "none", "color": null, "name": "Terrassen-Weinberge & Schloss Thurnstein", "description": "Artenreiche Bio-Weingärten und blühende Apfelwiesen schmücken die Sonnenhänge rund um das alte Dorf.", "why": "Bewahrt die berühmte Meraner Garten- und Kulturlandschaft.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 9"], "anchor": "a17"},
+   {"id": "p14", "district": "d5", "type": "orchard", "shape": "none", "color": null, "name": "Blühende Obstgärten & Bienen-Korridore", "description": "Zwischen den Obstwiesen von Algund wachsen Wildhecken, Blumenstreifen und Nisthilfen.", "why": "Sichert Bestäuber und gesunde Früchte direkt vor der Haustür.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 9"], "anchor": "a5"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "floating_island", "color": "#4ab383", "name": "Schwebender Algunder Garten-Balkon", "description": "Eine begrünte Aussichtsplattform voller Palmen, Zitronen und Alpenblumen schwebt am Hang und zeigt die mediterran-alpine Vielfalt von Algund.", "why": "Feiert die besondere Mischung aus Süd und Nord im Meraner Land.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 8", "🦊 Fuchs 1"], "anchor": "a6"}
+  ],
+  "energy": [{"source": "solar", "share": 48}, {"source": "hydro", "share": 30}, {"source": "heat_pump", "share": 14}, {"source": "biomass", "share": 8}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Algund 2050! Rund um St. Josef, Rathaus und Bibliothek grünt ein kühles, autofreies Gartendorf."},
+   {"place": "p4", "text": "Elektrisch und leise schwebt die Seilbahn über den Algunder Waalweg hinauf ins kühle Vellau."},
+   {"place": "p7", "text": "An der Etsch verbinden das Natur-Freibad, der große Park und der Abenteuerspielplatz alle Generationen."},
+   {"place": "p11", "text": "Am Bahnhof Algund steigen Pendler und Schüler direkt in die schnelle elektrische Bahn nach Meran und ins Vinschgau."},
+   {"place": "p10", "text": "Und Solar- und Wärmekraft auf Brauerei- und Gewerbedächern liefern saubere Energie für das ganze Dorf."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 4", "text": "Mit dem Zug und dem Radschnellweg sind wir in fünf Minuten in Meran – ganz ohne Stau!"},
+   {"from": "🦎 Salamander 2", "text": "Pflanzt schattige Lauben und haltet den Algunder Waal immer voller frischem Wasser."},
+   {"from": "🐝 Biene 9", "text": "Schützt unsere Gärten und Obstwiesen vor weiterem Beton!"}
+  ],
+  "tensions": [
+   {"topic": "Beliebtes Gartendorf vs. Flächenverbrauch", "sides": ["Viele Menschen schätzen das milde Klima und die Nähe zu Meran.", "Jedes neue Gebäude und jeder Parkplatz verdrängt wertvolle Gärten und kühle Luft."], "question": "Wie bewahren wir Algunds Garten-Charakter und schaffen trotzdem bezahlbare Wohnungen im Bestand?"}
+  ],
+  "missing": ["Wie machen wir die steilen Wege nach Plars, Vellau und Aschbach auch für ältere Menschen ohne Auto leicht erreichbar?"],
+  "changes": [
+   {"id": "c1", "feature": "s1", "change": "tree_avenue", "title": "Grüne Allee Alte Landstraße", "text": "Schattige Bäume und sichere Radwege verbinden alle Fraktionen von Algund.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a11", "change": "depave_park", "title": "Garten statt Vellau-Parkplatz", "text": "1.699 m² Asphalt am Sessellift werden zum grünen Einstiegsgarten mit E-Bus-Halt.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 8"]},
+   {"id": "c3", "feature": "w1", "change": "river_restore", "title": "Lebendige Etsch-Auen", "text": "Breite Naturufer kühlen das Meraner Becken und schützen vor Hochwasser.", "theme": "nature", "contributors": ["🐟 Forelle 7"]},
+   {"id": "c4", "feature": "a1", "change": "solar_roofs", "title": "Solar- & Wärmepark Forst", "text": "5,8 Hektar Dächer erzeugen Strom und speisen Abwärme ins Dorfnetz.", "theme": "energy", "contributors": ["🐐 Steinbock 5"]},
+   {"id": "c5", "feature": "a25", "change": "solar_roofs", "title": "Solardächer Handwerkerzone", "text": "Alle Gewerbehallen an der Langgasse liefern sauberen Bürgerstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 5"]},
+   {"id": "c6", "feature": "a2", "change": "keep", "title": "Bergwald über Algund bleibt", "text": "257 Hektar kühler Mischwald bleiben streng geschützt.", "theme": "climate", "contributors": ["🦌 Hirsch 6"]}
+  ]
+ },
+ "siteUrl": "demo/algund-site.json"
+}

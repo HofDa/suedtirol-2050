@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Taufers im Münstertal / Tubre – westlichste Gemeinde Südtirols an der Grenze zur Schweizer UNESCO Biosfera Val Müstair, mit Grundschule, Bibliothek, St. Johann, Ruine Reichenberg, Rambach und 645 ha Bergwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:22:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Taufers im Münstertal",
+  "school": "Grundschule Taufers i.M. (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1245,
+  "terrain": "valley",
+  "E": 612046,
+  "N": 5166825,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Taufers i. M. 2050 – Grünes Westtor zur Biosfera Val Müstair",
+  "tagline": "Grenzüberschreitendes Natur- & Kulturdorf mit der Schweiz, wilder Rambach, leiser E-Bus und 645 ha Bergwald",
+  "summary": "In Taufers im Münstertal von 2050 ist die alte Staatsgrenze an der Via Cunfin zu einer lebendigen grünen Brücke zwischen Südtirol und dem Schweizer UNESCO-Biosphärenreservat Val Müstair geworden. Leise Elektro-Postautos und Regionalbusse verbinden das Dorf im Halbstundentakt mit dem Bahnhof Mals und dem Engadin, während die historische Untere Gasse und das Umfeld von Grundschule, Bibliothek und Kindergarten angenehm ruhig und verkehrsberuhigt bleiben. Der unverbaute Rambach fließt durch blühende Bio-Bergwiesen, die jahrtausendealte Kirche St. Johann und die Burgruinen Reichenberg und Rotund erzählen Grenzgeschichte, und Solar-Handwerk plus Wasserkraft und Bergwald machen das westlichste Dorf Südtirols klimaneutral.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Dorfkern, Schule & Untere Gasse", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Grundschule Taufers i.M., Bibliothek, Kindergarten, Rathaus und historische Untere Gasse verkehrsberuhigt und grün.", "anchor": "q1"},
+   {"id": "d2", "name": "Kultur- & Burgenhang St. Johann", "kind": "mixed", "direction": "ne", "size": "medium", "features": ["wooden_buildings", "flower_strips", "benches"], "description": "Karolingische Kirche St. Johann, Pfarrkirche St. Blasius, Plurwaal und die Burgruinen Reichenberg & Rotund.", "anchor": "l9"},
+   {"id": "d3", "name": "Wilder Rambach & Grenzbrücke Schweiz", "kind": "water", "direction": "sw", "size": "large", "features": ["bike_lanes", "flower_strips"], "description": "Wilder Rambach, Radweg Malatz, Via Cunfin und das grüne Tor ins Schweizer UNESCO-Biosphärenreservat Val Müstair.", "anchor": "w1"},
+   {"id": "d4", "name": "Solar-Handwerk & Energie Süd", "kind": "energy", "direction": "s", "size": "medium", "features": ["solar_roofs", "wooden_buildings"], "description": "Solardächer auf der Handwerkerstraße, Holz-Fernwärme und regionale Wertschöpfung.", "anchor": "a12"},
+   {"id": "d5", "name": "Biosphären-Wiesen & Schutzwald", "kind": "nature", "direction": "e", "size": "large", "features": ["flower_strips"], "description": "Über 240 Hektar blühende Bergwiesen und fast 300 Hektar geschützter Gebirgswald.", "anchor": "a1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Grenzüberschreitende Naturschule & Bibliothek", "description": "Grundschule, Kindergarten und Bibliothek teilen sich einen sonnigen Schulgarten und gemeinsame Projektwochen mit Kindern aus Müstair.", "why": "Verbindet Nachbarschaft, Mehrsprachigkeit (Deutsch, Italienisch, Rätoromanisch) und Naturbildung.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "l2"},
+   {"id": "p2", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Ruhiger Dorfplatz beim Rathaus & Untere Gasse", "description": "Holzbänke, Trinkbrunnen, Bäume und sichere Fußwege machen das Zentrum zwischen Rathaus und St. Nikolaus zum entspannten Treffpunkt.", "why": "Schafft Raum für Begegnung statt Durchgangsverkehr.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "l3"},
+   {"id": "p3", "district": "d1", "type": "sports_field", "shape": "none", "color": null, "name": "Sport- & Bewegungspark ASV Taufers", "description": "Der Sportplatz am St.-Martin-Weg wird zum generationenübergreifenden Bewegungs- und Spielpark mit Trinkwasser und Holz-Pavillon.", "why": "Stärkt Vereinsleben, Sport und Jugend im westlichsten Dorf Südtirols.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "a3"},
+   {"id": "p4", "district": "d2", "type": "landmark", "shape": "none", "color": null, "name": "Kulturpfad St. Johann & Burgruinen Reichenberg-Rotund", "description": "Ein autofreier Themenweg verbindet das historische Hospiz St. Johann mit den hoch aufragenden Ruinen Reichenberg und Rotund.", "why": "Erzählt 1.200 Jahre Alpen- und Passgeschichte lebendig und nachhaltig.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l11"},
+   {"id": "p5", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Blühender Dorfeingang statt Parkplatz", "description": "1.806 Quadratmeter Parkfläche an der St.-Johann-Straße werden entsiegelt und zum schattigen Rastplatz mit E-Bus-Haltestelle.", "why": "Weniger Asphalt, mehr Grün und freundlicher Empfang für Gäste.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 4"], "anchor": "a13"},
+   {"id": "p6", "district": "d2", "type": "water_retention", "shape": "none", "color": null, "name": "Historischer Plurwaal & Natur-Lernweg", "description": "Entlang des alten Plurwaals und Tellabachs fließt klares Gebirgswasser durch blühende Kräuter- und Wiesenlandschaften.", "why": "Pflegt die traditionelle Bewässerungskultur des trockenen Münstertals.", "theme": "nature", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 5"], "anchor": "w4"},
+   {"id": "p7", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilder Rambach – Grüner Fluss ohne Grenzen", "description": "Der Rambach fließt frei von der Schweiz nach Südtirol mit intakten Kiesbänken, Auwald und geschützten Laichplätzen für Bachforellen.", "why": "Lebensader für Hochwasserschutz und grenzüberschreitende Artenvielfalt.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 5"], "anchor": "w1"},
+   {"id": "p8", "district": "d3", "type": "bus_stop", "shape": "none", "color": null, "name": "E-PostAuto & Südtirol-Bus-Drehscheibe Via Cunfin", "description": "Elektrische Linienbusse verbinden Mals, Taufers, das UNESCO-Kloster Müstair und das Engadin nahtlos mit einem gemeinsamen Ticket.", "why": "Reduziert den Pass- und Pendlerverkehr über den Ofenpass spürbar.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "s5"},
+   {"id": "p9", "district": "d3", "type": "bike_station", "shape": "none", "color": null, "name": "Grenz-Radstation Malatz & Vinschgauer Radweg", "description": "Durchgehender, autofreier Radweg mit Solar-Ladestation verbindet den Vinschgauer Radweg über Taufers direkt mit dem Val Müstair.", "why": "Macht Radfahren zwischen Südtirol und Graubünden sicher für die ganze Familie.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "s8"},
+   {"id": "p10", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Handwerkerstraße & Holz-Fernwärme", "description": "Fast 3 Hektar Handwerks- und Gewerbedächer erzeugen Höhen-Sonnenstrom, während ein Holz-Fernheizwerk das Dorf sauber wärmt.", "why": "Lokale Jobs und 100 % erneuerbare Wärme und Elektrizität aus dem eigenen Tal.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a12"},
+   {"id": "p11", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Holz-Wohnhöfe für junge Tauferer Familien", "description": "Sanierte historische Bauernhäuser und neue Lärchenholz-Wohnungen sichern bezahlbares Wohnen im Dorf statt Abwanderung.", "why": "Hält Schule, Vereine und Dorfgemeinschaft auch 2050 lebendig.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "q2"},
+   {"id": "p12", "district": "d5", "type": "farm", "shape": "none", "color": null, "name": "Bio-Bergkäse, Korn & Biosphären-Höfe", "description": "Auf über 240 Hektar sonnigen Bergwiesen produzieren Bio-Bauern feinen Almkäse, Bergkräuter und Urkorn nach Biosphären-Standard.", "why": "Stärkt kleinstrukturierte Berglandwirtschaft im Einklang mit der Natur.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 8"], "anchor": "a1"},
+   {"id": "p13", "district": "d5", "type": "meadow", "shape": "none", "color": null, "name": "Blühende Münstertaler Sonnenwiesen", "description": "145 Hektar unverbaute Wiesen im Südwesten bilden einen riesigen Korridor für Wildbienen, Schmetterlinge und Bodenbrüter.", "why": "Schatzkammer der Artenvielfalt am Übergang zum Nationalpark Stilfserjoch.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 8"], "anchor": "a2"},
+   {"id": "p14", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "284 Hektar Schutzwald am Rambach", "description": "Ausgedehnte Lärchen- und Fichtenwälder sichern Hänge, Trinkwasserquellen und Rückzugsräume für Hirsch, Bartgeier und Auerhahn.", "why": "Natürlicher Klimaschild für das hochgelegene Grenz-Tal.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a4"},
+   {"id": "p15", "district": "d3", "type": "custom", "shape": "bridge", "color": "#5cb894", "name": "Freundschafts-Holzbrücke über den Rambach", "description": "Eine geschwungene Lärchenholzbrücke für Fußgänger und Radfahrer an der Grenze verbindet Taufers und Müstair mit zweisprachigen Schautafeln zur Alpennatur.", "why": "Symbolisiert ein grenzenloses, grünes Münstertal im Jahr 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦅 Adler 6", "🐟 Forelle 5"], "anchor": "s21"}
+  ],
+  "energy": [{"source": "hydro", "share": 44}, {"source": "solar", "share": 34}, {"source": "biomass", "share": 16}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Taufers im Münstertal 2050 – dem westlichsten Dorf Südtirols an der Grenze zur Schweiz!"},
+   {"place": "p4", "text": "Über dem Dorf wachen die uralte Kirche St. Johann und die Burgruinen Reichenberg und Rotund."},
+   {"place": "p7", "text": "Unten im Tal fließt der wilde Rambach frei durch grüne Auen, begleitet von Radweg und E-PostAuto über die Grenze."},
+   {"place": "p10", "text": "Solare Handwerksdächer, Holz-Fernwärme und Wasserkraft versorgen das ganze Dorf sauber mit Energie."},
+   {"place": "p12", "text": "Und über 240 Hektar blühende Bergwiesen verbinden Südtirol direkt mit der UNESCO Biosfera Val Müstair."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 6", "text": "Ein schneller Elektro-Bus und ein sicherer Radweg bis Mals und Müstair machen das Auto im Münstertal überflüssig!"},
+   {"from": "🐝 Biene 8", "text": "Unser trockenes, sonniges Tal gehört zu den artenreichsten Regionen der Alpen – schützt unsere Bergwiesen!"},
+   {"from": "🦊 Fuchs 1", "text": "Wir wollen, dass junge Familien in Taufers bezahlbar wohnen und unsere kleine Schule lebendig bleibt!"}
+  ],
+  "tensions": [
+   {"topic": "Grenzdurchgangsverkehr über den Ofenpass", "sides": ["Die Straße durch das Münstertal ist eine wichtige Verbindung zwischen Vinschgau und Engadin.", "Motorräder, Lkw und Ausweichverkehr stören die Ruhe des Dorfes und der Biosphären-Landschaft."], "question": "Wie stärken wir E-ÖV, Radtourismus und Lärmschutz entlang der St.-Johann-Straße?"}
+  ],
+  "missing": ["Wie fördern wir den Austausch zwischen Deutsch, Italienisch und Rätoromanisch im gemeinsamen Kulturraum Münstertal?"],
+  "changes": [
+   {"id": "c1", "feature": "s9", "change": "car_free", "title": "Verkehrsberuhigte Untere Gasse", "text": "Ruhige, begrünte Dorfgasse für Kinder, Schule und Nachbarschaft.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "s1", "change": "tree_avenue", "title": "Begrünte St.-Johann-Straße mit Tempo 30", "text": "Schattige Bäume und sichere Querungen beruhigen die Ortsdurchfahrt.", "theme": "climate", "contributors": ["🦅 Adler 6"]},
+   {"id": "c3", "feature": "a13", "change": "depave_park", "title": "Dorfpark statt Parkplatz St.-Johann-Straße", "text": "1.806 m² Asphalt verwandeln sich in einen kühlen Dorfeingang.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 4"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Wilder Rambach ohne Grenzen", "text": "Freie Ufer und Kiesbänke sichern Natur und Hochwasserschutz.", "theme": "nature", "contributors": ["🐟 Forelle 5"]},
+   {"id": "c5", "feature": "a12", "change": "solar_roofs", "title": "Solar-Dächer Handwerkerstraße", "text": "Handwerksbetriebe erzeugen Höhen-Sonnenstrom für die ganze Gemeinde.", "theme": "energy", "contributors": ["🐐 Steinbock 7"]},
+   {"id": "c6", "feature": "a4", "change": "keep", "title": "284 Hektar Bergwald bleiben geschützt", "text": "Der große Schutzwald südöstlich des Dorfes bleibt unberührt.", "theme": "climate", "contributors": ["🦌 Hirsch 9"]}
+  ]
+ },
+ "siteUrl": "demo/taufers_im_muenstertal-site.json"
+}

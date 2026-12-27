@@ -1,0 +1,74 @@
+{
+ "note": "Beispielwelt für Ritten (Klobenstein) / Renon – Salten-Schlern. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T04:58:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Ritten (Klobenstein)",
+  "school": "Mittelschule Klobenstein (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1189,
+  "terrain": "plateau",
+  "E": 688390,
+  "N": 5157024,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Ritten 2050 – Sonnenplateau der Rittner Bahn",
+  "tagline": "Solar-Rittner Bahn im 10-Minuten-Takt, autofreies Klobenstein, geschütztes Kleemoos und kühle Sommerfrische",
+  "summary": "Auf dem Ritten von 2050 ist das sonnige Hochplateau über Bozen ein weltweites Vorbild für sanfte Bergmobilität. Die legendäre Rittner Bahn fährt mit 100 % Sonnenstrom im dichten Takt zwischen Oberbozen, Klobenstein und den Fraktionen – direkt verknüpft mit der Rittner Seilbahn nach Bozen. Klobenstein und Lengmoos sind autofrei, das Hochmoor Kleemoos speichert Regenwasser, die 16 Hektar große Handwerkerzone erzeugt sauberen Sonnenstrom, und die Arena Ritten belebt das Dorf das ganze Jahr.",
+  "setting": {"terrain": "plateau", "river": false, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": true, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Klobenstein & Lengmoos", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Entlang der Dorfstraße zwischen Bahnhof, Rathaus, St. Anton und Lengmoos: ruhig, sonnig und autofrei.", "anchor": "s1"},
+   {"id": "d2", "name": "Schulcampus & Arena Ritten", "kind": "school", "direction": "sw", "size": "medium", "features": ["solar_roofs", "bike_lanes", "rain_gardens"], "description": "Mittelschule Hans von Hoffensthal, Bahnhof Klobenstein, Arena Ritten und Schwimmbad als grüner Campus.", "anchor": "a14"},
+   {"id": "d3", "name": "Kleemoos, Bio-Pool & Panoramawiesen", "kind": "nature", "direction": "nw", "size": "large", "features": ["flower_strips", "benches"], "description": "Geschützte Moore, blühende Kleewiesen und kühle Bäche auf dem Dolomiten-Aussichtsbalkon.", "anchor": "a19"},
+   {"id": "d4", "name": "Sonnen-Handwerkerzone & Holz-Wohnen", "kind": "energy", "direction": "sw", "size": "large", "features": ["solar_roofs", "green_roofs", "wooden_buildings", "bike_lanes"], "description": "16 Hektar Photovoltaik-Dächer in der Handwerkerzone und bezahlbare Holzhäuser für junge Rittner Familien.", "anchor": "a2"},
+   {"id": "d5", "name": "Rittner Bergwald & Windenergie", "kind": "nature", "direction": "ne", "size": "large", "features": ["flower_strips"], "description": "Über 600 Hektar klimafitter Mischwald und blühende Almwiesen rund um Klobenstein und das Rittner Horn.", "anchor": "a9"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "train_station", "shape": "none", "color": null, "name": "Solar-Bahnhof Klobenstein (Rittner Bahn)", "description": "Die historische Schmalspurbahn fährt mit eigenem Sonnenstrom im 10-Minuten-Takt direkt zur Seilbahn nach Bozen.", "why": "In 25 Minuten schwebend und auf Schienen mitten in Bozen – ganz ohne Auto.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 1", "🦊 Fuchs 3"], "anchor": "l1"},
+   {"id": "p2", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Lengmoos & Dorfstraße Klobenstein", "description": "Historische Sommerfrisch-Architektur, St. Anton und das Vereinshaus Peter Mayr in einer ruhigen Fußgängerzone.", "why": "Bewahrt den besonderen Charme des Rittner Hochplateaus.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 4"], "anchor": "l6"},
+   {"id": "p3", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Dolomiten-Quellbrunnen am Rathaus", "description": "Klares Bergwasser und schattige Bäume beleben den Treffpunkt am autofreien Dorfzentrum.", "why": "Sommerfrische und Abkühlung für Kinder, Einheimische und Gäste.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🦎 Salamander 2"], "anchor": "l4"},
+   {"id": "p4", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Rittner Bauern- & Bienenmarkt", "description": "Honig, Bergkäse, Beeren, Brot und Kräuter direkt von den Höfen aus Siffian, Lengmoos und Kematen.", "why": "Kurze Wege und faire Preise für Bergbauernhöfe.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 5"], "anchor": "s1"},
+   {"id": "p5", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Grüne Mittelschule Hans von Hoffensthal", "description": "Direkt neben dem Bahnhof der Rittner Bahn mit begrüntem Schulhof, Solardach und Freiluft-Klassenzimmer.", "why": "Schülerinnen und Schüler kommen sicher per Bahn und Rad aus allen Fraktionen.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 3"], "anchor": "l2"},
+   {"id": "p6", "district": "d2", "type": "skate_park", "shape": "none", "color": null, "name": "Ganzjahres-Sportpark Arena Ritten", "description": "Offene Sport-, Rollschuh- und Skaterflächen im Sommer, nachhaltig mit Sonnenstrom gekühlte Eisbahn im Winter.", "why": "Treffpunkt für Bewegung und Freundschaften das ganze Jahr.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 6"], "anchor": "a1"},
+   {"id": "p7", "district": "d2", "type": "swimming_pond", "shape": "none", "color": null, "name": "Bio-Pool & Naturbad Klobenstein", "description": "Natürliche Schwimmteiche mit Pflanzenfilter und schattigen Liegewiesen mit Blick auf den Schlern.", "why": "Gesunde Abkühlung im Sommer ohne Chlor.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "a35"},
+   {"id": "p8", "district": "d2", "type": "youth_center", "shape": "none", "color": null, "name": "Jugendtreff & Kreativwerkstatt Lengmoos", "description": "Offener Treff beim Vereinshaus Peter Mayr mit Proberaum, Repair-Café und Fahrradwerkstatt.", "why": "Jugendliche auf dem Hochplateau gestalten ihren eigenen Ort.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 8"], "anchor": "l10"},
+   {"id": "p9", "district": "d3", "type": "water_retention", "shape": "none", "color": null, "name": "Geschütztes Hochmoor Kleemoos", "description": "Das Kleemoos bleibt streng geschützt, speichert wertvolles Regenwasser und bindet CO₂.", "why": "Unersetzlicher Lebensraum für seltene Pflanzen, Frösche und Libellen.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 7", "🦎 Salamander 2"], "anchor": "a19"},
+   {"id": "p10", "district": "d3", "type": "beehives", "shape": "none", "color": null, "name": "Blühende Kleewiesen & Rittner Bienen", "description": "Bunte Magerwiesen und Bienenstände rund um Kematen und die Kleewiesen.", "why": "Der Ritten ist berühmt für seine Imkerei und Artenvielfalt.", "theme": "nature", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 5"], "anchor": "a7"},
+   {"id": "p11", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Sonnen-Energiegemeinschaft Ritten", "description": "16 Hektar Hallendächer in der Handwerkerzone erzeugen Sonnenstrom für Rittner Bahn, Arena und Dörfer.", "why": "Nutzt die vielen Sonnenstunden des Hochplateaus optimal.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 1"], "anchor": "a2"},
+   {"id": "p12", "district": "d4", "type": "tram_stop", "shape": "none", "color": null, "name": "Haltestellen Weidacher & Ebenhof", "description": "Neue moderne Haltestellen mit Fahrradboxen machen die Rittner Bahn zum schnellen Dorf-Rückgrat.", "why": "Jede Fraktion erreicht die Bahn in wenigen Minuten per Rad oder zu Fuß.", "theme": "mobility", "wild": false, "size": "medium", "count": 2, "contributors": ["🦅 Adler 1"], "anchor": "l3"},
+   {"id": "p13", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Rittner Holz-Wohnhöfe", "description": "Bezahlbare Wohnungen aus Südtiroler Holz für junge Rittner Familien mit geteiltem Gemüsegarten.", "why": "Damit Einheimische auf dem begehrten Hochplateau wohnen bleiben können.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 4"], "anchor": "a17"},
+   {"id": "p14", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Holz-Fernwärme Klobenstein", "description": "Regionale Waldpflege-Holzschnitzel wärmen Schulen, Arena und Häuser sauber im Winter.", "why": "Klare Bergluft über Bozen ohne Rauch und Öl.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a2"},
+   {"id": "p15", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Rittner Mischwald", "description": "Lärchen, Buchen, Zirben und Kiefern sichern die steilen Hänge hinunter ins Eisacktal.", "why": "Schützt die berühmten Erdpyramiden und Hänge vor Erosion.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a9"},
+   {"id": "p16", "district": "d3", "type": "custom", "shape": "floating_island", "color": "#6cc490", "name": "Schwebende Schlern-Aussichtswiese", "description": "Eine blühende Panoramainsel schwebt leise über den Wiesen mit freiem Blick auf Schlern, Rosengarten und Latemar.", "why": "Feiert die wohl schönste Aussicht Südtirols ganz ohne Flächenverbrauch.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 4", "🐿️ Eichhörnchen 8"], "anchor": "a5"}
+  ],
+  "energy": [{"source": "solar", "share": 46}, {"source": "biomass", "share": 24}, {"source": "hydro", "share": 18}, {"source": "heat_pump", "share": 12}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen auf dem Ritten 2050! Die legendäre Rittner Bahn fährt mit eigenem Sonnenstrom im 10-Minuten-Takt."},
+   {"place": "p5", "text": "Direkt neben dem Bahnhof liegt der grüne Schulcampus mit begrüntem Hof und sicheren Radwegen."},
+   {"place": "c2", "text": "Der frühere Parkplatz an der Peter-Mayr-Straße wurde zum schattigen Dorfplatz entsiegelt."},
+   {"place": "p9", "text": "Das Hochmoor Kleemoos und der Bio-Pool speichern Wasser und schützen seltene Tiere."},
+   {"place": "p11", "text": "In der Handwerkerzone liefern 16 Hektar Solardächer sauberen Strom für Bahn, Arena und Dörfer."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 1", "text": "Baut die Rittner Bahn noch schneller und dichter aus – das beste Verkehrsmittel Südtirols!"},
+   {"from": "🦉 Uhu 4", "text": "Schafft bezahlbare Wohnungen auf dem Ritten für junge Menschen."},
+   {"from": "🐝 Biene 5", "text": "Schützt unsere Kleewiesen, Moore und Bienen!"}
+  ],
+  "tensions": [
+   {"topic": "Beliebtes Ausflugsziel & ruhiges Dorf", "sides": ["Die Nähe zu Bozen macht den Ritten im heißen Sommer zu einem Traumziel für Erholungssuchende.", "Zu viele Ausflugsautos und steigende Grundstückspreise belasten das Hochplateau."], "question": "Wie sorgen wir dafür, dass fast alle Gäste per Seilbahn und Rittner Bahn heraufkommen?"}
+  ],
+  "missing": ["Wie erreichen kleinere Weiler wie Wangen oder Mittelberg die Rittner Bahn abends und am Wochenende?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreies Klobenstein", "text": "Dorfstraße und Zentrum gehören Fußgängern, Kindern und Fahrrädern.", "theme": "mobility", "contributors": ["🦊 Fuchs 3"]},
+   {"id": "c2", "feature": "a26", "change": "depave_park", "title": "Parkplatz Peter-Mayr-Straße wird Park", "text": "Der Asphaltparkplatz verwandelt sich in einen grünen schattigen Dorfpark.", "theme": "climate", "contributors": ["🦎 Salamander 2"]},
+   {"id": "c3", "feature": "s3", "change": "tram", "title": "Rittner Bahn & grüne Mobilitätsachse", "text": "Sichere, begrünte Achse zwischen Bahnhof, Schule und Ortszentrum.", "theme": "mobility", "contributors": ["🦅 Adler 1"]},
+   {"id": "c4", "feature": "a2", "change": "solar_roofs", "title": "Solardächer Handwerkerzone Ritten", "text": "Alle 16 Hektar Hallendächer erzeugen Sonnenstrom für das ganze Plateau.", "theme": "energy", "contributors": ["🦅 Adler 1"]},
+   {"id": "c5", "feature": "s2", "change": "bike_street", "title": "Fahrradstraße Kemater Straße", "text": "Sicherer Radweg zwischen Kematen, Kleemoos und der Schule in Klobenstein.", "theme": "mobility", "contributors": ["🐿️ Eichhörnchen 8"]},
+   {"id": "c6", "feature": "a3", "change": "keep", "title": "Rittner Panoramawiesen bleiben", "text": "Die weiten offenen Bergwiesen bleiben unverbaut für Natur und Höfe.", "theme": "nature", "contributors": ["🐝 Biene 5"]}
+  ]
+ },
+ "siteUrl": "demo/ritten-site.json"
+}

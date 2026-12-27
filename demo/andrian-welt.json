@@ -1,0 +1,74 @@
+{
+ "note": "Beispielwelt für Andrian / Andriano an der Weinstraße – älteste Weinkellerei Südtirols, Burg Wolfsthurn, Festenstein, 1 ha Schwimmbad Andrian, Waldspielplatz, St.-Urban-Platz, Radweg Bozen-Meran, Etsch, 550 ha Obstgärten und 417 ha Bergwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:58:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Andrian",
+  "school": "Grundschule Andrian (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 299,
+  "terrain": "valley",
+  "E": 671160,
+  "N": 5153980,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Andrian 2050 – Kühles Wein-, Waldspiel- & Rad-Dorf an der Etsch",
+  "tagline": "Autofreier St.-Urban-Platz, Solar-Schwimmbad & Waldspielplatz, Radweg Bozen-Meran, Bio-Wein & 417 ha Wald",
+  "summary": "Im Andrian von 2050 genießt das grüne Weindorf zwischen Bozen und Meran angenehme Sommerkühle unter dem schattigen Gantkofel-Wald. Rund um den autofreien St.-Urban-Platz, Rathaus und den beliebten Waldspielplatz verwandeln sich fast 4.800 Quadratmeter ehemalige Asphaltparkplätze an der Wehrburgstraße in schattige Baumgärten und Sport-Oasen neben dem solarbeheizten Schwimmbad Andrian. Über den schattigen Etsch-Radweg Bozen–Meran und leise Elektro-Shuttles zum nahen Bahnhof Terlan-Andrian kommen Pendler und Schüler in zehn Minuten emissionsfrei nach Bozen oder Meran. 2,7 Hektar Solardächer am Gewerbegebiet, klimafitte Bio-Weinberge rund um Burg Wolfsthurn und Festenstein sowie 417 Hektar kühler Bergwald machen Andrian fit für 2050.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreier St.-Urban-Platz & Waldspielplatz", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "St.-Urban-Platz, Rathaus Andrian, Waldspielplatz, historische Wein-Gassen und kühle Trinkbrunnen.", "anchor": "q1"},
+   {"id": "d2", "name": "Solar-Schwimmbad, Sportpark & Burgen Nordwest", "kind": "leisure", "direction": "nw", "size": "large", "features": ["street_trees", "flower_strips", "bike_lanes"], "description": "1 ha Schwimmbad Andrian, Sportfeld, 4.793 m² entsiegelte Parkplätze, Gaider Bach und Burg Wolfsthurn.", "anchor": "a3"},
+   {"id": "d3", "name": "417 ha Kühler Gantkofel-Wald & Festenstein West", "kind": "nature", "direction": "w", "size": "large", "features": ["flower_strips", "benches"], "description": "245 ha Westwald, 138 ha Südwestwald, Ruine Andrian, Burg Festenstein und frische Abendbrisen.", "anchor": "a4"},
+   {"id": "d4", "name": "Etsch, Rad-Express Bozen-Meran & Solar Ost", "kind": "energy", "direction": "ne", "size": "large", "features": ["solar_roofs", "bike_lanes", "street_trees"], "description": "Lebendige Etsch, Radweg Bozen-Meran, 2,7 ha Solar-Gewerbe und Lärmschutz-Begrünung an der MeBo.", "anchor": "w1"},
+   {"id": "d5", "name": "Bio-Weinberge & Blühende Obstgärten Südost", "kind": "farm", "direction": "se", "size": "large", "features": ["flower_strips", "solar_roofs"], "description": "Über 340 Hektar klimafitte Bio-Obstgärten und edle Weißwein-Lagen mit Bienenhecken und Agri-Solar.", "anchor": "a2"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Kühler, autofreier St.-Urban-Platz & Rathaus", "description": "Schattige Linden, plätschernde Wasserläufe, Trinkbrunnen und Wochenmarkt machen den historischen Platz zur entspannten Sommer-Mitte von Andrian.", "why": "Kühlt das Dorfzentrum im warmen Etschtal und schenkt Familien sicheren Raum.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦎 Salamandra 1", "🦊 Fuchs 2"], "anchor": "a7"},
+   {"id": "p2", "district": "d1", "type": "playground", "shape": "none", "color": null, "name": "Erweiterter Waldspielplatz & Natur-Schulhof", "description": "Der beliebte Waldspielplatz wird mit Baumhäusern, Wasserspiel und sicherer Fußweg-Verbindung zur Grundschule Andrian erweitert.", "why": "Kühles, naturnahes Spielen im Schatten hoher Bäume mitten im Ort.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "a11"},
+   {"id": "p3", "district": "d2", "type": "swimming_pond", "shape": "none", "color": null, "name": "Solar-Natur-Schwimmbad & Sportpark Andrian", "description": "Das 1 Hektar große Schwimmbad Andrian und das Sportfeld an der Schwimmbadstraße werden solar beheizt und von großen Schattenbäumen umgeben.", "why": "Beliebteste erfrischende Sommer-Oase zwischen Bozen und Meran.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "a3"},
+   {"id": "p4", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Wehrburg-Schattenpark statt 4.793 m² Asphaltparkplätze", "description": "Zwei riesige Parkplätze an der Wehrburgstraße (3.235 m² & 1.558 m²) werden entsiegelt und zum blühenden Obstbaum- und Picknickpark vor dem Schwimmbad.", "why": "Vernichtet eine riesige sommerliche Hitzeinsel und versickert Regenwasser natürlich.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 5"], "anchor": "a24"},
+   {"id": "p5", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Klarer Gaider Bach & Kühler Spazierpfad", "description": "Der frische Bergbach vom Gantkofel fließt begrünt neben dem Schwimmbad vorbei und bringt kühle Bergluft bis ins Dorf.", "why": "Natürliche Kühlung und Schutz vor Starkregen.", "theme": "nature", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w3"},
+   {"id": "p6", "district": "d3", "type": "landmark", "shape": "none", "color": null, "name": "Burgen-Naturpfad Wolfsthurn – Ruine Andrian – Festenstein", "description": "Ein autofreier Waldpfad verbindet drei faszinierende historische Burgen hoch über dem Etschtal mitten im schattigen Mischwald.", "why": "Erlebbares Kulturerbe im Einklang mit stiller Waldnatur.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 6"], "anchor": "l2"},
+   {"id": "p7", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "383 Hektar Kühler Gantkofel-Wald West & Südwest", "description": "Die dichten Laub- und Nadelwälder am steilen Berghang kühlen Andrian jeden Sommerabend auf natürliche Weise und schützen Quellen und Wildtiere.", "why": "Die wertvollste natürliche Klimaanlage am Westrand des Etschtals.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 7"], "anchor": "a4"},
+   {"id": "p8", "district": "d4", "type": "bike_station", "shape": "none", "color": null, "name": "Super-Radstation am Radweg Bozen–Meran & Bahnhof-Link", "description": "Schattige Alleen, E-Bike-Solarladung und ein sicherer Brückenanschluss verknüpfen Andrian in 6 Minuten mit dem Bahnhof Terlan-Andrian und dem Etsch-Radweg.", "why": "Macht Rad und Zug schneller und angenehmer als jeden MeBo-Stau.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 8"], "anchor": "s10"},
+   {"id": "p9", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Etsch & Grüner MeBo-Lärmschutz", "description": "3 Kilometer Etsch erhalten neue Auwälder, während eine begrünte Solar-Schallschutzwand entlang der MeBo Verkehrslärm schluckt und Ökostrom erzeugt.", "why": "Verbindet Ruhe im Dorf mit Hochwasserschutz und sauberer Energie.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9", "🐟 Forelle 4"], "anchor": "w1"},
+   {"id": "p10", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "2,7 Hektar Solar-Gewerbe & Energiegemeinschaft Ost", "description": "Alle Gewerbebetriebe und Obstlager östlich des Dorfes erzeugen Sonnenstrom für ganz Andrian und das solarbeheizte Schwimmbad.", "why": "Sauberer Gemeinschaftsstrom ohne neue Versiegelung.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a33"},
+   {"id": "p11", "district": "d5", "type": "vineyard", "shape": "none", "color": null, "name": "Älteste Kellerei-Tradition in Bio-Weinbergen", "description": "Die traditionsreichen Weiß- und Rotweinlagen rund um Andrian (seit 1893!) blühen mit begrünten Rebzeilen, Trockenmauern und pilzresistenten Sorten.", "why": "Sichert 150 Jahre Andrianer Weinkultur ökologisch für 2050.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 10"], "anchor": "a5"},
+   {"id": "p12", "district": "d5", "type": "agri_pv", "shape": "none", "color": null, "name": "Blühende Bio-Obstgärten & Agri-Solar im Etschtal", "description": "Über 318 Hektar Obstgärten nördlich und südöstlich des Dorfes kombinieren Bienen-Blühstreifen, Tropfbewässerung und schattenspendende Solar-Hageldächer.", "why": "Klimafitter Obstbau mit mehr Biodiversität und grünem Strom.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 10"], "anchor": "a1"},
+   {"id": "p13", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Klimaschule & Jugend-Werkstatt Andrian", "description": "Grundschule und Jugendräume erhalten begrünte Fassaden, Schulgarten und eine offene Fahrrad- und Holzwerkstatt.", "why": "Kurze Wege und nachhaltige Praxis für die Jugend im Dorf.", "theme": "work", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "l1"},
+   {"id": "p14", "district": "d1", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Kühle Holz-Wohnungen an der Bindergasse", "description": "Sanierte alte Bauernhöfe und begrünte Holz-Wohnungen bieten jungen Andrianer Familien bezahlbares Wohnen nahe an Radweg und Zug.", "why": "Erhält das grüne Dorf ohne die Wein- und Obstgärten zuzubauen.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 2"], "anchor": "a9"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "dome", "color": "#5cb58c", "name": "Kühler Wald- & Wasser-Nebelpavillon Andrian", "description": "Eine schattige, begrünte Holz-Kuppel zwischen Waldspielplatz und Schwimmbad kühlt heiße Etschtal-Nachmittage mit feinem Bergbach-Nebel und zeigt Kindern die Natur des Gantkofels.", "why": "Ein kühles, poetisches Sommer-Wahrzeichen für Andrian 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦎 Salamandra 1", "🐿️ Eichhörnchen 5"], "anchor": "a32"}
+  ],
+  "energy": [{"source": "solar", "share": 58}, {"source": "hydro", "share": 22}, {"source": "heat_pump", "share": 14}, {"source": "biomass", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Andrian 2050! Der St.-Urban-Platz und der Waldspielplatz bilden ein autofreies, herrlich kühles Dorfzentrum."},
+   {"place": "p3", "text": "Rund um das solarbeheizte Schwimmbad Andrian blühen heute fast 4.800 m² entsiegelte frühere Asphaltparkplätze als Schattenpark."},
+   {"place": "p6", "text": "Darüber schützen 417 Hektar kühler Gantkofel-Wald die historischen Burgen Wolfsthurn und Festenstein."},
+   {"place": "p8", "text": "Über den schattigen Etsch-Radweg Bozen–Meran und den Bahnhof Terlan-Andrian rollt man in Minuten autofrei in beide Städte."},
+   {"place": "p11", "text": "Und Bio-Weinberge, Agri-Solar-Obstgärten sowie Solardächer machen Andrian stark für heiße Sommer."}
+  ],
+  "voices": [
+   {"from": "🦎 Salamandra 1", "text": "Entsiegelt die großen Parkplätze an der Wehrburgstraße – Bäume und Wasser machen Andrian im Sommer viel angenehmer!"},
+   {"from": "🦅 Adler 8", "text": "Mit dem sicheren Radweg zum Bahnhof Terlan-Andrian und nach Bozen lassen wir das Auto gerne stehen!"},
+   {"from": "🐝 Biene 10", "text": "Blühstreifen und Bio-Anbau zwischen unseren Obst- und Weingärten bringen Bienen und Vögel zurück!"}
+  ],
+  "tensions": [
+   {"topic": "MeBo-Verkehrslärm & Sommerhitze im Etschtal", "sides": ["Die MeBo-Schnellstraße und die Nähe zu Bozen machen Andrian attraktiv für Betriebe und Pendler.", "Verkehrslärm, Stau und hohe Sommertemperaturen belasten die ruhige Wohnqualität."], "question": "Wie stärken wir den 15-Minuten-Takt der Bahn Bozen–Meran, Rad-Schnellwege und begrünten Solar-Lärmschutz?"}
+  ],
+  "missing": ["Wie machen wir den Übergang über die Etsch zum Bahnhof Terlan-Andrian auch im Winter perfekt beleuchtet und geschützt?"],
+  "changes": [
+   {"id": "c1", "feature": "s17", "change": "car_free", "title": "Autofreier St.-Urban-Platz", "text": "Das Dorfzentrum gehört Fußgängern, Kindern und kühlen Schattenbäumen.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "a24", "change": "depave_park", "title": "Wehrburg-Schattenpark statt Parkplatz", "text": "3.235 m² Asphalt werden entsiegelt und zum kühlen Obstbaum-Park.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 5"]},
+   {"id": "c3", "feature": "a32", "change": "depave_park", "title": "Grüner Dorfgarten Wehrburgstraße", "text": "1.558 m² Parkplatz verwandeln sich in eine kühle Grün-Oase.", "theme": "climate", "contributors": ["🦎 Salamandra 1"]},
+   {"id": "c4", "feature": "s10", "change": "bike_street", "title": "Schattiger Rad-Express Bozen–Meran", "text": "Begrünte Rad-Magistrale direkt Richtung Bozen, Terlan und Meran.", "theme": "mobility", "contributors": ["🦅 Adler 8"]},
+   {"id": "c5", "feature": "w1", "change": "river_restore", "title": "Lebendige Etsch-Auen", "text": "Naturnahe Flussufer für Hochwasserschutz, Abkühlung und Natur.", "theme": "nature", "contributors": ["🐟 Forelle 4"]},
+   {"id": "c6", "feature": "a33", "change": "solar_roofs", "title": "2,7 ha Solar-Gewerbe Ost", "text": "Bestehende Hallendächer erzeugen sauberen Gemeinschaftsstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 9"]},
+   {"id": "c7", "feature": "a4", "change": "keep", "title": "245 ha Gantkofel-Wald West bleiben", "text": "Der kühlende Bergwald bleibt unberührtes Klimaschutzgebiet.", "theme": "climate", "contributors": ["🦌 Hirsch 7"]}
+  ]
+ },
+ "siteUrl": "demo/andrian-site.json"
+}

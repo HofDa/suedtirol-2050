@@ -1,0 +1,75 @@
+{
+ "note": "Beispielwelt für Laurein / Lauregno am Deutschnonsberg – auf 1.162 m mit Grund- & Mittelschule Franz Xaver Mitterer, Jugendraum, Eichenhain Buchern, Pescarabach & Wiesenbach, 957 ha Bergwald und Solar-Handwerkerzone. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T08:05:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Laurein",
+  "school": "Grundschule \"Franz Xaver Mitterer\" Laurein (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1162,
+  "terrain": "slope",
+  "E": 658353,
+  "N": 5146604,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Laurein 2050 – Holz-, Wald- & Schul-Herz des Deutschnonsbergs",
+  "tagline": "Schulzentrum Franz Xaver Mitterer, 957 ha Bergwald, Eichenhain Buchern, Solar-Handwerk & blühende Hochwiesen",
+  "summary": "Im Laurein von 2050 blüht das sonnige Hochdorf am Deutschnonsberg als starkes Bildungs-, Holz- und Naturzentrum: Rund um Gemeindeamt, St. Vitus, Kindergarten, Jugendraum sowie Grund- und Mittelschule „Franz Xaver Mitterer“ entsteht eine autofreie, warme Holz-Dorfmitte mit Coworking- und Lern-Labor für die ganze Region. 957 Hektar gesunder Bergwald – darunter der geschützte Eichenhain Buchern – und Solardächer auf der Handwerkerzone machen Laurein energieautark, der Pescarabach liefert saubere Wasserkraft, ein leiser E-Shuttle verbindet Laurein dicht mit Proveis, St. Felix und Meran, und über 110 Hektar blühende Bergwiesen sichern Almkäse und Artenvielfalt.",
+  "setting": {"terrain": "slope", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Dorfkern Laurein, Schulzentrum & St. Vitus", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Autofreier Kirchenacker rund um Gemeindeamt, St. Vitus, Grund- und Mittelschule, Kindergarten und Jugendraum.", "anchor": "q1"},
+   {"id": "d2", "name": "Bergwiesen & Radweg Wegern Nord", "kind": "farm", "direction": "n", "size": "large", "features": ["flower_strips", "bike_lanes", "wooden_buildings"], "description": "40 Hektar artenreiche Bergwiesen entlang von Wegern und Wiesern mit blühenden Bienenkorridoren.", "anchor": "a3"},
+   {"id": "d3", "name": "804 ha Bergwald, Sport- & Festpark Ost", "kind": "nature", "direction": "e", "size": "large", "features": ["wooden_buildings", "flower_strips", "street_trees"], "description": "Riesiger Mischwald, 71 Hektar offene Hochwiesen, Sportplatz und Festplatz Laurein.", "anchor": "a1"},
+   {"id": "d4", "name": "Solar-Handwerkerzone & Pescarabach West", "kind": "energy", "direction": "w", "size": "medium", "features": ["solar_roofs", "wooden_buildings", "bike_lanes"], "description": "Solar-Handwerkerzone mit Holzbau, lebendiger Wiesenbach und saubere Wasserkraft am Pescarabach.", "anchor": "a4"},
+   {"id": "d5", "name": "Eichenhain Buchern & Weiler Südost", "kind": "leisure", "direction": "se", "size": "medium", "features": ["street_trees", "flower_strips"], "description": "Geschützter Eichenhain Buchern, ruhige Weiler Außern und Pertmern und kühle Bachläufe.", "anchor": "a5"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Dorf- & Gemeindeplatz Laurein", "description": "Vor dem Gemeindeamt und am Kirchenacker laden Lärchenholz-Bänke, ein Trinkbrunnen, Schattenbäume und ein wöchentlicher Bauernmarkt zum Treffen ein.", "why": "Macht die Dorfmitte sicher für Schulkinder und lebendig für alle Generationen.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Eule 2"], "anchor": "l1"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Schulzentrum „Franz Xaver Mitterer“", "description": "Grund- und Mittelschule teilen sich ein sonniges Solardach, einen schattigen Schulgarten und eine moderne Holz- und Naturwerkstatt.", "why": "Sichert den wichtigen Bildungsstandort am Deutschnonsberg langfristig ab.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Eule 2", "🐝 Biene 3"], "anchor": "l4"},
+   {"id": "p3", "district": "d1", "type": "youth_center", "shape": "none", "color": null, "name": "Jugendraum & Zukunfts-Werkstatt Laurein", "description": "Im Jugendraum entstehen ein Musikproberaum, eine Fahrrad-Selbsthilfewerkstatt und offene Filmabende für Jugendliche aller Nachbardörfer.", "why": "Schafft echte Perspektiven und Gemeinschaft für junge Menschen am Berg.", "theme": "community", "wild": false, "size": "small", "count": 1, "contributors": ["🐺 Wolf 4"], "anchor": "l2"},
+   {"id": "p4", "district": "d1", "type": "kindergarten", "shape": "none", "color": null, "name": "Waldkindergarten Laurein", "description": "Direkt neben der Dorfmitte spielen die Kleinsten zwischen Beerenhecken, Holzhütten und schattigen Obstbäumen.", "why": "Ermöglicht Familien ein familienfreundliches, naturnahes Leben im Dorf.", "theme": "nature", "wild": false, "size": "small", "count": 1, "contributors": ["🦔 Igel 5"], "anchor": "l5"},
+   {"id": "p5", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Pfarrkirche Heiliger Vitus & Kulturpfad", "description": "Die Kirche Heiliger Vitus bildet den ruhigen Ausgangspunkt für einen beschilderten Kultur- und Naturpfad bis zum historischen Kalkofen.", "why": "Verbindet Geschichte, Glaube und Landschaftspflege am Deutschnonsberg.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐢 Schildkröte 6"], "anchor": "l3"},
+   {"id": "p6", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Handwerkerzone & Holzbau West", "description": "Die Handwerkerzone im Westen erzeugt mit ihren Solardächern sauberen Strom für moderne Zimmereien, Dorfspeicher und Elektro-Fahrzeuge.", "why": "Schafft klimafreundliche Arbeitsplätze direkt im Dorf ohne weites Pendeln.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 3"], "anchor": "a4"},
+   {"id": "p7", "district": "d3", "type": "biomass_heating", "shape": "none", "color": null, "name": "Fernwärme aus 957 ha Laureiner Wald", "description": "Heimische Hackschnitzel aus nachhaltiger Waldpflege wärmen alle Schulen, Häuser und Betriebe in Laurein sauber und unabhängig.", "why": "Nutzt den riesigen Waldreichtum im Kreislauf und hält Geld im Dorf.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 7"], "anchor": "a1"},
+   {"id": "p8", "district": "d4", "type": "hydro_plant", "shape": "none", "color": null, "name": "Kleinkraftwerk am Pescarabach", "description": "Eine sanfte Wasserkraftanlage am Pescarabach liefert das ganze Jahr über verlässlichen Ökostrom bei intaktem Fisch- und Bachleben.", "why": "Sichert Grundlast-Energie auch im tiefen Bergwinter.", "theme": "energy", "wild": false, "size": "small", "count": 1, "contributors": ["🦦 Fischotter 8"], "anchor": "w2"},
+   {"id": "p9", "district": "d1", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Nonsberg-Shuttle nach Proveis, Ulten & Meran", "description": "Ein leiser Elektro-Kleinbus fährt im dichten Takt zwischen Laurein, Proveis, St. Felix, dem Ultental und Meran – mit sicherer Schüler-Anbindung.", "why": "Überwindet die Abgeschiedenheit am Berg umweltfreundlich und zuverlässig.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 9", "🦊 Fuchs 1"], "anchor": "s15"},
+   {"id": "p10", "district": "d1", "type": "coworking", "shape": "none", "color": null, "name": "Dorf-Coworking & Lern-Labor am Schulcampus", "description": "In hellen Holzräumen nahe der Mittelschule finden Home-Office-Arbeitsplätze, Glasfaser-Studienplätze und ein kleines Dorf-Café Platz.", "why": "Lässt junge Fachkräfte im Dorf arbeiten, statt ins Tal abwandern zu müssen.", "theme": "work", "wild": false, "size": "medium", "count": 1, "contributors": ["🐺 Wolf 4"], "anchor": "l6"},
+   {"id": "p11", "district": "d2", "type": "meadow", "shape": "none", "color": null, "name": "40 ha Bergblumen- & Bienenwiesen Wegern", "description": "Nördlich des Dorfes blühen weite, artenreiche Bergwiesen mit späten Mahdzeiten für Schmetterlinge, Hummeln und Bodenbrüter.", "why": "Bewahrt die leuchtende Blütenvielfalt der Nonsberger Kulturlandschaft.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 3"], "anchor": "a3"},
+   {"id": "p12", "district": "d3", "type": "farm", "shape": "none", "color": null, "name": "Bio-Bergbauernhöfe & Laureiner Almkäse", "description": "Auf den 71 Hektar sonnigen Hochwiesen produzieren Bergbauern Heumilch, würzigen Bergkäse und Kräuter für Dorfladen und Schulküche.", "why": "Stärkt regionale Ernährung und pflegt die offene Berglandschaft.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🦔 Igel 5"], "anchor": "a2"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Naturschutz-Eichenhain Buchern", "description": "Der seltene, wärmeliebende Eichenhain Buchern auf über 1.100 Metern Höhe wird als wertvolles Naturdenkmal und Waldlabor geschützt.", "why": "Zeigt, wie vielfältige Laub- und Mischwälder dem Klimawandel trotzen.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦌 Hirsch 7", "🐢 Schildkröte 6"], "anchor": "a5"},
+   {"id": "p14", "district": "d3", "type": "sports_field", "shape": "none", "color": null, "name": "Grüner Sport- & Festpark Laurein", "description": "Sportplatz und Festplatz wachsen mit schattigen Bäumen, Holz-Sitzstufen und Trinkbrunnen zu einem lebendigen Freizeitpark im Grünen zusammen.", "why": "Bietet Vereinen, Festen und Jugend sportliche Treffpunkte im Dorf.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 10"], "anchor": "a6"},
+   {"id": "p15", "district": "d1", "type": "playground", "shape": "none", "color": null, "name": "Holz- & Wasserspielplatz Laurein", "description": "Mitten im Dorf entsteht ein naturbelassener Abenteuerspielplatz aus Laureiner Lärchenholz mit Wasserpumpe, Seilbahn und Schattenbäumen.", "why": "Schenkt allen Kindern sicheres Spielen direkt vor der Haustür.", "theme": "community", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 10"], "anchor": "a8"}
+  ],
+  "energy": [{"source": "biomass", "share": 46}, {"source": "solar", "share": 34}, {"source": "hydro", "share": 20}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen auf dem autofreien Dorfplatz von Laurein – dem Schul- und Gemeinschaftsherz am Deutschnonsberg!"},
+   {"place": "p2", "text": "Im Schulzentrum Franz Xaver Mitterer und im neuen Coworking-Labor lernen und arbeiten alle Generationen."},
+   {"place": "p6", "text": "Im Westen vereint die Handwerkerzone modernes Holzhandwerk mit reichlich eigenem Sonnenstrom."},
+   {"place": "p13", "text": "Südöstlich bewahren wir den seltenen Eichenhain Buchern inmitten unserer 957 Hektar Bergwald."},
+   {"place": "p11", "text": "Und hoch über dem Dorf blühen 40 Hektar Bergwiesen für Bienen, Schmetterlinge und würzigen Almkäse!"}
+  ],
+  "voices": [
+   {"from": "🦉 Eule 2", "text": "Unsere Schule, der Jugendraum und Coworking im Dorf sorgen dafür, dass junge Familien 2050 gern in Laurein bleiben!"},
+   {"from": "🦌 Hirsch 7", "text": "957 Hektar Wald rund um unser Dorf sind ein riesiger Schatz – daraus heizen und bauen wir nachhaltig."},
+   {"from": "🐝 Biene 3", "text": "Der Eichenhain Buchern und die blühenden Wiesen gehören unbedingt geschützt."}
+  ],
+  "tensions": [
+   {"topic": "Abwanderung vs. sanfte Entwicklung am Berg", "sides": ["Für lebendige Arbeitsplätze braucht das Dorf schnelle digitale und verkehrliche Anbindung.", "Gleichzeitig wollen alle die wunderbare Stille, Natur und dörfliche Überschaubarkeit bewahren."], "question": "Wie machen Coworking, Holzhandwerk und E-Shuttle Laurein zum Vorbild für lebendige Bergdörfer?"}
+  ],
+  "missing": ["Noch mehr gemeinsame Projekte zwischen Laurein und den benachbarten Trentiner Gemeinden im Nonstal."],
+  "changes": [
+   {"id": "c1", "feature": "s18", "change": "car_free", "title": "Autofreier Kirchenacker im Zentrum", "text": "Der Kirchenacker rund um Gemeinde, Schule und St. Vitus wird zur sicheren, autofreien Holz-Dorfmitte.", "theme": "community", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "s17", "change": "tree_avenue", "title": "Schattige Schul-Allee Rosenheim", "text": "Laub- und Obstbäume spenden Schatten entlang der wichtigsten Schul- und Dorfwege.", "theme": "climate", "contributors": ["🦉 Eule 2"]},
+   {"id": "c3", "feature": "s14", "change": "bike_street", "title": "Rad- & Spazierweg Wegern", "text": "Wegern wird zur ruhigen Fahrrad- und Wanderachse hinauf in die 40 ha Nordwiesen.", "theme": "mobility", "contributors": ["🦅 Adler 9"]},
+   {"id": "c4", "feature": "a4", "change": "solar_roofs", "title": "Solar-Handwerkerzone West", "text": "Alle Hallendächer der Handwerkerzone erzeugen sauberen Sonnenstrom für Holzbau und Dorf.", "theme": "energy", "contributors": ["🐝 Biene 3"]},
+   {"id": "c5", "feature": "a5", "change": "keep", "title": "Eichenhain Buchern dauerhaft geschützt", "text": "Der einzigartige, wärmeliebende Eichenhain bleibt als geschütztes Naturjuwel bewahrt.", "theme": "nature", "contributors": ["🦌 Hirsch 7"]},
+   {"id": "c6", "feature": "a3", "change": "flower_meadow", "title": "40 ha Bergblumenwiesen Wegern", "text": "Die weiten Nordwiesen blühen als artenreiche Bienen- und Schmetterlingswiesen.", "theme": "nature", "contributors": ["🐝 Biene 3"]},
+   {"id": "c7", "feature": "w1", "change": "river_restore", "title": "Lebendiger Wiesenbach", "text": "Der Wiesenbach fließt naturnah mit intakten Ufergehölzen und sauberem Bergwasser.", "theme": "nature", "contributors": ["🦦 Fischotter 8"]},
+   {"id": "c8", "feature": "a11", "change": "keep", "title": "Grüner Festplatz Laurein bleibt", "text": "Der Festplatz bleibt als lebendiger, grüner Treffpunkt für Dorffeste erhalten.", "theme": "community", "contributors": ["🐿️ Eichhörnchen 10"]}
+  ]
+ },
+ "siteUrl": "demo/laurein-site.json"
+}

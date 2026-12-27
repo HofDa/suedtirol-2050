@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Völs am Schlern / Fiè allo Sciliar am Fuße des Schlern nahe dem Völser Weiher. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:40:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Völs am Schlern",
+  "school": "Grundschule Völs am Schlern (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 880,
+  "terrain": "plateau",
+  "E": 691977,
+  "N": 5154621,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Völs am Schlern 2050 – Stilles Naturpark- & Weiherdorf",
+  "tagline": "Autofreier Kirchplatz unterm Schlern, leiser E-Shuttle zum Völser Weiher, blühende Almwiesen und 100 % Bergenergie",
+  "summary": "Im Völs am Schlern von 2050 leuchtet das markante Felsmassiv des Schlern über einem stillen, grünen Mittelgebirgsdorf voller Lebensqualität. Rund um Kirchplatz, Pfarrkirche, Museum, Grundschule und Kindergarten gehören die Straßen Fußgängern und spielenden Kindern. Der riesige Ausflugsparkplatz an der Weiherstraße weicht einer blühenden Naturpark-Wiese, denn leise Elektro-Shuttles bringen alle Besucher vom Dorf und aus Bozen bequem zum glasklaren Völser Weiher und zur Seiser-Alm-Bahn. Über 500 Hektar klimafitter Bergwald, blühende Wiesen, Solardächer in St. Anton und Holz-Fernwärme sichern das Dorf für 2050.",
+  "setting": {"terrain": "plateau", "river": false, "lake": true, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreier Kirchplatz & Dorfkern Völs", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Kirchplatz, Pfarrkirche Maria Himmelfahrt, Museum, Grundschule und Dorfstraße ohne Autolärm.", "anchor": "q1"},
+   {"id": "d2", "name": "Schlern- & Weiher-Naturpark", "kind": "nature", "direction": "e", "size": "large", "features": ["flower_strips", "benches"], "description": "Blühende Wiesen am Kühbachweg, autofreie Weiherstraße Richtung Völser Weiher und Naturpark Schlern-Rosengarten.", "anchor": "a2"},
+   {"id": "d3", "name": "St. Anton Solar-Handwerk & Schutzwald", "kind": "energy", "direction": "ne", "size": "large", "features": ["solar_roofs", "wooden_buildings"], "description": "6,2 Hektar Solardächer in der Handwerkerzone St. Anton, Holz-Fernwärme und fast 300 Hektar Bergwald.", "anchor": "a4"},
+   {"id": "d4", "name": "Bürgerpark & Sportcampus Peterbühel", "kind": "leisure", "direction": "w", "size": "medium", "features": ["bike_lanes", "rain_gardens", "benches"], "description": "Großer Park am Schießstandweg, Sportzone Peterbühel, St. Peter am Bühel und ruhige Radwege.", "anchor": "a8"},
+   {"id": "d5", "name": "Sonnige Höfe & Schlernbach-Tal", "kind": "farm", "direction": "s", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Bio-Obst-, Wein- und Bergbauernhöfe rund um Untervöls, Schlernbach und Schloss Prösels.", "anchor": "w1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Kirchplatz & Schlern-Brunnen", "description": "Schattige Bäume, Trinkwasser und ruhige Bänke verwandeln den Kirchplatz vor Pfarrkirche und Museum in das grüne Herz von Völs.", "why": "Schenkt Familien im Dorfmittelpunkt Stille, Schatten und Begegnung.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "s13"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Naturpark-Grundschule Völs am Schlern", "description": "Grundschule und Kindergarten erhalten einen grünen Schulgarten, Solardach und sichere Fußwege aus allen Ortsteilen.", "why": "Kinder erleben den Naturpark Schlern direkt im Alltag.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "l4"},
+   {"id": "p3", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Schlossweg-Garten statt Parkplatz", "description": "Die zentrumsnahen Parkplätze an Kartatscher- und Schlossweg werden zu grünen Nachbarschaftsgärten mit Obstbäumen.", "why": "Entsiegelt das Zentrum und kühlt an warmen Sommertagen.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a21"},
+   {"id": "p4", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Weiher-Naturwiese statt Großparkplatz", "description": "Aus über 9.200 Quadratmetern Asphaltparkplatz an der Weiherstraße wird ein blühendes Naturpark-Tor mit E-Shuttle-Halt.", "why": "Schützt das Naturjuwel Völser Weiher vor Autolawinen.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4", "🐝 Biene 5"], "anchor": "a35"},
+   {"id": "p5", "district": "d2", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Shuttle Schlern (Bozen – Völser Weiher – Seis)", "description": "Leise Elektro-Busse im 15-Minuten-Takt verbinden Völs direkt mit Bozen, dem Völser Weiher, Schloss Prösels und der Seiser-Alm-Bahn.", "why": "Macht den gesamten Schlernraum ohne Privatauto erreichbar.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "s1"},
+   {"id": "p6", "district": "d2", "type": "meadow", "shape": "none", "color": null, "name": "Blühende Schlern-Wiesen am Kühbachweg", "description": "Über 64 Hektar sonnige Mähwiesen voller Bergblumen, Heuschrecken und Schmetterlinge säumen den Blick auf den Schlern.", "why": "Bewahrt die weltberühmte Wiesenlandschaft unterm Schlern.", "theme": "nature", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 5"], "anchor": "a2"},
+   {"id": "p7", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "Sonnen-Handwerkerzone St. Anton", "description": "Über 6 Hektar Gewerbedächer erzeugen sauberen Bürgerstrom für E-Shuttles, Handwerksbetriebe und Wohnhäuser.", "why": "Saubere Energie ohne einen einzigen Quadratmeter Natur zu verbauen.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a4"},
+   {"id": "p8", "district": "d3", "type": "biomass_heating", "shape": "none", "color": null, "name": "Völser Holz-Fernwärme & Waldpflege", "description": "Heimisches Holz aus dem umliegenden Schutzwald wärmt die ganze Gemeinde klimaneutral.", "why": "Regionale Wertschöpfung statt fossiler Brennstoffe.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "q5"},
+   {"id": "p9", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Schlern-Mischwald", "description": "Fast 300 Hektar artenreicher Wald Richtung Völser Weiher speichern Regenwasser und bleiben kühle Lunge im Sommer.", "why": "Schützt Quellen, Boden und die empfindliche Natur im Naturpark.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a1"},
+   {"id": "p10", "district": "d4", "type": "park", "shape": "none", "color": null, "name": "Bürger- & Spielpark am Schießstandweg", "description": "Über 1 Hektar schattiger Park mit Naturspielplatz, Trinkbrunnen und Jugend-Treffpunkt mitten in Völs.", "why": "Ein offener Lieblingsplatz für Kinder, Jugendliche und Senioren.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 9"], "anchor": "a8"},
+   {"id": "p11", "district": "d4", "type": "sports_field", "shape": "none", "color": null, "name": "Grüne Sport- & Bike-Zone Peterbühel", "description": "Sportplätze mit Solar-Dächern, Kletterwand und sicherer Radweg-Verbindung nach Ober- und Untervöls.", "why": "Bewegung und Gemeinschaft im Freien mit Dolomitenblick.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 9"], "anchor": "a29"},
+   {"id": "p12", "district": "d5", "type": "farm", "shape": "none", "color": null, "name": "Völser Bergbauern-, Obst- & Weinhöfe", "description": "Auf der sonnigen Höhe zwischen 700 und 1.000 Metern gedeihen Bio-Äpfel, Wein, Bergkräuter, Heumilchkäse und Honig.", "why": "Erhält die einzigartige Vielfalt vom Weinberg bis zur Hochalm.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 5"], "anchor": "a25"},
+   {"id": "p13", "district": "d5", "type": "river_restoration", "shape": "none", "color": null, "name": "Naturnaher Schlernbach & Hochwasserschutz", "description": "Der Schlernbach fließt in naturnahen Rückhalteräumen sicher durch das grüne Tal Richtung Eisack.", "why": "Schützt bei Sommergewittern und bewahrt kühle Bachbiotope.", "theme": "nature", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w1"},
+   {"id": "p14", "district": "d5", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Bezahlbare Schlern-Holzhäuser", "description": "Nachhaltige Wohnungen aus heimischem Holz in Ober- und Untervöls halten junge Völser Familien im Dorf.", "why": "Stärkt die Dorfgemeinschaft gegen steigende Immobilienpreise.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 2"], "anchor": "a22"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "dome", "color": "#58a8c2", "name": "Schlern-Himmels- & Wasser-Pavillon", "description": "Ein schimmernder Holz- und Glaspavillon spiegelt die Felswand des Schlern und das glasklare Wasser des Völser Weihers und zeigt Kindern die Naturpark-Tierwelt.", "why": "Macht den Wert von Wasser und Naturpark unvergesslich.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 4", "🦉 Uhu 2"], "anchor": "a32"}
+  ],
+  "energy": [{"source": "solar", "share": 40}, {"source": "biomass", "share": 32}, {"source": "hydro", "share": 18}, {"source": "heat_pump", "share": 10}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Völs am Schlern 2050! Der Kirchplatz vor Pfarrkirche und Museum ist autofrei, grün und voller Ruhe."},
+   {"place": "p2", "text": "An der Naturpark-Grundschule lernen Kinder im Schulgarten direkt im Schatten des Schlern."},
+   {"place": "p10", "text": "Westlich im Dorf laden der große Bürgerpark und die grüne Sportzone Peterbühel zum Spielen und Treffen ein."},
+   {"place": "p4", "text": "An der Weiherstraße blüht statt 9.200 m² Asphalt eine große Naturwiese – E-Shuttles fahren leise zum Völser Weiher."},
+   {"place": "p7", "text": "Und 6 Hektar Solardächer in St. Anton sowie heimische Holz-Fernwärme liefern 100 % saubere Energie."}
+  ],
+  "voices": [
+   {"from": "🐟 Forelle 4", "text": "Schützt unseren Völser Weiher vor Autos und Müll – nur zu Fuß, mit dem Rad oder E-Bus hin!"},
+   {"from": "🦉 Uhu 2", "text": "Bezahlbare Wohnungen für junge Leute, damit Völs ein echtes Dorf bleibt."},
+   {"from": "🦅 Adler 6", "text": "Schnelle E-Busse nach Bozen und Seis im 15-Minuten-Takt machen das Auto überflüssig."}
+  ],
+  "tensions": [
+   {"topic": "Naturjuwel Völser Weiher & Sommer-Ansturm", "sides": ["Hunderte Familien lieben das Baden am idyllischen Bergsee unterm Schlern.", "Zu viele Autos und Badegäste gefährden die empfindliche Wasserqualität und Ruhe."], "question": "Wie sorgen autofreie Anreise, grüne Wiesen und sanfte Lenkung dafür, dass der Weiher glasklar bleibt?"}
+  ],
+  "missing": ["Wie gestalten wir die schnelle Verbindung hinunter ins Eisacktal (Blumau) sicher für Radfahrer und E-Busse?"],
+  "changes": [
+   {"id": "c1", "feature": "s13", "change": "car_free", "title": "Autofreier Kirchplatz & Dorfstraße", "text": "Das Dorfzentrum gehört Fußgängern, Kindern und Bänken.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a35", "change": "depave_park", "title": "Naturwiese statt Weiher-Großparkplatz", "text": "9.262 m² Asphalt werden entsiegelt und zum blühenden Naturpark-Eingang.", "theme": "climate", "contributors": ["🐟 Forelle 4"]},
+   {"id": "c3", "feature": "a21", "change": "flower_meadow", "title": "Blumen-Garten am Kartatscherweg", "text": "1.446 m² Parkplatz werden zum blühenden Dorfgarten.", "theme": "nature", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c4", "feature": "a4", "change": "solar_roofs", "title": "Solardächer Handwerkerzone St. Anton", "text": "6,2 Hektar Gewerbedächer liefern sauberen Bürgerstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 7"]},
+   {"id": "c5", "feature": "w1", "change": "river_restore", "title": "Naturnaher Schlernbach", "text": "Sichere Ufer und kühle Bachbiotope im grünen Tal.", "theme": "nature", "contributors": ["🐟 Forelle 4"]},
+   {"id": "c6", "feature": "a2", "change": "keep", "title": "Schlern-Wiesen bleiben offen", "text": "64 Hektar sonnige Wiesen bleiben unverbaut.", "theme": "nature", "contributors": ["🐝 Biene 5"]}
+  ]
+ },
+ "siteUrl": "demo/voels-site.json"
+}

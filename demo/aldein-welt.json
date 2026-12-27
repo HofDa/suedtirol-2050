@@ -1,0 +1,72 @@
+{
+ "note": "Beispielwelt für Aldein / Aldino am Bletterbach – Regglberg / Überetsch-Unterland. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T04:58:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Aldein (Bletterbach)",
+  "school": "Grundschule Aldein (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1225,
+  "terrain": "plateau",
+  "E": 681084,
+  "N": 5137705,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Aldein & Bletterbach 2050 – Geoparc-Dorf am Regglberg",
+  "tagline": "UNESCO-Welterbe Bletterbach, autofreies Hochplateau, klimafitter Bergwald und saubere Dorfwärme",
+  "summary": "Im Aldein von 2050 schützt das sonnige Hochplateau am Fuße des Weißhorns das UNESCO-Welterbe der Bletterbachschlucht und blickt nachhaltig in die Zukunft. Rund um Pfarrkirche, Dorfmuseum, Rathaus und Grundschule ist das Dorf still und autofrei. Leise E-Busse im dichten Takt bringen Geoparc-Besucher vom Etschtal herauf, 780 Hektar gemischter Regglberg-Wald trotzen dem Klimawandel, das Hochmoor speichert Regenwasser, und alle Häuser teilen sich Sonnenstrom und heimische Holz-Fernwärme.",
+  "setting": {"terrain": "plateau", "river": false, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorfzentrum Aldein", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Zwischen Pfarrkirche, Dorfmuseum und Rathaus gehören die Gassen Kindern, Bänken und Märkten.", "anchor": "q1"},
+   {"id": "d2", "name": "Schul-, Spiel- & Sportcampus", "kind": "school", "direction": "s", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Grundschule, Kindergarten, Spielplatz und Sportplatz als grünes Dorfzentrum für alle Kinder.", "anchor": "l4"},
+   {"id": "d3", "name": "Geoparc Bletterbach & Hochmoor", "kind": "nature", "direction": "se", "size": "large", "features": ["flower_strips", "benches"], "description": "Lebendiges Natur- und Erdgeschichts-Labor rund um den Bletterbach, Rio Casalba und die Moore am Regglberg.", "anchor": "w3"},
+   {"id": "d4", "name": "Holz-Wohnen & Handwerk am Plateau", "kind": "housing", "direction": "sw", "size": "large", "features": ["solar_roofs", "green_roofs", "wooden_buildings"], "description": "Bezahlbare Holzhäuser für junge Familien und saubere Holz-Fernwärme aus der eigenen Waldpflege.", "anchor": "a29"},
+   {"id": "d5", "name": "Klimafitter Regglberg-Mischwald", "kind": "energy", "direction": "n", "size": "large", "features": ["flower_strips"], "description": "Lärchen, Buchen, Zirben und Bergwiesen rund um Aldein, Radein und den Aldeinerbach.", "anchor": "a4"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Pfarrkirche & Dorfmuseum Aldein", "description": "Das historische Zentrum am Regglberg bleibt 2050 ruhig, grün und voller lebendiger Erd- und Dorfgeschichte.", "why": "Verbindet Heimat, Naturgeschichte und ruhiges Dorfleben.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 2"], "anchor": "l1"},
+   {"id": "p2", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Porphyr-Quellbrunnen im Dorf", "description": "Klares Bergwasser fließt über rote Bletterbach-Sandsteine und Porphyrplatten auf dem Dorfplatz.", "why": "Macht die Geologie Südtirols spielerisch fühlbar.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🦎 Salamander 4"], "anchor": "s6"},
+   {"id": "p3", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Regglberger Bergbauernmarkt", "description": "Bergkäse, Roggenbrot, Honig, Beeren und Holzhandwerk direkt von den Höfen rund um Aldein und Radein.", "why": "Sichert das Einkommen der Bergbauern auf 1.200 Metern.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 3"], "anchor": "l3"},
+   {"id": "p4", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Geoparc-Grundschule Aldein", "description": "Unterricht im Freien, Fossilien- und Naturgarten, Solardach und sicherer Schulweg ohne Elterntaxis.", "why": "Die Bletterbachschlucht ist das spannendste Klassenzimmer der Alpen.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 6"], "anchor": "l4"},
+   {"id": "p5", "district": "d2", "type": "playground", "shape": "none", "color": null, "name": "Natur- & Dino-Spielpark am Baderweg", "description": "Kletterfelsen, Wasserspiel und schattige Bäume erzählen die 280 Millionen Jahre alte Geschichte des Bletterbachs.", "why": "Spielerisches Lernen draußen in der Natur.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 5"], "anchor": "a10"},
+   {"id": "p6", "district": "d2", "type": "youth_center", "shape": "none", "color": null, "name": "Jugendtreff & Sportpark Aldein", "description": "Offener Raum für Jugendliche mit Kletterwand, Fahrradwerkstatt und schattigen Sportfeldern.", "why": "Jugendliche am Berg brauchen eigene Orte direkt im Dorf.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "a11"},
+   {"id": "p7", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Geoparc Bletterbach & Aldeinerbach", "description": "Die wilde Schlucht und die Bergbäche bleiben unberührt – nur stille Lehrpfade und E-Shuttles führen hin.", "why": "UNESCO-Welterbe ohne Autolärm für kommende Generationen bewahren.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦎 Salamander 4", "🦅 Adler 2"], "anchor": "w3"},
+   {"id": "p8", "district": "d3", "type": "water_retention", "shape": "none", "color": null, "name": "Geschütztes Hochmoor & Wasserschwamm", "description": "Das Moor im Westen von Aldein wird renaturiert – es speichert CO₂, schluckt Starkregen und beherbergt seltene Libellen.", "why": "Moore sind die besten natürlichen Klimaschützer der Alpen.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 8"], "anchor": "a17"},
+   {"id": "p9", "district": "d3", "type": "beehives", "shape": "none", "color": null, "name": "Blühende Bergwiesen & Bienen-Oase", "description": "Weite ungedüngte Magerwiesen voller Bergblumen, Wildbienen und Schmetterlinge östlich des Dorfes.", "why": "Erhält die bunte Artenvielfalt des Regglbergs.", "theme": "nature", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 3"], "anchor": "a1"},
+   {"id": "p10", "district": "d4", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Shuttle-Knoten Regglberg", "description": "Leise Elektro-Busse im 20-Minuten-Takt verbinden Aldein, Radein, Petersberg und das Etschtal bis zum Zug in Auer.", "why": "Macht den Berg ohne Zweitauto perfekt erreichbar.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 2"], "anchor": "s1"},
+   {"id": "p11", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Regglberger Holz-Wohnhöfe", "description": "Bezahlbare, warme Wohnungen aus heimischem Lärchenholz für junge Aldeiner Familien.", "why": "Damit das Bergdorf lebendig und jung bleibt.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 6"], "anchor": "a16"},
+   {"id": "p12", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Holz-Fernwärme & Handwerker-Solar", "description": "Schadholz aus den umliegenden Wäldern und Solardächer in der Handwerkerzone liefern saubere Wärme und Strom.", "why": "100 % regionale Energie direkt vom eigenen Berg.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a29"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Regglberg-Mischwald", "description": "Nach Windwurf und Borkenkäfer wächst ein widerstandsfähiger Mischwald aus Lärchen, Buchen, Tannen und Kiefern.", "why": "Schützt Böden, Quellen und Wege langfristig.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9", "🦌 Hirsch 3"], "anchor": "a4"},
+   {"id": "p14", "district": "d5", "type": "wind_turbine", "shape": "none", "color": null, "name": "Sauberer Bergstrom am Kamm", "description": "Zwei leise genossenschaftliche Windräder ergänzen im Winter den Sonnenstrom der Dorfdächer.", "why": "Unabhängige Energieversorgung in allen vier Jahreszeiten.", "theme": "energy", "wild": false, "size": "medium", "count": 2, "contributors": ["🦅 Adler 2"], "anchor": null},
+   {"id": "p15", "district": "d3", "type": "custom", "shape": "dome", "color": "#58a8c4", "name": "Zeit-Kuppel über der Urzeit-Schlucht", "description": "Eine schwebende Glaskuppel zeigt wie ein 4D-Kino, wie hier vor 250 Millionen Jahren Saurier am tropischen Meer liefen.", "why": "Verbindet Urzeitforschung und Klimazukunft für alle Schulklassen.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 4", "🦊 Fuchs 1"], "anchor": "a14"}
+  ],
+  "energy": [{"source": "biomass", "share": 34}, {"source": "solar", "share": 34}, {"source": "wind", "share": 16}, {"source": "hydro", "share": 10}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Aldein 2050! Rund um Pfarrkirche und Dorfmuseum ist das Bergdorf am Regglberg still und autofrei."},
+   {"place": "p4", "text": "An der Geoparc-Grundschule lernen Kinder draußen über Natur, Klima und 280 Millionen Jahre Erdgeschichte."},
+   {"place": "p8", "text": "Das geschützte Hochmoor speichert Wasser und CO₂ wie ein riesiger natürlicher Schwamm."},
+   {"place": "p7", "text": "In der Bletterbachschlucht bleibt die Natur wild – Besucher kommen leise mit E-Shuttles statt im Autostau."},
+   {"place": "p15", "text": "In der Zeit-Kuppel erleben Schulklassen Vergangenheit und Zukunft unserer Alpen direkt nebeneinander."}
+  ],
+  "voices": [
+   {"from": "🦎 Salamander 4", "text": "Schützt unseren Bletterbach und die Moore – sie erzählen Millionen Jahre Geschichte!"},
+   {"from": "🦊 Fuchs 1", "text": "Mehr Busse ins Tal, damit Jugendliche auch ohne Auto überall hinkommen."},
+   {"from": "🐐 Steinbock 9", "text": "Pflanzt bunte Mischwälder, die Hitze und Stürme aushalten."}
+  ],
+  "tensions": [
+   {"topic": "Welterbe-Besucher & Bergruhe", "sides": ["Tausende Familien und Schulklassen wollen den Geoparc Bletterbach erleben.", "Autoverkehr auf den schmalen Bergstraßen stört Dorfruhe und Natur."], "question": "Wie machen wir E-Shuttle und Rad zum selbstverständlichsten Weg in den Geoparc?"}
+  ],
+  "missing": ["Wie sichern wir kleine Dorfläden und ärztliche Versorgung auf 1.200 Metern Höhe für ältere Menschen?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreier Dorfkern Aldein", "text": "Rund um Kirche, Museum und Schule fahren keine Privatwagen mehr durch.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a12", "change": "depave_park", "title": "Dorfplatz statt Asphaltparkplatz", "text": "Der zentrale Parkplatz wird zum begrünten Dorfplatz mit Bäumen und Bänken.", "theme": "climate", "contributors": ["🦎 Salamander 4"]},
+   {"id": "c3", "feature": "a31", "change": "flower_meadow", "title": "Blumenwiese am Sportplatz", "text": "Entsiegelter Parkstreifen blüht voller Bergblumen für Insekten.", "theme": "nature", "contributors": ["🐝 Biene 3"]},
+   {"id": "c4", "feature": "a29", "change": "solar_roofs", "title": "Solardächer Handwerkerzone", "text": "Alle Werkstätten erzeugen sauberen Sonnenstrom für das Dorf.", "theme": "energy", "contributors": ["🐐 Steinbock 9"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "Aldeiner Bergwiesen bleiben", "text": "Über 200 Hektar sonnige Wiesen bleiben unverbaut für Natur und Höfe.", "theme": "nature", "contributors": ["🐝 Biene 3"]}
+  ]
+ },
+ "siteUrl": "demo/aldein-site.json"
+}

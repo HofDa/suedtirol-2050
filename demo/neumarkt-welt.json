@@ -1,0 +1,77 @@
+{
+ "note": "Beispielwelt für Neumarkt / Egna – Südtiroler Unterland. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-26T21:58:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Neumarkt / Egna",
+  "school": "Mittelschule Neumarkt (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 222,
+  "terrain": "valley",
+  "E": 674961,
+  "N": 5131770,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Neumarkt 2050 – Kühle Laubenstadt an der Etsch",
+  "tagline": "Schattige Lauben gegen Unterland-Hitze, wilde Etsch-Auen, riesige Solardächer und grüne Brücke über die A22",
+  "summary": "Im Neumarkt von 2050 trotzt das tief gelegene Südtiroler Unterland erfolgreich den heißen Sommern. Unter den historischen Lauben, am Hauptplatz und am Franz-Bonatti-Platz spenden Bäume, Pergolen und Wasserbecken angenehme Kühle. Entlang der Etsch wachsen wieder schattige Auwälder und Naturbadestellen, eine Grünbrücke verbindet die Talseiten über der Autobahn, die große Gewerbezone an der Inselstraße liefert Sonnenstrom für tausende Haushalte, und der Bahnhof Neumarkt-Tramin verbindet das gesamte Unterland im dichten Zugtakt.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Kühle & autofreie Laubenstadt", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Zwischen Laubengasse, Andreas-Hofer-Straße, Hauptplatz und Franz-Bonatti-Platz: schattig, lebendig und zweisprachig.", "anchor": "a4"},
+   {"id": "d2", "name": "Zweisprachiger Schulcampus Neumarkt", "kind": "school", "direction": "s", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Deutsche und italienische Schulen sowie beide Bibliotheken (Endidae & Ballhaus) teilen sich grüne Höfe und sichere Radwege.", "anchor": "a2"},
+   {"id": "d3", "name": "Etsch-Auen & Schlafender Riese", "kind": "water", "direction": "nw", "size": "large", "features": ["flower_strips", "benches"], "description": "Naturnahe Etsch-Ufer, Etschtalradweg, das Freibad und der große Park Schlafender Riese kühlen das ganze Dorf.", "anchor": "w1"},
+   {"id": "d4", "name": "Sonnen-Gewerbezone & Bahn-Knoten", "kind": "energy", "direction": "w", "size": "large", "features": ["solar_roofs", "green_roofs", "bike_lanes"], "description": "Riesige Photovoltaik-Dächer über der Gewerbezone und der schnelle Bahnhof Neumarkt-Tramin.", "anchor": "a3"},
+   {"id": "d5", "name": "Mazoner Weinberge & Trudner Wald", "kind": "nature", "direction": "se", "size": "large", "features": ["flower_strips"], "description": "Blühende Weinberge in Mazon, Obstwiesen und schützender Mischwald an den Hängen Richtung Truden.", "anchor": "a10"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Historische Laubengasse & Pfarrkirche", "description": "Die berühmten venezianisch-tirolischen Lauben von Neumarkt bleiben das kühle, autofreie Wohnzimmer des Unterlands.", "why": "Bietet seit Jahrhunderten natürlichen Schatten – heute noch wertvoller.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "l3"},
+   {"id": "p2", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Wasserspiele am Franz-Bonatti-Platz", "description": "Flache Wasserbecken, Nebeldüsen und dichtes Blätterdach senken die Temperatur im Dorfzentrum spürbar.", "why": "Auf 220 m Höhe wird der Sommer besonders heiß – Abkühlung für alle!", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 2", "🦊 Fuchs 5"], "anchor": "a4"},
+   {"id": "p3", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Unterlandler Wochen- & Obstmarkt", "description": "Spargel, Äpfel, Trauben, Brot und Käse direkt von Bauern aus dem Unterland unter den Lauben.", "why": "Kurze Wege und Begegnung zwischen beiden Sprachgruppen.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 4"], "anchor": "s18"},
+   {"id": "p4", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Offene Bibliotheken Endidae & Ballhaus", "description": "Klimatisierte grüne Lesehöfe, offene Lernräume und kultureller Treffpunkt auf Deutsch und Italienisch.", "why": "Gemeinsames Lernen und Kultur ohne Sprachgrenzen.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 6"], "anchor": "l2"},
+   {"id": "p5", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Grüner Schulcampus Neumarkt / Egna", "description": "Beide Schulen teilen sich begrünte Pausenhöfe, Sonnensegel, Hochbeete und gemeinsame Werkstätten.", "why": "Freundschaften über Sprachgruppen hinweg und kühle Klassenzimmer.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 5", "🦉 Uhu 6"], "anchor": "a2"},
+   {"id": "p6", "district": "d2", "type": "youth_center", "shape": "none", "color": null, "name": "Jugendhaus & Repair-Café am Ballhaus", "description": "Offene Fahrradwerkstatt, Musikraum und schattiger Innenhof für Jugendliche aus dem ganzen Unterland.", "why": "Treffpunkt für junge Menschen direkt im Ort.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 1"], "anchor": "l5"},
+   {"id": "p7", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Schattige Etsch-Auen", "description": "Neue Auen, Weiden und Flutmulden an der Etsch bremsen Hochwasser und bringen Eisvögel und Biber zurück.", "why": "Verwandelt den begradigten Fluss wieder in eine grüne Lebensader.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "w1"},
+   {"id": "p8", "district": "d3", "type": "park", "shape": "none", "color": null, "name": "Klima-Park Schlafender Riese", "description": "Der beliebte Park wächst mit hunderten Schattenbäumen, Kräutergärten und Trinkbrunnen zu einer kühlen grünen Lunge.", "why": "Spendet Abkühlung für das gesamte Dorf.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦎 Salamander 2"], "anchor": "a1"},
+   {"id": "p9", "district": "d3", "type": "swimming_pond", "shape": "none", "color": null, "name": "Natur-Badepark Neumarkt", "description": "Biologisch gereinigte Schwimmbecken, alte Schattenbäume und kostenloser Jugendbereich neben dem Freibad.", "why": "Abkühlung im Hochsommer für jede Familie.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 7"], "anchor": "a5"},
+   {"id": "p10", "district": "d3", "type": "wildlife_bridge", "shape": "none", "color": null, "name": "Grünbrücke über die A22", "description": "Bewaldete Brücke verbindet die Etsch-Auen mit den Hängen von Mazon – für Rehe, Igel und Radfahrende.", "why": "Heilt die Trennung durch die Autobahn im Etschtal.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "s1"},
+   {"id": "p11", "district": "d3", "type": "bike_station", "shape": "none", "color": null, "name": "Radschnell-Knoten Etschtalradweg", "description": "Schattige Raststation mit Trinkwasser, Solar-Ladestation und direkter Anbindung an den Etschtalradweg.", "why": "Schneller und sicherer per Rad nach Bozen, Auer oder Salurn.", "theme": "mobility", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 1"], "anchor": "s6"},
+   {"id": "p12", "district": "d4", "type": "train_station", "shape": "none", "color": null, "name": "Mobilitäts-Bahnhof Neumarkt-Tramin", "description": "Regionalzüge im 15-Minuten-Takt nach Bozen und Trient, großes Fahrradparkhaus und E-Busse bis ins Fleimstal.", "why": "Pendeln ohne Stau auf der Brennerstraße.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "l7"},
+   {"id": "p13", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Energiegemeinschaft Inselstraße", "description": "Über 50 Hektar Hallendächer und Solar-Carports versorgen das gesamte Unterland mit sauberem Sonnenstrom.", "why": "Nutzt bereits versiegelte Gewerbeflächen statt Naturwiesen.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3", "🦊 Fuchs 5"], "anchor": "a3"},
+   {"id": "p14", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Kühle Holz-Wohnhöfe", "description": "Helle, gut gedämmte Holzhäuser mit begrünten Fassaden, Innenhöfen und leistbaren Mieten auf alten Brachflächen.", "why": "Angenehmes Raumklima im Sommer ohne teure Klimaanlagen.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 6"], "anchor": "a26"},
+   {"id": "p15", "district": "d5", "type": "vineyard", "shape": "none", "color": null, "name": "Blühende Weinberge von Mazon", "description": "Zwischen den Reben von Mazon blühen duftende Kräuter und Wildblumen – nachhaltig bewirtschaftet.", "why": "Artenvielfalt und weltbekannter Weinbau Hand in Hand.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 4"], "anchor": "a12"},
+   {"id": "p16", "district": "d5", "type": "orchard", "shape": "none", "color": null, "name": "Artenreiche Etschtaler Obstgärten", "description": "Blühstreifen, Nistkästen und sparsame Tröpfchenbewässerung verwandeln die Obstwiesen in lebendige Natur.", "why": "Mehr Platz für Vögel, Bienen und Igel im Talboden.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 4"], "anchor": "a7"},
+   {"id": "p17", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Kühlender Hangwald Richtung Truden", "description": "Wärmeliebende Eichen, Kastanien und Kiefern sichern die Hänge und schicken nachts frische Bergluft ins Tal.", "why": "Natürliche Frischluftschneise gegen tropische Nächte.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a10"},
+   {"id": "p18", "district": "d3", "type": "custom", "shape": "giant_tree", "color": "#45964a", "name": "Schatten-Riese an der Etsch", "description": "Ein begehbarer riesiger Schattenbaum mit Nebelkühlung, Hängematten und Ausblick über das gesamte Unterland.", "why": "Macht den Schlafenden Riesen lebendig und kühlt alle Besucher.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 2", "🐿️ Eichhörnchen 1"], "anchor": "a1"}
+  ],
+  "energy": [{"source": "solar", "share": 52}, {"source": "hydro", "share": 26}, {"source": "biomass", "share": 10}, {"source": "heat_pump", "share": 12}],
+  "tour": [
+   {"place": "p2", "text": "Benvenuti a Neumarkt / Egna 2050! Rund um die historischen Lauben und den Franz-Bonatti-Platz sorgen Bäume und Wasserspiele für Kühle."},
+   {"place": "c2", "text": "Der heiße Asphaltparkplatz an der Marienstraße wurde entsiegelt und ist heute ein schattiger Stadtpark."},
+   {"place": "p8", "text": "Am Park Schlafender Riese wächst ein riesiger Schattenbaum mit Aussicht über das Etschtal."},
+   {"place": "p7", "text": "Die Etsch hat wieder grüne Auwälder, und eine breite Grünbrücke führt Wildtiere sicher über die A22."},
+   {"place": "p13", "text": "In der Gewerbezone erzeugen über 50 Hektar Solardächer sauberen Sonnenstrom für das ganze Unterland."}
+  ],
+  "voices": [
+   {"from": "🦎 Salamander 2", "text": "Pflanzt überall Schattenbäume – im Unterland wird es im Juli und August sonst viel zu heiß!"},
+   {"from": "🦅 Adler 3", "text": "Nutzt die riesigen Hallendächer für Solarstrom statt grüne Wiesen zu verbauen."},
+   {"from": "🦉 Uhu 6", "text": "Schule, Parks und Feste gemeinsam für Deutsch und Italienisch!"}
+  ],
+  "tensions": [
+   {"topic": "Hitze, Verkehr & Gewerbe im Etschtal", "sides": ["Das Unterland ist ein wichtiger Wirtschafts- und Verkehrsraum entlang der Brennerachse.", "Versiegelte Flächen, Autobahn und tiefe Lage lassen die Sommerhitze stark ansteigen."], "question": "Wie machen wir Gewerbegebiete und Verkehrsachsen grüner, kühler und leiser?"}
+  ],
+  "missing": ["Wie schützen wir Erntehelfer und Menschen, die draußen arbeiten, vor extremen Hitzewellen?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreie Laubenstadt Neumarkt", "text": "Laubengasse, Hauptplatz und Andreas-Hofer-Straße sind ruhig, schattig und autofrei.", "theme": "mobility", "contributors": ["🦊 Fuchs 5"]},
+   {"id": "c2", "feature": "a21", "change": "depave_park", "title": "Parkplatz Marienstraße wird Schattenpark", "text": "Knapp 5.000 m² Asphalt werden zu einem kühlen Park mit großen Bäumen und Regengärten.", "theme": "climate", "contributors": ["🦎 Salamander 2"]},
+   {"id": "c3", "feature": "a25", "change": "depave_park", "title": "Grünpark statt Parkplatz Brennerstraße", "text": "Entsiegelte Grünfläche direkt am nördlichen Ortseingang.", "theme": "climate", "contributors": ["🦎 Salamander 2"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Renaturierte Etsch-Auen", "text": "Auwälder, Kiesbänke und Rückhalteflächen entlang der Etsch.", "theme": "nature", "contributors": ["🐟 Forelle 7"]},
+   {"id": "c5", "feature": "a3", "change": "solar_roofs", "title": "Solardächer Gewerbezone Inselstraße", "text": "Alle großen Hallendächer erzeugen Strom für die Energiegemeinschaft Unterland.", "theme": "energy", "contributors": ["🦅 Adler 3"]},
+   {"id": "c6", "feature": "s3", "change": "bike_street", "title": "Radschnellweg Bahnhofstraße", "text": "Schattige, sichere Radachse vom Ortskern direkt zum Bahnhof Neumarkt-Tramin.", "theme": "mobility", "contributors": ["🐿️ Eichhörnchen 1"]},
+   {"id": "c7", "feature": "a12", "change": "keep", "title": "Weinberge von Mazon bleiben", "text": "Die historischen Weinhänge bleiben unverbaut und blühen für Insekten.", "theme": "food", "contributors": ["🐝 Biene 4"]}
+  ]
+ },
+ "siteUrl": "demo/neumarkt-site.json"
+}

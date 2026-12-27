@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für St. Martin in Thurn / San Martino in Badia / San Martin de Tor – kulturelles Zentrum Ladiniens mit Museum Ladin Ćiastel de Tor, Scora elementara, echter Piculin-Gondelbahn und Gran Ega. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:18:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "St. Martin in Thurn",
+  "school": "Scora elementara San Martin de Tor (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1130,
+  "terrain": "valley",
+  "E": 721647,
+  "N": 5173906,
+  "realMap": true
+ },
+ "plan": {
+  "title": "St. Martin in Thurn 2050 – Ladinisches Kultur- & Naturtal",
+  "tagline": "Museum Ladin Ćiastel de Tor im Grünen, schwebende Piculin-Gondel, wilde Gran Ega und 865 Hektar Bergwald",
+  "summary": "Im San Martin de Tor (St. Martin in Thurn) von 2050 strahlt das kulturelle Herz Ladiniens rund um Schloss Thurn (Museum Ladin Ćiastel de Tor) in stiller, nachhaltiger Schönheit. Rund um Scora elementara, Scolina, Ciasa de Comun und St. Martin ist der Ortskern autofrei, grün und lebendig dreisprachig. Die elektrische Gondelbahn Piculin verbindet das Gadertal lautlos über die Luft mit St. Vigil und dem Kronplatz, während leise E-Shuttles alle historischen Weiler (Viles) wie Campill (Lungiarü), Antermoia und Picolin anbinden. Die wilde Gran Ega rauscht durch grüne Auen, und 865 Hektar Wald plus Berg-Wasserkraft sichern 100 % saubere Energie.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies San Martin de Tor & Schule", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "water_channels"], "description": "Scora elementara, Scolina, Ciasa de Comun und Pfarrkirche St. Martin als ruhiger Dorfmittelpunkt.", "anchor": "q1"},
+   {"id": "d2", "name": "Museum Ladin Ćiastel de Tor & Viles", "kind": "nature", "direction": "sw", "size": "large", "features": ["flower_strips", "benches", "wooden_buildings"], "description": "Schloss Thurn (Museum Ladin), historische ladinische Weiler Restalt & Brüsces und blühende Wiesen.", "anchor": "l5"},
+   {"id": "d3", "name": "Piculin-Gondel, Sportpark & Bergwiesen Nord", "kind": "leisure", "direction": "n", "size": "large", "features": ["solar_roofs", "bike_lanes", "benches"], "description": "Elektrische Gondelbahn Piculin, grüne Sportplätze an der Strada Mirì und entsiegelte Parks.", "anchor": "l6"},
+   {"id": "d4", "name": "Wilde Gran Ega & Bergwald Ost", "kind": "water", "direction": "e", "size": "large", "features": ["flower_strips"], "description": "Kristallklare Gran Ega, Rü da Lungiarü und fast 400 Hektar klimafitter Dolomiten-Schutzwald.", "anchor": "w1"},
+   {"id": "d5", "name": "Holz-Handwerk & Bergenergie Südost", "kind": "energy", "direction": "se", "size": "medium", "features": ["solar_roofs", "wooden_buildings"], "description": "Solardächer in Preroman, regionale Holz-Fernwärme und fischfreundliche Wasserkraft.", "anchor": "a3"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Dreisprachige Scora elementara San Martin", "description": "Grundschule, Kindergarten und Ciasa de Comun bilden ein grünes Zentrum mit Schulgarten, Solardach und sicherem Fußweg.", "why": "Kinder lernen Ladinisch, Deutsch, Italienisch und Klimaschutz direkt miteinander.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "l3"},
+   {"id": "p2", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Ruhiger Dorf- & Sprachplatz San Martin", "description": "Ein autofreier Platz aus Naturstein und Lärchenholz lädt zu Konzerten, Wochenmarkt und Nachbarschafts-Gesprächen ein.", "why": "Stärkt die Dorfgemeinschaft im kulturellen Zentrum Ladiniens.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l1"},
+   {"id": "p3", "district": "d2", "type": "landmark", "shape": "none", "color": null, "name": "Museum Ladin Ćiastel de Tor & Kultur-Wiese", "description": "Die imposante mittelalterliche Burg erzählt die Geschichte der Dolomiten und des Ladinischen – umgeben von blühenden Gärten ohne Autos.", "why": "Eines der wichtigsten kulturellen Wahrzeichen Südtirols in stiller Natur.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 2", "🦅 Adler 3"], "anchor": "l5"},
+   {"id": "p4", "district": "d2", "type": "farm", "shape": "none", "color": null, "name": "Ladinische Viles & Bergbauernwiesen", "description": "Über 53 Hektar blühende Bergwiesen rund um die historischen Weiler (Viles) liefern Bio-Bergkäse, Roggenbrot und Honig.", "why": "Bewahrt die weltweit einzigartige ladinische Siedlungsform der Viles.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 4"], "anchor": "a1"},
+   {"id": "p5", "district": "d2", "type": "protection_forest", "shape": "none", "color": null, "name": "Bergsteigerdorf-Schutzwald Richtung Campill", "description": "Über 347 Hektar gesunder Bergwald am Eingang ins Bergsteigerdorf Lungiarü schützen Quellen, Wege und Wildtiere.", "why": "Grüne Lebensversicherung am Rande des Naturparks Puez-Geisler.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 5"], "anchor": "a4"},
+   {"id": "p6", "district": "d3", "type": "cable_car", "shape": "none", "color": null, "name": "Öko-Gondelbahn Piculin & Piz de Plaies", "description": "Elektrische Gondeln verbinden San Martin de Tor direkt über die Luft mit St. Vigil und dem Kronplatz – 100 % mit Berg-Ökostrom.", "why": "Vermeidet Umwege und Autoverkehr über steile Bergstraßen.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3", "🐐 Steinbock 6"], "anchor": "l6"},
+   {"id": "p7", "district": "d3", "type": "park", "shape": "none", "color": null, "name": "Blühender Talpark statt Piculin-Parkplatz", "description": "3.600 Quadratmeter Asphalt an Strada Mirì und Piculin verwandeln sich in grüne Wiesenparks mit E-Shuttle-Haltestelle.", "why": "Weniger Beton im engen Tal, mehr Raum für Natur und Kinder.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 7"], "anchor": "a31"},
+   {"id": "p8", "district": "d3", "type": "sports_field", "shape": "none", "color": null, "name": "Grüner Sport- & Jugendcampus Strada Mirì", "description": "Sportplätze mit Solar-Umkleiden, Kletterboulder und Jugend-Treffpunkt direkt am ruhigen Ortsrand.", "why": "Aktiver Treffpunkt für alle Kinder und Jugendlichen der Gemeinde.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 8"], "anchor": "a14"},
+   {"id": "p9", "district": "d3", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Shuttle Val Badia & Bergsteigerdorf Lungiarü", "description": "Leise Elektro-Busse im 15-Minuten-Takt verbinden Bruneck, San Martin, Campill, Untermoi und das ganze Gadertal.", "why": "Macht alle kleinen Fraktionen ohne Privatauto bequem erreichbar.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "s3"},
+   {"id": "p10", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilde Gran Ega & Rü da Lungiarü", "description": "Naturnahe Kiesbänke, Holzstege und grüne Uferstreifen machen den Gaderbach hochwassersicher und lebendig.", "why": "Bewahrt glasklares Dolomitenwasser und Lebensraum für Forellen.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 9"], "anchor": "w1"},
+   {"id": "p11", "district": "d4", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Schutzwald Ost", "description": "Fast 400 Hektar artenreicher Zirben-, Lärchen- und Fichtenwald sichern die steilen Hänge östlich der Gran Ega.", "why": "Schützt Dorf und Straße vor Steinschlag, Lawinen und Muren.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 5"], "anchor": "a2"},
+   {"id": "p12", "district": "d5", "type": "solar_field", "shape": "none", "color": null, "name": "Solar- & Kreislauf-Handwerk Preroman", "description": "Solardächer auf allen Werkstätten und Betrieben in Preroman liefern sauberen Strom für Gondelbahn und Dorf.", "why": "Saubere Bergenergie direkt von bestehenden Dächern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 6"], "anchor": "a3"},
+   {"id": "p13", "district": "d5", "type": "hydro_plant", "shape": "none", "color": null, "name": "Öko-Wasserkraft & Holz-Fernwärme", "description": "Fischfreundliche Kleinwasserkraft aus dem Lungiarü-Bach und Pflegeholz aus 865 Hektar Wald sichern 100 % saubere Energie.", "why": "Unabhängig von Öl und Gas mitten in den Dolomiten.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 6", "🐟 Forelle 9"], "anchor": "w2"},
+   {"id": "p14", "district": "d2", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Neue ladinische Holz-Viles", "description": "Bezahlbare, gemeinschaftliche Holzhäuser nach dem Vorbild alter Viles halten junge Familien in San Martin.", "why": "Lebendige Sprache braucht junge Familien direkt im Dorf.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 2"], "anchor": "a26"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "tower", "color": "#c98b5b", "name": "Ladinischer Geschichten- & Sternenturm am Ćiastel", "description": "Ein begehbarer Lärchenholz-Turm nahe Schloss Thurn flüstert auf Knopfdruck Dolomitensagen auf Ladinisch, Deutsch und Italienisch und zeigt die klare Milchstraße.", "why": "Feiert die lebendige Kultur und Sprache Ladiniens im Jahr 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2", "🦊 Fuchs 1"], "anchor": "a22"}
+  ],
+  "energy": [{"source": "hydro", "share": 42}, {"source": "biomass", "share": 30}, {"source": "solar", "share": 22}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Bëgnodüs a San Martin de Tor 2050! Rund um Scora elementara, Kirche und Ciasa de Comun ist das Dorf autofrei und dreisprachig."},
+   {"place": "p3", "text": "Am Museum Ladin Ćiastel de Tor und in den historischen Viles leben ladinische Geschichte und Baukultur nachhaltig weiter."},
+   {"place": "p6", "text": "Die elektrische Gondelbahn Piculin schwebt lautlos mit Bergstrom hinüber nach St. Vigil und zum Kronplatz."},
+   {"place": "p10", "text": "Entlang der wilden Gran Ega schützen über 750 Hektar Bergwald das Dorf vor Lawinen und Hochwasser."},
+   {"place": "p12", "text": "Und Solardächer, Holz-Fernwärme und Wasserkraft machen St. Martin in Thurn 100 % energieautark."}
+  ],
+  "voices": [
+   {"from": "🦉 Uhu 2", "text": "Schützt unsere historischen Viles und schafft bezahlbaren Wohnraum für junge ladinische Familien!"},
+   {"from": "🦅 Adler 3", "text": "Mit häufigen E-Bussen bis Campill und Untermoi braucht niemand mehr im engen Tal im Stau stehen."},
+   {"from": "🦌 Hirsch 5", "text": "Das Bergsteigerdorf Lungiarü und unsere Wälder sollen für immer still und wild bleiben."}
+  ],
+  "tensions": [
+   {"topic": "Kultur-Bewahrung & moderne Arbeitsplätze", "sides": ["Die traditionellen Viles und das ruhige Bergdorf machen San Martin einzigartig.", "Junge Menschen brauchen moderne Arbeitsplätze und schnelle Anbindung ins Pustertal."], "question": "Wie verbinden wir digitale Arbeit, Kultur-Handwerk und sanften Tourismus mitten in Ladinien?"}
+  ],
+  "missing": ["Wie gestalten wir sichere, durchgängige Radwege durch die steile und enge Gadertaler Schlucht Richtung St. Lorenzen?"],
+  "changes": [
+   {"id": "c1", "feature": "s5", "change": "car_free", "title": "Autofreies Dorfzentrum San Martin", "text": "Rund um Schule, Kirche und Rathaus gehören die Wege Fußgängern.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a31", "change": "depave_park", "title": "Talpark statt Piculin-Parkplatz", "text": "2.010 m² Asphalt werden entsiegelt und zum grünen Naturpark.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 7"]},
+   {"id": "c3", "feature": "a16", "change": "flower_meadow", "title": "Blumenwiese an der Strada Mirì", "text": "1.591 m² Parkplatz blühen voller Bergblumen neben dem Sportplatz.", "theme": "nature", "contributors": ["🐝 Biene 4"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Wilde, naturnahe Gran Ega", "text": "Breite Kiesbänke und grüne Ufer durchs ganze Tal.", "theme": "nature", "contributors": ["🐟 Forelle 9"]},
+   {"id": "c5", "feature": "a3", "change": "solar_roofs", "title": "Solardächer Gewerbe Preroman", "text": "Alle Betriebsdächer liefern sauberen Strom für Dorf und Gondelbahn.", "theme": "energy", "contributors": ["🐐 Steinbock 6"]},
+   {"id": "c6", "feature": "a2", "change": "keep", "title": "Dolomiten-Schutzwald bleibt", "text": "390 Hektar Bergwald bleiben unberührt.", "theme": "climate", "contributors": ["🦌 Hirsch 5"]}
+  ]
+ },
+ "siteUrl": "demo/st_martin_in_thurn-site.json"
+}

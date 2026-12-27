@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Ulten / Ultimo – St. Walburg am Zoggler Stausee im Ultental. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:18:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Ulten (St. Walburg)",
+  "school": "Grundschule & Mittelschule St. Walburg in Ulten (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1120,
+  "terrain": "valley",
+  "E": 653648,
+  "N": 5156953,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Ulten 2050 – Urwüchsiges Holz-, Wasser- & Bergbauern-Tal",
+  "tagline": "Lebendige Schindeldach-Höfe, glasklarer Zoggler See, saubere Falschauer-Wasserkraft und leiser Tal-Takt",
+  "summary": "Im Ultental von 2050 verbinden sich jahrhundertealte Bergkultur und kluge Zukunftsenergie rund um St. Walburg. Die historischen Paarhöfe mit handgespaltenen Lärchenschindeln und die weltberühmten Ultner Urlärchen stehen unter besonderem Schutz, während leise Elektro-Busse das ganze Tal vom St. Pankraz bis nach St. Gertraud und hinaus nach Lana verbinden. Die Falschauer und der Zoggler Stausee liefern sauberen Wasserstrom für Südtirol, die Bergwälder bleiben gesund und vielfältig, und im Dorf bieten Schule, Bibliothek, Holzwerkstätten und Bergbauernmärkte jungen Familien echte Zukunftsperspektiven.",
+  "setting": {"terrain": "valley", "river": true, "lake": true, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Stilles Dorfzentrum St. Walburg", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Rathaus, Bibliothek, Pfarrkirche zur hl. Walburga und Ambulatorium als ruhiger, holzgebauter Dorfmittelpunkt.", "anchor": "q1"},
+   {"id": "d2", "name": "Schul- & Spielcampus am Bodenacker", "kind": "school", "direction": "sw", "size": "medium", "features": ["solar_roofs", "wooden_buildings", "bike_lanes"], "description": "Grundschule, Mittelschule, Forstgarten und Sportfelder als naturnaher Lern- und Bewegungsraum.", "anchor": "l6"},
+   {"id": "d3", "name": "Falschauer-Ufer & Zoggler See", "kind": "water", "direction": "se", "size": "large", "features": ["flower_strips", "benches"], "description": "Glasklares Bergwasser, renaturierte Uferzonen, Wasserkraft-Wissen und stille Wanderwege entlang der Falschauer.", "anchor": "w1"},
+   {"id": "d4", "name": "Ultner Handwerk & Energie Pichl", "kind": "energy", "direction": "w", "size": "medium", "features": ["solar_roofs", "wooden_buildings"], "description": "Handwerkerzone Pichl mit traditionellem Holzbau, Schindelmacherei, Solardächern und Holz-Fernwärme.", "anchor": "a12"},
+   {"id": "d5", "name": "Urlärchen-Schutzwald & Bergwiesen", "kind": "nature", "direction": "n", "size": "large", "features": ["flower_strips"], "description": "Über 820 Hektar urwüchsiger Lärchen- und Zirbenwald sowie artenreiche Bergwiesen an den steilen Ultner Hängen.", "anchor": "a6"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Pfarrkirche St. Walburga & Rathausplatz", "description": "Ein ruhiger Platz aus Naturstein und Lärchenholz mit Dorfbrunnen, schattigen Bäumen und Treffpunkt für alle Altersgruppen.", "why": "Bewahrt den urigen Charakter des Ultentals frei von Durchgangsverkehr.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1"], "anchor": "l4"},
+   {"id": "p2", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Ultner Bibliothek & Erzählstube", "description": "Die Bibliothek St. Walburg wird zur gemütlichen Dorfstube mit Buchverleih, Digital-Ecke und Geschichten der Bergbauern.", "why": "Verbindet altes Wissen mit digitaler Zukunft im Bergtal.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "l2"},
+   {"id": "p3", "district": "d1", "type": "health_center", "shape": "none", "color": null, "name": "Gesundheits- & Nachbarschaftshaus", "description": "Das Ambulatorium wird gestärkt – mit Hausarzt, Telemedizin und Nachbarschaftshilfe für ältere Menschen am Berg.", "why": "Gute medizinische Versorgung direkt im Tal gibt Sicherheit.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦔 Igel 3"], "anchor": "l1"},
+   {"id": "p4", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Waldschule & Campus St. Walburg", "description": "Grundschule und Mittelschule nutzen den nahen Forstgarten als lebendiges Natur- und Wald-Klassenzimmer.", "why": "Kinder lernen Klimaschutz, Handwerk und Natur direkt vor der Tür.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2", "🐿️ Eichhörnchen 4"], "anchor": "l6"},
+   {"id": "p5", "district": "d2", "type": "playground", "shape": "none", "color": null, "name": "Holz- & Wasserspielpark Bodenacker", "description": "Aus heimischem Lärchenholz geschnitzte Klettertürme, Wasserspiele und Treffpunkt neben dem Sportplatz am Gföll.", "why": "Bewegung und Naturerlebnis für alle Kinder im Dorf.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 4"], "anchor": "a36"},
+   {"id": "p6", "district": "d2", "type": "community_garden", "shape": "none", "color": null, "name": "Ultner Forstgarten & Kräutergarten", "description": "Auf dem historischen Forstgarten wachsen seltene Bergkräuter, alte Kartoffelsorten und junge Klimawald-Bäume.", "why": "Bewahrt alpines Saatgut und schützt die Artenvielfalt.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 5"], "anchor": "a9"},
+   {"id": "p7", "district": "d3", "type": "hydro_plant", "shape": "none", "color": null, "name": "Falschauer-Wasserkraft & Energie-Steg", "description": "Saubere Wasserkraft aus dem Ultental speichert erneuerbare Energie wie eine riesige grüne Alpen-Batterie.", "why": "Versorgt das Tal und ganz Südtirol mit zuverlässigem Ökostrom.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6", "🐐 Steinbock 7"], "anchor": "w1"},
+   {"id": "p8", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Natur-Uferweg Zoggler See & Falschauer", "description": "Holzstege, Rastplätze und geschützte Uferzonen für Vögel und Forellen laden zum ruhigen Spazieren am Wasser ein.", "why": "Verbindet Energiegewinnung mit lebendiger Flussnatur.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "a30"},
+   {"id": "p9", "district": "d3", "type": "bus_stop", "shape": "none", "color": null, "name": "Leiser Ultental-E-Bus-Knoten", "description": "Elektro-Kleinbusse im 20-Minuten-Takt bringen Schüler, Pendler und Wanderer von St. Gertraud bis nach Lana und Meran.", "why": "Macht das abgelegene Bergtal bequem ohne eigenes Auto mobil.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 8"], "anchor": "s1"},
+   {"id": "p10", "district": "d4", "type": "workshop", "shape": "none", "color": null, "name": "Ultner Holzbau- & Schindel-Zentrum", "description": "In der Handwerkerzone Pichl verbinden junge Tischler und Zimmerer jahrhundertealte Holzkunst mit moderner Architektur.", "why": "Schafft hochwertige Arbeitsplätze direkt im Tal statt Auspendeln.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 9"], "anchor": "a12"},
+   {"id": "p11", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Dorfwärme & Solardächer Pichl", "description": "Holzhackschnitzel aus der nachhaltigen Waldpflege und Solardächer wärmen alle Häuser und Höfe von St. Walburg.", "why": "Wärme bleibt im Tal, Geld bleibt bei den Waldbauern.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a31"},
+   {"id": "p12", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Ultner Holz-Wohnhöfe", "description": "Bezahlbare Wohnungen aus regionalem Lärchen- und Fichtenholz nach dem Vorbild alter Ultner Höfe.", "why": "Hält junge Menschen im Tal und verhindert Abwanderung.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦔 Igel 3"], "anchor": "a8"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Schutzwald der tausendjährigen Lärchen", "description": "Über 820 Hektar uriger Bergwald – Nachkommen der 2.000 Jahre alten Ultner Urlärchen – schützen das Tal vor Lawinen und Muren.", "why": "Lebendes Naturerbe und stärkster Klimaschützer im Gebirge.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 10", "🦉 Uhu 1"], "anchor": "a1"},
+   {"id": "p14", "district": "d5", "type": "farm", "shape": "none", "color": null, "name": "Bergbauernhöfe & Schafwoll-Werkstatt", "description": "Bio-Bergkäse, Ultner Brot, Filz und Naturwolle direkt von den sonnigen Berghöfen am Sonnenhang.", "why": "Erhält das uralte Handwerk und die gepflegten Almwiesen.", "theme": "food", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 5"], "anchor": "a4"},
+   {"id": "p15", "district": "d5", "type": "meadow", "shape": "none", "color": null, "name": "Blühende Ultner Sonnenwiesen", "description": "Steile Bergwiesen voller Arnika, Enzian und Bergschmetterlinge bleiben unverbaut und chemiefrei.", "why": "Schatzkammer alpiner Artenvielfalt.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 5"], "anchor": "a5"},
+   {"id": "p16", "district": "d3", "type": "custom", "shape": "giant_tree", "color": "#4f8d55", "name": "Lebender Urlärchen-Baumhaus-Turm", "description": "Ein riesiger begehbarer Baumturm am See erzählt die 2.000-jährige Klimageschichte des Ultentals aus den Jahresringen der Urlärchen.", "why": "Verbindet Ehrfurcht vor alten Bäumen mit Staunen für die Zukunft.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 4", "🦌 Hirsch 10"], "anchor": "a10"}
+  ],
+  "energy": [{"source": "hydro", "share": 52}, {"source": "biomass", "share": 28}, {"source": "solar", "share": 16}, {"source": "heat_pump", "share": 4}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen im Ultental 2050! Rund um St. Walburg ist der Ortskern ruhig, holzgebaut und autofrei."},
+   {"place": "p4", "text": "An der Waldschule lernen Kinder direkt im Forstgarten über Bergwald, Kräuter und Klimaschutz."},
+   {"place": "p7", "text": "Entlang der Falschauer und des Zoggler Sees speichert saubere Wasserkraft Energie wie eine grüne Alpen-Batterie."},
+   {"place": "p10", "text": "In der Handwerkerzone Pichl entstehen moderne Holzhäuser und traditionelle Lärchenschindeln – Arbeit direkt im Tal."},
+   {"place": "p13", "text": "Und hoch über dem Tal wachen über 800 Hektar urwüchsiger Lärchen- und Schutzwald über die nächste Generation."}
+  ],
+  "voices": [
+   {"from": "🐻 Bär 9", "text": "Schafft gute Arbeitsplätze und schnelles Internet im Tal, damit wir nicht wegziehen müssen!"},
+   {"from": "🦅 Adler 8", "text": "Ein häufiger, leiser E-Bus bis spät abends hilft uns Jugendlichen am allermeisten."},
+   {"from": "🦉 Uhu 1", "text": "Schützt unsere alten Höfe, die Lärchen und die Ruhe im Ultental."}
+  ],
+  "tensions": [
+   {"topic": "Ruhe im Bergtal vs. gute Erreichbarkeit", "sides": ["Viele wünschen sich eine schnelle Verbindung hinaus ins Etschtal.", "Breite Straßen und Ausflugsverkehr zerstören die stille Bergnatur."], "question": "Wie machen wir E-Busse und Mitfahr-Angebote so praktisch, dass das Ultental ruhig und trotzdem bestens angebunden bleibt?"}
+  ],
+  "missing": ["Wie unterstützen wir die steilen Bergbauernhöfe, wenn die Sommer trockener und die Winter schneeärmer werden?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Ruhiger Dorfkern St. Walburg", "text": "Rund um Rathaus, Bibliothek und Kirche gehören die Wege den Fußgängern.", "theme": "mobility", "contributors": ["🦉 Uhu 1"]},
+   {"id": "c2", "feature": "w1", "change": "river_restore", "title": "Lebendige Falschauer-Ufer", "text": "Naturnahe Uferwege und grüne Schutzstreifen am Fluss und See.", "theme": "nature", "contributors": ["🐟 Forelle 6"]},
+   {"id": "c3", "feature": "a25", "change": "depave_park", "title": "Dorfanger statt Parkplatz Sandegg", "text": "Der Parkplatz wird zum kleinen grünen Dorfplatz mit Lärchenbänken.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 4"]},
+   {"id": "c4", "feature": "a12", "change": "solar_roofs", "title": "Solar-Handwerkerzone Pichl", "text": "Alle Holzbau-Werkstätten erzeugen sauberen Sonnenstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 7"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "Ultner Schutzwald bleibt unberührt", "text": "Fast 400 Hektar Bergwald bleiben als klimafitter Lebensraum erhalten.", "theme": "climate", "contributors": ["🦌 Hirsch 10"]}
+  ]
+ },
+ "siteUrl": "demo/ulten-site.json"
+}

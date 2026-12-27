@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Montan an der Weinstraße / Montagna – Heimat des Blauburgunders mit Schloss Enn (Castel d'Enna), 6,2 km Radweg Ehemalige Fleimstalbahn, Biotop Langsee, Castelfeder, Grundschule, 4,7 ha Handwerkszone Kalditsch und 630 ha Wald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:55:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Montan an der Weinstraße",
+  "school": "Grundschule Montan (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 497,
+  "terrain": "slope",
+  "E": 677384,
+  "N": 5133388,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Montan 2050 – Blauburgunder-, Schloss- & Fleimstalradweg-Dorf",
+  "tagline": "Schloss Enn & 6,2 km Fleimstalbahn-Radweg, Biotop Langsee, autofreies Dorfherz, 4,7 ha Solar-Kalditsch & 630 ha Wald",
+  "summary": "Im Montan an der Weinstraße von 2050 vereint das stolze Blauburgunder-Dorf über dem Etschtal große Geschichte mit sauberer Mobilität und lebendiger Natur. Über die 6,2 Kilometer lange, autofreie Trasse der historischen Fleimstalbahn radeln und spazieren Familien im Schatten alter Bäume vorbei am Alten Bahnhof und hoch über die Weinberge von Pinzon und Glen. Rund um Kirchplatz, Grundschule, Rathaus und den 3.553 m² großen Dorfpark verwandeln sich über 3.000 Quadratmeter frühere Parkplätze in blühende Schatten-Oasen, während Schloss Enn (Castel d'Enna) über dem Ort thront. Das geschützte Biotop Langsee bei Castelfeder, 4,7 Hektar Solardächer in der Handwerkszone Kalditsch, leise E-Busse zum Bahnhof Auer und 630 Hektar Naturpark-Randwald machen Montan klimaneutral.",
+  "setting": {"terrain": "slope", "river": true, "lake": true, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorfherz, Schule & Schloss Enn", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Kirchplatz, Grundschule, Rathaus, Alter Bahnhof, Dorfpark und das majestätische Schloss Enn (Castel d'Enna).", "anchor": "q1"},
+   {"id": "d2", "name": "Fleimstalbahn-Radweg & Solar-Kalditsch Nordost", "kind": "energy", "direction": "ne", "size": "large", "features": ["solar_roofs", "bike_lanes", "flower_strips"], "description": "6,2 km Radweg Ehemalige Fleimstalbahn, Handwerkszone Kalditsch (4,7 ha) mit Solardächern und Bio-Obsthänge.", "anchor": "s2"},
+   {"id": "d3", "name": "Castelfeder, Biotop Langsee & Schwarzenbach", "kind": "nature", "direction": "nw", "size": "large", "features": ["flower_strips", "benches"], "description": "Geschütztes Biotop Langsee, Erholungspark Schwarzenbach, wilder Schwarzenbach und 217 ha Nordwest-Wald.", "anchor": "a6"},
+   {"id": "d4", "name": "Blauburgunder-Terrassen Pinzon & Glen Südwest", "kind": "farm", "direction": "sw", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Berühmte Bio-Blauburgunder-Weinberge rund um Pinzon und Glen mit Trockenmauern und Bienenhecken.", "anchor": "a10"},
+   {"id": "d5", "name": "403 ha Naturpark-Schutzwald Südost", "kind": "nature", "direction": "se", "size": "large", "features": ["flower_strips"], "description": "Großer Bergwald am Aufstieg zum Naturpark Trudner Horn als Klimaschild und Frischluft-Quelle.", "anchor": "a1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Grüne Grundschule & Autofreier Kirchplatz Montan", "description": "Zwischen Kirchplatz, Schulgasse, Grundschule und Rathaus genießen Kinder sichere, schattige Wege mit Schulgarten und Trinkbrunnen.", "why": "Bringt Ruhe und sommerliche Abkühlung mitten ins historische Zentrum.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "l2"},
+   {"id": "p2", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Schloss Enn (Castel d'Enna) & Kultur-Panoramaweg", "description": "Das prachtvolle Schloss hoch über dem Etschtal wird von autofreien Weinbergs-Spazierwegen und alten Bäumen gerahmt.", "why": "Bewahrt eines der schönsten Schlösser des Südtiroler Unterlands.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l3"},
+   {"id": "p3", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Erweiterter Dorfpark statt 3.042 m² Asphaltparkplätze", "description": "Der schöne Dorfpark an der St.-Bartholomäus-Straße wächst durch Entsiegelung der benachbarten Parkplätze (a19 & a35) zu einer kühlen Park-Oase beim Alten Bahnhof.", "why": "Kühlt das Dorfzentrum spürbar und versickert Starkregen direkt im Boden.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a11"},
+   {"id": "p4", "district": "d2", "type": "bike_station", "shape": "none", "color": null, "name": "6,2 km Rad-Paradies Ehemalige Fleimstalbahn", "description": "Die historische Bahntrasse durch Tunnel, Viadukte und Wälder wird mit Solar-Ladestationen und Trinkbrunnen zum schönsten grünen Radweg Südtirols.", "why": "Verbindet Auer, Montan, Glen, Kalditsch und das Fleimstal komplett autofrei.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "s2"},
+   {"id": "p5", "district": "d2", "type": "solar_field", "shape": "none", "color": null, "name": "4,7 Hektar Solar-Handwerkszone Kalditsch", "description": "Alle Gewerbebetriebe in Kalditsch erzeugen sauberen Sonnenstrom für Montan, Pinzon, Glen und die E-Busse ins Fleimstal.", "why": "Große erneuerbare Stromproduktion auf bereits bebauten Dächern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a2"},
+   {"id": "p6", "district": "d2", "type": "bus_stop", "shape": "none", "color": null, "name": "15-Minuten-E-Express Bahnhof Auer – Montan – Fleimstal", "description": "Leise Elektro-Busse und E-Bike-Verleih am Alten Bahnhof verbinden Montan blitzschnell mit der Etschtal-Bahn in Auer und dem Naturpark Trudner Horn.", "why": "Entlastet die Dolomitenstraße von täglichen Pendler- und Urlaubs-Staus.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "l5"},
+   {"id": "p7", "district": "d3", "type": "pond", "shape": "none", "color": null, "name": "Geschütztes Biotop Langsee & Naturjuwel Castelfeder", "description": "Das 1,2 Hektar große Feuchtbiotop Langsee und die mediterranen Hügel von Castelfeder bleiben unberührte Heimat für seltene Frösche, Orchideen und Zugvögel.", "why": "Eines der artenreichsten Biotope Südtirols bleibt dauerhaft geschützt.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "a6"},
+   {"id": "p8", "district": "d3", "type": "playground", "shape": "none", "color": null, "name": "Erholungspark Schwarzenbach & Natur-Spielplatz", "description": "Über 5.400 Quadratmeter Erholungspark am Schwarzenbach wachsen durch Entsiegelung des nahen Parkplatzes zu einem kühlen Familien-Waldspielpark.", "why": "Naturnahes Spielen und Abkühlung im Schatten alter Bäume.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "a9"},
+   {"id": "p9", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilder Schwarzenbach & Montanerbach", "description": "Über 7,5 Kilometer Gebirgsbäche behalten natürliche Ufer und sichere Rückhalteräume gegen Starkregen.", "why": "Lebendiges Wasser kühlt das Tal und schützt alle Ortsteile.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w2"},
+   {"id": "p10", "district": "d4", "type": "vineyard", "shape": "none", "color": null, "name": "Weltklasse Bio-Blauburgunder-Lagen Pinzon & Glen", "description": "Die berühmten Blauburgunder-Weinberge in Pinzon, Glen und Mazon setzen auf biologischen Anbau, artenreiche Begrünung und alte Trockenmauern.", "why": "Sichert Südtirols edelsten Rotwein nachhaltig und pestizidfrei für 2050.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 8"], "anchor": "a10"},
+   {"id": "p11", "district": "d4", "type": "orchard", "shape": "none", "color": null, "name": "Blühende Bio-Obstgärten & Bienen-Korridore", "description": "Zwischen den Obst- und Weinhängen blühen bunte Wildkräuter-Streifen und Nisthecken für Schmetterlinge und Singvögel.", "why": "Verbindet moderne Landwirtschaft mit summender Artenvielfalt.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 8"], "anchor": "a15"},
+   {"id": "p12", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Bezahlbares Holz-Wohnen in Montan & Pinzon", "description": "Sanierte historische Dorfhäuser und kühle, begrünte Holzhäuser halten junge Familien im Heimatdorf ohne Weinberge zu versiegeln.", "why": "Lebendige Nachbarschaft in allen Fraktionen von Montan.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "a36"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "403 Hektar Naturpark-Randwald Südost", "description": "Ein riesiger Mischwald am Übergang zum Naturpark Trudner Horn bindet CO₂, liefert Fernwärme-Holz und spendet kühle Abendluft.", "why": "Unersetzlicher Klimaschild über dem Etschtal.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a1"},
+   {"id": "p14", "district": "d5", "type": "biomass_heating", "shape": "none", "color": null, "name": "Montaner Holz-Fernwärme & Waldpflege", "description": "Nachhaltiges Pflegeholz aus 630 Hektar Gemeindewald versorgt Schule, Rathaus und Häuser sauber mit Wärme.", "why": "100 % regionale Wärme ohne fossiles Öl.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a3"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "arch", "color": "#8f3d56", "name": "Fleimstalbahn- & Blauburgunder-Aussichtsviadukt", "description": "Ein eleganter Holz- und Steinbogen am Alten Bahnhof erinnert an die legendäre schmalspurige Fleimstalbahn und bietet einen Panoramablick über Schloss Enn, Castelfeder und die Blauburgunder-Hänge.", "why": "Verbindet Eisenbahn-Romantik, Weinkultur und grüne Rad-Zukunft 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦅 Adler 4", "🦉 Uhu 2"], "anchor": "a19"}
+  ],
+  "energy": [{"source": "solar", "share": 48}, {"source": "biomass", "share": 28}, {"source": "hydro", "share": 18}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Montan 2050! Rund um Kirchplatz, Grundschule und den erweiterten Dorfpark beim Alten Bahnhof herrscht autofreie Ruhe."},
+   {"place": "p2", "text": "Über den Weinbergen thront das stolze Schloss Enn, direkt neben der berühmten grünen Trasse der ehemaligen Fleimstalbahn."},
+   {"place": "p4", "text": "Auf 6,2 Kilometern autofreiem Fleimstalbahn-Radweg gleitet man im Schatten alter Bäume hoch über dem Etschtal."},
+   {"place": "p7", "text": "Das Biotop Langsee bei Castelfeder und der Erholungspark Schwarzenbach bewahren kostbare Artenvielfalt."},
+   {"place": "p10", "text": "Und Bio-Blauburgunder-Lagen, 4,7 Hektar Solardächer in Kalditsch und 630 Hektar Bergwald machen Montan klimaneutral."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 4", "text": "Die alte Fleimstalbahn ist heute der schönste grüne Radweg Südtirols – ergänzt durch 15-Minuten-E-Busse zum Bahnhof Auer!"},
+   {"from": "🐟 Forelle 6", "text": "Castelfeder und der Langsee sind einmalige Naturschätze – haltet Autos und Lärm von ihnen fern!"},
+   {"from": "🐝 Biene 8", "text": "Unser Montaner Blauburgunder schmeckt am allerbesten aus blühenden, pestizidfreien Weinbergen!"}
+  ],
+  "tensions": [
+   {"topic": "Stark befahrene Dolomitenstraße ins Fleimstal", "sides": ["Die Staatsstraße verbindet das Unterland mit dem Naturpark Trudner Horn und dem Fleimstal.", "Lkw, Motorräder und Urlaubs-Staus belasten Montan, Kalditsch und den Naturpark mit Lärm."], "question": "Wie stärken wir den E-Express ab Bahnhof Auer und leisen Rad- und Naturtourismus?"}
+  ],
+  "missing": ["Wie schaffen wir sichere, autofreie Schulwege zwischen den Ortsteilen Pinzon, Glen, Kalditsch und dem Hauptort Montan?"],
+  "changes": [
+   {"id": "c1", "feature": "s23", "change": "car_free", "title": "Autofreier Kirchplatz & Schulgasse", "text": "Kirche, Schule und Rathaus gehören Fußgängern und Kindern.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "s2", "change": "bike_street", "title": "6,2 km Fleimstalbahn-Rad-Magistrale", "text": "Autofreie, schattige Rad- und Spazierachse durch Montan.", "theme": "mobility", "contributors": ["🦅 Adler 4"]},
+   {"id": "c3", "feature": "a19", "change": "depave_park", "title": "Erweiterter Dorfpark statt Parkplatz", "text": "1.799 m² Asphalt beim Alten Bahnhof werden zum blühenden Garten.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c4", "feature": "a12", "change": "depave_park", "title": "Grüner Schwarzenbach-Eingang", "text": "2.545 m² Parkplatz am Schwarzenbach werden entsiegelt und begrünt.", "theme": "climate", "contributors": ["🐻 Bär 7"]},
+   {"id": "c5", "feature": "a2", "change": "solar_roofs", "title": "4,7 ha Solar-Handwerkszone Kalditsch", "text": "Bestehende Hallendächer liefern grünen Strom für das ganze Dorf.", "theme": "energy", "contributors": ["🐐 Steinbock 5"]},
+   {"id": "c6", "feature": "a1", "change": "keep", "title": "403 ha Naturpark-Wald Südost bleiben", "text": "Der mächtige Bergwald bleibt unberührtes Klimaschutzgebiet.", "theme": "climate", "contributors": ["🦌 Hirsch 9"]}
+  ]
+ },
+ "siteUrl": "demo/montan-site.json"
+}

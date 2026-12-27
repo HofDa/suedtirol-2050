@@ -1,0 +1,72 @@
+{
+ "note": "Beispielwelt für Mühlwald / Selva dei Molini im Tauferer Ahrntal – das Tal der Kraft des Wassers unter den Zillertaler Gletschern mit Grundschule & Bibliothek Mühlwald, Mühlwalder Bach, 853 ha Bergwald und 193 ha Almwiesen. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:48:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Mühlwald",
+  "school": "Grundschule Mühlwald (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1227,
+  "terrain": "valley",
+  "E": 717616,
+  "N": 5196985,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Mühlwald 2050 – Stilles Tal der Kraft des Wassers & Bergwälder",
+  "tagline": "Wilder Mühlwalder Bach, 853 ha Schutzwald, autofreie Dorfmitte, leise E-Shuttles und 100 % saubere Gletscher-Energie",
+  "summary": "Im Mühlwalder Tal von 2050 lebt das stille Hochgebirgstal im Herzen der Zillertaler Alpen ganz aus der reinen Kraft des Wassers, seiner riesigen Wälder und einer starken Dorfgemeinschaft. Rund um Grundschule, Bibliothek, Rathaus und Spielplatz Schusterfeld gehen Kinder sicher ohne Durchgangsverkehr, während fast 3.000 Quadratmeter Asphaltparkplatz im Südwesten zu einem duftenden Wasser- und Kräuterpark am Sportfeld werden. Der wilde Mühlwalder Bach rauscht frei durch kühle Uferzonen und liefert naturverträgliche Wasserkraft, leise Elektro-Shuttles verbinden Mühlwald, Lappach und den Neves-Stausee im 20-Minuten-Takt mit Sand in Taufers und Bruneck, und über 853 Hektar Bergwald plus 200 Hektar blühende Bergwiesen bewahren ein urwüchsiges Naturparadies.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Dorfherz, Schule & Bibliothek", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Grundschule Mühlwald, Bibliothek, Rathaus, Wohnbauzone aus Holz und Spielplatz Schusterfeld.", "anchor": "q1"},
+   {"id": "d2", "name": "Wilder Mühlwalder Bach & Wasserpark Südwest", "kind": "water", "direction": "sw", "size": "large", "features": ["flower_strips", "benches"], "description": "4 Kilometer klarer Mühlwalder Bach, Sportfeld Sandweide, entsiegelter Wasserpark und 773 Hektar Urwald.", "anchor": "w1"},
+   {"id": "d3", "name": "Sonnige Bergbauernwiesen Graben & Brunnberg", "kind": "farm", "direction": "nw", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "113 Hektar steile Sonnenwiesen, Bergbauernhöfe und blühende Artenvielfalt.", "anchor": "a3"},
+   {"id": "d4", "name": "Mitterberg, Energie & Almwiesen Nordost", "kind": "energy", "direction": "ne", "size": "large", "features": ["solar_roofs", "wooden_buildings"], "description": "80 Hektar Mitterberg-Wiesen, Putzerbach, Holz-Fernwärme und Höhen-Solardächer.", "anchor": "a2"},
+   {"id": "d5", "name": "Ost-Tor Richtung Sand in Taufers & Lappach", "kind": "mixed", "direction": "e", "size": "medium", "features": ["bike_lanes", "flower_strips"], "description": "Leise E-Shuttle-Drehscheibe, entsiegelter Wander-Eingang und 20 Hektar grüne Talwiesen.", "anchor": "a4"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Wasser- & Waldschule Mühlwald mit Bibliothek", "description": "Grundschule und Öffentliche Bibliothek Mühlwald wachsen zu einem lebendigen Lernhaus mit Wasser-Labor, Schulgarten und Solardach zusammen.", "why": "Kinder lernen im Tal der Kraft des Wassers direkt von Bach, Wald und Gletschern.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "l2"},
+   {"id": "p2", "district": "d1", "type": "playground", "shape": "none", "color": null, "name": "Holz- & Wasserspielplatz Schusterfeld", "description": "Zwischen Rathaus, Schule und dem neuen Wohnviertel laden Natur-Spielgeräte aus Mühlwalder Lärchenholz und kleine Wasserrinnen zum Spielen ein.", "why": "Macht die Dorfmitte lebendig und familienfreundlich.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "a16"},
+   {"id": "p3", "district": "d1", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Mühlwalder Lärchenholz-Wohnhäuser", "description": "Bezahlbare, gut gedämmte Wohnungen aus eigenem Talholz mit schnellem Glasfasernetz helfen jungen Familien, in Mühlwald zu bleiben.", "why": "Hält Schule, Musikkapelle und Dorfgemeinschaft auch 2050 stark.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "s5"},
+   {"id": "p4", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilder Mühlwalder Bach & Quellen-Erlebnisweg", "description": "4 Kilometer kristallklarer Gebirgsbach rauschen unverbaut durch das Tal mit Natur-Wassertretbecken, Holzstegen und geschützten Bachforellen.", "why": "Herzstück des Themenwegs Kraft des Wassers und bester Hochwasserschutz.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w1"},
+   {"id": "p5", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Wasser- & Kräuterpark statt 2.844 m² Parkplatz", "description": "Fast 3.000 Quadratmeter Parkplatz im Südwesten werden entsiegelt und zum blühenden Familien- und Wasserpark neben dem Sportfeld.", "why": "Verwandelt eine große Schotterfläche in ein kühles Natur-Erlebnis.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 5"], "anchor": "a8"},
+   {"id": "p6", "district": "d2", "type": "sports_field", "shape": "none", "color": null, "name": "Grünes Sport- & Freizeitfeld Sandweide", "description": "5.780 Quadratmeter Sportanlage direkt am Mühlwalder Bach bieten Fußball, Beachvolleyball, Kletterfelsen und Spielplatz für die ganze Gemeinde.", "why": "Starker Treffpunkt für Jugend und Vereine im Hochgebirgstal.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "a13"},
+   {"id": "p7", "district": "d2", "type": "protection_forest", "shape": "none", "color": null, "name": "773 Hektar Ur- & Schutzwald Mühlwald", "description": "Einer der größten zusammenhängenden Gebirgswälder im Ahrntal schützt steile Hänge, speichert Wasser und bietet Auerhahn, Hirsch und Adler Heimat.", "why": "Riesiger natürlicher CO₂-Speicher und Lawinenschutz.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 6"], "anchor": "a1"},
+   {"id": "p8", "district": "d3", "type": "farm", "shape": "none", "color": null, "name": "113 Hektar Steile Sonnenwiesen & Bergkäse-Höfe", "description": "Bergbauern rund um Graben und Brunnberg erzeugen kostbaren Mühlwalder Almkäse, Bergbutter und Heilkräuter auf artenreichen, steilen Wiesen.", "why": "Sichert den Erhalt jahrhundertealter Berglandwirtschaft und offener Landschaft.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 7"], "anchor": "a3"},
+   {"id": "p9", "district": "d3", "type": "mudflow_barrier", "shape": "none", "color": null, "name": "Naturnaher Wildbach- & Gletscherschutz Rot-Bach", "description": "Bepflanzte Schutzräume entlang der steilen Seitenbäche schützen das Dorf klug vor Starkregen und tauendem Permafrost.", "why": "Sicherheit im Hochgebirge im Einklang mit der Natur.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w6"},
+   {"id": "p10", "district": "d4", "type": "hydro_plant", "shape": "none", "color": null, "name": "Öko-Wasserkraft & Neves-Gletscherspeicher", "description": "Nachhaltige Wasserkraft aus dem Tal und Putzerbach versorgt Mühlwald und tausende Haushalte im Pustertal rund um die Uhr mit grünem Strom.", "why": "100 % saubere, verlässliche Alpen-Energie aus der eigenen Kraft des Wassers.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "w3"},
+   {"id": "p11", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Mühlwalder Holz-Fernwärme & Höhen-Solar", "description": "Heimisches Pflegeholz aus 853 Hektar Wald und unauffällige Dach-Solarmodule wärmen Schule, Rathaus und alle Häuser rauchfrei im langen Bergwinter.", "why": "Energie-Autarkie und regionale Wertschöpfung für Waldbauern.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "l3"},
+   {"id": "p12", "district": "d4", "type": "meadow", "shape": "none", "color": null, "name": "80 Hektar Blühende Mitterberg- & Alm-Wiesen", "description": "Ungedüngte Bergblumenwiesen voller Arnika, Enzian und Wildbienen ziehen sich den sonnigen Mitterberg hinauf.", "why": "Lebendige Artenvielfalt am Übergang zur Hochgebirgswelt der Zillertaler Alpen.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 7"], "anchor": "a2"},
+   {"id": "p13", "district": "d5", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Tal-Shuttle Sand in Taufers – Mühlwald – Nevessee", "description": "Leise Elektro-Busse im 20-Minuten-Takt bringen Schüler, Pendler und Wanderer autofrei durch das gesamte Tal bis zum Neves-Stausee.", "why": "Hält die schmale Bergstraße frei von Ausflugs-Staus und Lärm.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 9"], "anchor": "a4"},
+   {"id": "p14", "district": "d5", "type": "park", "shape": "none", "color": null, "name": "Blühender Wander-Eingang statt Parkplatz Ost", "description": "1.428 Quadratmeter Parkplatz im Osten werden begrünt und zum gemütlichen E-Shuttle- und Rad-Rastplatz mit Trinkbrunnen.", "why": "Empfängt Gäste mit Bergwiesen-Duft statt Blech.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 5"], "anchor": "a15"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "spiral", "color": "#4ea5c7", "name": "Wasserkraft- & Gletscher-Spirale am Mühlwalder Bach", "description": "Eine künstlerische Holz- und Wasser-Spirale am neuen Wasserpark lässt Kinder spielerisch kleine Wasserräder antreiben und zeigt den Weg des Wassers vom Gletscher ins Tal.", "why": "Feiert Mühlwalds einzigartige Identität als Tal der Kraft des Wassers 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 4", "🦉 Uhu 2"], "anchor": "a5"}
+  ],
+  "energy": [{"source": "hydro", "share": 60}, {"source": "biomass", "share": 24}, {"source": "solar", "share": 12}, {"source": "heat_pump", "share": 4}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen im Mühlwalder Tal 2050! Rund um Grundschule, Bibliothek und Spielplatz genießt das Dorf vollkommene autofreie Ruhe."},
+   {"place": "p4", "text": "Unten rauscht der wilde Mühlwalder Bach vorbei am neuen, entsiegelten Wasserpark und dem grünen Sportfeld Sandweide."},
+   {"place": "p7", "text": "Über 853 Hektar urwüchsiger Gebirgswald schützen das Hochtal und liefern nachhaltige Holz-Fernwärme."},
+   {"place": "p8", "text": "Auf fast 200 Hektar steilen Sonnenwiesen pflegen Bergbauern blühende Vielfalt und feinen Almkäse."},
+   {"place": "p13", "text": "Und leise Elektro-Shuttles bis zum Nevessee sowie saubere Gletscher-Wasserkraft machen Mühlwald bereit für 2050."}
+  ],
+  "voices": [
+   {"from": "🐟 Forelle 4", "text": "Unser klares Gebirgswasser und die schmelzenden Gletscher sind das kostbarste Gut unseres Tals – schützt sie!"},
+   {"from": "🦅 Adler 9", "text": "Leise Elektro-Busse von Sand in Taufers bis zum Nevessee halten unser enges Tal ruhig und staufrei!"},
+   {"from": "🦊 Fuchs 1", "text": "Bezahlbares Bauen mit eigenem Holz und schnelles Internet lassen junge Familien gerne in Mühlwald bleiben!"}
+  ],
+  "tensions": [
+   {"topic": "Wasserkraft-Nutzung & freie Gebirgsbäche", "sides": ["Die Wasserkraft im Mühlwalder Tal liefert riesige Mengen erneuerbaren Stroms für ganz Südtirol.", "Gebirgsbäche brauchen genug klares Restwasser für Fische, Natur und das Landschaftsbild."], "question": "Wie verbinden wir saubere Wasserkraft mit garantiert naturnahem Restwasser im Mühlwalder Bach?"}
+  ],
+  "missing": ["Wie unterstützen wir die steile Berglandwirtschaft in Mühlwald und Lappach, damit alle Almen auch 2050 noch bewirtschaftet werden?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreie Dorfmitte Mühlwald", "text": "Schule, Bibliothek und Dorfkern gehören Kindern, Fußgängern und der Stille.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a8", "change": "depave_park", "title": "Wasser- & Kräuterpark statt Parkplatz", "text": "2.844 m² Asphalt werden entsiegelt und zum blühenden Familienpark.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 5"]},
+   {"id": "c3", "feature": "a15", "change": "depave_park", "title": "Blühender Wander-Eingang Ost", "text": "1.428 m² Parkplatz werden zum grünen E-Shuttle-Rastplatz.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 5"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Wilder Mühlwalder Bach", "text": "4 km Gebirgsbach bleiben naturnah mit kühlen Uferzonen.", "theme": "nature", "contributors": ["🐟 Forelle 4"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "773 ha Ur- & Schutzwald bleiben", "text": "Der gewaltige Bergwald bleibt unberührtes Klimaschutzgebiet.", "theme": "climate", "contributors": ["🦌 Hirsch 6"]}
+  ]
+ },
+ "siteUrl": "demo/muehlwald-site.json"
+}

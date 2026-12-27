@@ -1,0 +1,383 @@
+// Start page and questionnaire for pupils: a station card with a little
+// background, then its questions, then a last look before sending.
+import {t, pick, lang, setLang, applyTexts, langSwitch, ANIMALS} from './texts.js';
+import './texts-klasse.js';
+import {flowFor, minutesFor, factsFor, wording, isYoung} from './questions.js';
+import {DEMOS} from './orte.js';
+
+let pupil = null, server = null, download = null;
+const loadStore = async () => {
+  if (!pupil) ({pupil, server, download} = await import('./store.js'));
+};
+
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const SPEECH_LANG = {de: 'de-DE', it: 'it-IT', en: 'en-GB'};
+let rec = null;
+
+const view = document.getElementById('view');
+const params = new URLSearchParams(location.search);
+const onServer = document.documentElement.hasAttribute('data-server'); // otherwise this is the plain website
+const inLink = (kind = 'k') => new RegExp(`^#${kind}=([jz][\\w-]+)`).exec(location.hash)?.[1] || null; // a class inside the link
+const probe = params.has('probe'); // a teacher looks through the questions: nothing is kept
+let cls = null;        // the class being answered
+let flow = [];         // station cards and questions, in order
+let state = null;      // {code, cid, at, nick, animal, lang, answers, spots}; at: 'intro', a key of the flow, or 'review'
+let site = null;       // promise of the class's map, asked for when somebody points at it
+let render = start, later = 0;
+
+applyTexts();
+langSwitch(document.getElementById('langs'), () => { if (state) { state.lang = lang; save(); } render(); });
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const classCode = () => cls.id || cls.code || 'LOCAL';
+const fresh = () => ({code: classCode(), cid: pupil.newId(), at: 'intro', animal: null, nick: '', lang, answers: {}, spots: {}});
+const written = id => (state.answers[id] || '').trim();
+const save = () => { if (!probe) pupil.draft.set(state); };
+const go = at => { state.at = at; save(); show(); scrollTo(0, 0); };
+
+function useLang(l) {
+  if (!l || l === lang) return;
+  setLang(l); applyTexts();
+  document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+}
+
+function start() {
+  render = start;
+  view.replaceChildren(document.getElementById('tpl-start').content.cloneNode(true));
+  applyTexts();
+  const strip = view.querySelector('#valleyStrip');
+  if (strip) strip.innerHTML = Object.values(DEMOS).map(d => `<a class="v-chip" href="welt.html?ort=${d.id}" title="${esc(pick(d.name))}">${d.icon} ${esc(pick(d.short || d.name))}</a>`).join('');
+  const form = view.querySelector('#join');
+  if (!onServer) { website(form); return; }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const code = form.code.value.trim();
+    try { await begin(code); } catch { view.querySelector('#joinMsg').innerHTML = `<span class="err">${esc(t('codeUnknown'))}</span>`; }
+  });
+}
+
+// Without a server there are no codes to type in: a class comes with its link or QR code.
+function website(form) {
+  const msg = view.querySelector('#joinMsg'), here = (() => { try { return JSON.parse(localStorage.getItem('zk-class')); } catch { return null; } })();
+  form.innerHTML = `<button class="btn big">📷 ${esc(t('wScan'))}</button>`; form.before(Object.assign(document.createElement('p'), {textContent: t('wJoin')}));
+  msg.innerHTML = here ? `${esc(t('wHere'))} <a href="./?lokal=1">${esc(here.place?.name || t('tOpenQuestionnaire'))}</a>` : '';
+  view.insertAdjacentHTML('beforeend', `<p class="muted small foot">🔒 ${esc(t('wFoot'))} · <a href="https://github.com/HofDa/suedtirol-2050">GitHub</a></p>`);
+  form.onsubmit = e => { e.preventDefault(); scanShared(); };
+}
+// the camera takes a class or a finished world
+async function scanShared() {
+  const {scan} = await import('./scan.js');
+  await scan({title: t('wScan'), help: t('wScanHelp'), onData: async (kind, data) => {
+    if (kind === 'plan') { location.href = `welt.html#plan=${data}`; return true; }
+    if (kind !== 'k') return {ok: false, text: t('sForeign')};
+    try { await begin('', data); return true; } catch { return {ok: false, text: t('wBroken')}; }
+  }});
+}
+
+async function begin(code, link = null) {
+  await loadStore();
+  if (code) { const h = await server(); if (!h.ok) throw new Error('offline'); }
+  cls = await pupil.classFor(code, link);
+  flow = flowFor(cls); site = null;
+  document.body.classList.toggle('young', isYoung(cls));
+  const draft = probe ? null : pupil.draft.get();
+  const mine = draft && draft.at && draft.code === classCode() ? draft : null;
+  useLang(mine?.lang || cls.lang);
+  state = mine || fresh();
+  state.answers ||= {}; state.spots ||= {};
+  history.replaceState(null, '', link ? `${location.pathname}${probe ? '?probe=1' : ''}#k=${link}` : (code ? `?k=${cls.code}` : '?lokal=1') + (probe ? '&probe=1' : ''));
+  // on a shared tablet these may be somebody else's answers
+  if (mine && Object.values(mine.answers).some(v => v.trim())) resume(); else show();
+}
+
+function resume() {
+  render = resume;
+  view.innerHTML = `<div class="card thanks">
+    <div class="e" aria-hidden="true">${esc(state.nick.split(' ')[0] || '📝')}</div>
+    <h1>${esc(t('kResume', {n: state.nick}))}</h1>
+    <div class="row center"><button class="btn big" id="yes">${esc(t('kResumeYes'))}</button><button class="btn sec" id="no">${esc(t('kResumeNo'))}</button></div></div>`;
+  view.querySelector('#yes').onclick = () => show();
+  view.querySelector('#no').onclick = () => { state = fresh(); pupil.draft.clear(); show(); };
+}
+
+function show() {
+  render = show; clearTimeout(later);
+  const step = flow.find(s => s.key === state.at);
+  if (state.at === 'review') review();
+  else if (!step || state.animal === null) intro();
+  else if (step.chapter) station(step);
+  else ask(step);
+}
+
+const probeNote = () => probe ? `<p class="pill probe">${esc(t('kProbe'))}</p>` : '';
+
+// The way through the stations. Any station can be opened, so a class can also
+// work on one of them together.
+function way(step) {
+  const at = step ? flow.indexOf(step) : flow.length;
+  return `${probeNote()}<nav class="way" aria-label="${esc(t('kStations'))}">${flow.filter(s => s.chapter).map(s => {
+    const own = flow.filter(x => x.no === s.no), first = flow.indexOf(own[0]), done = Math.max(0, Math.min(1, (at - first) / own.length));
+    return `<button type="button" data-key="${s.key}" class="${done >= 1 ? 'done' : done > 0 || at === first ? 'now' : ''}" ${step?.no === s.no ? 'aria-current="step"' : ''} title="${esc(pick(s.chapter.name))}" aria-label="${esc(pick(s.chapter.name))}"><span aria-hidden="true">${s.chapter.e}</span><i style="--p:${Math.round(done * 100)}%"></i></button>`;
+  }).join('')}</nav>`;
+}
+view.addEventListener('click', e => { const b = e.target.closest('.way button'); if (b) { stopMic(); go(b.dataset.key); } });
+const heading = () => view.querySelector('h1')?.focus({preventScroll: true});
+
+function intro() {
+  const n = flow.filter(s => s.q).length;
+  view.innerHTML = `${probeNote()}
+    ${cls.place?.name ? `<p class="pill">📍 ${esc(cls.place.name)}</p>` : ''}
+    <h1 tabindex="-1">${esc(t('kIntroTitle'))}</h1>
+    <p class="lead">${esc(t('kIntro', {s: flow.stations, q: n, m: minutesFor(cls)}))}</p>
+    ${cls.hasWorld ? `<p><a class="btn sec" href="${worldLink()}">🏡 ${esc(t('kSeeWorld'))}</a></p>` : ''}
+    <div class="card">
+      <h2>${esc(t('pickAnimal'))}</h2>
+      <p class="muted" style="margin:0">${esc(t('pickAnimalHelp'))}</p>
+      <div class="animals">${ANIMALS.map((a, i) => `<button type="button" class="animal" data-i="${i}" aria-pressed="${state.animal === i}"><span class="e">${a.e}</span>${esc(pick(a))}</button>`).join('')}</div>
+    </div>
+    <p class="note">🔒 ${esc(t('kPrivacy'))}</p>
+    <div class="nav"><span class="grow"></span><button class="btn big" id="go" ${state.animal === null ? 'disabled' : ''}>${esc(t('join'))} →</button></div>`;
+  view.querySelector('.animals').addEventListener('click', e => {
+    const b = e.target.closest('.animal'); if (!b) return;
+    state.animal = +b.dataset.i;
+    view.querySelectorAll('.animal').forEach(x => x.setAttribute('aria-pressed', x === b));
+    view.querySelector('#go').disabled = false;
+  });
+  view.querySelector('#go').onclick = () => {
+    // one language for the whole class, so every list and every world says the same name
+    const a = ANIMALS[state.animal], base = `${a.e} ${a[cls.lang] || a.de}`, taken = new Set(pupil.nicksTaken());
+    // devices that cannot ask each other get higher numbers, so two foxes rarely share one
+    let n = cls.link ? 10 + Math.floor(Math.random() * 90) : 1 + Math.floor(Math.random() * 9), nick;
+    do nick = `${base} ${n++}`; while (taken.has(nick));
+    state.nick = state.nick?.startsWith(base) ? state.nick : nick;
+    go(flow[0].key);
+  };
+}
+
+function station(step) {
+  const ch = step.chapter, young = isYoung(cls), facts = factsFor(ch, cls), i = flow.indexOf(step);
+  view.innerHTML = `${way(step)}
+    <section class="card station">
+      <div class="qe" aria-hidden="true">${ch.e}</div>
+      <p class="muted">${esc(t('kStation', {n: step.no, total: flow.stations}))}</p>
+      <h1 tabindex="-1">${esc(pick(ch.name))}</h1>
+      <p class="lead">${esc(pick(ch.intro))}</p>
+      ${facts.length ? `<h2>💡 ${esc(t('kKnow'))}</h2><ul class="facts">${facts.map(f => `<li>${esc(pick(young && f.kid || f.text))}
+        <small>${esc(t('kSource'))}: <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.src)}</a></small></li>`).join('')}</ul>` : ''}
+      ${ch.id === 'climate' ? `<p class="note">💛 ${esc(t('kFeel'))}</p>` : ''}
+    </section>
+    <div class="nav"><button class="btn ghost" id="back">← ${esc(t('back'))}</button><span class="grow"></span><button class="btn big" id="next">${esc(t('kGo'))} →</button></div>`;
+  view.querySelector('#back').onclick = () => go(i ? flow[i - 1].key : 'intro');
+  view.querySelector('#next').onclick = () => go(flow[i + 1].key);
+  heading();
+}
+
+let stopMic = () => {};
+function ask(step) {
+  const raw = step.q, q = wording(raw, isYoung(cls)), i = flow.indexOf(step), qs = flow.filter(s => s.q), nr = qs.indexOf(step) + 1;
+  const sparks = pick(q.sparks), canPin = raw.pin && cls.place?.realMap, canSpeak = cls.dictation && SpeechRec && isSecureContext;
+  view.innerHTML = `${way(step)}
+    <p class="muted">${esc(t('question', {n: nr, total: qs.length}))} · ${esc(state.nick)}</p>
+    <div class="qe" aria-hidden="true">${q.e}</div>
+    <h1 class="qtext" id="qtext" tabindex="-1">${esc(pick(q.q))}</h1>
+    ${q.help ? `<p class="muted" id="qhelp">${esc(pick(q.help))}</p>` : ''}
+    <textarea class="answer" id="answer" aria-labelledby="qtext" ${q.help ? 'aria-describedby="qhelp"' : ''} placeholder="${esc(t('writeHere'))}" maxlength="2000">${esc(state.answers[q.id] || '')}</textarea>
+    <div class="row tools">
+      ${canPin ? `<button type="button" class="mic" id="pin">📍 <span>${esc(t('kPin'))}</span></button>` : ''}
+      ${canSpeak ? `<button type="button" class="mic" id="mic">🎤 <span>${esc(t('speak'))}</span></button>` : ''}
+      <span class="pinned" id="pinned" aria-live="polite"></span>
+    </div>
+    ${sparks.length ? `<p class="muted" style="margin:14px 0 0">${esc(t('sparksLabel'))}</p><div class="sparks">${sparks.map(s => `<button type="button" class="spark">${esc(s)}</button>`).join('')}</div>` : ''}
+    <div class="nav">
+      <button class="btn ghost" id="back">← ${esc(t('back'))}</button>
+      <span class="grow"></span>
+      ${state.checking ? `<button class="btn sec" id="over">${esc(t('kToReview'))}</button>` : ''}
+      <button class="btn big" id="next"></button>
+    </div>`;
+  const ta = view.querySelector('#answer'), next = view.querySelector('#next');
+  const paint = () => {
+    const has = ta.value.trim(), s = state.spots[q.id];
+    next.textContent = `${t(has ? 'next' : 'skip')} →`; next.classList.toggle('sec', !has);
+    view.querySelector('#pinned').innerHTML = s ? `${esc(t('kPinHere', {n: s.n || t('kPinSpot')}))}${has ? '' : ` <b>${esc(t('kPinWrite'))}</b>`}` : '';
+  };
+  const keep = () => { state.answers[q.id] = ta.value; save(); paint(); };
+  paint();
+  ta.addEventListener('input', keep);
+  if (matchMedia('(pointer: fine)').matches) ta.focus({preventScroll: true}); else heading();
+
+  view.querySelector('#pin')?.addEventListener('click', () => pointAt(raw, paint));
+  const mic = view.querySelector('#mic');
+  stopMic = () => { if (rec) { try { rec.stop(); } catch {} rec = null; } if (mic?.isConnected) { mic.classList.remove('on'); mic.querySelector('span').textContent = t('speak'); } };
+  if (mic) mic.onclick = () => {
+    if (rec) { stopMic(); return; }
+    rec = new SpeechRec();
+    rec.lang = SPEECH_LANG[lang] || 'de-DE';
+    rec.interimResults = false; rec.continuous = false;
+    mic.classList.add('on'); mic.querySelector('span').textContent = t('listening');
+    rec.onresult = e => {
+      const spoken = Array.from(e.results).map(r => r[0]?.transcript || '').join(' ').trim();
+      if (spoken) { const v = ta.value.trim(); ta.value = v ? `${v} ${spoken}` : spoken; keep(); }
+    };
+    rec.onend = rec.onerror = () => stopMic();
+    try { rec.start(); } catch { stopMic(); }
+  };
+  view.querySelector('.sparks')?.addEventListener('click', e => {
+    const b = e.target.closest('.spark'); if (!b) return;
+    const v = ta.value.trim();
+    ta.value = v ? `${v}${/[.!?,;:]$/.test(v) ? ' ' : ', '}${b.textContent}` : b.textContent;
+    keep(); b.disabled = true;
+  });
+  const leave = at => { stopMic(); keep(); go(at); };
+  view.querySelector('#back').onclick = () => leave(flow[i - 1].key);
+  next.onclick = () => leave(flow[i + 1]?.key || 'review');
+  view.querySelector('#over')?.addEventListener('click', () => leave('review'));
+}
+
+// ---------- point at a spot ----------
+async function pointAt(q, done) {
+  const box = document.getElementById('mapDialog');
+  box.innerHTML = `<div class="mapdlg">
+    <p id="mapHelp">${esc(t('kPinHelp'))}</p>
+    <div class="pinmap"><canvas aria-describedby="mapHelp"></canvas><p class="wait"><span class="spinner"></span></p>
+      <div class="zoom"><button type="button" data-z=".6" aria-label="${esc(t('kZoomIn'))}">+</button><button type="button" data-z="1.7" aria-label="${esc(t('kZoomOut'))}">−</button></div></div>
+    <p class="pinned" aria-live="polite"></p>
+    <div class="nav"><button type="button" class="btn ghost" id="unpin">${esc(t('kPinRemove'))}</button><span class="grow"></span><button type="button" class="btn big" id="ok">${esc(t('kPinClose'))}</button></div></div>`;
+  let map = null;
+  const say = html => { box.querySelector('.pinned').innerHTML = html; };
+  box.onclose = () => { map?.close(); box.replaceChildren(); done(); view.querySelector('#pin')?.focus(); };
+  box.querySelector('#ok').onclick = () => box.close();
+  box.showModal();
+  try {
+    const [{PinMap, spotName}, s] = await Promise.all([import('./pinmap.js'), site ||= pupil.site(cls)]);
+    if (!s) throw new Error('no map');
+    if (!box.open) return;
+    const paint = () => {
+      const p = state.spots[q.id];
+      map.pins = p ? [{x: p.x, z: p.z, e: q.e, on: true}] : []; map.draw();
+      box.querySelector('#unpin').hidden = !p;
+      say(p ? `📍 ${esc(t('kPinHere', {n: p.n}))}` : '');
+    };
+    map = new PinMap(box.querySelector('canvas'), s, {onTap: (x, z) => {
+      state.spots[q.id] = {x, z, n: spotName(map.at(x, z))}; save(); paint();
+    }});
+    const p = state.spots[q.id]; if (p) map.focus(p.x, p.z, 420);
+    box.querySelector('.wait').remove();
+    box.querySelector('.zoom').onclick = e => { const b = e.target.closest('button'); if (b) map.zoom(+b.dataset.z); };
+    box.querySelector('#unpin').onclick = () => { delete state.spots[q.id]; save(); paint(); };
+    paint();
+  } catch (e) {
+    console.warn(e); site = null;
+    if (box.open) { box.querySelector('.pinmap').remove(); box.querySelector('#unpin').remove(); say(`<span class="err">${esc(t('kMapFail'))}</span>`); }
+  }
+}
+
+// ---------- the last look, and sending ----------
+function review() {
+  const young = isYoung(cls);
+  view.innerHTML = `${way(null)}
+    <h1 tabindex="-1">${esc(t('reviewTitle'))}</h1>
+    <div class="card review">${flow.filter(s => s.chapter).map(s => `<h2>${s.chapter.e} ${esc(pick(s.chapter.name))}</h2><dl>${flow.filter(x => x.q && x.no === s.no).map(({key, q}) => {
+      const a = written(q.id), p = state.spots[q.id];
+      return `<dt>${esc(pick(wording(q, young).q))} <button type="button" class="btn ghost small" data-key="${key}">${esc(t('editAnswer'))}</button></dt>
+        <dd class="${a ? '' : 'empty'}">${esc(a || t(p ? 'kPinWrite' : 'reviewEmpty'))}${p ? `<span class="pinned">📍 ${esc(p.n || t('kPinSpot'))}</span>` : ''}</dd>`;
+    }).join('')}</dl>`).join('')}</div>
+    <p class="note">🔒 ${esc(t('kPrivacy'))}</p>
+    <p id="msg" role="status"></p>
+    <div class="nav"><button class="btn ghost" id="back">← ${esc(t('back'))}</button><span class="grow"></span><button class="btn big" id="send">${esc(t(cls.link && !probe ? 'kHandIn' : 'send'))} ✓</button></div>`;
+  view.querySelector('.review').addEventListener('click', e => {
+    const b = e.target.closest('button[data-key]'); if (b) { state.checking = true; go(b.dataset.key); }
+  });
+  view.querySelector('#back').onclick = () => go(flow.at(-1).key);
+  view.querySelector('#send').onclick = async e => {
+    const btn = e.currentTarget, msg = view.querySelector('#msg');
+    const asked = new Set(flow.filter(s => s.q).map(s => s.q.id));
+    const answers = Object.fromEntries(Object.keys(state.answers).filter(id => asked.has(id) && written(id)).map(id => [id, written(id)]));
+    const spots = Object.fromEntries(Object.entries(state.spots).filter(([id]) => id in answers).map(([id, {x, z}]) => [id, {x, z}]));
+    if (!Object.keys(answers).length) { msg.innerHTML = `<span class="err">${esc(t('kEmpty'))}</span>`; return; }
+    btn.disabled = true; msg.textContent = '';
+    const entry = {cid: state.cid, nick: state.nick, answers, spots};
+    try {
+      const r = probe ? {local: true, nick: state.nick} : await pupil.send(cls, entry);
+      state.nick = r.nick;
+      if (r.handIn) handIn(r, {...entry, nick: r.nick}); else thanks(r, {...entry, nick: r.nick});
+    } catch (err) {
+      const why = {409: 'kFull', 429: 'kBusy'}[err.status] || 'sendFailed';
+      msg.innerHTML = `<span class="err">${esc(t(why))}</span> ${esc(t('kKept'))}`;
+      btn.disabled = false;
+    }
+  };
+  heading();
+}
+
+const worldLink = () => cls.code && cls.code !== 'LOCAL' ? `welt.html?k=${cls.code}` : 'welt.html?lokal=1';
+
+// Website: the answers wait here until the teacher has taken them from the screen.
+async function handIn(sent, entry) {
+  render = () => handIn(sent, entry);
+  const {film} = await import('./scan.js'), {toFrames} = await import('./teilen.js'), n = toFrames('a', sent.handIn).length;
+  const link = new URL(`lehrer.html#a=${sent.handIn}`, location.href).href, canShare = Boolean(navigator.share);
+  view.innerHTML = `<div class="card thanks handin">
+    <h1 tabindex="-1">${esc(t('kHandTitle', {name: entry.nick}))}</h1>
+    <p class="lead">${esc(t('kHandHelp'))}</p>
+    <div class="film" id="film"></div>
+    ${n > 1 ? `<p class="muted">${esc(t('kHandFilm', {n}))}</p>` : ''}
+    <div class="row center"><button class="btn ghost" id="change">${esc(t('kChange'))}</button><button class="btn big" id="done">✓ ${esc(t('kHandDone'))}</button></div>
+    <p class="muted other">${esc(t('kHandOther'))}</p>
+    <div class="row center"><button class="btn sec small" id="share">${esc(t(canShare ? 'kHandShare' : 'kHandCopy'))}</button><button class="btn sec small" id="file">${esc(t('tDownloadMine'))}</button></div>
+    <p id="shareMsg" class="ok" role="status"></p></div>`;
+  scrollTo(0, 0);
+  const stop = film(view.querySelector('#film'), 'a', sent.handIn);
+  view.querySelector('#change').onclick = () => { stop(); go('review'); };
+  view.querySelector('#done').onclick = () => { stop(); thanks({nick: entry.nick, link: true}, entry); };
+  view.querySelector('#file').onclick = () => saveMine(entry);
+  view.querySelector('#share').onclick = async () => {
+    try { if (canShare) await navigator.share({title: entry.nick, url: link}); else { await navigator.clipboard.writeText(link); view.querySelector('#shareMsg').textContent = t('tCopied'); } } catch { /* closed again */ }
+  };
+  heading();
+}
+const saveMine = entry => download(`antwort-${entry.nick.split(' ').slice(1).join('-')}.json`, {kind: 'zukunft-antwort', cid: entry.cid, nick: entry.nick, answers: entry.answers, spots: entry.spots});
+
+function thanks(sent, entry) {
+  if (!probe) pupil.draft.clear(); // the next pupil on this tablet starts clean
+  render = () => thanks(sent, entry);
+  const key = probe ? 'kProbeEnd' : sent.local ? 'sentLocal' : 'sent';
+  view.innerHTML = `${probeNote()}<div class="thanks card">
+    <div class="e" aria-hidden="true">🎉</div>
+    <h1 tabindex="-1">${esc(t(key, {name: entry.nick}))}</h1>
+    <p id="ready" role="status"></p>
+    <div class="row center">
+      <button class="btn ghost" id="change">${esc(t('kChange'))}</button>
+      ${sent.link ? `<button class="btn big" id="world">📷 ${esc(t('kWorldScan'))}</button>` : ''}
+      ${sent.local && !probe ? `<button class="btn sec" id="file">${esc(t('tDownloadMine'))}</button>` : ''}
+      <button class="btn ${sent.local ? 'big' : 'sec'}" id="again">${esc(t('nextStudent'))}</button>
+    </div></div>
+    <div class="card talk"><h2>💬 ${esc(t('kMeanwhile'))}</h2><ul>${['kTalk1', 'kTalk2', 'kTalk3'].map(k => `<li>${esc(t(k))}</li>`).join('')}</ul></div>`;
+  scrollTo(0, 0);
+  view.querySelector('#change').onclick = () => go('review'); // sent again under the same id: replaces the first
+  view.querySelector('#file')?.addEventListener('click', () => saveMine(entry));
+  view.querySelector('#world')?.addEventListener('click', scanShared);
+  view.querySelector('#again').onclick = () => { state = fresh(); go('intro'); };
+  heading();
+  // the world the class is waiting for: only one built after these answers counts
+  clearTimeout(later);
+  const look = async () => {
+    if (render !== waiting) return;
+    if (!document.hidden && await pupil.hasWorld(cls, sent.at).catch(() => false)) {
+      const el = view.querySelector('#ready');
+      if (el) el.innerHTML = `<b class="ok">${esc(t('kWorldThere'))}</b><br><a class="btn big" href="${worldLink()}">🏡 ${esc(t('kSeeWorld'))}</a>`;
+      return;
+    }
+    later = setTimeout(look, 8000);
+  };
+  const waiting = render;
+  if (!probe && !sent.local && !sent.link) look();
+}
+
+// a link with ?k=CODE, with a class inside (#k=…), or ?lokal=1 from the teacher page skips the start screen
+const enter = () => {
+  const link = inLink(), code = params.get('k') || '';
+  if (!link && !code && !params.has('lokal')) return start();
+  begin(link ? '' : code, link).catch(e => { console.warn(e); start(); view.querySelector('#joinMsg').innerHTML = `<span class="err">${esc(t(link ? 'wBroken' : onServer ? 'codeUnknown' : 'wNoCodes'))}</span>`; });
+};
+addEventListener('hashchange', () => { if (inLink()) enter(); else if (inLink('plan')) location.href = 'welt.html' + location.hash; });
+enter();

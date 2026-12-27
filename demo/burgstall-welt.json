@@ -1,0 +1,74 @@
+{
+ "note": "Beispielwelt für Burgstall / Postal im Etschtal – einzigartiger Doppel-Knoten aus Bahnhof Lana-Burgstall und Seilbahn Burgstall-Vöran, mit Grundschule & Bibliothek, Ruine Burgstall, Etsch, 509 ha Obstgärten und 456 ha Bergwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T07:03:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Burgstall",
+  "school": "Grundschule Burgstall (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 268,
+  "terrain": "valley",
+  "E": 667963,
+  "N": 5163894,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Burgstall 2050 – Kühles Bahn-, Seilbahn- & Apfel-Tor zum Tschögglberg",
+  "tagline": "Bahnhof Lana-Burgstall & Seilbahn Vöran perfekt verknüpft, schattige Romstraße, Ruine Burgstall & lebendige Etsch",
+  "summary": "Im Burgstall von 2050 bildet die sonnige Etschtal-Gemeinde das perfekte klimafreundliche Umsteigetor zwischen Bahn, Radweg und Bergwelt: Vom Bahnhof Lana-Burgstall mit 15-Minuten-Zügen nach Bozen und Meran bringen leise Elektro-Shuttles und eine schattige Rad-Allee Reisende in vier Minuten direkt zur modernen Seilbahn Burgstall–Vöran hinauf auf den Tschögglberg! Rund um Rathaus, Grundschule, Bibliothek und Pfarrkirche unterhalb der Ruine Burgstall wird die Romstraße zur kühlen, baumbestandenen Tempo-30-Allee, über 3.000 Quadratmeter Asphaltparkplätze werden zu Schattengärten, die renaturierte Etsch kühlt den Talboden, und 323 Hektar Ostwald plus Solardächer in der Gewerbezone Winkelau machen Burgstall klimaneutral.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Dorfkern Burgstall, Rathaus & Maiergasse", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Rathaus Burgstall, ruhige Maiergasse, schattige Romstraße und kühle Trinkbrunnen.", "anchor": "q1"},
+   {"id": "d2", "name": "Schulcampus, Bibliothek & Ruine Burgstall Nord", "kind": "school", "direction": "n", "size": "large", "features": ["bike_lanes", "flower_strips", "wooden_buildings"], "description": "Grundschule Burgstall, Öffentliche Bibliothek, Pfarrkirche, Ruine Burgstall und 323 Hektar Ost- & Nordwald.", "anchor": "l6"},
+   {"id": "d3", "name": "Seilbahn Vöran, Sportpark & Solar-Winkelau Südost", "kind": "energy", "direction": "se", "size": "large", "features": ["solar_roofs", "bike_lanes", "street_trees"], "description": "Talstation Seilbahn Vöran, Sportfeld Romstraße, entsiegelter Parkplatz und Gewerbezone Winkelau.", "anchor": "l7"},
+   {"id": "d4", "name": "Bahnhof Lana-Burgstall, Etsch & Falschauer West", "kind": "water", "direction": "w", "size": "large", "features": ["bike_lanes", "street_trees", "flower_strips"], "description": "Bahnhof Lana-Burgstall, 4,3 km lebendige Etsch, Falschauer-Mündung und schattige Bahnhofstraße.", "anchor": "l5"},
+   {"id": "d5", "name": "Bio-Apfelgärten & Agri-Solar im Talboden Süd", "kind": "farm", "direction": "s", "size": "large", "features": ["flower_strips", "solar_roofs"], "description": "Über 140 Hektar klimafitte Obstgärten mit Blühstreifen, Nistkästen und schattenspendendem Agri-Solar.", "anchor": "a5"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Kühle Dorfmitte Rathaus & Autofreie Maiergasse", "description": "Schattige Bäume, Trinkbrunnen, Pergolen und Tempo-30-Allee an der Romstraße schenken Burgstall eine ruhige, kühle Mitte ohne Durchgangslärm.", "why": "Senkt die sommerliche Tal-Hitze und macht das Zentrum sicher für Kinder.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦎 Salamandra 2"], "anchor": "l1"},
+   {"id": "p2", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Grüner Bildungs-Campus Grundschule & Bibliothek", "description": "Grundschule Burgstall, Bibliothek und Pfarrkirche teilen sich autofreie Wege entlang des Kirchwegs, Schulgärten und ein eigenes Solardach.", "why": "Sichere Wege und lebendiges Lernen im Grünen unterhalb der alten Burg.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "l6"},
+   {"id": "p3", "district": "d2", "type": "landmark", "shape": "none", "color": null, "name": "Kultur- & Aussichtspfad Ruine Burgstall", "description": "Ein schattiger Waldpfad führt hinauf zur mittelalterlichen Ruine Burgstall mit herrlichem Blick über Etsch, Lana und Texelgruppe.", "why": "Verbindet stolze Ortsgeschichte mit ruhiger Naturerholung.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 3"], "anchor": "l3"},
+   {"id": "p4", "district": "d2", "type": "protection_forest", "shape": "none", "color": null, "name": "323 Hektar Steiler Bergwald Richtung Vöran", "description": "Der dichte Mischwald am steilen Tschögglberg-Hang schützt Burgstall vor Steinschlag und sendet jeden Abend kühle Frischluft hinunter ins Etschtal.", "why": "Die wertvollste natürliche Klimaanlage über dem Dorf.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 4"], "anchor": "a1"},
+   {"id": "p5", "district": "d3", "type": "cable_car", "shape": "none", "color": null, "name": "100 % Ökostrom-Seilbahn Burgstall – Vöran", "description": "Die moderne Kabinenbahn schwebt lautlos mit Sonnenstrom in fünf Minuten vom Etschtal 950 Höhenmeter hinauf auf das sonnige Hochplateau Vöran.", "why": "Ersetzt tausende steile Berg-Autofahrten auf den Tschögglberg.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 5"], "anchor": "l7"},
+   {"id": "p6", "district": "d3", "type": "sports_field", "shape": "none", "color": null, "name": "Schattiger Sport- & Jugendpark Romstraße", "description": "6.350 Quadratmeter Sportfeld plus 1.201 m² entsiegelter Parkplatz daneben wachsen zu einem grünen Familien-, Sport- und Seilbahn-Park.", "why": "Kühlt den südlichen Dorfeingang und stärkt Jugend und Vereine.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 6"], "anchor": "a16"},
+   {"id": "p7", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Gewerbezone Winkelau & Energiegemeinschaft", "description": "1,4 Hektar Hallendächer in der Gewerbezone Winkelau und alle Obstlager-Dächer speisen die Seilbahn Vöran und ganz Burgstall mit Sonnenstrom.", "why": "Saubere Energie für Mobilität und Haushalte ohne Wiesenverbrauch.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a32"},
+   {"id": "p8", "district": "d4", "type": "train_station", "shape": "none", "color": null, "name": "Schneller E-Bahnhof Lana-Burgstall & Seilbahn-Shuttle", "description": "Im 15-Minuten-Takt rollen Züge Richtung Bozen und Meran – mit überdachtem Radparkhaus, entsiegeltem Bahnhofsgarten und direktem E-Shuttle zur Seilbahn Vöran.", "why": "Verknüpft Schiene, Fahrrad und Seilbahn zu Südtirols smartester Mobilitäts-Kette.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 5"], "anchor": "l5"},
+   {"id": "p9", "district": "d4", "type": "park", "shape": "none", "color": null, "name": "Bahnhofs-Obstbaumgarten statt 1.876 m² Asphaltparkplatz", "description": "Der große Asphaltparkplatz an der Bahnhofstraße wird entsiegelt und mit Schattenbäumen, Trinkbrunnen und E-Bike-Ladestationen zum grünen Vorplatz.", "why": "Kühler, freundlicher Empfang am Bahnhof statt heißer Asphaltfläche.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 8"], "anchor": "a28"},
+   {"id": "p10", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Etsch & Falschauer-Auen", "description": "Über 4,3 Kilometer Etsch und die Mündung der Falschauer erhalten renaturierte Kiesbänke, kühlenden Auwald und einen schattigen Radweg Richtung Meran und Bozen.", "why": "Sichert Hochwasserschutz, Abkühlung und Artenvielfalt im Talboden.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 9"], "anchor": "w1"},
+   {"id": "p11", "district": "d4", "type": "battery_storage", "shape": "none", "color": null, "name": "Begrünte Solar-Lärmschutzwand an der MeBo", "description": "Eine bepflanzte Photovoltaik-Schallschutzwand entlang der MeBo dämpft Verkehrslärm für Burgstall und liefert grünen Strom in die Talspeicher.", "why": "Schenkt dem Talboden Ruhe und erneuerbare Energie.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "s2"},
+   {"id": "p12", "district": "d5", "type": "agri_pv", "shape": "none", "color": null, "name": "Blühende Bio-Obstgärten & Agri-Solar Süd", "description": "In den weiten Apfelanlagen rund um Burgstall schützen Solar-Hageldächer vor Extremwetter, während bunte Blühstreifen Bienen und Nützlinge anlocken.", "why": "Klimafitter Obstbau mit mehr Biodiversität und Sonnenstrom.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 10"], "anchor": "a5"},
+   {"id": "p13", "district": "d5", "type": "orchard", "shape": "none", "color": null, "name": "Alte Apfelsorten & Bienen-Hecken am Feldweg", "description": "Zwischen Dorf und Etsch blühen Streuobst-Hecken, Nistkästen und klimarobuste alte Sorten direkt am sicheren Spazier- und Radweg.", "why": "Bewahrt Geschmack, Bestäuber und naturnahes Grün rund ums Dorf.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 10"], "anchor": "a2"},
+   {"id": "p14", "district": "d1", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Kühle Holz-Wohnungen nahe Bahnhof & Seilbahn", "description": "Bezahlbare, gut gedämmte Holz-Wohnungen mit Gründächern und Pergolen im bestehenden Ortsgebiet erlauben ein autofreies Familienleben.", "why": "Kurze Wege zu Bahn, Schule und Seilbahn ohne neue Obstwiesen zu verbauen.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "a14"},
+   {"id": "p15", "district": "d3", "type": "custom", "shape": "arch", "color": "#4fa6bf", "name": "Bahn-zur-Seilbahn-Schattenbogen Burgstall", "description": "Ein eleganter begrünter Holz- und Solarbogen verbindet die Talstation der Seilbahn Vöran mit dem Radweg zum Bahnhof – mit kühlem Nebelbrunnen und Live-Tafel für Zug- und Kabinen-Abfahrten.", "why": "Feiert Burgstalls einmalige Verbindung aus Schiene, Rad und Seilbahn im Jahr 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦅 Adler 5", "🦎 Salamandra 2"], "anchor": "a34"}
+  ],
+  "energy": [{"source": "solar", "share": 56}, {"source": "hydro", "share": 24}, {"source": "heat_pump", "share": 14}, {"source": "biomass", "share": 6}],
+  "tour": [
+   {"place": "p8", "text": "Willkommen in Burgstall 2050! Am elektrischen Bahnhof Lana-Burgstall halten Züge alle 15 Minuten direkt neben dem neuen Bahnhofs-Obstbaumgarten."},
+   {"place": "p5", "text": "In vier Minuten bringt der E-Shuttle oder der Radweg alle zur solarbetriebenen Seilbahn Vöran hinauf auf den Tschögglberg!"},
+   {"place": "p1", "text": "Mitten im Ort sorgen die begrünte Romstraße, die autofreie Maiergasse und der Schulcampus unter der Ruine Burgstall für Ruhe und Schatten."},
+   {"place": "p10", "text": "Unten im Tal kühlen die renaturierte Etsch und die Falschauer, während eine Solar-Lärmschutzwand die MeBo zähmt."},
+   {"place": "p4", "text": "Und 323 Hektar kühler Bergwald plus blühende Bio-Obstgärten machen Burgstall klimafit für 2050."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 5", "text": "Vom Bahnhof Lana-Burgstall nahtlos zur Seilbahn Vöran – ohne Auto vom Etschtal in fünf Minuten in die Berge!"},
+   {"from": "🦎 Salamandra 2", "text": "Macht unsere Romstraße und die Parkplätze grün und schattig gegen die heißen Sommer im Tal!"},
+   {"from": "🐟 Forelle 9", "text": "Gebt Etsch und Falschauer wieder Raum mit schattigen Auwäldern und klaren Kiesbänken!"}
+  ],
+  "tensions": [
+   {"topic": "Stark befahrene Romstraße & MeBo im Talboden", "sides": ["Burgstall profitiert enorm von Bahnhof, Seilbahn und schneller Anbindung nach Meran und Bozen.", "Durchgangsverkehr auf der Romstraße und Lärm der MeBo schränken Ruhe und sichere Querungen ein."], "question": "Wie beruhigen wir die Romstraße mit Tempo 30, Allee-Bäumen und nahtloser Bahn-Seilbahn-Vernetzung?"}
+  ],
+  "missing": ["Wie machen wir die Querung von Bahnhof Lana-Burgstall über die Etsch nach Lana und Burgstall noch grüner und sicherer für Schulkinder?"],
+  "changes": [
+   {"id": "c1", "feature": "s8", "change": "car_free", "title": "Autofreie Maiergasse & Rathaus-Umfeld", "text": "Das Dorfzentrum gehört Fußgängern, Kindern und kühlen Schattenbäumen.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "s1", "change": "tree_avenue", "title": "Begrünte Tempo-30-Allee Romstraße", "text": "Schattige Bäume, sicherer Radweg und mehr Ruhe durch Burgstall.", "theme": "climate", "contributors": ["🦎 Salamandra 2"]},
+   {"id": "c3", "feature": "a28", "change": "depave_park", "title": "Bahnhofs-Obstbaumgarten statt Parkplatz", "text": "1.876 m² Asphalt werden entsiegelt und zum kühlen Empfangspark.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 8"]},
+   {"id": "c4", "feature": "a34", "change": "depave_park", "title": "Seilbahn-Garten statt Parkplatz", "text": "1.201 m² Parkplatz an der Romstraße verwandeln sich in eine grüne Oase.", "theme": "climate", "contributors": ["🦅 Adler 5"]},
+   {"id": "c5", "feature": "w1", "change": "river_restore", "title": "Lebendige Etsch-Auen", "text": "4,3 km Fluss erhalten schattige Ufer und sicheren Hochwasserschutz.", "theme": "nature", "contributors": ["🐟 Forelle 9"]},
+   {"id": "c6", "feature": "a32", "change": "solar_roofs", "title": "Solar-Gewerbezone Winkelau", "text": "Bestehende Hallendächer erzeugen grünen Strom für Seilbahn und Dorf.", "theme": "energy", "contributors": ["🐐 Steinbock 7"]},
+   {"id": "c7", "feature": "a1", "change": "keep", "title": "323 ha Bergwald Nordost bleiben", "text": "Der steile Wald unterhalb von Vöran bleibt als Klimaschild geschützt.", "theme": "climate", "contributors": ["🦌 Hirsch 4"]}
+  ]
+ },
+ "siteUrl": "demo/burgstall-site.json"
+}

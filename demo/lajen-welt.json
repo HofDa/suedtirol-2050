@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Lajen / Laion – sonniger Balkon am Eingang des Grödentals und Heimat von Walther von der Vogelweide, mit Dorfplatz, Kirchplatz, Bibliothek, Kultur- & Vereinshaus, Grundschulen, Derjon, 260 ha Bergwiesen und 645 ha Wald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:51:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Lajen",
+  "school": "Grundschulen Lajen, Albions & Ried (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1096,
+  "terrain": "plateau",
+  "E": 696363,
+  "N": 5164935,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Lajen 2050 – Sonnen- & Dichter-Balkon am Tor nach Gröden",
+  "tagline": "Autofreier Dorf- & Kirchplatz ohne Parkplatz, E-Shuttle zum Bahnhof Waidbruck, Walther-Kultur und 645 ha Wald",
+  "summary": "Im Lajen von 2050 thront das sonnige Hochdorf auf fast 1.100 Metern als blühender, ruhiger Balkon hoch über dem Eisacktal mit freiem Blick hinüber zum Langkofel und Schlern. Der 1.081 m² große Parkplatz mitten am Dorfplatz ist endlich verschwunden: Heute laden dort schattige Bäume, ein plätschernder Trinkbrunnen und das Walther-von-der-Vogelweide-Kulturforum zum Verweilen ein. Leise Elektro-Busse verbinden Lajen, Albions, Tschöfas und St. Peter im 15-Minuten-Takt mit dem Bahnhof Waidbruck-Lajen und dem Grödental, Solardächer in der Handwerkerzone am Gornegg plus Holz-Fernwärme versorgen alle Häuser sauber, und 260 Hektar blühende Bergwiesen plus 645 Hektar Wald bewahren das sonnige Hochplateau.",
+  "setting": {"terrain": "plateau", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreier Dorf- & Kirchplatz Lajen", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Entsiegelter Dorfplatz, Kirchplatz Unsere Liebe Frau, Rathaus, Bibliothek, Kindergarten und Kultur- & Vereinshaus.", "anchor": "q1"},
+   {"id": "d2", "name": "Sportpark, Albions & Sonnenwiesen Nord", "kind": "farm", "direction": "n", "size": "large", "features": ["flower_strips", "wooden_buildings", "bike_lanes"], "description": "Sportfeld Kesselweg, Grundschule Albions, 122 Hektar weite Sonnenwiesen und 180 Hektar Nordostwald.", "anchor": "a1"},
+   {"id": "d3", "name": "Tschöfas & Raschötz-Bergwiesen Ost", "kind": "farm", "direction": "e", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "66 Hektar blühende Bergbauernwiesen Richtung Tschöfas, St. Peter und autofreies Tor zur Raschötz-Alm.", "anchor": "a2"},
+   {"id": "d4", "name": "Solar-Handwerk Gornegg & Derjon Süd", "kind": "energy", "direction": "s", "size": "large", "features": ["solar_roofs", "bike_lanes", "flower_strips"], "description": "Handwerkerzone am Gornegg mit Solardächern, Holz-Fernwärme, wilder Derjon und E-Shuttle nach Waidbruck.", "anchor": "s11"},
+   {"id": "d5", "name": "Vogelweide-Hänge & Schutzwald West", "kind": "nature", "direction": "w", "size": "large", "features": ["flower_strips"], "description": "173 Hektar gesunder Berg- und Kastanienwald Richtung Lajener Ried und Vogelweiderhof.", "anchor": "a4"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Dorfplatz statt 1.081 m² Parkplatz", "description": "Wo früher Autos mitten vor Rathaus und Bibliothek parkten, blüht 2050 ein schattiger Dorfplatz mit Linden, Trinkbrunnen, Wochenmarkt und Platz für Kinder.", "why": "Gibt Lajen das schönste autofreie Dorfzentrum im ganzen Eisacktal zurück.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🐿️ Eichhörnchen 2"], "anchor": "a3"},
+   {"id": "p2", "district": "d1", "type": "community_center", "shape": "none", "color": null, "name": "Kultur- & Vereinshaus, Bibliothek & Kindergarten", "description": "Bibliothek, Kulturhaus und Kindergarten wachsen zu einem offenen Bildungs- und Kulturzentrum mit Lesegarten, Jugend-Proberaum und Solardach zusammen.", "why": "Lebendiger Treffpunkt für alle Generationen rund um die Walther-von-der-Vogelweide-Straße.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "l5"},
+   {"id": "p3", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Kirchplatz Unsere Liebe Frau & St. Laurentius", "description": "Der historische Kirchplatz mit freiem Blick zu den Dolomiten lädt auf Holzbänken ohne Verkehrslärm zum Staunen und Ausruhen ein.", "why": "Bewahrt den zeitlosen Zauber des Lajener Dorfensembles.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 4"], "anchor": "a6"},
+   {"id": "p4", "district": "d2", "type": "sports_field", "shape": "none", "color": null, "name": "Grüner Sport- & Bewegungspark am Kesselweg", "description": "6.515 Quadratmeter Sportfeld plus 1.578 m² begrünte frühere Parkplätze am Kesselweg bilden einen großen Jugend- und Familien-Bewegungspark.", "why": "Mehr Schatten, Bewegung und sichere Spielräume für Kinder und Vereine.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "a15"},
+   {"id": "p5", "district": "d2", "type": "meadow", "shape": "none", "color": null, "name": "122 Hektar Blühende Lajener Sonnenwiesen Nord", "description": "Weite, unverbaute Bergwiesen zwischen Lajen und Albions blühen voller Bergblumen, Wildbienen und Heumilch-Höfe.", "why": "Sichert das unverwechselbare offene Sonnenplateau über dem Eisacktal.", "theme": "nature", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 5"], "anchor": "a1"},
+   {"id": "p6", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Dorf- & Naturschulen Albions & Ried", "description": "Die kleinen Grundschulen in den Fraktionen bleiben stark mit Schulgärten, digitalen Werkstätten und sicheren E-Schulbussen.", "why": "Hält alle Ortsteile lebendig und erspart Kindern lange Fahrten.", "theme": "work", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "l8"},
+   {"id": "p7", "district": "d2", "type": "protection_forest", "shape": "none", "color": null, "name": "180 Hektar Berg- & Schutzwald Nordost", "description": "Dichte Lärchen- und Fichtenwälder Richtung Raschötz speichern Wasser, binden CO₂ und bieten kühle Sommerpfade.", "why": "Natürlicher Klimaschild am Eingang des Naturparks Puez-Geisler.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 6"], "anchor": "a5"},
+   {"id": "p8", "district": "d3", "type": "farm", "shape": "none", "color": null, "name": "66 Hektar Bergbauernhöfe & Heuwiesen Tschöfas", "description": "Regionale Bio-Bauern produzieren Bergkäse, Bauernbrot, Äpfel und Kräuter direkt für Dorfläden, Schulen und Gasthöfe.", "why": "Kurze Lebensmittelwege und lebendige bäuerliche Kulturlandschaft.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 5"], "anchor": "a2"},
+   {"id": "p9", "district": "d3", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Lajener Lärchenholz-Wohnungen am Mitterweg", "description": "Bezahlbare, kompakte Holzhäuser im bestehenden Siedlungsbereich helfen jungen Familien, auf dem Sonnenbalkon zu bleiben.", "why": "Sichert Heimat für die Jugend ohne neue Bergwiesen zu versiegeln.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "a26"},
+   {"id": "p10", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Handwerkerzone am Gornegg", "description": "Alle Handwerksbetriebe am Gornegg nutzen die starke Höhensonne für sauberen Gemeinschaftsstrom und E-Ladestationen.", "why": "100 % grüner Strom ohne einen Meter Wiese zu opfern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "s11"},
+   {"id": "p11", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Lajener Holz-Fernwärme & Waldpflege-Kreislauf", "description": "Nachhaltiges Pflegeholz aus 645 Hektar Gemeindewald heizt Rathaus, Schulen, Kulturhaus und Wohnungen komplett CO₂-neutral.", "why": "Wertschöpfung bleibt im Dorf statt für fossiles Heizöl abzufließen.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a21"},
+   {"id": "p12", "district": "d4", "type": "bus_stop", "shape": "none", "color": null, "name": "15-Minuten-E-Express Bahnhof Waidbruck – Lajen – Gröden", "description": "Leise Elektro-Busse und sichere E-Bike-Wege verbinden Lajen blitzschnell mit dem Bahnhof Waidbruck-Lajen und dem Grödental.", "why": "Macht den Umstieg auf Bahn und Bus für Pendler und Dolomiten-Gäste zur ersten Wahl.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 8"], "anchor": "s1"},
+   {"id": "p13", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilder Derjon (Grödner Bach) & Grünes Talband", "description": "Fast 4 Kilometer des frischen Bergbachs im Süden bleiben naturnah mit kühlen Uferwäldern und sicherem Schutz vor Starkregen.", "why": "Lebendige Wasser-Ader am Fuß des Lajener Sonnenhangs.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 9"], "anchor": "w1"},
+   {"id": "p14", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "174 Hektar Vogelweide- & Kastanienwald West", "description": "Zwischen Lajen und dem historischen Vogelweiderhof in Ried schützen Misch- und Kastanienwälder steile Hänge, Vögel und Quellen.", "why": "Verbindet Dichter-Geschichte, Natur und Klimaschutz.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 6"], "anchor": "a4"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "arch", "color": "#d49b57", "name": "Walther-von-der-Vogelweide-Freiluftbühne", "description": "Eine offene Holz-Klangbühne am neuen autofreien Dorfplatz lässt junge Dichter, Musiker und Schulklassen im Geist des größten mittelalterlichen Lyrikers auftreten – mit Blick zum Langkofel.", "why": "Feiert Lajens berühmtesten Sohn mit lebendiger Jugendkultur im Jahr 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 4", "🐻 Bär 3"], "anchor": "a22"}
+  ],
+  "energy": [{"source": "solar", "share": 44}, {"source": "biomass", "share": 30}, {"source": "hydro", "share": 20}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Lajen 2050! Der frühere Parkplatz am Dorfplatz ist heute ein autofreier, schattiger Begegnungsort mit Walther-Bühne."},
+   {"place": "p2", "text": "Rund um Bibliothek, Kulturhaus, Kindergarten und den Sportpark Kesselweg blüht lebendiges Gemeinschaftsleben."},
+   {"place": "p5", "text": "Über 188 Hektar blühende Bergwiesen zwischen Lajen, Albions und Tschöfas öffnen den freien Blick zu den Dolomiten."},
+   {"place": "p10", "text": "Solardächer am Gornegg, Holz-Fernwärme und 15-Minuten-E-Busse zum Bahnhof Waidbruck machen Lajen klimaneutral."},
+   {"place": "p14", "text": "Und 645 Hektar gesunder Wald rund um den Vogelweiderhof schützen das sonnige Hochplateau für kommende Generationen."}
+  ],
+  "voices": [
+   {"from": "🐿️ Eichhörnchen 2", "text": "Befreit unseren schönen Dorfplatz von parkenden Autos – Bäume, Brunnen und Kinder gehören in die Mitte!"},
+   {"from": "🦅 Adler 8", "text": "Mit dem 15-Minuten-E-Bus hinunter zum Bahnhof Waidbruck-Lajen sind wir rasch in Bozen, Brixen und Gröden!"},
+   {"from": "🦉 Uhu 4", "text": "Walther von der Vogelweide sang schon vor 800 Jahren von der Schönheit der Natur – schützen wir sie bis 2050!"}
+  ],
+  "tensions": [
+   {"topic": "Ausweichverkehr Richtung Gröden & ruhiger Sonnenbalkon", "sides": ["Die Straße über Lajen nach St. Peter und Gröden ist landschaftlich wunderschön und wichtig für die Fraktionen.", "Bei Stau auf der Grödner Talstraße weichen oft Kolonnen von Autos durch das Dorf aus."], "question": "Wie halten wir Durchgangsverkehr auf den Hauptachsen und stärken den E-Bus ab Bahnhof Waidbruck-Lajen?"}
+  ],
+  "missing": ["Wie stärken wir gemeinsame Dorfläden und sichere Fußwege zwischen den weit verstreuten Lajener Weilern?"],
+  "changes": [
+   {"id": "c1", "feature": "s9", "change": "car_free", "title": "Autofreier Dorfplatz & Kirchgasse", "text": "Rathaus, Bibliothek und Kirchplatz gehören Fußgängern und Kindern.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a3", "change": "depave_park", "title": "Blühender Dorfplatz statt Parkplatz", "text": "1.081 m² Asphalt mitten im Ort werden zum kühlen Baumplatz.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 2"]},
+   {"id": "c3", "feature": "a35", "change": "depave_park", "title": "Grüner Sportpark-Rand am Kesselweg", "text": "Entsiegelter Parkplatz erweitert den Schatten- und Spielbereich.", "theme": "climate", "contributors": ["🐻 Bär 3"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Wilder Derjon im Süden", "text": "Naturnahe Bachufer sichern Artenvielfalt und Hochwasserschutz.", "theme": "nature", "contributors": ["🐟 Forelle 9"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "122 ha Sonnenwiesen Nord bleiben", "text": "Die weiten Bergwiesen bleiben frei von Verbauung.", "theme": "nature", "contributors": ["🐝 Biene 5"]},
+   {"id": "c6", "feature": "a4", "change": "keep", "title": "174 ha Vogelweide-Wald West bleiben", "text": "Der gesunde Berg- und Kastanienwald bleibt unberührt geschützt.", "theme": "climate", "contributors": ["🦌 Hirsch 6"]}
+  ]
+ },
+ "siteUrl": "demo/lajen-site.json"
+}

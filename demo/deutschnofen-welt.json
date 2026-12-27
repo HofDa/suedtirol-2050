@@ -1,0 +1,72 @@
+{
+ "note": "Beispielwelt für Deutschnofen / Nova Ponente auf dem sonnigen Regglberg-Plateau zwischen Latemar und Weißhorn. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:40:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Deutschnofen",
+  "school": "Schulzentrum Maria Trenner Deutschnofen (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1357,
+  "terrain": "plateau",
+  "E": 686379,
+  "N": 5142905,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Deutschnofen 2050 – Sonnen- & Walddorf am Regglberg",
+  "tagline": "Autofreier Dorfplatz auf 1.357 Metern, neuer klimafitter Latemar-Wald, Sternenhimmel und 100 % saubere Bergenergie",
+  "summary": "Im Deutschnofen von 2050 liegt das sonnige Hochplateau am Regglberg ruhig, grün und zukunftssicher zwischen Latemar, Rosengarten und Weißhorn. Rund um Dorfplatz, Rathaus, Bauernmarkt und das Schulzentrum Maria Trenner gehören die Wege Kindern, Radfahrern und Bänken. Leise E-Busse im 20-Minuten-Takt verbinden das Hochplateau schnell mit Bozen, Petersberg, Maria Weißenstein und dem Karerpass. Über 680 Hektar neu gepflanzter, sturmfester Mischwald schützen das Plateau, Solardächer in der Handwerkerzone und Holz-Fernwärme decken 100 % des Energiebedarfs, und nachts strahlt über Deutschnofen der klarste Sternenhimmel Südtirols.",
+  "setting": {"terrain": "plateau", "river": false, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreier Dorfplatz Deutschnofen", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Dorfplatz, Pfarrkirche, Rathaus, Bauernmarkt und Kulturhaus als lebendige, stille Dorfmitte.", "anchor": "q1"},
+   {"id": "d2", "name": "Schul-, Spiel- & Sportcampus", "kind": "school", "direction": "e", "size": "large", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Schulzentrum Maria Trenner, Kindergarten, Bibliothek, Festplatz, Spielplätze und Sportpark.", "anchor": "a4"},
+   {"id": "d3", "name": "Sonnige Regglberg-Wiesen & Höfe", "kind": "farm", "direction": "ne", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "Über 220 Hektar blühende Bergwiesen am Köchlanger und Platzviertel mit lebendigen Bergbauernhöfen.", "anchor": "a1"},
+   {"id": "d4", "name": "Klimafitter Regglberg-Mischwald", "kind": "nature", "direction": "nw", "size": "large", "features": ["flower_strips", "benches"], "description": "Über 680 Hektar neuer, vielfältiger Bergwald rund um Prentnerviertel und Brantental.", "anchor": "a2"},
+   {"id": "d5", "name": "Holz-Handwerk & Sonnen-Energie Daumstraße", "kind": "energy", "direction": "se", "size": "large", "features": ["solar_roofs", "green_roofs"], "description": "15 Hektar Handwerkerzone mit Solardächern, Holz-Fernwärme und innovativen Berg-Werkstätten.", "anchor": "a10"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Regglberger Dorf- & Bauernmarkt", "description": "Der Dorfplatz rund um Kirche und Rathaus wird autofrei – mit Wochenmarkt, Trinkbrunnen und schattigen Lärchen-Lauben.", "why": "Bringt frische Produkte der Berghöfe mitten ins Dorfleben.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 1", "🦊 Fuchs 2"], "anchor": "a9"},
+   {"id": "p2", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Dorfanger statt Parkplatz", "description": "Der zentrale Parkplatz im Dorf wird entsiegelt und zum kleinen grünen Treffpunkt mit Sitzstufen und Obstbäumen.", "why": "Schenkt Fußgängern und Kindern sicheren Platz im Zentrum.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a13"},
+   {"id": "p3", "district": "d1", "type": "stage", "shape": "none", "color": null, "name": "Kulturhaus & offener Jugendplatz", "description": "Kulturhaus und Bibliothek öffnen sich mit einer begrünten Sommerbühne für Konzerte, Theater und Jugendabende.", "why": "Stärkt Gemeinschaft und Kultur am Berg das ganze Jahr.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 4"], "anchor": "l5"},
+   {"id": "p4", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Klima- & Wald-Schulzentrum Maria Trenner", "description": "Grundschule, Mittelschule und Kindergarten lernen im Schulgarten, im nahen Wald und unter eigenen Solardächern.", "why": "Kinder gestalten den neuen Bergwald ihrer Generation selbst mit.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2", "🦌 Hirsch 5"], "anchor": "a4"},
+   {"id": "p5", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Grüner Festplatz & Familien-Spielpark", "description": "Festplatz, Kinderspielplatz Köchlanger und Sportzone wachsen zu einem großen grünen Bewegungs- und Begegnungspark zusammen.", "why": "Raum für Spiel, Feste und Sport ohne Autoverkehr.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 6"], "anchor": "a6"},
+   {"id": "p6", "district": "d2", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Express Regglberg (Bozen – Weißenstein)", "description": "Leise Elektro-Busse im 20-Minuten-Takt verbinden Deutschnofen mit Bozen, Birchabruck, Petersberg und Maria Weißenstein.", "why": "Macht das Hochplateau ohne Zweitauto perfekt angebunden.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 7"], "anchor": "s5"},
+   {"id": "p7", "district": "d2", "type": "bike_station", "shape": "none", "color": null, "name": "Plateau-E-Bike- & Rad-Drehscheibe", "description": "Überdachte E-Bike-Ladestation mit Werkstatt und sicheren Radwegen über die sonnigen Wiesen nach Petersberg und Aldein.", "why": "E-Bikes machen das 1.350 m hohe Plateau mühelos erradelbar.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 7"], "anchor": "a20"},
+   {"id": "p8", "district": "d3", "type": "farm", "shape": "none", "color": null, "name": "Regglberger Bio-Höfe & Heumilch-Wiesen", "description": "Über 220 Hektar blühende Bergwiesen sichern Bergkäse, Milch, Honig und Lebensraum für Wildbienen und Feldlerchen.", "why": "Ohne Bergbauern wachsen die offenen Sonnenwiesen zu.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 1"], "anchor": "a1"},
+   {"id": "p9", "district": "d3", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Lärchenholz-Wohnhöfe für junge Familien", "description": "Bezahlbare, supergedämmte Holzwohnungen aus eigenem Regglberg-Holz für junge Deutschnofner Familien.", "why": "Hält die Gemeinde jung, lebendig und bezahlbar.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 4"], "anchor": "a19"},
+   {"id": "p10", "district": "d4", "type": "protection_forest", "shape": "none", "color": null, "name": "Neuer Mischwald am Regglberg", "description": "Nach Windwurf und Borkenkäfer wächst ein vielfältiger, stabiler Bergwald aus Lärchen, Fichten, Buchen, Zirben und Tannen.", "why": "Speichert CO₂, hält Starkregen zurück und schützt Quellen.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 5"], "anchor": "a2"},
+   {"id": "p11", "district": "d4", "type": "water_retention", "shape": "none", "color": null, "name": "Regen-Schwammteiche & Waldquellen", "description": "Natürliche Rückhalte- und Biotopteiche sammeln Schneeschmelze und Sommerregen für trockene Wochen.", "why": "Sichert Wasser auf dem Hochplateau das ganze Jahr.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 8"], "anchor": "w1"},
+   {"id": "p12", "district": "d5", "type": "solar_field", "shape": "none", "color": null, "name": "Sonnen-Handwerkerzone Daumstraße", "description": "Über 10 Hektar Gewerbedächer erzeugen genug sauberen Sonnenstrom für das ganze Hochplateau.", "why": "Nutzt die kräftige Höhensonne ohne Wiesen zu verbauen.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a10"},
+   {"id": "p13", "district": "d5", "type": "biomass_heating", "shape": "none", "color": null, "name": "Regglberger Holz-Fernwärme & Tischlereien", "description": "Heimisches Holz aus der nachhaltigen Waldpflege heizt alle Häuser klimaneutral und schafft Handwerksberufe vor Ort.", "why": "100 % regionale Kreislaufwirtschaft im eigenen Dorf.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a14"},
+   {"id": "p14", "district": "d5", "type": "wind_turbine", "shape": "none", "color": null, "name": "Genossenschaftliche Höhen-Windräder", "description": "Zwei leise Windräder am Waldkamm ergänzen im Winter den Sonnenstrom der Dorfdächer.", "why": "Unabhängige Energieversorgung auch an dunklen Wintertagen.", "theme": "energy", "wild": false, "size": "medium", "count": 2, "contributors": ["🐐 Steinbock 9"], "anchor": null},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "dome", "color": "#506ba8", "name": "Regglberg-Sternenkuppel & Sonnen-Uhr", "description": "Eine dunkelhimmel-freundliche Holzkuppel am Sportpark verbindet die Sternwarte Gummer mit der Schule – nachts leuchtet darüber die ganze Milchstraße.", "why": "Schützt den klaren Nachthimmel auf 1.357 Metern Höhe.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 4", "🦊 Fuchs 2"], "anchor": "a18"}
+  ],
+  "energy": [{"source": "solar", "share": 38}, {"source": "biomass", "share": 34}, {"source": "wind", "share": 16}, {"source": "heat_pump", "share": 12}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Deutschnofen 2050! Auf 1.357 Metern Höhe genießen Familien einen autofreien Dorfplatz voller Bauernmarkt und Sonne."},
+   {"place": "p4", "text": "Am Schulzentrum Maria Trenner pflanzen Kinder jedes Jahr Bäume für den neuen klimafitten Regglberg-Wald."},
+   {"place": "p5", "text": "Festplatz, Spielpark und Sportzone bilden eine große grüne Bewegungs-Oase am Ortsrand."},
+   {"place": "p10", "text": "Über 680 Hektar stabiler Mischwald schützen die Hochfläche vor Stürmen, Trockenheit und Erosion."},
+   {"place": "p12", "text": "Und 15 Hektar Solardächer in der Handwerkerzone sowie heimische Holz-Fernwärme machen Deutschnofen energieautark."}
+  ],
+  "voices": [
+   {"from": "🦌 Hirsch 5", "text": "Pflanzt nach Windwurf und Käfer einen bunten Mischwald, der noch in 100 Jahren stark steht!"},
+   {"from": "🦅 Adler 7", "text": "Schnelle, häufige E-Busse nach Bozen – auch am Abend für uns Jugendliche!"},
+   {"from": "🦉 Uhu 4", "text": "Schaltet unnötige Lichter nachts aus, damit wir am Regglberg immer die Milchstraße sehen."}
+  ],
+  "tensions": [
+   {"topic": "Handwerk & Wachstum vs. Bergwiesen", "sides": ["Lokale Betriebe sichern Arbeitsplätze direkt im Bergdorf statt Pendeln nach Bozen.", "Neue Hallen verbrauchen offene Bergwiesen und Natur."], "question": "Wie nutzen wir bestehende Handwerkerzonen mit Solardächern und Holzbau, ohne neue Wiesen zu versiegeln?"}
+  ],
+  "missing": ["Wie machen wir sanfte Winter-Erlebnisse wie Langlauf, Schneeschuhwandern und Wald-Natur unabhängig von Kunstschnee?"],
+  "changes": [
+   {"id": "c1", "feature": "s6", "change": "car_free", "title": "Autofreies Zentrum & Schloss-Thurn-Weg", "text": "Rund um Dorfplatz, Schule und Kulturhaus gehören die Wege Fußgängern.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "a13", "change": "depave_park", "title": "Dorfanger statt Parkplatz", "text": "1.309 m² Asphalt werden entsiegelt und zum grünen Dorfplatz.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c3", "feature": "a22", "change": "flower_meadow", "title": "Blumenwiese an der Forastraße", "text": "3.273 m² Parkplatz blühen für Wildbienen und Bergschmetterlinge.", "theme": "nature", "contributors": ["🐝 Biene 1"]},
+   {"id": "c4", "feature": "a10", "change": "solar_roofs", "title": "Solar-Handwerkerzone Daumstraße", "text": "10,7 Hektar Dächer liefern sauberen Höhen-Sonnenstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 9"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "Regglberger Bergwiesen bleiben", "text": "Über 220 Hektar sonnige Wiesen bleiben für immer unverbaut.", "theme": "nature", "contributors": ["🐝 Biene 1"]}
+  ]
+ },
+ "siteUrl": "demo/deutschnofen-site.json"
+}

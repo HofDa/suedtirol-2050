@@ -1,0 +1,72 @@
+{
+ "note": "Beispielwelt für Tscherms / Cermes zwischen Marling und Lana – die weltbekannten 7 Gärten des Kränzelhofs (Irrgarten, Garten des Vertrauens), Grundschule, Bibliothek, Festplatz, Schloss Lebenberg, Vigiljoch-Seilbahn, Marlinger Waalweg und 288 ha Wald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T07:03:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Tscherms",
+  "school": "Grundschule Tscherms (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 286,
+  "terrain": "slope",
+  "E": 664301,
+  "N": 5166800,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Tscherms 2050 – Kühles Garten-, Schloss- & Waalwegdorf",
+  "tagline": "Kränzelhof-Labyrinth & 7 Gärten, autofreier Schul- & Festplatz, begrünte Gampenstraße, Vigiljoch-Bahn & 277 ha Wald",
+  "summary": "Im Tscherms von 2050 erblüht das grüne Gartendorf zwischen Marling und Lana als kühle Oase der Kunst, Weinberge und sanften Mobilität. Rund um Grundschule, Kindergarten, Bibliothek, Pfarrsaal und den grünen Festplatz Tscherms gehen Kinder sicher ohne Durchgangsverkehr, während die Gampenstraße mit schattigen Allee-Bäumen, sicherem Radweg und 10-Minuten-Elektrobussen nach Meran und zum Bahnhof Lana-Burgstall beruhigt wird. Im Süden verzaubern die 2 Hektar großen Kränzelhof-Gärten mit ihrem grünen Irrgarten und blühenden Bio-Weinbergen, oben am Hang plätschern der berühmte Marlinger Waalweg und der Lebenbergerbach unter 277 Hektar kühlem Bergwald, und im Süden schwebt die historische Vigiljoch-Seilbahn lautlos mit Ökostrom in die Berge.",
+  "setting": {"terrain": "slope", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Schulcampus, Bibliothek & Festplatz Tscherms", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Grundschule Tscherms, Kindergarten, Bibliothek, Pfarrsaal, Pfarrkirche St. Sebastian und grüner Festplatz.", "anchor": "q1"},
+   {"id": "d2", "name": "Kränzelhof-Gärten, Irrgarten & Vigiljoch-Tor Süd", "kind": "leisure", "direction": "s", "size": "large", "features": ["flower_strips", "bike_lanes", "benches"], "description": "1,5 ha Kränzelhof-Gärten, Irrgarten, Garten des Vertrauens, Sportfeld, Falschauer und Vigiljoch-Seilbahn.", "anchor": "a7"},
+   {"id": "d3", "name": "Schloss Lebenberg, Waalweg & 277 ha Wald West", "kind": "nature", "direction": "w", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "277 Hektar kühler Bergwald, Lebenbergerbach, St. Anna, Marlinger Waalweg und Bio-Weinterrassen.", "anchor": "a3"},
+   {"id": "d4", "name": "Begrünte Gampenstraße & Agri-Solar-Obstgärten Ost", "kind": "farm", "direction": "e", "size": "large", "features": ["solar_roofs", "bike_lanes", "flower_strips"], "description": "327 Hektar Obstgärten im Etschtal mit Bienenhecken, Agri-Solar und schattiger Gampenstraße.", "anchor": "a1"},
+   {"id": "d5", "name": "Baslan & Sonnen-Weinterrassen Nord", "kind": "farm", "direction": "nw", "size": "medium", "features": ["flower_strips", "wooden_buildings"], "description": "Weiler Baslan, sonnige Bio-Wein- und Obsthänge Richtung Marling und kühle Holz-Wohnungen.", "anchor": "q2"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Grüner Bildungs-Campus Grundschule, KIGA & Bibliothek", "description": "Grundschule, Kindergarten, Bibliothek und Pfarrsaal Tscherms teilen sich einen autofreien Schulgarten, Schattenbäume und Solardächer.", "why": "Sichere Wege und kühle Lernräume mitten im Herzen von Tscherms.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "l6"},
+   {"id": "p2", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Schattiger Festplatz-Park & Dorftreff", "description": "1.655 Quadratmeter Festplatz wachsen mit Trinkbrunnen, alten Bäumen, Holzbänken und regionalem Bauernmarkt zur kühlen Dorfmitte.", "why": "Bietet Familien, Kindern und Senioren einen kühlen Ort der Begegnung.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "a4"},
+   {"id": "p3", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Kühler Kirchbach- & Trinkbrunnen-Platz", "description": "Der frische Kirchbach und ein schattiger Sprühnebel-Brunnen senken die Sommerhitze rund um Pfarrkirche und Schule.", "why": "Spürbare Abkühlung an 35-Grad-Tagen im Burggrafenamt.", "theme": "climate", "wild": false, "size": "small", "count": 2, "contributors": ["🦎 Salamandra 4"], "anchor": "w5"},
+   {"id": "p4", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Die 7 Kränzelhof-Gärten & Grüner Irrgarten", "description": "Über 2 Hektar weltberühmte Erlebnisgärten – Irrgarten, Garten des Vertrauens, Garten der Liebe und Kunst im Grünen – inspirieren Schulklassen zu Achtsamkeit und Biodiversität.", "why": "Verbindet Gartenkunst, Ökologie und innere Ruhe mitten in den Weinbergen.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 2", "🐝 Biene 5"], "anchor": "a7"},
+   {"id": "p5", "district": "d2", "type": "sports_field", "shape": "none", "color": null, "name": "Grüne Gleitschirm-Wiese & Sportpark Süd", "description": "Die 8.107 m² große offene Landewiese und das Sportfeld an der Meraner Straße bleiben grüne Bewegungs- und Freizeitinseln mit Schattenbäumen.", "why": "Erhält weiten, unverbauten Freiraum für Jugend und sanften Flugsport.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "a2"},
+   {"id": "p6", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Falschauer & Schattiger Damm-Radweg", "description": "2,4 Kilometer Falschauer erhalten naturnahe Ufer, Auwald und einen kühlen Rad- und Spazierweg direkt Richtung Lana und Etsch.", "why": "Hochwasserschutz, Abkühlung und schnelle autofreie Verbindung.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w3"},
+   {"id": "p7", "district": "d2", "type": "cable_car", "shape": "none", "color": null, "name": "Ökostrom-Seilbahn hinauf aufs autofreie Vigiljoch", "description": "Direkt am Südrand von Tscherms schwebt die historische Vigiljoch-Seilbahn lautlos mit Sonnenstrom in die kühlen Lärchenwälder auf 1.500 Meter.", "why": "Macht den autofreien Hausberg in sieben Minuten für alle erreichbar.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 7"], "anchor": "a36"},
+   {"id": "p8", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "277 Hektar Kühler Lebenberger & Vigiljoch-Wald", "description": "Der dichte Misch- und Kastanienwald westlich von Tscherms kühlt die Sommerabende, speichert Regenwasser und rahmt das stolze Schloss Lebenberg.", "why": "Grüner Schutzschild und natürliche Klimaanlage am Westhang.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a3"},
+   {"id": "p9", "district": "d3", "type": "water_retention", "shape": "none", "color": null, "name": "Lebenbergerbach & Marlinger Waalweg-Pfad", "description": "3,4 Kilometer klarer Bergbach und der berühmte Waalweg (mit Waalschell!) versorgen Terrassen-Weinberge nachhaltig und laden zu schattigen Wanderungen ein.", "why": "Pflegt jahrhundertealte Wasser-Kultur im Klimawandel.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w1"},
+   {"id": "p10", "district": "d3", "type": "vineyard", "shape": "none", "color": null, "name": "Bio-Weinterrassen St. Anna & Lebenberg", "description": "Sonnige Steillagen mit Trockenmauern, blühenden Kräutern und pilzresistenten Reben liefern Spitzenweine ganz ohne Pestizide.", "why": "Verbindet jahrhundertealte Weinkultur mit lebendigem Bienenschutz.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 5"], "anchor": "a8"},
+   {"id": "p11", "district": "d4", "type": "agri_pv", "shape": "none", "color": null, "name": "327 Hektar Bio-Obstgärten & Agri-Solar im Etschtal", "description": "In den großen Apfelanlagen östlich der Gampenstraße spenden Solar-Hageldächer Schatten und sauberen Strom neben bunten Blühstreifen für Bestäuber.", "why": "Klimafitter Obstbau mit mehr Biodiversität und erneuerbarer Energie.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 5", "🐐 Steinbock 9"], "anchor": "a1"},
+   {"id": "p12", "district": "d4", "type": "bus_stop", "shape": "none", "color": null, "name": "10-Minuten-E-Express Meran – Tscherms – Lana – Bahnhof", "description": "Leise Elektro-Busse und ein durchgängiger, baumbestandener Radweg entlang der Gampenstraße ersetzen tausende tägliche Pendler-Autos.", "why": "Beruhigt die wichtigste Straße durch Tscherms nachhaltig.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 7"], "anchor": "s1"},
+   {"id": "p13", "district": "d5", "type": "solar_field", "shape": "none", "color": null, "name": "Tschermser Bürger-Solardächer & Wärmepumpen", "description": "Alle öffentlichen Gebäude, Kellereien und Scheunen zwischen Baslan und Tscherms teilen sich sauberen Sonnenstrom in einer Energiegemeinschaft.", "why": "100 % saubere Energie direkt von bestehenden Dächern.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a9"},
+   {"id": "p14", "district": "d5", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Kühle Holz-Wohnungen mit begrünten Lauben", "description": "Sanierte historische Bauernhöfe und kompakte Holz-Wohnungen sichern bezahlbares Wohnen im Ort ohne Obst- und Weingärten zu verbauen.", "why": "Hält junge Familien dauerhaft im sonnigen Gartendorf.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "a27"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "spiral", "color": "#5ea86b", "name": "Lebendes Hecken- & Klima-Labyrinth am Kränzelhof", "description": "Ein begehbarer, spiraliger Holz- und Pflanzen-Pavillon mitten im Irrgarten zeigt Kindern spielerisch den Weg durch die Klimaherausforderungen hin zu einer blühenden Welt 2050.", "why": "Verbindet das berühmte Tschermser Labyrinth mit Hoffnung und Zukunftslust.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2", "🦎 Salamandra 4"], "anchor": "a18"}
+  ],
+  "energy": [{"source": "solar", "share": 54}, {"source": "hydro", "share": 26}, {"source": "heat_pump", "share": 14}, {"source": "biomass", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen im Gartendorf Tscherms 2050! Grundschule, Kindergarten, Bibliothek und Festplatz bilden eine kühle, autofreie Mitte."},
+   {"place": "p4", "text": "In den 7 Kränzelhof-Gärten und dem grünen Irrgarten verbinden sich Gartenkunst, Biodiversität und Ruhe."},
+   {"place": "p7", "text": "Gleich am Südrand schwebt die Vigiljoch-Seilbahn lautlos mit Sonnenstrom hinauf in die kühlen Bergwälder."},
+   {"place": "p8", "text": "277 Hektar Bergwald rund um Schloss Lebenberg und der plätschernde Marlinger Waalweg kühlen die Sommerabende."},
+   {"place": "p12", "text": "Und die begrünte Gampenstraße mit 10-Minuten-E-Bussen und blühenden Bio-Obstgärten macht Tscherms bereit für 2050."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 7", "text": "Beruhigt die Gampenstraße mit schattigen Bäumen, sicherem Radweg und E-Bussen alle 10 Minuten nach Meran und Lana!"},
+   {"from": "🦉 Uhu 2", "text": "Unsere Kränzelhof-Gärten, Schloss Lebenberg und der Waalweg machen Tscherms zu einer echten grünen Oase!"},
+   {"from": "🐝 Biene 5", "text": "Bringt bunte Blühstreifen und Bio-Anbau in alle Obst- und Weingärten zwischen Baslan und Etsch!"}
+  ],
+  "tensions": [
+   {"topic": "Stark befahrene Gampenstraße mitten zwischen Wohngebiet & Obstgärten", "sides": ["Die Landesstraße verbindet Lana, Tscherms und Meran direkt miteinander.", "Hoher Verkehr, Lärm und rasende Autos zerschneiden das Dorf und gefährden Radfahrer und Kinder."], "question": "Wie machen wir Tempo 30, schattige Alleen, sichere Querungen und den 10-Minuten-E-Bus zur dauerhaften Entlastung?"}
+  ],
+  "missing": ["Wie fördern wir kleine Dorfläden und Begegnungsorte im Zentrum, damit das Alltagsleben im Dorf gestärkt wird?"],
+  "changes": [
+   {"id": "c1", "feature": "s22", "change": "car_free", "title": "Autofreier Schul- & Festplatz-Bereich", "text": "Schule, Kindergarten, Bibliothek und Festplatz gehören Kindern und Fußgängern.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "s1", "change": "tree_avenue", "title": "Begrünte Tempo-30-Allee Gampenstraße", "text": "Schattige Bäume und sicherer Radweg zwischen Meran und Lana.", "theme": "climate", "contributors": ["🦅 Adler 7"]},
+   {"id": "c3", "feature": "w3", "change": "river_restore", "title": "Lebendige Falschauer", "text": "2,4 km Fluss erhalten Auwald und kühle Erholungsräume.", "theme": "nature", "contributors": ["🐟 Forelle 6"]},
+   {"id": "c4", "feature": "a7", "change": "keep", "title": "Kränzelhof-Gärten & Irrgarten geschützt", "text": "Die berühmten Erlebnisgärten bleiben lebendige grüne Kunst-Oasen.", "theme": "culture", "contributors": ["🦉 Uhu 2"]},
+   {"id": "c5", "feature": "a3", "change": "keep", "title": "277 ha Bergwald Lebenberg bleiben", "text": "Der kühlende Hangwald bleibt unberührtes Klimaschutzgebiet.", "theme": "climate", "contributors": ["🦌 Hirsch 8"]}
+  ]
+ },
+ "siteUrl": "demo/tscherms-site.json"
+}

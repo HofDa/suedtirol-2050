@@ -1,0 +1,74 @@
+{
+ "note": "Beispielwelt für Margreid an der Weinstraße / Magrè – ältestes Wein-Juwel Südtirols mit dem berühmten Rebstock aus 1601, zweisprachigen Grundschulen & Kindergärten, Bibliothek, Karl-Anrather-Haus, St.-Gertraud-Platz, 9,4 ha Solar-Gewerbe und 316 ha Schutzwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:55:00.000Z",
+ "answerCount": 10,
+ "place": {
+  "name": "Margreid an der Weinstraße",
+  "school": "Deutsche & Italienische Grundschule Margreid (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 233,
+  "terrain": "valley",
+  "E": 670224,
+  "N": 5128352,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Margreid 2050 – Kühles Renaissance-Weindorf am 1601-Rebstock",
+  "tagline": "Autofreier St.-Gertraud-Platz & 1601-Ur-Rebstock, zweisprachiger Schulcampus, 9,4 ha Solar-Obstlager & Bahnhof-Radweg",
+  "summary": "Im Margreid an der Weinstraße von 2050 erstrahlen die historischen Renaissance-Ansitze, engen Natursteingassen und Südtirols ältester Rebstock aus dem Jahr 1601 als herrlich kühles, autofreies Dorf-Juwel im sonnigen Unterland. Rund um den St.-Gertraud-Platz, das Karl-Anrather-Haus, die Bibliothek und den 4.049 m² großen Dorfpark teilen sich die deutsche und italienische Grundschule sowie beide Kindergärten einen schattigen, grünen Campus am klaren Fenner Bach. Über 9,4 Hektar Solardächer auf Kurmark-Unifrut und dem Gewerbegebiet Schwemm versorgen Margreid mit sauberem Strom, der sichere Radweg über die Bahnhofstraße führt in fünf Minuten zum Bahnhof Margreid-Kurtatsch, und 309 Hektar steiler Bergwald senden abends kühle Luft ins Tal.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreie Altstadt, 1601-Rebstock & Schulen", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels", "facade_greening"], "description": "St.-Gertraud-Platz, Rebstock aus 1601, Rathaus, Karl-Anrather-Haus, Bibliothek und zweisprachiger Schulcampus.", "anchor": "q1"},
+   {"id": "d2", "name": "Kühler Fenner Bergwald & Entiklar West", "kind": "nature", "direction": "w", "size": "large", "features": ["flower_strips", "benches"], "description": "309 Hektar steiler Schutzwald über dem Dorf, Fenner Bach und historische Weinberge bei Entiklar.", "anchor": "a1"},
+   {"id": "d3", "name": "9,4 ha Solar-Gewerbe & Bahnhof-Achse Ost", "kind": "energy", "direction": "e", "size": "large", "features": ["solar_roofs", "bike_lanes", "green_roofs"], "description": "Kurmark-Unifrut (7,2 ha) & Gewerbegebiet Schwemm (2,2 ha) mit Solardächern, Bahnhofstraße und neues Holz-Wohnen.", "anchor": "a2"},
+   {"id": "d4", "name": "Blühende Bio-Obstgärten & Sportpark Nordost", "kind": "farm", "direction": "ne", "size": "large", "features": ["flower_strips", "solar_roofs"], "description": "152 Hektar Obstgärten, Tennisplatz Margreid und klimafitte Bio-Weinlagen.", "anchor": "a3"},
+   {"id": "d5", "name": "Weinterrassen & Fossa Grande Südost", "kind": "water", "direction": "se", "size": "large", "features": ["flower_strips", "bike_lanes"], "description": "Über 50 Hektar Bio-Weinberge, renaturierte Fossa Grande und kühler Rad-Anschluss Richtung Kurtinig.", "anchor": "w1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Südtirols ältester Rebstock (1601) & Renaissance-Gassen", "description": "Die ehrwürdige, über 440 Jahre alte Weinrebe und die denkmalgeschützten Ansitze stehen im Herzen autofreier, begrünter Gassen mit Trinkbrunnen und Schattenpergolen.", "why": "Bewahrt eines der schönsten historischen Ortsbilder des gesamten Alpenraums.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1", "🦎 Salamandra 2"], "anchor": "l11"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Zweisprachiger Bildungs-Campus Margreid (DE & IT)", "description": "Deutsche und italienische Grundschule, beide Kindergärten, Bibliothek und das Karl-Anrather-Haus teilen sich einen schattigen Schulgarten, Solardächer und sichere Fußwege.", "why": "Kinder wachsen zweisprachig, kreativ und kühler mitten im historischen Dorf auf.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 3", "🦉 Uhu 1"], "anchor": "l3"},
+   {"id": "p3", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier St.-Gertraud-Platz & Kühler Dorfpark", "description": "Der St.-Gertraud-Platz und der 4.049 m² große Dorfpark an der Casòn-Hirschprunn-Straße bieten schattige Bäume, Wasserspiele und abendliche Sommerkonzerte.", "why": "Senkt die Sommerhitze im tiefgelegenen Etschtal um mehrere Grad.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦎 Salamandra 2"], "anchor": "a13"},
+   {"id": "p4", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Weinstraßen-Schattenpark statt Parkplatz", "description": "1.385 Quadratmeter Asphaltparkplatz an der Weinstraße werden entsiegelt und zum blühenden Empfangspark mit Trinkbrunnen und E-Bus-Steig.", "why": "Kühler, einladender Dorfeingang statt aufgeheiztem Asphalt.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 4"], "anchor": "a28"},
+   {"id": "p5", "district": "d2", "type": "protection_forest", "shape": "none", "color": null, "name": "309 Hektar Steiler Schutz- & Kühlwald West", "description": "Der dichte Bergwald am steilen Dolomit- und Kalkhang oberhalb von Margreid schützt vor Steinschlag und schickt abends kühle Luft ins Dorf.", "why": "Natürlicher Schutzschild und Klimaanlage an der steilen Felswand.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 5"], "anchor": "a1"},
+   {"id": "p6", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Klarer Fenner Bach & Hochwasser-Schutzgarten", "description": "3 Kilometer Gebirgsbach fließen sicher und begrünt durch Margreid und bringen frisches Bergwasser vom Fennberg ins Dorf.", "why": "Schützt vor Starkregen und sorgt für angenehme Verdunstungskühle.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w3"},
+   {"id": "p7", "district": "d2", "type": "vineyard", "shape": "none", "color": null, "name": "Historische Bio-Weinlagen Entiklar & Margreid", "description": "Über 50 Hektar sonnige Hang-Weinberge setzen auf robuste Reben, blühende Rebzeilen, Eidechsen-Trockenmauern und sparsame Tropfbewässerung.", "why": "Führt 450 Jahre Margreider Weinkultur klimafit ins Jahr 2050.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 7"], "anchor": "a10"},
+   {"id": "p8", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "9,4 Hektar Solar-Obstlager & Gewerbe Schwemm", "description": "Die riesigen Hallendächer von Kurmark-Unifrut (7,2 ha) und im Gewerbegebiet Schwemm (2,2 ha) erzeugen sauberen Strom für tausende Haushalte und emissionsfreie Kühlhäuser.", "why": "Maximale saubere Sonnenenergie ohne einen einzigen Quadratmeter Kulturland zu opfern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a2"},
+   {"id": "p9", "district": "d3", "type": "bike_station", "shape": "none", "color": null, "name": "Schattige Rad- & E-Shuttle-Achse zum Bahnhof Margreid", "description": "Über die begrünte Bahnhofstraße gelangen Pendler und Schüler in 5 Minuten per Fahrrad oder E-Shuttle zu den 15-Minuten-Zügen Richtung Bozen und Trient.", "why": "Macht den Umstieg auf die Bahn für ganz Margreid kinderleicht.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 9"], "anchor": "s2"},
+   {"id": "p10", "district": "d3", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Kühle Holz-Wohnungen auf bestehender Brache", "description": "Auf einer 8.154 m² großen bestehenden Brachfläche an der Bahnhofstraße entstehen kühle, bezahlbare Holz-Wohnungen mit Gründächern und Regenwassergärten direkt am Radweg.", "why": "Schafft dringend nötigen Wohnraum ohne Obst- oder Weingärten anzutasten.", "theme": "housing", "wild": false, "size": "large", "count": 2, "contributors": ["🦊 Fuchs 3"], "anchor": "a21"},
+   {"id": "p11", "district": "d4", "type": "agri_pv", "shape": "none", "color": null, "name": "Blühende Bio-Obstgärten & Agri-Solar Nordost", "description": "In den 152 Hektar Obstgärten wachsen Bio-Äpfel unter schattenspendenden Solar-Hageldächern neben bunten Bienen-Blühstreifen.", "why": "Schützt Obst und Insekten vor Hitze und Hagel und stärkt das Stromnetz.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 7"], "anchor": "a3"},
+   {"id": "p12", "district": "d4", "type": "sports_field", "shape": "none", "color": null, "name": "Grüner Sport- & Jugendtreff Margreid", "description": "Der Tennis- und Sportbereich im Nordosten wird um schattige Bäume, Trinkbrunnen und einen offenen Jugend-Bewegungspark erweitert.", "why": "Bewegung, Gemeinschaft und Begegnung für alle Generationen.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 10"], "anchor": "a19"},
+   {"id": "p13", "district": "d5", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Fossa Grande & Feucht-Korridor", "description": "Über 4 Kilometer der Fossa Grande di Caldaro erhalten grüne Uferstreifen, Weiden und Rückzugsräume für Libellen, Eisvögel und Amphibien.", "why": "Wichtige ökologische Lebensader mitten im intensiv genutzten Etschtal.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w1"},
+   {"id": "p14", "district": "d5", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Weinstraßen-Nebelbrunnen & Schattenpergolen", "description": "Kühle Trink- und Sprühnebel-Brunnen unter begrünten Pergolen verwandeln heiße Sommertage im Dorf in angenehme Spaziergänge.", "why": "Kluge Klimaanpassung auf 233 Metern Höhe im südlichen Südtirol.", "theme": "climate", "wild": false, "size": "small", "count": 2, "contributors": ["🦎 Salamandra 2"], "anchor": "a5"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "giant_tree", "color": "#5f8c58", "name": "Grüne 1601-Ur-Reben-Laube der Zukunft", "description": "Eine begehbare, dicht von alten heimischen Rebsorten umrankte Holz-Skulptur am Dorfpark spendet tiefen, kühlen Schatten und erzählt von 450 Jahren Klima- und Weingeschichte.", "why": "Setzt Südtirols ältestem Rebstock ein lebendes, kühlendes Denkmal für 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1", "🐝 Biene 7"], "anchor": "a30"}
+  ],
+  "energy": [{"source": "solar", "share": 62}, {"source": "hydro", "share": 20}, {"source": "heat_pump", "share": 12}, {"source": "biomass", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Margreid 2050! Rund um Südtirols ältesten Rebstock aus dem Jahr 1601 blüht eine autofreie, schattige Renaissance-Altstadt."},
+   {"place": "p2", "text": "Deutsche und italienische Schulen, Kindergärten, Bibliothek und Karl-Anrather-Haus bilden einen gemeinsamen grünen Campus."},
+   {"place": "p3", "text": "Am St.-Gertraud-Platz und im 4.049 m² großen Dorfpark spenden Bäume, Pergolen und Wasserläufe kühle Erfrischung."},
+   {"place": "p8", "text": "9,4 Hektar Solardächer auf Kurmark-Unifrut und im Gewerbe Schwemm erzeugen grünen Strom für das ganze Dorf."},
+   {"place": "p9", "text": "Und der schattige Radweg zum Bahnhof Margreid-Kurtatsch sowie 309 Hektar Bergwald machen Margreid klimafit für 2050."}
+  ],
+  "voices": [
+   {"from": "🦎 Salamandra 2", "text": "In unseren engen historischen Gassen helfen Reben-Pergolen, Bäume und Wasser gegen die 38-Grad-Sommer!"},
+   {"from": "🦅 Adler 9", "text": "Fünf Minuten mit dem Rad auf einer sicheren Allee zum Bahnhof Margreid – schneller als jedes Auto nach Bozen!"},
+   {"from": "🐐 Steinbock 8", "text": "Über 9 Hektar bestehende Obstlager- und Hallendächer machen ganz Margreid zum Sonnenkraftwerk!"}
+  ],
+  "tensions": [
+   {"topic": "Hitze im tiefen Etschtal & intensive Landwirtschaft", "sides": ["Wein- und Apfelbau rund um Margreid ernähren viele Familien und prägen das ganze Unterland.", "Sommerhitze, Wasserbedarf und Pflanzenschutz fordern Gesundheit, Insekten und Gewässer heraus."], "question": "Wie stärken wir Bio-Anbau, Blühhecken, grüne Wassergräben und kühlende Begrünung im Dorf gemeinsam?"}
+  ],
+  "missing": ["Wie machen wir die historischen Innenhöfe noch kühler und altersgerechter für ältere Menschen im Sommer?"],
+  "changes": [
+   {"id": "c1", "feature": "s15", "change": "car_free", "title": "Autofreier St.-Gertraud-Platz & Gassen", "text": "Der historische Ortskern und der 1601-Rebstock gehören Fußgängern.", "theme": "mobility", "contributors": ["🦉 Uhu 1"]},
+   {"id": "c2", "feature": "a28", "change": "depave_park", "title": "Weinstraßen-Schattenpark statt Parkplatz", "text": "1.385 m² Asphalt werden entsiegelt und zum kühlen Dorfeingang.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 4"]},
+   {"id": "c3", "feature": "s2", "change": "bike_street", "title": "Schattige Rad-Allee Bahnhofstraße", "text": "2,2 km sicherer Radweg direkt zum Bahnhof Margreid-Kurtatsch.", "theme": "mobility", "contributors": ["🦅 Adler 9"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Lebendige Fossa Grande", "text": "Grüne Ufer und Feuchtzonen stärken Biodiversität im Talboden.", "theme": "nature", "contributors": ["🐟 Forelle 6"]},
+   {"id": "c5", "feature": "a2", "change": "solar_roofs", "title": "7,2 ha Solar-Obstlager Kurmark-Unifrut", "text": "Riesiges grünes Solardach direkt auf bestehenden Hallen.", "theme": "energy", "contributors": ["🐐 Steinbock 8"]},
+   {"id": "c6", "feature": "a21", "change": "new_housing", "title": "Holz-Wohnen auf bestehender Brache", "text": "Kühle, bezahlbare Wohnungen ohne grüne Obst- oder Weingärten anzutasten.", "theme": "housing", "contributors": ["🦊 Fuchs 3"]},
+   {"id": "c7", "feature": "a1", "change": "keep", "title": "309 ha Schutzwald West bleiben", "text": "Der steile Bergwald bleibt intakte Klimaanlage für das Dorf.", "theme": "climate", "contributors": ["🦌 Hirsch 5"]}
+  ]
+ },
+ "siteUrl": "demo/margreid-site.json"
+}

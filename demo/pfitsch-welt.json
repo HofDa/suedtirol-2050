@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Pfitsch / Val di Vizze (Wiesen) – Gletscher- & Wassertal im Wipptal mit Grundschule & Bibliothek Wiesen, Schloss Moos, Bahnhof Sterzing-Pfitsch, Pfitscher Bach, Eisack, 7,4 ha Solar-Gewerbe und 741 ha Bergwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:40:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Pfitsch (Wiesen)",
+  "school": "Grundschule Wiesen im Pfitschtal (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 949,
+  "terrain": "valley",
+  "E": 687337,
+  "N": 5196985,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Pfitsch 2050 – Wildes Gletscher-, Bahn- & Wiesental",
+  "tagline": "Lebendiger Pfitscher Bach & Eisack, autofreies Dorfherz Wiesen, Bahnhof Sterzing-Pfitsch und 741 ha Hochfeiler-Wald",
+  "summary": "Im Pfitschtal von 2050 verbindet der lebendige Hauptort Wiesen grüne Alpennatur mit perfekter Bahn-Mobilität im Wipptal. Vom nahen Bahnhof Sterzing-Pfitsch – gestärkt durch den neuen Brenner-Basistunnel – gleiten leise Elektro-Shuttles und ein durchgehender Radweg durch Wiesen bis ins stille Hochgebirgstal unter dem 3.509 Meter hohen Hochfeiler. Rund um Grundschule, Bibliothek, Kindergarten und die grünen Dorfparks am Angerweg spielen Kinder sicher ohne Parkplatz-Flächen, der wilde Pfitscher Bach und der Eisack fließen durch geschützte Auen und liefern saubere Wasserkraft, während 7,4 Hektar Solardächer am Eisack und 741 Hektar Bergwald Pfitsch komplett klimaneutral machen.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Dorfherz Wiesen, Schule & Parks", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Grundschule Wiesen, Bibliothek, Kindergarten, Rathaus, Pfarrkirche und drei grüne Dorfparks rund um Angerweg.", "anchor": "q1"},
+   {"id": "d2", "name": "Schloss Moos, Bahnhof & Solar-Eisack", "kind": "energy", "direction": "sw", "size": "large", "features": ["solar_roofs", "bike_lanes", "street_trees"], "description": "Bahnhof Sterzing-Pfitsch, Schloss Moos, Eisack-Auen und 7,4 Hektar Solardächer an der Eisackstraße.", "anchor": "l9"},
+   {"id": "d3", "name": "Wilder Pfitscher Bach & Sportpark", "kind": "water", "direction": "se", "size": "large", "features": ["bike_lanes", "flower_strips"], "description": "3,7 Kilometer klarer Pfitscher Bach, großer Sportpark, Öko-Wasserkraft und 320 Hektar Südostwald.", "anchor": "w1"},
+   {"id": "d4", "name": "Blühende Wiesen-Talebene West", "kind": "farm", "direction": "w", "size": "large", "features": ["flower_strips", "wooden_buildings"], "description": "176 Hektar offene, artenreiche Wipptaler Bergwiesen und Heumilch-Höfe rund um Moos und Flains.", "anchor": "a1"},
+   {"id": "d5", "name": "Hochgebirgs-Schutzwald Nord & Ost", "kind": "nature", "direction": "n", "size": "large", "features": ["flower_strips"], "description": "Fast 400 Hektar gesunder Gebirgswald am Nordhang als Schutz vor Lawinen und Muren.", "anchor": "a3"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Grüner Bildungs- & Bibliotheks-Campus Wiesen", "description": "Grundschule, Kindergarten und Bibliothek Wiesen teilen sich ein 7.100 m² großes grünes Schulgelände mit Schulgarten, Holzwerkstatt und Solardach.", "why": "Sichere Wege und lebendiges Lernen mitten im Dorf.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "a8"},
+   {"id": "p2", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Grünes Parkband Angerweg & Geirweg", "description": "Die drei Dorfparks rund um Rathaus, Angerweg und Geirweg wachsen mit schattigen Bäumen, Spielbach und Sitzbänken zusammen.", "why": "Schenkt Familien und Senioren eine grüne Oase direkt vor der Haustür.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a10"},
+   {"id": "p3", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Blühender Schul-Vorplatz statt Parkplatz", "description": "2.800 Quadratmeter Asphaltparkplätze an der Pfitscher Straße werden entsiegelt und mit Obstbäumen, Trinkbrunnen und sicheren Radständern bepflanzt.", "why": "Mehr Platz für Kinder statt Autos direkt vor Schule und Dorfzentrum.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "a20"},
+   {"id": "p4", "district": "d2", "type": "train_station", "shape": "none", "color": null, "name": "Alpen-Mobilitätsknoten Bahnhof Sterzing-Pfitsch", "description": "Dank Brenner-Basistunnel fahren ruhige Regionalzüge im Viertelstundentakt, perfekt verknüpft mit dem E-Talbus ins Pfitschtal und Rad-Verleih.", "why": "Macht Pfitsch zu einem klimafreundlichen Bahndorf mitten in den Alpen.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "l9"},
+   {"id": "p5", "district": "d2", "type": "landmark", "shape": "none", "color": null, "name": "Schloss Moos & Kultur-Wiesenweg", "description": "Ein autofreier Spazier- und Radweg verbindet das historische Schloss Moos mit der Heiliggrab-Kapelle und den weiten Wiesner Feldern.", "why": "Erhält das geschichtsträchtige Erbe des Wipptals lebendig.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l6"},
+   {"id": "p6", "district": "d2", "type": "solar_field", "shape": "none", "color": null, "name": "7,4 Hektar Solar-Gewerbe an der Eisackstraße", "description": "Alle Betriebs- und Lagerhallen im Gewerbegebiet Südwest tragen leistungsstarke Photovoltaik und speichern Strom für das ganze Pfitschtal.", "why": "Große, saubere Stromproduktion auf bereits bebauten Dächern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a17"},
+   {"id": "p7", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendiger Eisack & Auen-Radweg", "description": "Renaturierte Flussufer am Eisack bieten natürlichen Hochwasserschutz, schattige Radwege und Lebensraum für seltene Flussvögel.", "why": "Stärkt Natur und Sicherheit im breiten Wipptaler Talboden.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w2"},
+   {"id": "p8", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilder Gletscherfluss Pfitscher Bach", "description": "Kristallklares Wasser vom Hochfeiler fließt über breite Kiesbänke direkt an Wiesen vorbei – mit Natur-Erlebnisplätzen für Kinder.", "why": "Herzstück für Hochwasserschutz, Artenvielfalt und sauberes Trinkwasser.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w1"},
+   {"id": "p9", "district": "d3", "type": "sports_field", "shape": "none", "color": null, "name": "Sport- & Bewegungspark Pfitscher Straße", "description": "Über 2,8 Hektar Sportflächen am Pfitscher Bach werden zum offenen Bewegungs-, Lauf- und Jugendtreff mit Schattenbäumen und Trinkwasser.", "why": "Fördert Sport, Vereine und Gesundheit für das ganze Tal.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "a4"},
+   {"id": "p10", "district": "d3", "type": "hydro_plant", "shape": "none", "color": null, "name": "Öko-Wasserkraft & Gletscher-Wärmenetz Pfitsch", "description": "Naturverträgliche Wasserkraft aus dem Pfitscher Bach und regionale Holz-Fernwärme sichern 100 % saubere Energie im ganzen Winter.", "why": "Verlässliche erneuerbare Energie direkt aus dem eigenen Hochtal.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a18"},
+   {"id": "p11", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "320 Hektar Schutzwald Südost", "description": "Dichte Lärchen- und Fichtenwälder sichern die steilen Hänge am Eingang des Pfitschtals gegen Lawinen und Starkregen.", "why": "Unersetzlicher Naturschild im Hochgebirge.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a2"},
+   {"id": "p12", "district": "d4", "type": "meadow", "shape": "none", "color": null, "name": "176 Hektar Blühende Wiesner Heumilch-Wiesen", "description": "Die weite, sonnige Wiesenlandschaft zwischen Wiesen und Sterzing bleibt frei von Zersiedelung – mit bunten Blühstreifen für Wildbienen.", "why": "Erhält den offenen Charakter, für den Wiesen seinen Namen trägt.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 9"], "anchor": "a1"},
+   {"id": "p13", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Bezahlbares Holz-Wohnen an der Hinteren Gasse", "description": "Sanierte Bauernhäuser und neue kompakte Lärchenholz-Wohnungen sichern jungen Pfitscher Familien ein bezahlbares Zuhause nahe am Bahnhof.", "why": "Stärkt die Dorfgemeinschaft ohne wertvolle Wiesen zu opfern.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "s2"},
+   {"id": "p14", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "387 Hektar Hochgebirgswald Nord & Mahnige", "description": "Ausgedehnte Mischwälder rund um den Braunhoferbach schützen Trinkwasserquellen und bieten Gämse, Hirsch und Adler Ruhe.", "why": "Speichert CO₂ und hält das Pfitschtal stabil gegen Klimawandel.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a3"},
+   {"id": "p15", "district": "d3", "type": "custom", "shape": "bridge", "color": "#58a9c4", "name": "Gletscherwasser-Holzbrücke über den Pfitscher Bach", "description": "Eine geschwungene Lärchenholzbrücke für Kinder und Radfahrer überspannt den wilden Pfitscher Bach mit einer kleinen Beobachtungsplattform für Gletscher- und Flussforschung.", "why": "Verbindet Schule, Sportpark und Natur zu einem gemeinsamen Erlebnis.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 6", "🦅 Adler 4"], "anchor": "a15"}
+  ],
+  "energy": [{"source": "hydro", "share": 52}, {"source": "solar", "share": 26}, {"source": "biomass", "share": 16}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Pfitsch 2050! Rund um Grundschule, Bibliothek und die grünen Dorfparks in Wiesen spielen Kinder sicher ohne Parkplätze."},
+   {"place": "p4", "text": "Der Bahnhof Sterzing-Pfitsch und leise E-Shuttles bringen alle rasch und autofrei vom Hochfeiler-Tal bis nach Bozen oder Innsbruck."},
+   {"place": "p6", "text": "7,4 Hektar Solardächer an der Eisackstraße und Öko-Wasserkraft aus dem Pfitscher Bach liefern 100 % sauberen Strom."},
+   {"place": "p8", "text": "Der wilde Pfitscher Bach und der Eisack fließen durch grüne Auen und laden Kinder zum Erforschen ein."},
+   {"place": "p12", "text": "Und 176 Hektar blühende Wiesen plus 741 Hektar Schutzwald bewahren die ganze Schönheit des Pfitschtals."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 4", "text": "Wenn der Brenner-Basistunnel fertig ist, wird unser Wipptal endlich ruhiger – nutzen wir Bahn und E-Busse!"},
+   {"from": "🐟 Forelle 6", "text": "Der Pfitscher Bach kommt direkt von den Gletschern – schützt seine Ufer und unser klares Trinkwasser!"},
+   {"from": "🐝 Biene 9", "text": "Unser Ort heißt Wiesen – lasst unsere großen grünen Wiesen nicht unter Beton und Hallen verschwinden!"}
+  ],
+  "tensions": [
+   {"topic": "Gewerbeflächen im Talboden & Wiesenschutz", "sides": ["Gewerbegebiete nahe an Autobahn und Bahn schaffen wichtige Arbeitsplätze im Wipptal.", "Jede neue Halle versiegelt fruchtbare Wiesen und verändert den freien Blick ins Pfitschtal."], "question": "Wie nutzen wir bestehende Gewerbeflächen mehrstöckig und solar, damit kein Hektar Wiese mehr verloren geht?"}
+  ],
+  "missing": ["Wie vernetzen wir die abgelegenen Weiler im inneren Pfitschtal (St. Jakob und Kematen) auch im Winter zuverlässig mit leisen E-Bussen?"],
+  "changes": [
+   {"id": "c1", "feature": "s1", "change": "tree_avenue", "title": "Begrünte, ruhige Pfitscher Straße", "text": "Schattige Bäume, sicherer Radweg und Tempo 30 durch Wiesen.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a20", "change": "depave_park", "title": "Grüner Dorfplatz statt Parkplatz", "text": "1.298 m² Asphalt werden entsiegelt und zum blühenden Treffpunkt.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c3", "feature": "w1", "change": "river_restore", "title": "Wilder Pfitscher Bach", "text": "Freie Kiesbänke und naturnahe Ufer sichern Natur und Hochwasserschutz.", "theme": "nature", "contributors": ["🐟 Forelle 6"]},
+   {"id": "c4", "feature": "a17", "change": "solar_roofs", "title": "7,4 ha Solar-Dächer Eisackstraße", "text": "Bestehende Hallen erzeugen erneuerbaren Strom für das ganze Tal.", "theme": "energy", "contributors": ["🐐 Steinbock 5"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "176 ha Wiesner Wiesen bleiben", "text": "Die große offene Wiesenlandschaft bleibt unverbaut erhalten.", "theme": "nature", "contributors": ["🐝 Biene 9"]},
+   {"id": "c6", "feature": "a2", "change": "keep", "title": "320 ha Schutzwald Südost bleiben", "text": "Der gesunde Gebirgswald schützt vor Lawinen und speichert CO₂.", "theme": "climate", "contributors": ["🦌 Hirsch 8"]}
+  ]
+ },
+ "siteUrl": "demo/pfitsch-site.json"
+}

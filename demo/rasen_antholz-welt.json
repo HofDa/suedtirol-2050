@@ -1,0 +1,72 @@
+{
+ "note": "Beispielwelt für Rasen-Antholz / Rasun-Anterselva am Eingang zum Olympischen Biathlon- und Naturtal Antholz mit Antholzer Bach, Rasner Mösern und 19 ha Solardächern. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:15:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Rasen-Antholz",
+  "school": "Grundschule Niederrasen & Oberrasen (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1028,
+  "terrain": "valley",
+  "E": 732729,
+  "N": 5185442,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Rasen-Antholz 2050 – Klimafittes Biathlon-, Moor- & Energietal",
+  "tagline": "Lebendiger Antholzer Bach, geschützte Rasner Möser, leiser Tal-Shuttle ab Bahnhof Olang und 19 ha Solardächer",
+  "summary": "Im Rasen-Antholz von 2050 zeigen die Dörfer Niederrasen und Oberrasen am Eingang zum berühmten Antholzertal, wie Spitzensport, Naturschutz und Klimazukunft zusammenpassen. Rund um Rathaus, Grundschule, Bibliothek und den großen Park von Niederrasen herrscht autofreie Ruhe. Alle Fans, Langläufer und Wanderer reisen mit der Pustertalbahn bis Olang-Antholz und lautlosen Elektro-Shuttles weiter ins Tal und zum Antholzer See. Das kostbare Hochmoor der Rasner Möser speichert CO₂ und Wasser, der Antholzer Bach fließt frei durch blühende Wiesen, und 19 Hektar Solardächer in der Handwerkerzone Rasen liefern 100 % sauberen Strom.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Niederrasen & Dorfpark", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "water_channels"], "description": "Rathaus, Grundschule, Bibliothek, St. Johannes und der 1,2 Hektar große Dorfpark am Antholzer Bach.", "anchor": "q1"},
+   {"id": "d2", "name": "Oberrasen, Heufler & Rasner Möser", "kind": "nature", "direction": "ne", "size": "large", "features": ["flower_strips", "benches"], "description": "Oberrasen, Ansitz Heufler, Kinderspielplätze und der Eingang zu den geschützten Rasner Mösern.", "anchor": "q2"},
+   {"id": "d3", "name": "Blühende Antholzer Talwiesen", "kind": "farm", "direction": "n", "size": "large", "features": ["flower_strips", "bike_lanes"], "description": "Über 200 Hektar sonnige Talwiesen entlang des Antholzer Bachs Richtung Biathlon-Arena und Naturpark.", "anchor": "a1"},
+   {"id": "d4", "name": "Sonnen-Handwerk Rasen & Sportzone", "kind": "energy", "direction": "sw", "size": "large", "features": ["solar_roofs", "green_roofs", "bike_lanes"], "description": "19 Hektar Solardächer in der Handwerkerzone Rasen, Sportpark und direkte Anbindung an den Bahnhof Olang-Antholz.", "anchor": "a7"},
+   {"id": "d5", "name": "Rieserferner-Schutzwald Ost & West", "kind": "nature", "direction": "e", "size": "large", "features": ["flower_strips"], "description": "Über 630 Hektar stabiler Gebirgswald schützen das gesamte Antholzertal vor Lawinen und Starkregen.", "anchor": "a3"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Großer Dorfpark Niederrasen & Quellbrunnen", "description": "Der 1,2 Hektar große Park wächst über den entsiegelten Parkplatz – mit schattigen Bäumen, Spielbach und Jugendtreff.", "why": "Das grüne Herz von Niederrasen direkt neben Schule und Kirche.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 1", "🦊 Fuchs 2"], "anchor": "a6"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Naturpark-Grundschule & Bibliothek Rasen", "description": "Grundschule und Bibliothek forschen draußen an den Rasner Mösern und am Antholzer Bach – versorgt von eigenen Solardächern.", "why": "Kinder erleben Klimaschutz und Moor-Ökologie direkt vor der Tür.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "l5"},
+   {"id": "p3", "district": "d1", "type": "river_restoration", "shape": "none", "color": null, "name": "Kristallklarer Antholzer Bach & Rad-Promenade", "description": "Der wilde Gletscherbach fließt durch grüne Uferwiesen und begleitet den sicheren Radweg durch das ganze Tal.", "why": "Hochwasserschutz, kühle Luft und sicherer Schulweg vereint.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 3"], "anchor": "w1"},
+   {"id": "p4", "district": "d2", "type": "water_retention", "shape": "none", "color": null, "name": "Geschütztes Biotop Rasner Möser & Holzsteg", "description": "Das seltene Niedermoor hinter Oberrasen bleibt streng geschützt – ein riesiger CO₂-Speicher mit stillem Natur-Lehrpfad.", "why": "Moore speichern pro Hektar mehr Kohlenstoff als jeder Wald.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦎 Salamander 4", "🐟 Forelle 3"], "anchor": "a27"},
+   {"id": "p5", "district": "d2", "type": "landmark", "shape": "none", "color": null, "name": "Ansitz Heufler & autofreies Oberrasen", "description": "Der historische Renaissance-Ansitz, Grundschule und Spielplätze in Oberrasen liegen in einem stillen, grünen Dorf.", "why": "Bewahrt Kulturgeschichte und lebendiges Dorfleben.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 5"], "anchor": "l9"},
+   {"id": "p6", "district": "d2", "type": "playground", "shape": "none", "color": null, "name": "Natur-Spielpark Oberrasen", "description": "Holz-Klettergerüste, Wasserspiel und blühende Wiesen direkt am Waldrand für Kinder aus dem ganzen Tal.", "why": "Freie Bewegung in der gesunden Bergluft.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 6"], "anchor": "a25"},
+   {"id": "p7", "district": "d3", "type": "bus_stop", "shape": "none", "color": null, "name": "Olympia- & Natur-E-Shuttle Antholzertal", "description": "Leise Elektro-Busse im 15-Minuten-Takt verbinden den Bahnhof Olang-Antholz mit Niederrasen, Oberrasen, Biathlon-Zentrum und Antholzer See.", "why": "Selbst bei Großevents bleibt das Tal sauber und staufrei.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 7"], "anchor": "s1"},
+   {"id": "p8", "district": "d3", "type": "farm", "shape": "none", "color": null, "name": "Antholzer Bergbauernhöfe & Heumilchwiesen", "description": "Über 208 Hektar sonnige Wiesen sichern Bergkäse, Heumilch, Honig und blühende Lebensräume für Wildbienen.", "why": "Offene, gepflegte Wiesen sind das Herz des Antholzertals.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 8"], "anchor": "a1"},
+   {"id": "p9", "district": "d3", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Antholzer Lärchenholz-Wohnhöfe", "description": "Bezahlbare, warme Wohnungen aus heimischem Holz in Niederrasen und Oberrasen halten junge Familien im Tal.", "why": "Stärkt die Dorfgemeinschaft für alle Generationen.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 5"], "anchor": "a11"},
+   {"id": "p10", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Sonnenkraftwerk Handwerkerzone Rasen", "description": "Über 19 Hektar Hallendächer erzeugen genug sauberen Strom für E-Shuttles, Sportanlagen und das gesamte Antholzertal.", "why": "Saubere Energie im Großformat direkt von bestehenden Dächern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a7"},
+   {"id": "p11", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Holz-Fernwärme & Holzhof Rasen", "description": "Heimisches Pflegeholz heizt Schulen, Wohnungen und Betriebe klimaneutral auch im kalten Pustertaler Winter.", "why": "100 % regionale Wärme aus dem eigenen Wald.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a23"},
+   {"id": "p12", "district": "d4", "type": "sports_field", "shape": "none", "color": null, "name": "Ganzjahres-Jugend- & Rollski-Sportpark", "description": "Sportfelder, Sommer-Biathlon-Bahn für Kinder, Fahrradwerkstatt und schattige Bäume nahe dem Pustertalradweg.", "why": "Macht den Antholzer Sportsgeist auch im schneeärmeren Klima für Kinder erlebbar.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 6"], "anchor": "a16"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Rieserferner-Schutzwald", "description": "Über 630 Hektar artenreicher Lärchen-, Zirben- und Fichtenwald schützen das ganze Tal vor Lawinen, Muren und Stürmen.", "why": "Grüne Lebensversicherung im Hochgebirge.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 10"], "anchor": "a3"},
+   {"id": "p14", "district": "d5", "type": "hydro_plant", "shape": "none", "color": null, "name": "Fischfreundliche Berg-Wasserkraft", "description": "Moderne Kleinwasserkraft aus dem Antholzertal ergänzt im Winter den Sonnenstrom für 100 % Energie-Unabhängigkeit.", "why": "Stabile Bergenergie rund um die Uhr.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 3"], "anchor": "w2"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "dome", "color": "#4fa89e", "name": "Moor- & Klimawandel-Kuppel am Dorfpark", "description": "Eine begehbare Holz- und Glaskuppel zeigt das geheime Leben in den Rasner Mösern und misst live, wie viel CO₂ das Moor und der Wald heute binden.", "why": "Macht unsichtbaren Klimaschutz für Kinder und Gäste sichtbar.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 4", "🦊 Fuchs 2"], "anchor": "a10"}
+  ],
+  "energy": [{"source": "solar", "share": 36}, {"source": "biomass", "share": 30}, {"source": "hydro", "share": 28}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Rasen-Antholz 2050! Rund um den großen Dorfpark, Grundschule und Rathaus ist Niederrasen ruhig und autofrei."},
+   {"place": "p3", "text": "Der glasklare Antholzer Bach begleitet den durchgehenden Radweg bis tief hinein ins Tal."},
+   {"place": "p4", "text": "Hinter Oberrasen bewahren die geschützten Rasner Möser wertvolles Wasser, seltene Tiere und riesige Mengen CO₂."},
+   {"place": "p7", "text": "Leise Elektro-Shuttles verbinden im dichten Takt Bahnhof Olang, Biathlon-Zentrum und Antholzer See."},
+   {"place": "p10", "text": "Und 19 Hektar Solardächer in der Handwerkerzone Rasen plus heimisches Holz liefern 100 % saubere Bergenergie."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 7", "text": "Alle Gäste zu Biathlon und Antholzer See per Zug und E-Bus – dann bleibt unser Tal ruhig und sauber!"},
+   {"from": "🦎 Salamander 4", "text": "Die Rasner Möser sind ein Schatz für das ganze Weltklima – schützt sie für immer!"},
+   {"from": "🐻 Bär 6", "text": "Coole Ganzjahres-Sport- und Jugendplätze machen Rasen auch im Sommer richtig lebendig."}
+  ],
+  "tensions": [
+   {"topic": "Weltsport-Events & empfindliche Bergnatur", "sides": ["Olympia und Weltcup bringen internationale Begeisterung und Arbeitsplätze ins Tal.", "Kunstschnee, Energiebedarf und Besucherverkehr belasten Natur und Klima."], "question": "Wie machen wir Rasen-Antholz zum weltweiten Vorbild für klimaneutralen Sport und Moor-Schutz?"}
+  ],
+  "missing": ["Wie gestalten wir die sichere Querung der Pustertaler Straße für Radfahrer zwischen Rasen und dem Bahnhof Olang?"],
+  "changes": [
+   {"id": "c1", "feature": "s12", "change": "car_free", "title": "Autofreies Zentrum Am Park", "text": "Rund um Schule, Kirche und Dorfpark fahren keine Durchgangsautos mehr.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "a18", "change": "depave_park", "title": "Erweiterter Dorfpark statt Parkplatz", "text": "932 m² Asphalt werden entsiegelt und erweitern den grünen Park.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 1"]},
+   {"id": "c3", "feature": "w1", "change": "river_restore", "title": "Lebendiger Antholzer Bach", "text": "Naturnahe Ufer und schattiger Tal-Radweg durchs ganze Dorf.", "theme": "nature", "contributors": ["🐟 Forelle 3"]},
+   {"id": "c4", "feature": "a7", "change": "solar_roofs", "title": "19 Hektar Solardächer Handwerkerzone Rasen", "text": "Alle Werkstätten und Hallen erzeugen sauberen Bürgerstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 9"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "Antholzer Talwiesen bleiben offen", "text": "Über 208 Hektar blühende Bergwiesen bleiben für immer unverbaut.", "theme": "nature", "contributors": ["🐝 Biene 8"]}
+  ]
+ },
+ "siteUrl": "demo/rasen_antholz-site.json"
+}

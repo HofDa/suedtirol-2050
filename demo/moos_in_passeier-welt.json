@@ -1,0 +1,72 @@
+{
+ "note": "Beispielwelt für Moos in Passeier / Moso in Passiria – Hochgebirgs- & Naturparkdorf am Timmelsjoch mit Bunker Mooseum, Stieber Wasserfall, Passerschlucht, Bibliothek, Kindergarten, wilder Passer, Pfelderer Bach und 769 ha Bergwald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:51:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Moos in Passeier",
+  "school": "Grundschule Moos & Platt im Passeiertal (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1024,
+  "terrain": "valley",
+  "E": 665284,
+  "N": 5188757,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Moos i. P. 2050 – Wildwasser-, Naturpark- & Stilles Passdorf",
+  "tagline": "Bunker Mooseum, wilder Stieber Wasserfall & Passerschlucht, leises E-Timmelsjoch, 769 ha Wald und 100 % Berg-Energie",
+  "summary": "Im Moos in Passeier von 2050 erlebt man die ganze Urgewalt des Naturparks Texelgruppe in wohltuender Hochgebirgsstille: Über die berühmte Timmelsjochstraße gleiten leise Elektro-Busse und Radfahrer statt dröhnender Auspuff-Kolonnen, sodass rund um den autofreien Dorfplatz, die Bibliothek, den Kindergarten und das einzigartige Bunker Mooseum wieder das Rauschen der Passer und des tosenden Stieber Wasserfalls dominiert. Der spektakuläre Wanderpfad durch die Passerschlucht zieht naturbegeisterte Gäste sanft ins Tal, während in der Handwerkerzone Höhen-Sonnenstrom und heimische Holz-Fernwärme entstehen. Saubere Wasserkraft aus Passer und Pfelderer Bach, Bergbauern-Wiesen und 769 Hektar gesunder Gebirgswald machen Moos und Platt stark für 2050.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreier Dorfplatz, Bibliothek & Bunker Mooseum", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Moos Dorfplatz, Bibliothek, Kindergarten, Rathaus, Kirche Maria Himmelfahrt, Granat-Aussicht und Bunker Mooseum.", "anchor": "q1"},
+   {"id": "d2", "name": "Stieber Wasserfall, Passerschlucht & Sportpark Süd", "kind": "water", "direction": "se", "size": "large", "features": ["flower_strips", "benches"], "description": "Tosender Stieber Wasserfall, wilde Passerschlucht, Sportpark Am Sand, Pfelderer Bach und Dorf Platt.", "anchor": "l9"},
+   {"id": "d3", "name": "Wilde Passer, Solar-Handwerk & Piller Wiesen", "kind": "energy", "direction": "sw", "size": "large", "features": ["solar_roofs", "wooden_buildings", "flower_strips"], "description": "4,5 Kilometer Passer, Handwerkerzone (1,9 ha) mit Solardächern, Volksschule und Bergbauernwiesen.", "anchor": "a8"},
+   {"id": "d4", "name": "Leises E-Timmelsjoch & Sonnenwiesen Ost", "kind": "farm", "direction": "e", "size": "large", "features": ["bike_lanes", "flower_strips"], "description": "Leise E-Timmelsjoch-Achse, entsiegelter Rastplatz Hochegg, Stuller Straße und 29 Hektar Sonnenwiesen.", "anchor": "a3"},
+   {"id": "d5", "name": "390 ha Naturpark-Urwald Nord & Nordost", "kind": "nature", "direction": "ne", "size": "large", "features": ["flower_strips"], "description": "Ausgedehnte Schutz- und Gebirgswälder am Eingang zur Hochgebirgswelt der Ötztaler und Stubaier Alpen.", "anchor": "a1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Bunker Mooseum – Naturpark- & Friedens-Lernort", "description": "Das einzigartige Museum im ehemaligen Felsbunker zeigt die Naturwunder der Texelgruppe, Steinböcke am Granat-Felsen und erzählt, wie aus alten Grenzen friedliche Alpen-Nachbarschaft wuchs.", "why": "Verbindet Geschichte, Hochgebirgsnatur und Umweltbildung auf einmalige Weise.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1", "🦊 Fuchs 2"], "anchor": "l3"},
+   {"id": "p2", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Moos Dorfplatz, Bibliothek & Kindergarten", "description": "Dorfplatz, Bibliothek, Kindergarten und Rathaus verschmelzen zu einer stillen, begrünten Dorfmitte mit Trinkbrunnen und sicherem Kinderspiel.", "why": "Schenkt Familien und Kindern im steilen Bergdorf eine sichere Mitte.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "l1"},
+   {"id": "p3", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Naturdenkmal Stieber Wasserfall & Passerschlucht", "description": "Der doppelte Stieber Wasserfall und die spektakuläre Passerschlucht bleiben unverbautes Wildwasser-Erlebnis entlang sicherer Holzstege und Brücken.", "why": "Eines der beeindruckendsten Wasser-Naturwunder Südtirols.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 3"], "anchor": "l9"},
+   {"id": "p4", "district": "d2", "type": "sports_field", "shape": "none", "color": null, "name": "Berg-Sport- & Jugendpark Am Sand", "description": "2,6 Hektar Sport- und Freizeitflächen am Zusammenfluss von Passer und Pfelderer Bach bieten Klettern, Fußball, Eislaufen im Winter und Jugendtreff.", "why": "Stärkt Vereinsleben und Jugend in einem abgelegenen Hochgebirgstal.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 4"], "anchor": "a6"},
+   {"id": "p5", "district": "d2", "type": "hydro_plant", "shape": "none", "color": null, "name": "Öko-Wasserkraft am Pfelderer Bach & Passer", "description": "Nachhaltige Gebirgs-Wasserkraft mit ökologischem Restwasser erzeugt Tag und Nacht sauberen Strom für Moos, Platt, Stuls und Pfelders.", "why": "100 % saubere, eigenständige Alpen-Energie direkt aus den eigenen Bächen.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "w2"},
+   {"id": "p6", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilde Passer – Lebensader der Texelgruppe", "description": "4,5 Kilometer der wilden oberen Passer rauschen frei durch das Tal mit naturnahen Schutzräumen gegen Gebirgs-Hochwasser.", "why": "Sichert reinstes Alpenwasser und naturnahe Lebensräume.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 3"], "anchor": "w1"},
+   {"id": "p7", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Handwerkerzone & Holz-Wärme Moos", "description": "Fast 2,3 Hektar Handwerks- und Betriebsdächer im Südwesten liefern Höhen-Sonnenstrom, während heimische Hackschnitzel das Dorf rauchfrei heizen.", "why": "Regionale Handwerks-Arbeitsplätze und klimaneutrale Energie im Hochtal.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a8"},
+   {"id": "p8", "district": "d3", "type": "school", "shape": "none", "color": null, "name": "Naturpark-Volksschule & Bergbauern-Höfe Südwest", "description": "Die Dorfschule im Grünen und über 23 Hektar steile Bergwiesen an der Piller Straße verbinden Bildung mit echter Hochgebirgs-Landwirtschaft.", "why": "Hält die Fraktionen und kleinen Schulen für junge Familien stark.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2"], "anchor": "l12"},
+   {"id": "p9", "district": "d3", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Hinterpasseirer Lärchenholz-Wohnen", "description": "Sanierte historische Bauernhöfe und neue gut gedämmte Holzhäuser sichern jungen Familien bezahlbares Wohnen im Hinterpasseier.", "why": "Stoppt Abwanderung und bewahrt die warme Dorfgemeinschaft.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 2"], "anchor": "a20"},
+   {"id": "p10", "district": "d4", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Timmelsjoch- & Pfelders-Express", "description": "Leise Elektro-Busse verbinden St. Leonhard, Moos, das autofreie Pfelders, Platt, Stuls und das Ötztal über das Timmelsjoch ohne Lärm und Abgase.", "why": "Befreit die berühmte Hochalpenstraße von dröhnenden Auspuff-Kolonnen.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 6"], "anchor": "s1"},
+   {"id": "p11", "district": "d4", "type": "park", "shape": "none", "color": null, "name": "Bergblumen-Rastplatz statt Parkplatz Hochegg", "description": "762 Quadratmeter Parkplatz am Hochegg werden entsiegelt und zum blühenden Wander- und E-Bike-Rastplatz mit Trinkbrunnen und Panorama.", "why": "Mehr blühende Bergnatur statt Beton am Weg hinauf nach Stuls.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 7"], "anchor": "a24"},
+   {"id": "p12", "district": "d4", "type": "farm", "shape": "none", "color": null, "name": "Steile Bergbauernwiesen & Almkäse Hochegg-Stuls", "description": "Über 29 Hektar sonnige Steilwiesen voller Bergblumen sichern seltenes Bergheu, Almkäse, Bergschafe und offene Naturpark-Landschaft.", "why": "Würdigt die harte Arbeit der Hinterpasseirer Bergbauern für die Natur.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 8"], "anchor": "a3"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "317 Hektar Naturpark-Schutzwald Nordost", "description": "Mächtige Lärchen- und Zirbenwälder sichern steile Hänge gegen Lawinen und bieten Bartgeier, Steinbock und Auerhahn ungestörte Wildnis.", "why": "Unersetzlicher Schutzschild im steilen Hochgebirge.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a1"},
+   {"id": "p14", "district": "d5", "type": "mudflow_barrier", "shape": "none", "color": null, "name": "Naturnaher Lawinen- & Wildbachschutz Nord", "description": "Bepflanzte Schutzräume entlang von Ebenwaldbach und Weissentalbach bereiten das Hochgebirgsdorf klug auf Starkregen und Klimawandel vor.", "why": "Sichere Dörfer und Straßen im Einklang mit den Bergen.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 3"], "anchor": "w4"},
+   {"id": "p15", "district": "d1", "type": "custom", "shape": "dome", "color": "#a84a5c", "name": "Granat-Kristall-Aussichtskuppel über Moos", "description": "Am berühmten Aussichtspunkt Granat funkelt eine geschliffene Holz- und Glaskuppel in warmem Granatrot – ein kleines Naturpark-Observatorium über den Steinböcken, der Passerschlucht und dem Sternenhimmel.", "why": "Feiert die berühmten Passeirer Granat-Mineralien und die wilde Natur der Texelgruppe 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1", "🦌 Hirsch 9"], "anchor": "l6"}
+  ],
+  "energy": [{"source": "hydro", "share": 58}, {"source": "biomass", "share": 22}, {"source": "solar", "share": 16}, {"source": "heat_pump", "share": 4}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Moos in Passeier 2050! Rund um den autofreien Dorfplatz, Bibliothek und das Bunker Mooseum herrscht reine Bergstille."},
+   {"place": "p3", "text": "Nur wenige Minuten südlich stürzt der doppelte Stieber Wasserfall in die wilde, unverbaute Passerschlucht."},
+   {"place": "p6", "text": "Die wilde Passer und der Pfelderer Bach liefern 100 % saubere Wasserkraft für das gesamte Hinterpasseier."},
+   {"place": "p10", "text": "Über die Timmelsjochstraße gleiten leise Elektro-Busse und Radfahrer statt lauter Auspuff-Kolonnen."},
+   {"place": "p13", "text": "Und 769 Hektar Naturpark-Wald plus steile Bergbauernwiesen machen Moos zum wilden, grünen Schatz der Texelgruppe."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 6", "text": "Macht die Timmelsjochstraße leise – E-Busse, Lärmlimits und Radfahrer statt dröhnender Motoren im Naturpark!"},
+   {"from": "🐟 Forelle 3", "text": "Unser Stieber Wasserfall und die Passerschlucht sind einzigartig – schützt das wilde Wasser für immer!"},
+   {"from": "🐝 Biene 8", "text": "Unterstützt unsere steilen Bergbauernhöfe in Moos, Platt, Stuls und Pfelders – sie halten die Alpen lebendig!"}
+  ],
+  "tensions": [
+   {"topic": "Timmelsjoch-Hochalpenstraße & Stille im Naturpark", "sides": ["Die grenzüberschreitende Passstraße nach Österreich bringt viele Gäste in die Gasthöfe des Hinterpasseiers.", "Laute Motorrad- und Sportwagen-Gruppen stören Dorfleben, Wanderer und Wildtiere."], "question": "Wie verbinden wir grenzüberschreitenden E-Bus-Verkehr, strenge Lärmlimits und autofreie Tage am Timmelsjoch?"}
+  ],
+  "missing": ["Wie sichern wir gute ärztliche Versorgung, Dorfläden und sichere Winter-Verbindungen für die hochgelegenen Fraktionen Pfelders, Rabenstein und Stuls?"],
+  "changes": [
+   {"id": "c1", "feature": "s15", "change": "car_free", "title": "Autofreier Moos Dorfplatz", "text": "Bibliothek, Kindergarten und Ortsmitte gehören Kindern und ruhigen Gesprächen.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "a24", "change": "depave_park", "title": "Bergblumen-Rastplatz Hochegg", "text": "762 m² Parkplatz werden entsiegelt und zum blühenden Wander-Rastplatz.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 7"]},
+   {"id": "c3", "feature": "w1", "change": "river_restore", "title": "Wilde Passer & Passerschlucht", "text": "4,5 km Gebirgsfluss bleiben wild, frei und geschützt.", "theme": "nature", "contributors": ["🐟 Forelle 3"]},
+   {"id": "c4", "feature": "a8", "change": "solar_roofs", "title": "Solar-Handwerkerzone Moos", "text": "1,9 ha Gewerbedächer erzeugen sauberen Höhen-Sonnenstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 5"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "317 ha Naturpark-Wald Nordost bleiben", "text": "Der große Gebirgswald bleibt unberührtes Klimaschutzgebiet.", "theme": "climate", "contributors": ["🦌 Hirsch 9"]}
+  ]
+ },
+ "siteUrl": "demo/moos_in_passeier-site.json"
+}

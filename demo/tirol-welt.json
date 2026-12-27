@@ -1,0 +1,72 @@
+{
+ "note": "Beispielwelt für Dorf Tirol / Tirolo – historische Wiege Tirols mit Schloss Tirol, Brunnenburg, echter Seilbahn Hochmuth, Erdpyramiden und Burglehenpark. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:15:00.000Z",
+ "answerCount": 10,
+ "place": {
+  "name": "Dorf Tirol",
+  "school": "Volks- & Mittelschule Dorf Tirol (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 609,
+  "terrain": "slope",
+  "E": 664715,
+  "N": 5173092,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Dorf Tirol 2050 – Autofreie Wiege Tirols am Schloss & Hochmuth",
+  "tagline": "Schloss Tirol & Brunnenburg im Grünen, schwebende Seilbahn Hochmuth, Burglehenpark und 100 % Sonnen- & Bergstrom",
+  "summary": "Im Dorf Tirol von 2050 thronen Schloss Tirol und die Brunnenburg über einem autofreien, wunderbar kühlen Panoramadorf am Eingang zum Naturpark Texelgruppe. Rund um Alten Marktplatz, Kirchplatz, Rathaus und die Volks- und Mittelschule flanieren Einheimische und Gäste unter Weinlauben, Kastanienbäumen und sprudelnden Brunnen. Der große Asphaltparkplatz an der Seilbahn Hochmuth weicht einem blühenden Naturpark-Garten, denn leise E-Shuttles und der Panoramalift verbinden Dorf Tirol direkt mit Meran. Zwischen den Erdpyramiden, dem Burglehenpark, dem Pflegezentrum für Vogelfauna und fast 500 Hektar Bio-Obst- und Weingärten lebt Südtirols Geschichte nachhaltig weiter.",
+  "setting": {"terrain": "slope", "river": false, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreier Alter Marktplatz & Schulcampus", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels", "facade_greening"], "description": "Alter Marktplatz, Kirchplatz, Rathaus, Bibliothek, Kindergarten und Volks- & Mittelschule Dorf Tirol.", "anchor": "q1"},
+   {"id": "d2", "name": "Schloss Tirol, Brunnenburg & Erdpyramiden", "kind": "nature", "direction": "nw", "size": "large", "features": ["flower_strips", "benches"], "description": "Landesmuseum Schloss Tirol, Brunnenburg, Greifvogel-Pflegezentrum, Erdpyramiden und 274 Hektar Bergwald.", "anchor": "l14"},
+   {"id": "d3", "name": "Seilbahn Hochmuth & Texel-Wiesen", "kind": "leisure", "direction": "n", "size": "large", "features": ["solar_roofs", "flower_strips", "benches"], "description": "Elektrische Seilbahn Tirol–Hochmuth, entsiegelter Seilbahnpark und sonnige Obstterrassen.", "anchor": "l13"},
+   {"id": "d4", "name": "Burglehenpark, Festplatz & Panorama-Tor", "kind": "mixed", "direction": "se", "size": "large", "features": ["bike_lanes", "street_trees", "rain_gardens"], "description": "Burglehenpark, Festplatz, Sportplatz und grüne E-Shuttle-Verbindung hinunter nach Meran.", "anchor": "a5"},
+   {"id": "d5", "name": "Martinsbrunn & Bio-Weinhänge Südwest", "kind": "farm", "direction": "sw", "size": "large", "features": ["flower_strips", "solar_roofs"], "description": "Park Martinsbrunn, blühende Bio-Wein- und Obsthänge Richtung Gratsch und St. Peter.", "anchor": "a1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Alter Marktplatz & Kirchplatz", "description": "Schattige Bäume, ein kühler Bergbrunnen und das Tiroler Standl beleben das historische Dorfzentrum ganz ohne Autos.", "why": "Schenkt Familien und Kindern Ruhe, Schatten und Begegnung.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "a11"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Klima- & Geschichtscampus Dorf Tirol", "description": "Volks- und Mittelschule, Kindergarten und Bibliothek forschen gemeinsam mit Schloss Tirol an Geschichte, Natur und Klimaschutz.", "why": "Verbindet Heimatgeschichte mit Zukunftskompetenz.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "a2"},
+   {"id": "p3", "district": "d2", "type": "landmark", "shape": "none", "color": null, "name": "Landesmuseum Schloss Tirol & autofreier Schlossweg", "description": "Die historische Stammburg des Landes Tirol bleibt über den grünen, autofreien Schlossweg und durch die Erdpyramiden erreichbar.", "why": "Bewahrt Südtirols berühmtestes Wahrzeichen in stiller Natur.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 2", "🦅 Adler 3"], "anchor": "l14"},
+   {"id": "p4", "district": "d2", "type": "farm", "shape": "none", "color": null, "name": "Landwirtschaftsmuseum Brunnenburg & alte Sorten", "description": "Rund um die Brunnenburg wachsen historische Getreide-, Wein- und Obstsorten – ein lebendiges Archiv alpiner Landwirtschaft.", "why": "Altes Bauernwissen hilft uns, das Klima von 2050 zu meistern.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 4"], "anchor": "l9"},
+   {"id": "p5", "district": "d2", "type": "protection_forest", "shape": "none", "color": null, "name": "Texelgruppe-Schutzwald & Greifvogel-Schutz", "description": "274 Hektar Mischwald rund um Schloss Tirol, Erdpyramiden und das Pflegezentrum für Vogelfauna bieten Adlern und Eulen Heimat.", "why": "Schützt seltene Greifvögel und die steilen Moränenhänge.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3", "🦌 Hirsch 5"], "anchor": "a3"},
+   {"id": "p6", "district": "d3", "type": "cable_car", "shape": "none", "color": null, "name": "Öko-Seilbahn Tirol – Hochmuth", "description": "Mit 100 % Sonnen- und Wasserstrom schweben Einheimische und Wanderer lautlos in Minuten auf 1.361 Meter hinauf zu den Muthöfen.", "why": "Macht den Meraner Höhenweg ohne ein einziges Auto am Berg erreichbar.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 3", "🐐 Steinbock 6"], "anchor": "l13"},
+   {"id": "p7", "district": "d3", "type": "park", "shape": "none", "color": null, "name": "Hochmuth-Blumenpark statt Großparkplatz", "description": "Über 4.000 Quadratmeter Asphalt an der Seilbahn Hochmuth verwandeln sich in einen schattigen Naturpark mit E-Shuttle-Drehscheibe.", "why": "Empfängt Naturpark-Gäste im Grünen statt auf heißem Asphalt.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 7"], "anchor": "a10"},
+   {"id": "p8", "district": "d3", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Holz-Wohnquartier Seminarstraße", "description": "Auf der bestehenden Baufläche entstehen bezahlbare, begrünte Familienwohnungen aus Südtiroler Holz.", "why": "Leistbares Wohnen für junge Menschen aus Dorf Tirol.", "theme": "housing", "wild": false, "size": "large", "count": 2, "contributors": ["🦉 Uhu 2"], "anchor": "a18"},
+   {"id": "p9", "district": "d4", "type": "park", "shape": "none", "color": null, "name": "Erweiterter Burglehenpark & Festplatz", "description": "Der beliebte Burglehenpark verbindet sich mit dem begrünten Festplatz und dem entsiegelten Parkplatz an der Hauptstraße zu einer kühlen Park-Achse.", "why": "Kühle grüne Lunge mitten im südlichen Ortskern.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 7"], "anchor": "a5"},
+   {"id": "p10", "district": "d4", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Shuttle & Panorama-Anbindung nach Meran", "description": "Leise Elektro-Busse im 10-Minuten-Takt und sichere Fuß- und Radwege verknüpfen Dorf Tirol nahtlos mit dem Bahnhof Meran.", "why": "Löst den Ausflugs- und Pendlerverkehr am steilen Hang.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 3"], "anchor": "a7"},
+   {"id": "p11", "district": "d4", "type": "youth_center", "shape": "none", "color": null, "name": "Jugendhaus Check In & Sportpark", "description": "Offener Jugendtreff, Kletterwand, Fahrradwerkstatt und schattige Sportfelder für die Jugend von Dorf Tirol.", "why": "Lebendige Freizeit- und Begegnungsräume direkt im Ort.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 8"], "anchor": "l7"},
+   {"id": "p12", "district": "d5", "type": "vineyard", "shape": "none", "color": null, "name": "Artenreiche Bio-Weinberge & Kastanienhänge", "description": "Fast 100 Hektar sonnige Weinlagen rund um Dorf Tirol und St. Peter blühen voller Kräuter, Trockenmauern und Smaragdeidechsen.", "why": "Kulturlandschaft und Artenvielfalt im perfekten Gleichgewicht.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 4", "🦎 Salamander 9"], "anchor": "a9"},
+   {"id": "p13", "district": "d5", "type": "orchard", "shape": "none", "color": null, "name": "Blühende Apfelgärten & Park Martinsbrunn", "description": "Rund um den 1,5 Hektar großen Park Martinsbrunn wachsen Bio-Äpfel zwischen Wildblumenstreifen und Nistkästen.", "why": "Sichert Bestäuber, Schatten und gesunde Früchte.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 4"], "anchor": "a1"},
+   {"id": "p14", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "Energiegemeinschaft Dorf Tirol (Solar & Wasser)", "description": "Hotels, Schulen und Bauernhöfe erzeugen gemeinsam über Solardächer und Berg-Wasserkraft 100 % sauberen Strom für Seilbahn und Dorf.", "why": "Saubere Energie von bestehenden Dächern ohne Naturverlust.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 6"], "anchor": "a6"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "bridge", "color": "#4fa694", "name": "Schwebender Adler-Steg über den Erdpyramiden", "description": "Ein federleichter Holz- und Glassteg schwebt berührungsfrei über den fragilen Erdpyramiden und lässt Kinder die Kraft von Wind, Regen und Eiszeit bestaunen.", "why": "Schützt das empfindliche Naturdenkmal und macht Geologie magisch erlebbar.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦅 Adler 3", "🦎 Salamander 9"], "anchor": "l25"}
+  ],
+  "energy": [{"source": "solar", "share": 50}, {"source": "hydro", "share": 26}, {"source": "heat_pump", "share": 16}, {"source": "biomass", "share": 8}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Dorf Tirol 2050! Alter Marktplatz, Kirchplatz und Schulcampus sind autofrei, schattig und voller Leben."},
+   {"place": "p3", "text": "Über den grünen Schlossweg und die Erdpyramiden wandert man in völliger Stille zu Schloss Tirol und zur Brunnenburg."},
+   {"place": "p6", "text": "Die Öko-Seilbahn Hochmuth schwebt elektrisch über den neuen Blumenpark hinauf zu den Muthöfen."},
+   {"place": "p9", "text": "Im Süden verbinden Burglehenpark, Festplatz und Jugendhaus grüne Erholung mit schnellen E-Bussen nach Meran."},
+   {"place": "p12", "text": "Und fast 500 Hektar blühende Bio-Wein- und Apfelhänge bewahren die unvergleichliche Panoramalandschaft."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 3", "text": "Weniger Autos hinauf ins Dorf – mit 10-Minuten-E-Bussen und der Hochmuth-Seilbahn geht alles leichter!"},
+   {"from": "🐿️ Eichhörnchen 7", "text": "Verwandelt den riesigen Parkplatz an der Seilbahn in einen blühenden Naturpark-Garten."},
+   {"from": "🦉 Uhu 2", "text": "Schützt Schloss Tirol, Brunnenburg und leistbares Wohnen für unsere Familien."}
+  ],
+  "tensions": [
+   {"topic": "Welterbe-Ausblick & Besucherdruck", "sides": ["Hunderttausende Gäste besuchen jedes Jahr Schloss Tirol und die Sonnenterrasse.", "Steile Straßen und Parkplätze stoßen längst an ihre Grenzen."], "question": "Wie machen wir das ganze Dorf Tirol zur autofreien Vorzeige-Terrasse Südtirols?"}
+  ],
+  "missing": ["Wie schützen wir die empfindlichen Erdpyramiden und Hänge bei immer heftigeren Starkregen?"],
+  "changes": [
+   {"id": "c1", "feature": "s1", "change": "car_free", "title": "Autofreier Schlossweg & Dorfzentrum", "text": "Der Weg zu Schloss Tirol und die Dorfmitte bleiben völlig frei von Autos.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a10", "change": "depave_park", "title": "Blumenpark statt Seilbahn-Parkplatz", "text": "4.019 m² Asphalt an der Hochmuth-Bahn werden zum blühenden Naturpark.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 7"]},
+   {"id": "c3", "feature": "a32", "change": "flower_meadow", "title": "Blühender Garten an der Hauptstraße", "text": "2.756 m² Parkplatz verwandeln sich in eine kühle Blumen-Oase.", "theme": "nature", "contributors": ["🐝 Biene 4"]},
+   {"id": "c4", "feature": "a18", "change": "new_housing", "title": "Holz-Wohnquartier Seminarstraße", "text": "Bezahlbare Familienwohnungen entstehen auf bestehendem Baugrund.", "theme": "housing", "contributors": ["🦉 Uhu 2"]},
+   {"id": "c5", "feature": "a3", "change": "keep", "title": "Texelgruppe-Schutzwald bleibt", "text": "274 Hektar Bergwald schützen Dorf Tirol und die Greifvögel.", "theme": "climate", "contributors": ["🦌 Hirsch 5"]}
+  ]
+ },
+ "siteUrl": "demo/tirol-site.json"
+}

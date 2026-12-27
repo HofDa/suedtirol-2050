@@ -1,0 +1,74 @@
+{
+ "note": "Beispielwelt für Sarntal (Sarnthein) / Sarentino – Salten-Schlern. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T04:58:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Sarntal (Sarnthein)",
+  "school": "Mittelschule Sarntal (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 967,
+  "terrain": "valley",
+  "E": 680351,
+  "N": 5168190,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Sarntal 2050 – Grünes Herz aus Holz, Wasser & Handwerk",
+  "tagline": "Autofreier Kirch- und Griesplatz, wilde junge Talfer, Holz-Handwerk mit Sonnenstrom und E-Takt nach Bozen",
+  "summary": "Im Sarntal von 2050 zeigt das grüne Herz Südtirols, wie Tradition und Zukunft perfekt zusammenpassen. Rund um Kirchplatz, Griesplatz, Rathaus und Schloß Reineck ist das Dorf autofrei und begrünt. Die junge Talfer und der Öttenbach fließen frei durch lebendige Ufer, alle Betriebe in der Handwerker- und Industriezone erzeugen eigenen Sonnenstrom und regionale Holz-Fernwärme, und leise Elektro-Busse im dichten Takt verbinden Sarnthein staufrei mit Bozen.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreier Kirch- & Griesplatz", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Zwischen Pfarrkirche, Rathaus, Griesplatz und Bibliothek gehören die Plätze wieder den Menschen.", "anchor": "s6"},
+   {"id": "d2", "name": "Schul- & Jugendcampus Sarnthein", "kind": "school", "direction": "sw", "size": "medium", "features": ["solar_roofs", "bike_lanes", "rain_gardens"], "description": "Grundschule Klara Pölt, Mittelschule St. Cyprian, Musikschule und Sportzone am Schwimmbad.", "anchor": "l7"},
+   {"id": "d3", "name": "Junge Talfer & Naturbadepark", "kind": "water", "direction": "se", "size": "large", "features": ["flower_strips", "benches"], "description": "Lebendige Bergfluss-Ufer an der Talfer, Naturbadestelle und blühende Wiesen unter Schloß Reineck.", "anchor": "w1"},
+   {"id": "d4", "name": "Sarner Holz-Handwerk & Sonnenstrom", "kind": "work", "direction": "n", "size": "large", "features": ["solar_roofs", "green_roofs", "wooden_buildings"], "description": "Solardächer auf der gesamten Handwerker- und Industriezone, Holz-Fernwärme und moderne Lehrwerkstätten.", "anchor": "a4"},
+   {"id": "d5", "name": "Sarner Bergwald & Almwiesen", "kind": "nature", "direction": "w", "size": "large", "features": ["flower_strips"], "description": "Über 660 Hektar gesunder Mischwald, Latschenkiefern und unverbaute grüne Bergwiesen.", "anchor": "a9"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Pfarrkirche & Schloß Reineck", "description": "Schloß Reineck wacht über ein stilles, grünes Sarnthein voller lebendiger Handwerkskultur.", "why": "Bewahrt die stolze Identität des Sarntals in einer nachhaltigen Zukunft.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 2"], "anchor": "l9"},
+   {"id": "p2", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Bergwasser-Brunnen am Kirchplatz", "description": "Klares Sarner Quellwasser plätschert aus Lärchenholz- und Porphyr-Trögen mitten auf dem Dorfplatz.", "why": "Erfrischender Treffpunkt für Kinder, Einheimische und Wanderer.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🐟 Forelle 3"], "anchor": "s6"},
+   {"id": "p3", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Sarner Handwerks- & Bauernmarkt", "description": "Federkielstickerei, Latschenkiefer, Holzwaren, Bergkäse und Brot direkt am autofreien Griesplatz.", "why": "Sichert echte regionale Wertschöpfung direkt im Tal.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 5"], "anchor": "s7"},
+   {"id": "p4", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Offene Bibliothek & Musik-Treff", "description": "Lesegarten, Musikproben und offene Lernräume für Kinder und Jugendliche aus allen Fraktionen.", "why": "Kultur und Wissen mitten im Dorf für alle zugänglich.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 4"], "anchor": "l5"},
+   {"id": "p5", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Grüner Schulcampus Sarnthein", "description": "Grundschule, Mittelschule und Musikschule mit entsiegeltem Hof, Holzwerkstatt und Solardach.", "why": "Praxisnahes Lernen im Grünen mitten im Dorf.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "l7"},
+   {"id": "p6", "district": "d2", "type": "youth_center", "shape": "none", "color": null, "name": "Sarner Jugendhaus & Bike-Treff", "description": "Selbstverwalteter Jugendtreff mit Proberaum, Repair-Café und direktem Weg zur Sportzone.", "why": "Damit Jugendliche im Sarntal ihre eigenen Ideen leben können.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 6"], "anchor": "a7"},
+   {"id": "p7", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilde junge Talfer", "description": "Breite Kiesbänke, Weiden und schattige Uferpfade an der Talfer schützen das Tal und Bozen vor Hochwasser.", "why": "Lebendige Bäche oben im Tal schützen alle weiter unten.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 3"], "anchor": "w1"},
+   {"id": "p8", "district": "d3", "type": "swimming_pond", "shape": "none", "color": null, "name": "Natur-Badepark Sarnthein", "description": "Biologisch gereinigter Schwimmteich neben dem Freibad mit Lärchenholz-Stegen und Schattenbäumen.", "why": "Kostenlose Sommer-Erfrischung für alle Familien.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 3"], "anchor": "a6"},
+   {"id": "p9", "district": "d3", "type": "hydro_plant", "shape": "none", "color": null, "name": "Fischfreundliche Talfer-Wasserkraft", "description": "Saubere Kleinwasserkraft mit natürlicher Fischtreppe liefert rund um die Uhr regionalen Strom.", "why": "Stabile Energie im Winter wie im Sommer.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 2"], "anchor": "w2"},
+   {"id": "p10", "district": "d4", "type": "workshop", "shape": "none", "color": null, "name": "Zukunfts-Holzwerkstatt Sarntal", "description": "Offene Holz-, Design- und Lehrwerkstatt mit Solardach – alte Handwerkskunst trifft nachhaltige Technik.", "why": "Schafft spannende, klimafreundliche Lehrstellen direkt im Tal.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "a4"},
+   {"id": "p11", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Sarner Holz-Fernwärme", "description": "Restholz aus den umliegenden Wäldern und Sägewerken heizt ganz Sarnthein sauber und rauchfrei.", "why": "100 % regionale Wärme ohne importiertes Öl.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a3"},
+   {"id": "p12", "district": "d4", "type": "bus_stop", "shape": "none", "color": null, "name": "E-Express Sarntal – Bozen", "description": "Leise Elektro-Busse im 15-Minuten-Takt mit Fahrradmitnahme bringen Pendler und Schüler staufrei nach Bozen.", "why": "Spart tausende Autofahrten durch das enge Tal.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 1", "🦅 Adler 2"], "anchor": "s4"},
+   {"id": "p13", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Sarner Vollholz-Wohnhöfe", "description": "Gesunde, leistbare Wohnungen aus heimischem Holz mit begrünten Balkonen für junge Familien und Ältere.", "why": "Nachhaltiges Bauen mit dem eigenen Rohstoff Holz.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 4"], "anchor": "a18"},
+   {"id": "p14", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Gemischter Sarner Bergwald", "description": "Lärchen, Zirben, Fichten und Laubbäume bilden einen klimafitten Schutzwald über dem Tal.", "why": "Schützt Straßen und Dörfer sicher vor Muren und Lawinen.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a9"},
+   {"id": "p15", "district": "d5", "type": "beehives", "shape": "none", "color": null, "name": "Blühende Bergwiesen & Bienen", "description": "Über 130 Hektar artenreiche Wiesen im Westen von Sarnthein bleiben unverbaut und voller Wildbienen.", "why": "Schützt Alpenblumen, Insekten und die Kulturlandschaft.", "theme": "nature", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 5"], "anchor": "a1"},
+   {"id": "p16", "district": "d3", "type": "custom", "shape": "giant_tree", "color": "#458f48", "name": "Sarner Zirben-Wunderbaum", "description": "Ein riesiger begehbarer Holz- und Baumturm duftet nach Zirbe und bietet Aussicht über das ganze grüne Tal.", "why": "Symbol für das Holzhandwerk und den Wald des Sarntals.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐻 Bär 7", "🐿️ Eichhörnchen 6"], "anchor": "a5"}
+  ],
+  "energy": [{"source": "hydro", "share": 38}, {"source": "biomass", "share": 30}, {"source": "solar", "share": 26}, {"source": "heat_pump", "share": 6}],
+  "tour": [
+   {"place": "p2", "text": "Willkommen im Sarntal 2050! Rund um Kirchplatz und Griesplatz ist es still, grün und autofrei."},
+   {"place": "c2", "text": "Der frühere Asphaltparkplatz am Griesplatz wurde entsiegelt und ist heute ein schattiger Dorfpark."},
+   {"place": "p7", "text": "Entlang der jungen Talfer sorgen naturnahe Ufer für Hochwasserschutz und kühle Erholung."},
+   {"place": "p10", "text": "In der Handwerkerzone verbinden sich Solardächer, Holz-Fernwärme und moderne Lehrwerkstätten."},
+   {"place": "p1", "text": "Schloß Reineck blickt über ein grünes, selbstbewusstes und klimafreundliches Tal."}
+  ],
+  "voices": [
+   {"from": "🦊 Fuchs 1", "text": "Häufige, schnelle E-Busse nach Bozen, damit junge Leute nicht zwei Autos brauchen!"},
+   {"from": "🐻 Bär 7", "text": "Baut unsere neuen Häuser mit unserem eigenen Sarner Holz."},
+   {"from": "🐝 Biene 5", "text": "Bewahrt unsere stillen Bergwiesen und Wälder rund um Sarnthein."}
+  ],
+  "tensions": [
+   {"topic": "Pendeln nach Bozen & Arbeitsplätze im Tal", "sides": ["Viele Sarnerinnen und Sarner arbeiten in Bozen und brauchen schnelle Verbindungen.", "Gleichzeitig stärken Werkstätten, Coworking und Handwerk direkt im Tal die Dorfgemeinschaft."], "question": "Wie schaffen wir mehr gute Arbeitsplätze direkt im Sarntal und machen den Bus nach Bozen schneller als das Auto?"}
+  ],
+  "missing": ["Wie verbinden wir abgelegene Höfe in Pens, Reinswald und Durnholz auch im Winter klimafreundlich mit dem Hauptort?"],
+  "changes": [
+   {"id": "c1", "feature": "q1", "change": "car_free", "title": "Autofreies Sarnthein", "text": "Kirchplatz, Griesplatz und Ortskern sind ruhig, begrünt und autofrei.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a17", "change": "depave_park", "title": "Griesplatz-Parkplatz wird Dorfpark", "text": "Über 3.000 m² Asphalt werden entsiegelt und werden zum kühlen Treffpunkt.", "theme": "climate", "contributors": ["🐟 Forelle 3"]},
+   {"id": "c3", "feature": "a28", "change": "flower_meadow", "title": "Blumenwiese Runggener Straße", "text": "Statt parkender Autos blühen Bergblumen am Dorfrand.", "theme": "nature", "contributors": ["🐝 Biene 5"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Renaturierte Talfer", "text": "Kiesbänke, Weiden und natürliche Flutmulden entlang der jungen Talfer.", "theme": "nature", "contributors": ["🐟 Forelle 3"]},
+   {"id": "c5", "feature": "a4", "change": "solar_roofs", "title": "Solardächer Handwerkerzone", "text": "Alle Werkstätten und Hallen liefern sauberen Sonnenstrom für das Tal.", "theme": "energy", "contributors": ["🐻 Bär 7"]},
+   {"id": "c6", "feature": "a1", "change": "keep", "title": "Sarner Bergwiesen bleiben", "text": "Die weiten offenen Wiesen bleiben unverbaut für Natur und Landwirtschaft.", "theme": "nature", "contributors": ["🐝 Biene 5"]}
+  ]
+ },
+ "siteUrl": "demo/sarntal-site.json"
+}

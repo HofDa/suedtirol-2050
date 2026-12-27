@@ -1,0 +1,72 @@
+{
+ "note": "Beispielwelt für Jenesien / San Genesio Atesino auf dem sonnigen Hochplateau am Salten über Bozen – Haflinger-Heimat, Lärchenwiesen, Seilbahn-Verbindung und 887 ha Wald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T06:15:00.000Z",
+ "answerCount": 8,
+ "place": {
+  "name": "Jenesien",
+  "school": "Grundschule & Bibliothek Jenesien (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 1089,
+  "terrain": "plateau",
+  "E": 678774,
+  "N": 5156137,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Jenesien 2050 – Seilbahn- & Lärchenwiesendorf über Bozen",
+  "tagline": "Neue Panorama-Seilbahn aus Bozen, autofreies Dorf am Salten, Haflinger-Wiesen und 887 Hektar Klimawald",
+  "summary": "Im Jenesien von 2050 schweben Pendler, Kinder und Ausflügler in wenigen Minuten mit der neuen, barrierefreien Seilbahn aus der heißen Talstadt Bozen direkt hinauf auf das angenehm kühle 1.089-Meter-Hochplateau! Die steile Landesstraße ist endlich leise, der riesige Parkplatz am Simml ist zu einer blühenden Salten-Lärchenwiese geworden, und rund um Rathaus, Bibliothek und Kitas spielen Kinder ohne Verkehrslärm. Über 880 Hektar lichter Lärchen- und Mischwald schützen die Heimat der Haflingerpferde, das Natur-Freibad glitzert mit Dolomitenblick, und Solardächer plus Holz-Fernwärme versorgen das ganze Hochplateau klimaneutral.",
+  "setting": {"terrain": "plateau", "river": false, "lake": false, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "none", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreier Dorfkern Jenesien", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "wooden_buildings", "benches", "street_trees"], "description": "Rathaus, Bibliothek, Kitas, Dorfstraße und Schrann als sonniger, ruhiger Dorfmittelpunkt.", "anchor": "q1"},
+   {"id": "d2", "name": "Salten-Lärchenwiesen & Aster Arena", "kind": "nature", "direction": "nw", "size": "large", "features": ["flower_strips", "benches"], "description": "Europas höchstgelegenes Lärchenwiesen-Plateau am Salten, Haflinger-Höfe und Aster Arena.", "anchor": "a6"},
+   {"id": "d3", "name": "Seilbahn-Tor & Solar-Handwerk Südwest", "kind": "energy", "direction": "sw", "size": "large", "features": ["solar_roofs", "bike_lanes", "green_roofs"], "description": "Seilbahn-Anbindung nach Bozen, 3,1 Hektar Solardächer in der Handwerkerzone und 385 Hektar Hangwald.", "anchor": "a4"},
+   {"id": "d4", "name": "Natur-Freibad & Sonnenhänge Südost", "kind": "leisure", "direction": "se", "size": "medium", "features": ["flower_strips", "benches"], "description": "Schwimmbad Jenesien, Tennisplatz, Pittertschol und herrlicher Blick auf Rosengarten und Latemar.", "anchor": "a10"},
+   {"id": "d5", "name": "Großer Klimawald Nordost", "kind": "nature", "direction": "ne", "size": "large", "features": ["flower_strips"], "description": "Fast 500 Hektar artenreicher Lärchen- und Mischwald entlang des Jenesierbachs Richtung Afing.", "anchor": "a1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Autofreier Dorf- & Bibliotheksplatz Jenesien", "description": "Rathaus, Bibliothek und Kitas öffnen sich auf einen sonnigen Platz aus Porphyr und Lärchenholz mit Trinkbrunnen und Obstbäumen.", "why": "Schafft Ruhe und sichere Wege mitten im Dorf.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "l1"},
+   {"id": "p2", "district": "d1", "type": "school", "shape": "none", "color": null, "name": "Salten-Waldschule & Kitas Jenesien", "description": "Kinder lernen draußen auf den nahen Lärchenwiesen, pflegen einen Schulgarten und nutzen 100 % Sonnenstrom vom Schuldach.", "why": "Direktes Lernen in einer der schönsten Kulturlandschaften Südtirols.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "l3"},
+   {"id": "p3", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Schrann-Garten statt Parkplatz", "description": "Die zentralen Parkplätze an Schrann und Franziskusweg werden entsiegelt und zu grünen Begegnungsgärten.", "why": "Mehr Schatten und Platz für Kinder im Dorfkern.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a23"},
+   {"id": "p4", "district": "d2", "type": "meadow", "shape": "none", "color": null, "name": "Blühende Salten-Lärchenwiesen & Haflinger", "description": "Die weltberühmten lichten Lärchenwiesen mit Krokussen im Frühling und goldenen Nadeln im Herbst bleiben autofrei geschützt.", "why": "Einzigartiges Natur- und Kulturerbe der Haflingerpferde.", "theme": "nature", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 4", "🦌 Hirsch 5"], "anchor": "a11"},
+   {"id": "p5", "district": "d2", "type": "park", "shape": "none", "color": null, "name": "Salten-Naturtor statt Simml-Parkplatz", "description": "Fast 6.900 Quadratmeter Asphaltparkplatz am Simml verwandeln sich in eine blühende Lärchen-Lichtung mit E-Shuttle-Haltestelle.", "why": "Schluss mit Ausflugs-Blech am Eingang zum stillen Salten.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 3", "🐝 Biene 4"], "anchor": "a19"},
+   {"id": "p6", "district": "d2", "type": "sports_field", "shape": "none", "color": null, "name": "Grüne Aster Arena & Jugend-Reitpark", "description": "Die 2,7 Hektar große Sport- und Reit-Arena wird mit Solardächern, schattigen Bäumen und E-Shuttle-Anbindung zum Vorbild.", "why": "Verbindet Tradition der Haflinger mit klimafreundlichem Sport.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 6"], "anchor": "a6"},
+   {"id": "p7", "district": "d3", "type": "cable_car", "shape": "none", "color": null, "name": "Neue Panorama-Seilbahn Bozen – Jenesien", "description": "In nur 7 Minuten schweben Pendler, Schüler und hitzegeplagte Bozner lautlos und elektrisch 800 Höhenmeter aus dem Tal herauf!", "why": "Die umweltfreundlichste Lebensader zwischen Stadt und Bergdorf.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 7", "🦊 Fuchs 1"], "anchor": "s1"},
+   {"id": "p8", "district": "d3", "type": "solar_field", "shape": "none", "color": null, "name": "Sonnen-Handwerkerzone & Holz-Fernwärme", "description": "3,1 Hektar Gewerbedächer liefern sauberen Sonnenstrom für Seilbahn, E-Busse und Handwerk – ergänzt durch heimische Holz-Fernwärme.", "why": "100 % saubere Bergenergie direkt vom eigenen Hochplateau.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a4"},
+   {"id": "p9", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "Steilhang-Schutzwald über Bozen", "description": "385 Hektar stabiler Mischwald an den steilen Hängen Richtung Bozen kühlen die Luft und sichern die Bergflanke.", "why": "Grüne Klimaanlage für Jenesien und die Talstadt Bozen.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 5"], "anchor": "a3"},
+   {"id": "p10", "district": "d4", "type": "swimming_pond", "shape": "none", "color": null, "name": "Dolomiten-Naturbad Jenesien", "description": "Das Freibad wird zum biologisch gefilterten Naturschwimmteich mit schattigen Liegewiesen und grandiosem Rosengarten-Blick.", "why": "Kühle Sommer-Erholung auf 1.089 Metern Höhe ohne Chemie.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 9"], "anchor": "a10"},
+   {"id": "p11", "district": "d4", "type": "farm", "shape": "none", "color": null, "name": "Sonnige Berghöfe & Kastanien-Markt", "description": "Heumilchkäse, Krapfen, Honig, Beeren und Gemüse direkt von den Höfen rund um Jenesien, Afing und Flaas.", "why": "Erhält die lebendige Berglandwirtschaft am Tschögglberg.", "theme": "food", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 4"], "anchor": "a2"},
+   {"id": "p12", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Jenesier Lärchenholz-Wohnhöfe", "description": "Bezahlbare, warme Familienwohnungen aus regionalem Lärchenholz in Gehweite zu Schule und Seilbahn.", "why": "Damit junge Familien trotz Nähe zu Bozen leistbar im Dorf bleiben.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 2"], "anchor": "a5"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Großer Mischwald am Jenesierbach", "description": "Fast 500 Hektar klimafitter Bergwald rund um den Jenesierbach sichern Trinkwasserquellen und Artenvielfalt.", "why": "Unersetzlicher Wasserspeicher auf dem Hochplateau.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 5"], "anchor": "a1"},
+   {"id": "p14", "district": "d5", "type": "water_retention", "shape": "none", "color": null, "name": "Quell- & Regen-Schwammteiche am Salten", "description": "Natürliche Rückhalteteiche bewahren Schneeschmelze und Sommergewitter für trockene Wochen.", "why": "Sichert Wasser für Wiesen, Tiere und Dorf im Klimawandel.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 9"], "anchor": "w1"},
+   {"id": "p15", "district": "d4", "type": "custom", "shape": "tower", "color": "#d8a454", "name": "Goldener Lärchen- & Dolomiten-Blickturm", "description": "Ein begehbarer Turm aus heimischem Lärchenholz zeigt Kindern den 360-Grad-Blick vom Ortler bis zum Rosengarten und misst live die klare Bergluft.", "why": "Feiert die unvergleichliche Panoramalage von Jenesien hoch über Bozen.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦅 Adler 7", "🦉 Uhu 2"], "anchor": "a20"}
+  ],
+  "energy": [{"source": "solar", "share": 42}, {"source": "biomass", "share": 34}, {"source": "hydro", "share": 14}, {"source": "heat_pump", "share": 10}],
+  "tour": [
+   {"place": "p7", "text": "Willkommen in Jenesien 2050! In sieben leisen Minuten schwebt die neue Panorama-Seilbahn aus Bozen direkt aufs kühle Hochplateau."},
+   {"place": "p1", "text": "Rund um Rathaus, Bibliothek und Waldschule ist das Dorfzentrum still, holzgebaut und autofrei."},
+   {"place": "p5", "text": "Wo früher 6.800 m² Parkplatz am Simml lagen, empfängt heute eine blühende Lärchenwiese die Besucher des Salten."},
+   {"place": "p10", "text": "Das Dolomiten-Naturbad bietet Abkühlung mit freiem Blick auf Rosengarten und Latemar."},
+   {"place": "p13", "text": "Und fast 900 Hektar klimafitter Lärchen- und Mischwald schützen die Heimat der Haflinger für alle kommenden Generationen."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 7", "text": "Die neue Seilbahn nach Bozen ist das Wichtigste für uns – schnell, leise und nie wieder Stau!"},
+   {"from": "🐝 Biene 4", "text": "Schützt unsere goldenen Lärchenwiesen am Salten vor Autos und neuen Parkplätzen."},
+   {"from": "🦉 Uhu 2", "text": "Baut bezahlbare Holzhäuser für junge Leute aus Jenesien, Afing und Flaas."}
+  ],
+  "tensions": [
+   {"topic": "Ausflugsziel Salten & Ruhe am Berg", "sides": ["Bei 38 Grad in Bozen suchen Tausende Abkühlung auf dem kühlen Salten.", "Autos verstopfen am Wochenende Straßen und Wiesen rund um Jenesien."], "question": "Wie sorgen Seilbahn, E-Shuttles und autofreie Lärchenwiesen für Erholung ohne Überlastung?"}
+  ],
+  "missing": ["Wie vernetzen wir die verstreuten Fraktionen Afing, Flaas, Glaning und Nobls im dichten Takt mit E-Kleinbussen?"],
+  "changes": [
+   {"id": "c1", "feature": "s3", "change": "car_free", "title": "Autofreie Dorfstraße Jenesien", "text": "Das Herz von Jenesien gehört Fußgängern, Kindern und Bänken.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a19", "change": "depave_park", "title": "Lärchen-Lichtung statt Simml-Parkplatz", "text": "6.852 m² Asphalt werden entsiegelt und zur blühenden Salten-Wiese.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c3", "feature": "a20", "change": "flower_meadow", "title": "Blumenwiese am Pichl", "text": "1.669 m² Parkplatz verwandeln sich in Bergblumenwiesen.", "theme": "nature", "contributors": ["🐝 Biene 4"]},
+   {"id": "c4", "feature": "a4", "change": "solar_roofs", "title": "Solardächer Handwerkerzone", "text": "3,1 Hektar Gewerbedächer liefern sauberen Höhenstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 8"]},
+   {"id": "c5", "feature": "a1", "change": "keep", "title": "Jenesier Bergwald bleibt unberührt", "text": "486 Hektar Wald sichern Klima, Quellen und Artenvielfalt.", "theme": "climate", "contributors": ["🦌 Hirsch 5"]}
+  ]
+ },
+ "siteUrl": "demo/jenesien-site.json"
+}

@@ -1,0 +1,75 @@
+{
+ "note": "Beispielwelt für Eppan an der Weinstraße / Appiano – St. Michael im Überetsch. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:18:00.000Z",
+ "answerCount": 10,
+ "place": {
+  "name": "Eppan an der Weinstraße",
+  "school": "Mittelschule & Grundschule St. Michael Eppan (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 414,
+  "terrain": "slope",
+  "E": 673486,
+  "N": 5147113,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Eppan 2050 – Kühle Burgen- & Gartenstadt im Überetsch",
+  "tagline": "Überetsch-Tram nach Bozen, schattige Weinhügel, autofreies St. Michael und lebendige Ansitze",
+  "summary": "Im Eppan von 2050 verbindet eine leise Überetsch-Tram die Dörfer von St. Michael über Girlan und Frangart direkt mit Bozen – der morgendliche Stau an der Umfahrungsstraße gehört der Vergangenheit an. Rund um Rathausplatz, Lanserhaus und Kapuzinerstraße flanieren Kinder und Erwachsene unter schattigen Bäumen und plätschernden Wasserläufen. Der alte Tetterparkplatz ist ein kühler Bürgerpark mit Trinkbrunnen, die historischen Schlösser Gandegg, Englar und Moos-Schulthaus liegen inmitten artenreicher Bio-Weingärten, und die kühlen Eislöcher inspirieren natürliche Klimaoasen im ganzen Überetsch.",
+  "setting": {"terrain": "slope", "river": false, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": true, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreies Zentrum St. Michael", "kind": "center", "direction": "center", "size": "large", "features": ["car_free", "street_trees", "benches", "water_channels", "facade_greening"], "description": "Rathausplatz, Kapuzinerstraße, Lanserhaus und Hans-Weber-Tyrol-Platz als kühle, grüne Fußgängerzone.", "anchor": "q1"},
+   {"id": "d2", "name": "Zweisprachiger Schul- & Jugendcampus", "kind": "school", "direction": "sw", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Grundschule, Mittelschule, Scuola media Pascoli, Bibliothek und Jugendtreff JUMP auf kurzen, sicheren Wegen.", "anchor": "a4"},
+   {"id": "d3", "name": "Schlösser-, Wein- & Eislöcher-Hügel", "kind": "nature", "direction": "w", "size": "large", "features": ["flower_strips", "benches"], "description": "Schloss Gandegg, Englar, Moos-Schulthaus, Freudenstein und die kühlen Eislöcher inmitten blühender Bio-Weinberge.", "anchor": "l21"},
+   {"id": "d4", "name": "Rastwiesen-Park & Überetsch-Tram", "kind": "mixed", "direction": "ne", "size": "large", "features": ["solar_roofs", "green_roofs", "bike_lanes", "street_trees"], "description": "Grünes Wohnen an den Rastwiesen, Sonnenstrom aus der Handwerkerzone und schnelle Tram-Haltestelle Richtung Bozen.", "anchor": "a1"},
+   {"id": "d5", "name": "Gander Obst- & Familiengärten", "kind": "farm", "direction": "s", "size": "medium", "features": ["wooden_buildings", "flower_strips", "solar_roofs"], "description": "Vielfältige Obst- und Weingärten mit Agri-PV, Regenwasserspeichern und sicheren Radwegen Richtung Kaltern.", "anchor": "q2"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Grüner Rathaus- & St.-Michael-Platz", "description": "Kastanienbäume, Sitzstufen und ein langer Wasserlauf verwandeln das Zentrum von St. Michael in ein kühles Sommer-Wohnzimmer.", "why": "Kühlt die heiße Überetsch-Sonne um mehrere Grad herunter.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2", "🦅 Adler 5"], "anchor": "a2"},
+   {"id": "p2", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Eislöcher-Kühlbrunnen am Lanserhaus", "description": "Kühles Porphyr-Quellwasser und feiner Wassernebel machen die Kapuzinerstraße selbst an 35-Grad-Tagen angenehm.", "why": "Bringt die natürliche Frische der Eislöcher mitten ins Dorf.", "theme": "climate", "wild": false, "size": "small", "count": 2, "contributors": ["🦎 Salamander 3"], "anchor": "l4"},
+   {"id": "p3", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Tetterpark statt Tetterparkplatz", "description": "Aus 5.600 Quadratmetern heißem Asphalt wird ein schattiger Bürgergarten mit Spielbach, Bäumen und Open-Air-Kino.", "why": "Entsiegelt das Zentrum und schluckt Starkregen.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 1", "🐝 Biene 8"], "anchor": "a3"},
+   {"id": "p4", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Zweisprachiges Wissenshaus & Bibliothek", "description": "Die Mittelpunktsbibliothek Überetsch öffnet einen Dachgarten zum Lesen, Lernen und gemeinsamen Sprachentauschen.", "why": "Stärkt das Miteinander zwischen Deutsch und Italienisch in Eppan.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 4"], "anchor": "l8"},
+   {"id": "p5", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Gemeinsamer Schulcampus St. Michael", "description": "Mittelschule, Grundschule und Scuola media Pascoli teilen sich einen grünen Schulwald, Werkstätten und Solardächer.", "why": "Schule wird ein kühler, lebendiger Begegnungsort für alle.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 2", "🦔 Igel 6"], "anchor": "a4"},
+   {"id": "p6", "district": "d2", "type": "youth_center", "shape": "none", "color": null, "name": "Jugendtreff JUMP & Skate-Hof", "description": "Proberäume, Repair-Café für Räder und eine überdachte Bühne direkt neben dem Musikpavillon.", "why": "Gibt Jugendlichen im Überetsch eigene kreative Räume.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 7"], "anchor": "l9"},
+   {"id": "p7", "district": "d2", "type": "bike_station", "shape": "none", "color": null, "name": "Überetsch-Rad-Drehscheibe", "description": "Überdachte Fahrradgarage mit E-Lastenrädern an der alten Überetscher Bahntrasse Richtung Bozen und Kaltern.", "why": "Macht das Rad im Überetsch schneller als das Auto.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 5"], "anchor": "a22"},
+   {"id": "p8", "district": "d3", "type": "landmark", "shape": "none", "color": null, "name": "Burgen- & Kulturpfad Moos-Schulthaus", "description": "Ein autofreier Wander- und Radweg verbindet Schloss Moos-Schulthaus, Gandegg, Englar und Freudenstein ohne Parkplatzlärm.", "why": "Bewahrt das einzigartige Burgen-Erbe Eppans.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 4"], "anchor": "l21"},
+   {"id": "p9", "district": "d3", "type": "vineyard", "shape": "none", "color": null, "name": "Artenreiche Bio-Weinberge am Gleif", "description": "Zwischen den Reben blühen Kräuter, Trockenmauern bieten Eidechsen Schutz und Tröpfchenbewässerung spart Wasser.", "why": "Kulturlandschaft und Naturschutz gehen Hand in Hand.", "theme": "food", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 8", "🦎 Salamander 3"], "anchor": "a8"},
+   {"id": "p10", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "Klima-Wunder Eislöcher & Bergwald", "description": "Der kühle Mischwald rund um den Gandberg und die Eislöcher bleibt streng geschützt und speichert Regenwasser.", "why": "Einzigartiges Naturphänomen und kühle Lunge für heiße Sommer.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a35"},
+   {"id": "p11", "district": "d4", "type": "tram_stop", "shape": "none", "color": null, "name": "Überetsch-Tram Haltestelle Eppan-Bahnhof", "description": "Alle 10 Minuten gleitet die leise Straßenbahn von Kaltern über St. Michael direkt zum Bozner Bahnhof.", "why": "Befreit das Überetsch vom täglichen Pendlerstau.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦅 Adler 5", "🦊 Fuchs 2"], "anchor": "s17"},
+   {"id": "p12", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Holz-Wohnquartier an den Rastwiesen", "description": "Bezahlbare, begrünte Holzwohnungen für Jung und Alt mit Gemeinschaftsgarten und Carsharing am Maria-Rast-Weg.", "why": "Wohnen in Eppan bleibt auch 2050 für Einheimische leistbar.", "theme": "housing", "wild": false, "size": "large", "count": 2, "contributors": ["🦔 Igel 6"], "anchor": "a14"},
+   {"id": "p13", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Sonnen- & Batterie-Park Handwerkerstraße", "description": "Über 11 Hektar Handwerksdächer erzeugen Sonnenstrom und speichern ihn für die ganze Gemeinde Eppan.", "why": "Nutzt bestehende Dächer statt wertvoller Wiesen und Reben.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 10"], "anchor": "a12"},
+   {"id": "p14", "district": "d5", "type": "agri_pv", "shape": "none", "color": null, "name": "Schatten-Agri-PV über Apfel- & Beerengärten", "description": "Lichtdurchlässige Solar-Dächer schützen die Äpfel bei Girlan und Gand vor Hagel und liefern sauberen Strom.", "why": "Doppelte Ernte aus Sonne und Obst im Klimawandel.", "theme": "energy", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 8"], "anchor": "a19"},
+   {"id": "p15", "district": "d5", "type": "water_retention", "shape": "none", "color": null, "name": "Regen-Schwammpark am Furglauerbach", "description": "Naturnahe Rückhaltebecken fangen Sommergewitter auf und speisen im Hochsommer die Gärten und Brunnen.", "why": "Schützt vor Überflutung und Trockenheit zugleich.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 11"], "anchor": "w1"},
+   {"id": "p16", "district": "d5", "type": "market", "shape": "none", "color": null, "name": "Überetscher Bauern- & Obstmarkt", "description": "Direktverkauf für Trauben, Äpfel, Kastanien, Brot und Gemüse aus allen Eppaner Fraktionen.", "why": "Kurze Wege vom Feld auf den Tisch.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 1"], "anchor": "a17"},
+   {"id": "p17", "district": "d3", "type": "custom", "shape": "arch", "color": "#4ab394", "name": "Kühler Eislöcher-Windbogen", "description": "Ein begrünter Natursteinbogen lenkt abends die kühle Fallluft vom Mendelhang sanft durch die Gassen von St. Michael.", "why": "Eine natürliche Klimaanlage ganz ohne Strom.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 3", "🦊 Fuchs 2"], "anchor": "a20"}
+  ],
+  "energy": [{"source": "solar", "share": 52}, {"source": "biomass", "share": 18}, {"source": "heat_pump", "share": 14}, {"source": "hydro", "share": 10}, {"source": "geothermal", "share": 6}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Eppan 2050! Der Rathausplatz und die Kapuzinerstraße in St. Michael sind autofrei, grün und kühl."},
+   {"place": "p3", "text": "Wo früher der große Tetterparkplatz in der Sonne glühte, liegt heute der schattige Tetterpark."},
+   {"place": "p11", "text": "An der Bahnhofstraße gleitet alle zehn Minuten die Überetsch-Tram Richtung Bozen und Kaltern vorbei."},
+   {"place": "p8", "text": "Westlich des Dorfes verbindet der stille Burgenpfad Schloss Moos-Schulthaus, Gandegg und Englar mitten durch Bio-Weingärten."},
+   {"place": "p17", "text": "Und der grüne Windbogen bringt abends die natürliche Kühle der Mendel und der Eislöcher bis ins Zentrum."}
+  ],
+  "voices": [
+   {"from": "🦊 Fuchs 2", "text": "Bitte baut endlich die Bahn oder Tram ins Überetsch – wir stehen jeden Morgen im Stau!"},
+   {"from": "🦎 Salamander 3", "text": "Macht die Parkplätze im Zentrum zu schattigen Parks mit Wasser."},
+   {"from": "🦉 Uhu 4", "text": "Deutsche und italienische Schulen sollten noch öfter gemeinsam Projekte machen."}
+  ],
+  "tensions": [
+   {"topic": "Autos & Parkplätze vs. kühler Ortskern", "sides": ["Geschäfte fürchten weniger Kunden ohne Parkplätze direkt vor der Tür.", "Familien und Kinder wünschen sich schattige, sichere Plätze ohne Hitze und Abgase."], "question": "Wie stärken Tram, Radwege und begrünte Plätze sogar die kleinen Läden in St. Michael?"}
+  ],
+  "missing": ["Wie schützen wir in trockenen Sommern die alten Kastanien- und Mischwälder am Mendelhang vor Waldbränden?"],
+  "changes": [
+   {"id": "c1", "feature": "s2", "change": "car_free", "title": "Autofreie Kapuzinerstraße", "text": "Die historische Einkaufsstraße wird zur begrünten Fußgängerzone mit Wasserlauf und Sitzbänken.", "theme": "mobility", "contributors": ["🦊 Fuchs 2"]},
+   {"id": "c2", "feature": "s17", "change": "tram", "title": "Überetsch-Tram auf der alten Bahntrasse", "text": "Die leise Straßenbahn verbindet St. Michael, Girlan, Kaltern und Bozen im 10-Minuten-Takt.", "theme": "mobility", "contributors": ["🦅 Adler 5"]},
+   {"id": "c3", "feature": "a3", "change": "depave_park", "title": "Tetterpark statt Asphaltparkplatz", "text": "5.670 m² Asphalt werden entsiegelt und zum kühlen Bürgerpark mit Bäumen.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 1"]},
+   {"id": "c4", "feature": "a12", "change": "solar_roofs", "title": "Solarkraftwerk Handwerkerzone", "text": "Alle Hallendächer an der Handwerkerstraße liefern sauberen Strom fürs Überetsch.", "theme": "energy", "contributors": ["🐐 Steinbock 10"]},
+   {"id": "c5", "feature": "a14", "change": "new_housing", "title": "Bezahlbares Holz-Quartier Maria-Rast", "text": "Auf der Baustelle entstehen grüne Mehrgenerationen-Wohnungen aus Holz.", "theme": "housing", "contributors": ["🦔 Igel 6"]},
+   {"id": "c6", "feature": "a8", "change": "keep", "title": "Bio-Weinhügel bleiben erhalten", "text": "Die sonnigen Weinberge rund um die Eppaner Schlösser bleiben unverbaut.", "theme": "nature", "contributors": ["🐝 Biene 8"]}
+  ]
+ },
+ "siteUrl": "demo/eppan-site.json"
+}

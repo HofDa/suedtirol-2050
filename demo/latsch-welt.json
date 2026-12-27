@@ -1,0 +1,73 @@
+{
+ "note": "Beispielwelt für Latsch / Laces im Vinschgau mit echter Seilbahn St. Martin im Kofel, Vinschger Bahn, AquaForum und Etsch. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:35:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Latsch",
+  "school": "Mittelschule & Grundschule Latsch (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 639,
+  "terrain": "valley",
+  "E": 642377,
+  "N": 5164322,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Latsch 2050 – Bahn-, Seilbahn- & Apfel-Park im Vinschgau",
+  "tagline": "Grüner Hauptplatz an Burg Latsch, schwebende Seilbahn nach St. Martin, blühender Latschanderwaal und E-Bahn",
+  "summary": "Im Latsch von 2050 verbinden sich moderne Schienen- und Seilbahnmobilität mit lebendiger Vinschger Gartenkultur. Rund um Hauptplatz, Burg Latsch, Rathaus und Spitalkirche ist das Zentrum autofrei, schattig und voller Begegnung. Direkt vom Bahnhof Latsch fährt die elektrische Vinschger Bahn alle 15 Minuten durchs Tal, während die Seilbahn nach St. Martin im Kofel lautlos auf den sonnigen Berg schwebt. Der historische Latschanderwaal und das Feuchtgebiet Mühlgraben schenken Frische, die 500 Hektar Obstgärten blühen biologisch und vielfältig, und der Park rund um AquaForum und Pumptrack vereint alle Generationen.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreier Hauptplatz & Burg Latsch", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Hauptplatz, Rathaus, Burg Latsch, Pfarrkirche und CulturForum als ruhiges, grünes Dorfherz.", "anchor": "q1"},
+   {"id": "d2", "name": "Bahnhof, Etsch & Seilbahn St. Martin", "kind": "water", "direction": "n", "size": "large", "features": ["bike_lanes", "solar_roofs", "street_trees"], "description": "Bahnhof Latsch, Biotop Mühlgraben, Etsch-Ufer und die Seilbahn hinauf nach St. Martin im Kofel.", "anchor": "l6"},
+   {"id": "d3", "name": "Schul-, Park- & Freizeitcampus Süd", "kind": "leisure", "direction": "s", "size": "large", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Mittelschule, Bibliothek, großer Bürgerpark, Pumptrack, AquaForum und Sportfelder.", "anchor": "a6"},
+   {"id": "d4", "name": "Sonnen-Handwerk & Bio-Äpfel West", "kind": "energy", "direction": "w", "size": "large", "features": ["solar_roofs", "green_roofs"], "description": "Fast 20 Hektar Solardächer in der Handwerkerzone und artenreiche Bio-Obstgärten Richtung Goldrain.", "anchor": "a8"},
+   {"id": "d5", "name": "Latschanderwaal & Nördersberg-Wald", "kind": "nature", "direction": "ne", "size": "large", "features": ["flower_strips", "benches"], "description": "Historischer Waalweg, klimafitter Schutzwald und sonnige Obst- und Wein-Hänge.", "anchor": "w4"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Grüner Hauptplatz & Burg Latsch", "description": "Bäume, Trinkbrunnen und offene Sitzstufen rund um Burg Latsch und Spitalkirche laden zum Spielen und Plaudern ein.", "why": "Verwandelt das historische Zentrum in eine kühle Sommer-Oase.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦉 Uhu 2"], "anchor": "a2"},
+   {"id": "p2", "district": "d1", "type": "stage", "shape": "none", "color": null, "name": "CulturForum & offener Jugendplatz", "description": "Das CulturForum öffnet sich mit Gartenbühne für Konzerte, Theater, Filmabende und Schulprojekte.", "why": "Macht Kultur für Kinder und Jugendliche kostenlos erlebbar.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "l7"},
+   {"id": "p3", "district": "d2", "type": "train_station", "shape": "none", "color": null, "name": "Mobilitäts-Bahnhof Latsch", "description": "Elektrische Vinschger Bahn im Viertelstundentakt, Fahrradparkhaus und direkter Umstieg ins Martelltal.", "why": "Befreit die Vinschgauer Straße vom täglichen Autostau.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "l6"},
+   {"id": "p4", "district": "d2", "type": "cable_car", "shape": "none", "color": null, "name": "Solar-Seilbahn St. Martin im Kofel", "description": "Mit 100 % Sonnenstrom schweben Einheimische, Schüler und Wanderer in Minuten hinauf aufs sonnige Bergdorf.", "why": "Macht steile Bergdörfer ohne lange Autofahrten erreichbar.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 4", "🐐 Steinbock 5"], "anchor": "s10"},
+   {"id": "p5", "district": "d2", "type": "water_retention", "shape": "none", "color": null, "name": "Biotop Mühlgraben & wilde Etsch", "description": "Das Feuchtgebiet Mühlgraben und breite Etsch-Kiesbänke speichern Hochwasser und bieten Vögeln und Amphibien Schutz.", "why": "Verbindet Hochwasserschutz direkt mit lebendiger Flussnatur.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6", "🦎 Salamander 7"], "anchor": "a9"},
+   {"id": "p6", "district": "d3", "type": "school", "shape": "none", "color": null, "name": "Schul- & Bibliotheks-Campus Latsch", "description": "Mittelschule, Bibliothek und Schulgarten sind komplett autofrei an das Radwegenetz angebunden.", "why": "Sichere Wege und grüne Lernräume für alle Kinder.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1"], "anchor": "a17"},
+   {"id": "p7", "district": "d3", "type": "swimming_pond", "shape": "none", "color": null, "name": "Solar-AquaForum & Naturbadeteich", "description": "Zum AquaForum kommt ein sonnengewärmter Naturschwimmteich inmitten des 3 Hektar großen Bürgerparks.", "why": "Kühle Erholung direkt neben Sport- und Spielplätzen.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "a10"},
+   {"id": "p8", "district": "d3", "type": "bike_park", "shape": "none", "color": null, "name": "Pumptrack & Jugend-Bike-Park", "description": "Der beliebte Pumptrack wächst um überdachte Bike-Werkstatt, Trinkwasser und schattige Bäume für die Vinschger Rad-Jugend.", "why": "Fördert Bewegung, Geschicklichkeit und Gemeinschaft draußen.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "a23"},
+   {"id": "p9", "district": "d3", "type": "park", "shape": "none", "color": null, "name": "Bürgerpark & Montani-Garten", "description": "Der große Süd-Park wächst bis über den entsiegelten Montani-Parkplatz – mit alten Bäumen, Spielwiesen und Hängematten.", "why": "Schafft eine grüne Lunge mitten im Dorf.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 8"], "anchor": "a14"},
+   {"id": "p10", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Vinschger Solarpark Gewerbezone", "description": "Fast 20 Hektar Gewerbedächer westlich von Latsch liefern sauberen Bürgerstrom für Bahn, Seilbahn und Häuser.", "why": "Nutzt bestehende Dächer statt fruchtbaren Talbodens.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 5"], "anchor": "a8"},
+   {"id": "p11", "district": "d4", "type": "agri_pv", "shape": "none", "color": null, "name": "Bio-Apfelgärten mit Blühstreifen & Agri-PV", "description": "Die weiten Obstgärten blühen zwischen den Reihen für Wildbienen und nutzen wassersparende Tröpfchenbewässerung.", "why": "Sichert gesunde Äpfel und Artenvielfalt im Vinschgau.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 9"], "anchor": "a1"},
+   {"id": "p12", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Lärchenholz-Wohnungen am Marktplatz", "description": "Bezahlbare, schattige Wohnungen für Jung und Alt mit Gemeinschaftsgarten und Carsharing.", "why": "Kurze Wege ohne Auto im ganzen Dorf.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 2"], "anchor": "a29"},
+   {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Wald am Nördersberg & Sonnenberg", "description": "Fast 380 Hektar stabiler Bergwald schützen Latsch, Tarsch und Morter vor Muren und Hitze.", "why": "Natürlicher Schutzschirm für das ganze Tal.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 10"], "anchor": "a5"},
+   {"id": "p14", "district": "d5", "type": "water_retention", "shape": "none", "color": null, "name": "Lebendiger Latschanderwaal & Wasserspeicher", "description": "Der jahrhundertealte Waal bleibt als kühler Wander- und Wasserweg erhalten und speist die Obst- und Dorfgärten.", "why": "Bewahrt kluge Vinschger Wasserkultur für trockene Sommer.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 7"], "anchor": "w4"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "arch", "color": "#4fa7c8", "name": "Sonnen- & Wasser-Tor über der Etsch", "description": "Ein glänzender Holz- und Solarbogen über die Etsch verbindet Bahnhof, Radweg und Seilbahn und zeigt live den sauberen Strom des Dorfes.", "why": "Macht den Umstieg auf Bahn, Rad und Seilbahn zum Erlebnis.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦅 Adler 4", "🐐 Steinbock 5"], "anchor": "w1"}
+  ],
+  "energy": [{"source": "solar", "share": 44}, {"source": "hydro", "share": 36}, {"source": "biomass", "share": 12}, {"source": "heat_pump", "share": 8}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Latsch 2050! Rund um Hauptplatz und Burg Latsch ist der Ortskern kühl, grün und autofrei."},
+   {"place": "p3", "text": "Am Bahnhof rollt die elektrische Vinschger Bahn im 15-Minuten-Takt vorbei, gleich neben dem Biotop Mühlgraben."},
+   {"place": "p4", "text": "Die Solar-Seilbahn trägt Einheimische und Gäste lautlos hinauf nach St. Martin im Kofel."},
+   {"place": "p8", "text": "Im Süden vereinen der große Bürgerpark, der Pumptrack und das Solar-AquaForum Bewegung und Abkühlung."},
+   {"place": "p10", "text": "Und fast 20 Hektar Solardächer in der Gewerbezone versorgen das ganze Dorf mit sauberer Vinschger Sonnenenergie."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 4", "text": "Bahn, Seilbahn und Etsch-Radweg zusammen – so kommt man im Vinschgau überall ohne Auto hin!"},
+   {"from": "🐻 Bär 3", "text": "Baut den Pumptrack und den Park weiter aus, das ist unser liebster Treffpunkt!"},
+   {"from": "🐝 Biene 9", "text": "Mehr bunte Blumen zwischen den Apfelbäumen und lebendige Waale fürs Wasser."}
+  ],
+  "tensions": [
+   {"topic": "Intensiver Obstbau vs. Artenvielfalt", "sides": ["Die Apfelwirtschaft ist das wirtschaftliche Rückgrat von Latsch.", "Monokulturen und Pflanzenschutzmittel bedrohen Bienen, Vögel und Wasser."], "question": "Wie machen wir den Vinschger Apfel bis 2050 zum Vorbild für Bio, Blühstreifen und Wasserschutz?"}
+  ],
+  "missing": ["Wie machen wir die steilen Bergstraßen ins Martelltal und nach Tarsch auch im Winter mit E-Mobilität bequem?"],
+  "changes": [
+   {"id": "c1", "feature": "s1", "change": "car_free", "title": "Autofreie Hauptstraße Latsch", "text": "Das Dorfzentrum gehört Fußgängern, Kindern und Radfahrern.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "a14", "change": "depave_park", "title": "Park statt Montani-Parkplatz", "text": "3.218 m² Asphalt werden entsiegelt und erweitern den großen Bürgerpark.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 8"]},
+   {"id": "c3", "feature": "a20", "change": "flower_meadow", "title": "Blühender Bahnhofsvorplatz", "text": "Wildblumen und Radständer statt Parkplatz vor dem Bahnhof.", "theme": "nature", "contributors": ["🐝 Biene 9"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Freie, grüne Etsch", "text": "Kiesbänke und Auen verbinden Hochwasserschutz mit Natur.", "theme": "nature", "contributors": ["🐟 Forelle 6"]},
+   {"id": "c5", "feature": "a8", "change": "solar_roofs", "title": "Solarkraftwerk Gewerbezone", "text": "19,5 Hektar Dächer liefern sauberen Strom fürs ganze Tal.", "theme": "energy", "contributors": ["🐐 Steinbock 5"]},
+   {"id": "c6", "feature": "a5", "change": "keep", "title": "Bergwald am Sonnenberg bleibt", "text": "230 Hektar Schutzwald bleiben unberührt.", "theme": "climate", "contributors": ["🦌 Hirsch 10"]}
+  ]
+ },
+ "siteUrl": "demo/latsch-site.json"
+}

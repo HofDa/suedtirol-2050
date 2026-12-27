@@ -1,0 +1,74 @@
+{
+ "note": "Beispielwelt für Klausen / Chiusa im Eisacktal unterhalb von Kloster Säben. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T05:18:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Klausen",
+  "school": "Grundschule & Mittelschule Klausen (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 523,
+  "terrain": "valley",
+  "E": 696411,
+  "N": 5168351,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Klausen 2050 – Leises Künstlerstädtchen am freien Eisack",
+  "tagline": "Mittelalterliche Gassen ohne Durchzugsverkehr, wilde Eisack-Ufer, grüne Säben-Weinberge und schnelle Bahn",
+  "summary": "Im Klausen von 2050 ist es unter dem Felsen von Kloster Säben wieder so ruhig wie zu Albrecht Dürers Zeiten. Der Brenner-Basistunnel verlagert den Güterverkehr auf die Schiene, grüne Lärmschutzwände mit Solarmodulen umhüllen das Tal, und vom Bahnhof Klausen fahren Züge und E-Busse im Viertelstundentakt ins Eisacktal und nach Gröden. Oberstadt, Unterstadt und Tinneplatz sind grüne, kühle Künstlergassen voller Werkstätten, Eisack und Tinnebach rauschen wieder mit flachen Naturufern durch die Stadt, und Kinder baden im grünen Freiraum am Fluss.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreie Künstler-Altstadt", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "facade_greening"], "description": "Oberstadt, Unterstadt, Färbergasse und Tinneplatz als lebendige, stille Altstadt voller Ateliers und Cafés.", "anchor": "q1"},
+   {"id": "d2", "name": "Eisack-Ufer & Bahnhof-Drehscheibe", "kind": "water", "direction": "ne", "size": "large", "features": ["bike_lanes", "street_trees", "solar_roofs"], "description": "Bahnhof Klausen, Schulen, Marktplatz und die renaturierte Eisackpromenade bis zum Schwimmbad.", "anchor": "l13"},
+   {"id": "d3", "name": "Klosterberg Säben & Kastanienhänge", "kind": "nature", "direction": "n", "size": "large", "features": ["flower_strips", "benches"], "description": "Säbener Promenade, Weinberge, alte Kastanienhaine und der heilige Felsen hoch über der Stadt.", "anchor": "l15"},
+   {"id": "d4", "name": "Tinnebach-Park & Frag-Kulturviertel", "kind": "leisure", "direction": "sw", "size": "medium", "features": ["rain_gardens", "water_channels", "green_roofs"], "description": "Kapuzinergarten, Stadtmuseum, Dürerstein und ein neuer Naturpark statt des Altstadt-Parkplatzes.", "anchor": "a12"},
+   {"id": "d5", "name": "Sauberes Handwerk & Energie Glun", "kind": "energy", "direction": "e", "size": "medium", "features": ["solar_roofs", "green_roofs"], "description": "Solardächer in den Handwerkerzonen, Wasserkraft am Eisack und grüne Lärmschutz-Korridore.", "anchor": "a11"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "St. Andreas & Schloss Branzoll", "description": "Die historischen Wahrzeichen prägen das autofreie Herz von Klausen mit schattigen Plätzen und ruhiger Bergluft.", "why": "Schützt das mittelalterliche Stadtbild für alle Generationen.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1"], "anchor": "l1"},
+   {"id": "p2", "district": "d1", "type": "makerspace", "shape": "none", "color": null, "name": "Künstler- & Repair-Gasse am Tinneplatz", "description": "In alten Werkstätten der Färber- und Gerbergasse malen, schnitzen, nähen und reparieren Kinder, Künstler und Senioren gemeinsam.", "why": "Hält die Tradition des Künstlerstädtchens lebendig.", "theme": "work", "wild": false, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 3", "🐿️ Eichhörnchen 5"], "anchor": "a5"},
+   {"id": "p3", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Dürer-Quellbrunnen am Andreasplatz", "description": "Klares Bergwasser vom Tinnebach kühlt die engen mittelalterlichen Gassen an heißen Eisacktaler Sommertagen.", "why": "Natürliche Kühlung im engen Talkessel.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🦎 Salamander 4"], "anchor": "a9"},
+   {"id": "p4", "district": "d2", "type": "train_station", "shape": "none", "color": null, "name": "Mobilitäts-Bahnhof Klausen", "description": "Regionalzüge alle 15 Minuten und nahtlose E-Bus-Anschlüsse nach Villnöß, Gröden, Feldthurns und Barbian.", "why": "Verbindet das ganze mittlere Eisacktal autofrei.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 2"], "anchor": "l13"},
+   {"id": "p5", "district": "d2", "type": "school", "shape": "none", "color": null, "name": "Eisack-Schulcampus Klausen", "description": "Grundschule und Mittelschule mit grünem Fluss-Klassenzimmer, Solardach und sicherem Radweg entlang der Promenade.", "why": "Sicherer Schulweg und praxisnahes Lernen direkt am Wasser.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 3"], "anchor": "l10"},
+   {"id": "p6", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendiges Eisack-Ufer & Promenade", "description": "Bunte Kiesbänke, Holzstege und schattige Weiden machen den Eisack wieder zugänglich – vom Zentrum bis zum Schwimmbad.", "why": "Erhöht Hochwasserschutz, Kühlung und Lebensqualität.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6", "🦎 Salamander 4"], "anchor": "w1"},
+   {"id": "p7", "district": "d2", "type": "swimming_pond", "shape": "none", "color": null, "name": "Natur-Freibad Klausen", "description": "Das Freibad wird zum biologisch gefilterten Naturbad mit schattigen Liegewiesen und Solar-Warmwasser.", "why": "Kühle Erholung ohne Chemie mitten im Tal.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "a17"},
+   {"id": "p8", "district": "d3", "type": "landmark", "shape": "none", "color": null, "name": "Säbener Promenade & Klosterfelsen", "description": "Begrünte Trockenmauern, schattige Kastanienbäume und ruhige Ausblicke prägen den Aufstieg nach Kloster Säben.", "why": "Bewahrt eines der ältesten Kulturdenkmäler Tirols.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1"], "anchor": "l12"},
+   {"id": "p9", "district": "d3", "type": "vineyard", "shape": "none", "color": null, "name": "Eisacktaler Terrassen-Weinberge", "description": "Steile Sonnenhänge bei Leitach und Pardell mit biologischem Weißwein, Kastanien und blühenden Feldrainen.", "why": "Erhält die wertvolle Terrassen-Kulturlandschaft.", "theme": "food", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 7"], "anchor": "a27"},
+   {"id": "p10", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "Steinschlag- & Klimawald im Eisacktal", "description": "Über 650 Hektar stabiler Mischwald an den steilen Hängen schützen Stadt und Bahn vor Steinschlag und Muren.", "why": "Unverzichtbarer natürlicher Schutz im engen Gebirgstal.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a3"},
+   {"id": "p11", "district": "d4", "type": "park", "shape": "none", "color": null, "name": "Dürer- & Kapuzinerpark statt Parkplatz", "description": "Der große Altstadt-Parkplatz weicht einem grünen Garten mit Bäumen, Spielplatz und freiem Blick auf den Dürerstein.", "why": "Schenkt der engen Altstadt endlich Luft und Grün.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐿️ Eichhörnchen 5"], "anchor": "a1"},
+   {"id": "p12", "district": "d4", "type": "water_retention", "shape": "none", "color": null, "name": "Wilder Tinnebach & Hochwasserschutz", "description": "Mehr Raum für den Tinnebach mit natürlichen Kiesstufen schützt die Altstadt bei Starkregen.", "why": "Verhindert Hochwasser wie in vergangenen Jahrhunderten.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w2"},
+   {"id": "p13", "district": "d4", "type": "youth_center", "shape": "none", "color": null, "name": "Kreativ- & Jugendhaus am Stadtmuseum", "description": "Offener Treffpunkt für Jugendliche aus Klausen und den Bergdörfern mit Musikraum, Kletterwand und Garten.", "why": "Schafft lebendige Begegnung nach Schulschluss.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 9"], "anchor": "l7"},
+   {"id": "p14", "district": "d5", "type": "hydro_plant", "shape": "none", "color": null, "name": "Öko-Wasserkraft & Fischtreppe am Eisack", "description": "Moderne Wasserkraft mit durchgängiger Fischwanderhilfe versorgt Klausen rund um die Uhr mit sauberem Grundlaststrom.", "why": "Verbindet saubere Energie mit lebendigen Fischbeständen.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a19"},
+   {"id": "p15", "district": "d5", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Lärmschutz & Handwerker-Dächer", "description": "Bepflanzte Solar-Dächer über Gewerbezone und Autobahnabschnitt schlucken den Verkehrslärm und produzieren Strom.", "why": "Befreit das enge Eisacktal vom Autobahnlärm.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 2"], "anchor": "a4"},
+   {"id": "p16", "district": "d1", "type": "custom", "shape": "bridge", "color": "#4ea5b8", "name": "Schwebende Dürer-Gartenbrücke", "description": "Eine grüne Holz- und Glasbrücke voller Blumen schwingt sich hoch über Eisack und Gleise direkt zum Wanderweg nach Villnöß.", "why": "Verbindet beide Talseiten sicher und lärmfrei zu Fuß und mit dem Rad.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦊 Fuchs 3", "🦉 Uhu 1"], "anchor": "s6"}
+  ],
+  "energy": [{"source": "hydro", "share": 42}, {"source": "solar", "share": 34}, {"source": "biomass", "share": 16}, {"source": "heat_pump", "share": 8}],
+  "tour": [
+   {"place": "p1", "text": "Willkommen in Klausen 2050! Die engen mittelalterlichen Gassen unter Kloster Säben sind still, grün und autofrei."},
+   {"place": "p2", "text": "Am Tinneplatz und in der Färbergasse leben Kunst, Handwerk und Repair-Cafés wieder auf."},
+   {"place": "p11", "text": "Wo früher Autos am Altstadt-Parkplatz standen, wächst heute der kühle Dürer-Park."},
+   {"place": "p6", "text": "Der Eisack fließt wieder naturnah mit Kiesbänken und einer schattigen Promenade durch die Stadt."},
+   {"place": "p4", "text": "Am Bahnhof Klausen steigen alle bequem vom Zug in den E-Bus nach Villnöß, Gröden und auf die Sonnenhänge um."}
+  ],
+  "voices": [
+   {"from": "🦅 Adler 2", "text": "Macht die Autobahn leiser – wenn man am Schulhof redet, will man den Eisack hören und keine Lkw!"},
+   {"from": "🐟 Forelle 6", "text": "Gebt uns wieder schöne Zugänge zum Wasser am Eisack."},
+   {"from": "🦊 Fuchs 3", "text": "Unsere alten Gassen sollen voller Bäume, Kunst und spielender Kinder sein."}
+  ],
+  "tensions": [
+   {"topic": "Enges Tal & Transitverkehr", "sides": ["Die Brennerachse ist eine wichtige europäische Verbindung.", "Lärm und Abgase belasten im schmalen Eisacktal Kinder und Anwohner besonders stark."], "question": "Wie nutzen wir den Brenner-Basistunnel, damit der Verkehr im Eisacktal wirklich spürbar sinkt?"}
+  ],
+  "missing": ["Wie gestalten wir die steilen Wege in die Bergfraktionen wie Latzfons und Verdings auch im Winter mit E-Mobilität sicher?"],
+  "changes": [
+   {"id": "c1", "feature": "s7", "change": "car_free", "title": "Autofreie Ober- und Unterstadt", "text": "Die historische Künstler-Altstadt gehört Fußgängern, Kindern und Cafés.", "theme": "mobility", "contributors": ["🦊 Fuchs 3"]},
+   {"id": "c2", "feature": "s6", "change": "bike_street", "title": "Grüne Eisack-Radpromenade", "text": "Durchgehende, schattige Rad- und Gehverbindung am Fluss bis zum Bahnhof.", "theme": "mobility", "contributors": ["🦅 Adler 2"]},
+   {"id": "c3", "feature": "w1", "change": "river_restore", "title": "Freier, naturnaher Eisack", "text": "Abgeflachte Ufer, Kiesbänke und Weiden kühlen das enge Tal.", "theme": "nature", "contributors": ["🐟 Forelle 6"]},
+   {"id": "c4", "feature": "a1", "change": "depave_park", "title": "Dürer-Park statt Altstadt-Parkplatz", "text": "3.000 m² Asphalt werden entsiegelt und zum grünen Stadtgarten.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 5"]},
+   {"id": "c5", "feature": "a4", "change": "solar_roofs", "title": "Solar-Handwerkerzone Glun", "text": "4,5 Hektar Gewerbedächer liefern regionalen Sonnenstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 8"]},
+   {"id": "c6", "feature": "a3", "change": "keep", "title": "Schutzwald am Säbener Hang", "text": "Der 250 Hektar große Bergwald bleibt als Schutzschild erhalten.", "theme": "climate", "contributors": ["🐐 Steinbock 8"]}
+  ]
+ },
+ "siteUrl": "demo/klausen-site.json"
+}

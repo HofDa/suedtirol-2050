@@ -1,0 +1,82 @@
+{
+ "note": "Beispielwelt für Bruneck / Brunico – Pustertal. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-26T20:00:00.000Z",
+ "answerCount": 9,
+ "place": {
+  "name": "Bruneck / Brunico",
+  "school": "Mittelschule Karl Meusburger (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "col": 600.9,
+  "row": 186.8,
+  "elevation": 834,
+  "terrain": "valley",
+  "E": 723979,
+  "N": 5186632,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Bruneck 2050 – Holz- & Energiestadt im Pustertal",
+  "tagline": "Lebendige Rienz, autofreie Stadtgasse, bezahlbare Holzhäuser und 100 % saubere Bergenergie",
+  "summary": "Im Bruneck von 2050 treffen Tradition und grüne Innovation zusammen. Die historische Stadtgasse unter Schloss Bruneck ist ruhig und grün, entlang von Rienz und Ahr laden Naturufer und schattige Parks zum Verweilen ein. Der einstige Stegener Parkplatz ist ein großer Stadtgarten geworden, und auf den Dächern der Industriezone Nord glänzen Solarzellen für das ganze Pustertal.",
+  "setting": {"terrain": "valley", "river": true, "lake": false, "size": "town", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": true, "cable_car": true, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreie Altstadt & Stadtgasse", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Zwischen Ursulinentor, Stadtgasse, Rathausplatz und Schlossberg: Flanieren, Märkte und kühle Brunnen ganz ohne Autos.", "anchor": "q2"},
+   {"id": "d2", "name": "Rienz- & Ahr-Naturpark", "kind": "water", "direction": "w", "size": "large", "features": ["flower_strips", "benches"], "description": "Wo Rienz und Ahr zusammenfließen, entstehen weite Kiesbänke, Badestellen und grüne Hochwasserwiesen.", "anchor": "w1"},
+   {"id": "d3", "name": "Campus Meusburger & Jugend-UFO", "kind": "school", "direction": "s", "size": "medium", "features": ["solar_roofs", "rain_gardens", "bike_lanes"], "description": "Die Schulen rund um die Meusburger-Schule, die LibriKa und das Jugendzentrum UFO wachsen zu einem grünen Campus zusammen.", "anchor": "l1"},
+   {"id": "d4", "name": "Sonnen-Gewerbe & Holzviertel Stegen", "kind": "work", "direction": "nw", "size": "large", "features": ["solar_roofs", "green_roofs", "wooden_buildings", "bike_lanes"], "description": "Industriezone Nord wird zum Solarkraftwerk mit begrünten Dächern; in Stegen entstehen neue Holzhäuser für Familien.", "anchor": "q3"},
+   {"id": "d5", "name": "Kronplatz-Hänge & Schutzwald", "kind": "energy", "direction": "se", "size": "large", "features": ["flower_strips"], "description": "Gemischter Schutzwald, Fernwärme aus Pustertaler Holzresten und eine klimafreundliche Seilbahn auf den Kronplatz.", "anchor": "a11"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Schloss Bruneck (MMM Ripa)", "description": "Das Schloss über der Altstadt bleibt Treffpunkt für Bergkultur und Austausch mit Menschen aus aller Welt.", "why": "Verbindet Südtirols Geschichte mit dem Blick über die Berge.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "l17"},
+   {"id": "p2", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Pustertaler Bauernmarkt", "description": "Käse, Graukäse, Brot, Kartoffeln und Beeren direkt aus den Tälern rund um Bruneck.", "why": "Stärkt die heimischen Bergbauernhöfe und spart Transporte.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 2"], "anchor": "l6"},
+   {"id": "p3", "district": "d1", "type": "cooling_fountain", "shape": "none", "color": null, "name": "Wasserspiele am Tschurtschenthalerplatz", "description": "Ein kühlender Wasserplatz mit Bäumen und Trinkbrunnen mitten vor dem Rathaus.", "why": "Bringt Abkühlung und Leben ins Zentrum.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a4"},
+   {"id": "p4", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Offene Bibliothek LibriKa & Lesepark", "description": "Die Stadt- und Unibibliothek öffnet sich direkt in den Montalcini-Park mit Lesebänken im Grünen.", "why": "Lernen und Lesen für alle Generationen ohne Barrieren.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1"], "anchor": "l2"},
+   {"id": "p5", "district": "d3", "type": "school", "shape": "none", "color": null, "name": "Grüne Mittelschule Karl Meusburger", "description": "Schulgarten, Holzwerkstatt im Freien und Solardach auf unserer Schule.", "why": "Praktisches Lernen für Klimaschutz und Handwerk.", "theme": "work", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 5"], "anchor": "l1"},
+   {"id": "p6", "district": "d3", "type": "youth_center", "shape": "none", "color": null, "name": "Jugend- & Kulturzentrum UFO 2050", "description": "Offene Bühne, Proberäume, Kletterbereich, Repair-Café und Filmabende für Jugendliche aus dem ganzen Pustertal.", "why": "Das Herz der Jugendkultur bleibt bunt und offen für alle.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🦉 Uhu 1", "🦊 Fuchs 5"], "anchor": "l26"},
+   {"id": "p7", "district": "d3", "type": "community_garden", "shape": "none", "color": null, "name": "Krautgarten für alle", "description": "Die historischen Krautgärten werden erweitert – Schulen und Familien bauen zusammen Gemüse an.", "why": "Bewahrt Brunecks Gartentradition mitten in der Stadt.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 2"], "anchor": "a25"},
+   {"id": "p8", "district": "d3", "type": "custom", "shape": "giant_tree", "color": "#4f9a3f", "name": "Pustertaler Baum-Observatorium", "description": "Ein riesiger begehbarer Holz- und Blätterturm mit Ausblick auf die Dolomiten und Leseecken.", "why": "Natur hautnah erleben direkt neben dem Schulcampus.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 3"], "anchor": "a16"},
+   {"id": "p9", "district": "d2", "type": "river_restoration", "shape": "none", "color": null, "name": "Befreite Rienz mit Naturufer", "description": "Kiesbänke, Weiden und ein langer Rad- und Spazierweg machen die Rienz wieder lebendig.", "why": "Hochwasserschutz und kühler Lebensraum für Fische und Vögel.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w1"},
+   {"id": "p10", "district": "d2", "type": "swimming_pond", "shape": "none", "color": null, "name": "Naturbad an der Ahr", "description": "Natürliche Badestelle und Holzsteg direkt neben der Sportzone Stegen.", "why": "Erfrischung im Sommer für alle ohne Eintritt.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w2"},
+   {"id": "p11", "district": "d2", "type": "hydro_plant", "shape": "none", "color": null, "name": "Fischfreundliches Rienz-Kraftwerk", "description": "Erzeugt rund um die Uhr sauberen Strom aus der Rienz – mit Umgehungsbach für Forellen.", "why": "Stabile Grundlast aus Wasserkraft im Pustertal.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w1"},
+   {"id": "p12", "district": "d2", "type": "custom", "shape": "floating_island", "color": "#f0c14b", "name": "Schwebender Alpenblumen-Garten", "description": "Über der Rienz schwebt eine bunte Blumeninsel als Rastplatz für Wildbienen und Schmetterlinge.", "why": "Schafft Artenvielfalt mitten über dem Fluss.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐝 Biene 2"], "anchor": "w1"},
+   {"id": "p13", "district": "d4", "type": "train_station", "shape": "none", "color": null, "name": "Mobilitäts-Bahnhof Bruneck", "description": "Pustertalbahn im 15-Minuten-Takt, großes Fahrradparkhaus und direkter Umstieg auf Tram und E-Bus ins Ahrntal.", "why": "Macht den Zug schneller und entspannter als das Auto.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 4"], "anchor": "l15"},
+   {"id": "p14", "district": "d4", "type": "tram_stop", "shape": "none", "color": null, "name": "Brunecker Stadt-Tram", "description": "Leise Elektro-Tram verbindet Stegen, Bahnhof, Zentrum, Bruneck Nord und Reischach.", "why": "Kein Stau mehr am Nordring und Richtung Kronplatz.", "theme": "mobility", "wild": false, "size": "medium", "count": 3, "contributors": ["🦅 Adler 4", "🦊 Fuchs 5"], "anchor": "s6"},
+   {"id": "p15", "district": "d4", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Holz-Wohnpark Stegen", "description": "Moderne Mehrgenerationenhäuser aus Pustertaler Lärchen- und Fichtenholz mit bezahlbaren Mieten.", "why": "Wohnraum für junge Familien aus heimischem Holz.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 5"], "anchor": "a33"},
+   {"id": "p16", "district": "d4", "type": "skate_park", "shape": "none", "color": null, "name": "Sport- & Skatepark Stegen", "description": "Offener Skatepark, Kletterwand und schattige Bäume neben der Sportzone.", "why": "Ein lebendiger Treffpunkt für Jugendliche aus allen Fraktionen.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 8"], "anchor": "a7"},
+   {"id": "p17", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Fernwärme aus Pustertaler Holzresten", "description": "Nutzt Restholz aus der Waldpflege und versorgt ganz Bruneck sauber mit Wärme.", "why": "Keine einzelnen Ölheizungen mehr, saubere Luft im Winter.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a1"},
+   {"id": "p18", "district": "d5", "type": "cable_car", "shape": "none", "color": null, "name": "Solar-Seilbahn zum Kronplatz", "description": "Die direkte Verbindung hinauf auf den Kronplatz fährt mit Sonnenstrom – im Winter wie im Sommer für Wanderer und Biker.", "why": "Berge erreichbar ohne Autos.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a30"},
+   {"id": "p19", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Gemischter Schutzwald am Kronplatz", "description": "Lärchen, Buchen, Ahorn und Fichten bilden einen klimafesten Wald gegen Stürme und Borkenkäfer.", "why": "Schützt die Stadt vor Muren und speichert CO₂.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a11"},
+   {"id": "p20", "district": "d5", "type": "wind_turbine", "shape": "none", "color": null, "name": "Bergwindräder am Kamm", "description": "Drei Windräder auf den Höhen liefern zusätzlichen Winterstrom.", "why": "Saubere Energie auch an kurzen Wintertagen.", "theme": "energy", "wild": false, "size": "medium", "count": 3, "contributors": ["🦅 Adler 4"], "anchor": null}
+  ],
+  "energy": [{"source": "hydro", "share": 35}, {"source": "solar", "share": 32}, {"source": "biomass", "share": 18}, {"source": "heat_pump", "share": 8}, {"source": "wind", "share": 7}],
+  "tour": [
+   {"place": "p1", "text": "Blick über Bruneck 2050 von Schloss Bruneck aus: die Altstadt ist ruhig, grün und autofrei."},
+   {"place": "p6", "text": "Das Jugendzentrum UFO und die Schulen bilden einen grünen Campus mit Werkstatt und offener Bühne."},
+   {"place": "c2", "text": "Der frühere Stegener Marktplatz-Parkplatz ist heute ein großer Schattenpark direkt an der Rienz."},
+   {"place": "c4", "text": "Die Rienz fließt wieder breit und naturnah mit Kiesbänken, Weiden und Badestellen."},
+   {"place": "c5", "text": "Die Industriezone Nord erzeugt mit ihren riesigen Solardächern und grünen Hallen Strom für tausende Haushalte."},
+   {"place": "p18", "text": "Zum Schluss fahren wir mit der Solar-Seilbahn hinauf Richtung Kronplatz über den neuen bunten Schutzwald."}
+  ],
+  "voices": [
+   {"from": "🦊 Fuchs 5", "text": "Baut mit unserem eigenen Pustertaler Holz – nachhaltig und bezahlbar!"},
+   {"from": "🐟 Forelle 6", "text": "Rienz und Ahr brauchen Platz und naturnahe Ufer."},
+   {"from": "🐐 Steinbock 7", "text": "Pflegt den Mischwald, damit er Stürme und Hitze übersteht."}
+  ],
+  "tensions": [
+   {"topic": "Winter ohne Schnee?", "sides": ["Der Skisport am Kronplatz ist wichtig für das Pustertal.", "Kunstschnee verbraucht viel Strom und Wasser."], "question": "Wie entwickelt sich der Bergtourismus rund um Bruneck bis 2050 nachhaltig weiter?"}
+  ],
+  "missing": ["Wie verbessern wir die Bus- und Zugverbindungen tief ins Ahrntal und Gadertal?"],
+  "changes": [
+   {"id": "c1", "feature": "q2", "change": "car_free", "title": "Autofreie Altstadt & Stadtgasse", "text": "Die historische Stadtgasse und der Graben gehören den Menschen, Fahrrädern und spielenden Kindern.", "theme": "mobility", "contributors": ["🐿️ Eichhörnchen 3"]},
+   {"id": "c2", "feature": "a2", "change": "depave_park", "title": "Stegener Marktplatz wird Rienzpark", "text": "Die riesige versiegelte Parkfläche wird entsiegelt und wird zum schattigen Park mit Festwiese.", "theme": "climate", "contributors": ["🐟 Forelle 6", "🐿️ Eichhörnchen 3"]},
+   {"id": "c3", "feature": "s6", "change": "tram", "title": "Tram entlang der Reischacher Straße", "text": "Bringt Pendler, Schüler und Sportler leise vom Bahnhof Richtung Reischach und Kronplatz.", "theme": "mobility", "contributors": ["🦅 Adler 4"]},
+   {"id": "c4", "feature": "w1", "change": "river_restore", "title": "Naturnahe Rienz", "text": "Kiesbänke und Weiden geben dem Pustertaler Fluss neuen Lebensraum.", "theme": "nature", "contributors": ["🐟 Forelle 6"]},
+   {"id": "c5", "feature": "a1", "change": "solar_roofs", "title": "Solar-Industriezone Nord", "text": "Alle großen Gewerbedächer produzieren sauberen Strom für die Region.", "theme": "energy", "contributors": ["🦅 Adler 4"]},
+   {"id": "c6", "feature": "a31", "change": "depave_park", "title": "Parkplatz wird Nachbarschaftspark", "text": "Entsiegelter Parkplatz mit schattigen Bäumen nahe dem Schulviertel.", "theme": "climate", "contributors": ["🦊 Fuchs 5"]},
+   {"id": "c7", "feature": "a3", "change": "keep", "title": "Pustertaler Wiesen bleiben", "text": "Die weiten Wiesen Richtung Aufhofen bleiben unverbaut und blühen artenreich.", "theme": "nature", "contributors": ["🐝 Biene 2"]}
+  ]
+ },
+ "siteUrl": "demo/bruneck-site.json"
+}

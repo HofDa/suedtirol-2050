@@ -1,0 +1,74 @@
+{
+ "note": "Beispielwelt für Gargazon / Gargazzone im Etschtal – weltbekannt für das chlorfreie Naturbad Gargazon, den großen Sonnenspielplatz, Bahnhof Gargazon, autofreien Gemeindeplatz, Bibliothek, Aschler Bach, Etsch, 607 ha Obstgärten und 431 ha Wald. Auf echten Daten von OpenStreetMap und dem Land Südtirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T07:03:00.000Z",
+ "answerCount": 10,
+ "place": {
+  "name": "Gargazon",
+  "school": "Grundschule Gargazon (Beispielklasse)",
+  "region": "South Tyrol (Alps)",
+  "elevation": 269,
+  "terrain": "valley",
+  "E": 668754,
+  "N": 5161381,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Gargazon 2050 – Naturbad-, Bahn- & Kühles Apfeldorf an der Etsch",
+  "tagline": "Chlorfreies Naturbad Gargazon & Bahnhof, 5.479 m² Sonnenspielplatz, autofreier Gemeindeplatz & 417 ha Kühlwald",
+  "summary": "Im Gargazon von 2050 strahlt Südtirols berühmtes Naturbad-Dorf als kühles, autofreies Paradebeispiel für naturnahe Klimaanpassung im Etschtal. Nur wenige Schritte vom Bahnhof Gargazon mit 15-Minuten-Zügen nach Bozen und Meran erfrischt das 1,2 Hektar große chlorfreie Naturbad Gargazon – natürlich gereinigt von tausenden Wasserpflanzen – neben dem grünen Sportpark und schattigen Obstbaum-Alleen. Mitten im Dorf bilden der autofreie Gemeindeplatz, Rathaus, Bibliothek, der grüne Festplatz und der 5.479 m² große Sonnenspielplatz ein schattiges Familien-Paradies, während 2.282 Quadratmeter frühere Parkplätze zu kühlen Gärten werden, der Aschler Bach und die Etsch durch grüne Ufer fließen und 417 Hektar Tschögglberg-Wald jeden Abend frische Bergluft ins Dorf schicken.",
+  "setting": {"terrain": "valley", "river": true, "lake": true, "size": "village", "season": "summer", "weather": "sunny"},
+  "streets": {"car_level": "few", "car_free_center": true, "tram": false, "cable_car": false, "bike_paths": true, "e_buses": true},
+  "districts": [
+   {"id": "d1", "name": "Autofreier Gemeindeplatz, Festplatz & Sonnenspielplatz", "kind": "center", "direction": "center", "size": "medium", "features": ["car_free", "street_trees", "benches", "water_channels"], "description": "Gemeindeplatz, Rathaus, Bibliothek, Festplatz-Park und 5.479 m² Sonnenspielplatz im Schatten hoher Bäume.", "anchor": "q1"},
+   {"id": "d2", "name": "Naturbad Gargazon, Bahnhof & Sportpark Süd", "kind": "leisure", "direction": "s", "size": "large", "features": ["bike_lanes", "street_trees", "flower_strips"], "description": "1,2 Hektar chlorfreies Naturbad Gargazon, Bahnhof Gargazon, Sportfeld und schattige Bahnhofstraße.", "anchor": "a8"},
+   {"id": "d3", "name": "417 ha Kühler Bergwald & Aschler Bach Nordost", "kind": "nature", "direction": "ne", "size": "large", "features": ["flower_strips", "benches"], "description": "Steiler Misch- und Kastanienwald Richtung Vöran und Mölten, Aschler Bach und Wolfsgrube.", "anchor": "a2"},
+   {"id": "d4", "name": "Solar-Winkelau, Etsch & MeBo-Lärmschutz West", "kind": "energy", "direction": "w", "size": "large", "features": ["solar_roofs", "bike_lanes", "green_roofs"], "description": "4,7 km lebendige Etsch, begrünte Solar-Schallschutzwand an der MeBo und Gewerbezone Winkelau.", "anchor": "w1"},
+   {"id": "d5", "name": "Blühende Bio-Obstgärten & Agri-Solar Südwest", "kind": "farm", "direction": "sw", "size": "large", "features": ["flower_strips", "solar_roofs"], "description": "Über 380 Hektar klimafitte Obstgärten mit Bienenhecken, Tropfbewässerung und schattenspendendem Agri-Solar.", "anchor": "a1"}
+  ],
+  "places": [
+   {"id": "p1", "district": "d1", "type": "plaza", "shape": "none", "color": null, "name": "Kühler, autofreier Gemeindeplatz & Festplatz-Park", "description": "Rund um Rathaus, Kirche, Bibliothek und den 1.976 m² großen Festplatz spenden schattige Bäume, Pergolen und kühle Trinkbrunnen angenehme Erfrischung.", "why": "Verwandelt die Dorfmitte in ein kühles Sommer-Wohnzimmer ohne Parkplatz-Stress.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦊 Fuchs 1", "🦎 Salamandra 2"], "anchor": "a6"},
+   {"id": "p2", "district": "d1", "type": "playground", "shape": "none", "color": null, "name": "5.479 m² Sonnenspielplatz & Natur-Wasserspiel", "description": "Der riesige Gargazoner Sonnenspielplatz wächst mit alten Schattenbäumen, plätschernden Wasserläufen und einem grünen Übergang zum entsiegelten Nachbar-Parkplatz.", "why": "Einer der schönsten, kühlsten Kinderspielplätze im ganzen Etschtal.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "a4"},
+   {"id": "p3", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Bildungs- & Lese-Oase Bibliothek & Schule Gargazon", "description": "Bibliothek und Grundschule teilen sich einen begrünten Schulgarten mit Insektenhotel, Solardach und sicherem Fußweg zum Sonnenspielplatz.", "why": "Stärkt Bildung, Kreativität und kurze autofreie Wege.", "theme": "work", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 4"], "anchor": "l4"},
+   {"id": "p4", "district": "d1", "type": "park", "shape": "none", "color": null, "name": "Reichsstraßen-Schattenpark statt 2.282 m² Parkplätze", "description": "Die beiden Parkplätze an Reichs- und Romstraße (1.409 m² & 873 m²) werden entsiegelt und mit Obstbäumen und Bänken zu kühlen Dorfeingängen.", "why": "Senkt sommerliche Hitzeinseln und speichert Starkregen im Boden.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 5"], "anchor": "a17"},
+   {"id": "p5", "district": "d2", "type": "swimming_pond", "shape": "none", "color": null, "name": "1,2 Hektar Chlorfreies Naturbad Gargazon", "description": "Südtirols beliebtestes biologisches Naturbad reinigt sein glasklares Wasser nur mit Schilf und Wasserpflanzen – perfekt erreichbar per Bahn und Fahrrad ganz ohne Stau.", "why": "Weltweites Vorbild für chemiefreie, nachhaltige Sommer-Abkühlung.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6", "🦎 Salamandra 2"], "anchor": "a8"},
+   {"id": "p6", "district": "d2", "type": "train_station", "shape": "none", "color": null, "name": "Grüner Bahnhof Gargazon (15 min nach Bozen & Meran)", "description": "Regionalzüge halten alle 15 Minuten direkt neben Naturbad und Sportpark – mit großem Solar-Radparkhaus und E-Dorfbus ins Zentrum.", "why": "Macht Gargazon zu einer perfekt angebundenen Bahngemeinde ohne MeBo-Stau.", "theme": "mobility", "wild": false, "size": "large", "count": 1, "contributors": ["🦅 Adler 7"], "anchor": "l5"},
+   {"id": "p7", "district": "d2", "type": "sports_field", "shape": "none", "color": null, "name": "Grüner Sport- & Jugendpark Bahnhofstraße", "description": "6.811 Quadratmeter Sportfeld direkt neben Naturbad und Bahnhof verbinden Sport, Jugendtreff, Schattenbäume und Trinkbrunnen.", "why": "Lebendiger Treffpunkt für Kinder, Vereine und Sommergäste.", "theme": "community", "wild": false, "size": "large", "count": 1, "contributors": ["🐻 Bär 3"], "anchor": "a26"},
+   {"id": "p8", "district": "d3", "type": "protection_forest", "shape": "none", "color": null, "name": "417 Hektar Kühler Tschögglberg-Wald Nordost", "description": "Der steile, artenreiche Wald oberhalb von Gargazon kühlt die Sommerabende, bremst Steinschlag und speist den Aschler Bach mit reinem Bergwasser.", "why": "Natürlicher Klimaschild über dem warmen Etschtal.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 8"], "anchor": "a2"},
+   {"id": "p9", "district": "d3", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendiger Aschler Bach & Kühler Wasserpfad", "description": "Fast 4 Kilometer Gebirgsbach fließen begrünt aus der Bergschlucht an Gargazon vorbei Richtung Etsch und bringen frische Verdunstungskühlung.", "why": "Sichert Schutz vor Starkregen und wertvollen Bach-Lebensraum.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w2"},
+   {"id": "p10", "district": "d4", "type": "river_restoration", "shape": "none", "color": null, "name": "Wilde Etsch & Schattiger Etsch-Radweg", "description": "4,7 Kilometer Etsch erhalten neue Auwälder, Kiesbänke und eine kühle Rad-Magistrale zwischen Meran und Bozen.", "why": "Verbindet Hochwasserschutz, Biodiversität und klimafreundliches Pendeln.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 6"], "anchor": "w1"},
+   {"id": "p11", "district": "d4", "type": "battery_storage", "shape": "none", "color": null, "name": "Begrünte Solar-Lärmschutzwand auf der MeBo", "description": "Eine bepflanzte Photovoltaik-Schallschutzwand schützt Gargazon vor MeBo-Verkehrslärm und lädt kommunale Energiespeicher mit grünem Strom.", "why": "Verwandelt Verkehrslärm in Ruhe und 100 % saubere Energie.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "s1"},
+   {"id": "p12", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Gewerbe Winkelau & Obstlager-Kraftwerk", "description": "Alle Hallen und Obstlager im Norden tragen leistungsstarke Solardächer für die gemeinsame Bürger-Energiegemeinschaft.", "why": "Erneuerbare Energie ohne einen einzigen Quadratmeter Obstgarten zu opfern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a27"},
+   {"id": "p13", "district": "d5", "type": "agri_pv", "shape": "none", "color": null, "name": "Blühende Bio-Obstgärten & Agri-Solar Südwest", "description": "In den 350 Hektar Obstgärten rund um Gargazon wachsen Bio-Äpfel unter schattenspendenden Solar-Hageldächern neben bunten Bienen-Blühstreifen.", "why": "Schützt Ernten vor Sonnenbrand und Hagel und stärkt Bienen und Stromnetz.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 10"], "anchor": "a1"},
+   {"id": "p14", "district": "d1", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Kühle Holz-Wohnungen nahe Bahnhof & Naturbad", "description": "Kompakte, begrünte Holzhäuser mit Schattenpergolen ermöglichen jungen Familien ein bezahlbares, autofreies Leben im Dorf.", "why": "Lebendige Nachbarschaft mit 5 Minuten Weg zum Zug.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "a30"},
+   {"id": "p15", "district": "d2", "type": "custom", "shape": "dome", "color": "#c96ea8", "name": "Orchideen- & Wasserpflanzen-Glaskuppel Gargazon", "description": "Eine tropisch blühende, solarbeheizte Glaskuppel nahe dem Naturbad verbindet Gargazons weltbekannte Orchideen-Tradition mit einer spannenden Wasserfilter-Schau für Schulklassen.", "why": "Feiert Orchideen und biologische Wasserreinigung als grünes Wunder von 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 4", "🐟 Forelle 6"], "anchor": "a23"}
+  ],
+  "energy": [{"source": "solar", "share": 60}, {"source": "hydro", "share": 20}, {"source": "heat_pump", "share": 14}, {"source": "biomass", "share": 6}],
+  "tour": [
+   {"place": "p5", "text": "Willkommen in Gargazon 2050! Direkt neben dem 15-Minuten-Bahnhof erfrischt Südtirols berühmtes chlorfreies Naturbad."},
+   {"place": "p1", "text": "Mitten im Dorf bilden der autofreie Gemeindeplatz, der Festplatz-Park und der 5.479 m² große Sonnenspielplatz ein schattiges Paradies."},
+   {"place": "p9", "text": "Aus 417 Hektar kühlem Tschögglberg-Wald fließt der lebendige Aschler Bach herab und kühlt die Sommerabende."},
+   {"place": "p11", "text": "Eine begrünte Solar-Schallschutzwand an der MeBo und Solardächer im Gewerbe liefern Ruhe und sauberen Strom."},
+   {"place": "p13", "text": "Und blühende Bio-Obstgärten, die renaturierte Etsch und die neue Orchideen-Kuppel machen Gargazon fit für 2050."}
+  ],
+  "voices": [
+   {"from": "🐟 Forelle 6", "text": "Unser chlorfreies Naturbad zeigt ganz Europa, wie wunderbar Schwimmen ganz ohne Chemie ist!"},
+   {"from": "🦅 Adler 7", "text": "Mit dem Zug alle 15 Minuten direkt beim Naturbad und der schattigen Bahnhofstraße lassen alle das Auto daheim!"},
+   {"from": "🦎 Salamandra 2", "text": "Pflanzt Schattenbäume entlang der Reichsstraße und entsiegelt die Parkplätze für kühle Sommer!"}
+  ],
+  "tensions": [
+   {"topic": "MeBo-Lärm, Durchgangsstraße & Sommer-Ansturm aufs Naturbad", "sides": ["Naturbad, Orchideenwelt und gute Erreichbarkeit machen Gargazon lebendig und beliebt.", "MeBo-Lärm, Durchgangsverkehr auf der Reichsstraße und parkende Badegäste belasten das Dorf."], "question": "Wie machen wir den Bahnhof Gargazon, Radwege und begrünte Lärmschutzwände zur nachhaltigen Lösung für alle?"}
+  ],
+  "missing": ["Wie fördern wir kleine regionale Lebensmittelläden und Bauernmärkte mitten am Gemeindeplatz?"],
+  "changes": [
+   {"id": "c1", "feature": "s7", "change": "car_free", "title": "Autofreier Gemeindeplatz Gargazon", "text": "Rathaus, Bibliothek und Festplatz gehören Fußgängern und Kindern.", "theme": "mobility", "contributors": ["🦊 Fuchs 1"]},
+   {"id": "c2", "feature": "s2", "change": "tree_avenue", "title": "Schattige Allee Reichsstraße", "text": "Bäume, Tempo 30 und sicherer Radweg beruhigen die Ortsdurchfahrt.", "theme": "climate", "contributors": ["🦎 Salamandra 2"]},
+   {"id": "c3", "feature": "a17", "change": "depave_park", "title": "Schattengarten statt Parkplatz", "text": "1.409 m² Asphalt an der Reichsstraße werden zum kühlen Dorfpark.", "theme": "climate", "contributors": ["🐿️ Eichhörnchen 5"]},
+   {"id": "c4", "feature": "s4", "change": "bike_street", "title": "Schattige Rad-Allee Bahnhofstraße", "text": "1,4 km sicherer Radweg verbindet Zentrum, Naturbad und Bahnhof.", "theme": "mobility", "contributors": ["🦅 Adler 7"]},
+   {"id": "c5", "feature": "w1", "change": "river_restore", "title": "Lebendige Etsch-Ufer", "text": "4,7 km Fluss bekommen Auwald und kühle Rückzugsräume.", "theme": "nature", "contributors": ["🐟 Forelle 6"]},
+   {"id": "c6", "feature": "a27", "change": "solar_roofs", "title": "Solar-Gewerbezone Winkelau", "text": "Bestehende Hallendächer erzeugen sauberen Gemeinschaftsstrom.", "theme": "energy", "contributors": ["🐐 Steinbock 9"]},
+   {"id": "c7", "feature": "a2", "change": "keep", "title": "417 ha Tschögglberg-Wald bleiben", "text": "Der kühlende Hangwald bleibt unberührtes Klimaschutzgebiet.", "theme": "climate", "contributors": ["🦌 Hirsch 8"]}
+  ]
+ },
+ "siteUrl": "demo/gargazon-site.json"
+}
