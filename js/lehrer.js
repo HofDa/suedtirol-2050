@@ -1,7 +1,8 @@
 // Teacher page: set up the class, collect answers, generate the world.
 import {t, pick, lang, applyTexts, langSwitch} from './texts.js';
 import './texts-klasse.js';
-import {CHAPTERS, QUESTIONS, SETS, flowFor, minutesFor, answeredQuestions, usableAnswers, wording, isYoung} from './questions.js';
+import {CHAPTERS, QUESTIONS, SETS, flowFor, minutesFor, answeredQuestions, usableAnswers, wording, isYoung, personal, forTeam} from './questions.js';
+import {KONTAKT} from './kontakt.js';
 import {buildManualPrompt} from './prompt.js';
 import {checkPlan} from './plan.js';
 import {teacher, server, download} from './store.js';
@@ -15,6 +16,7 @@ import {packClass, findShared} from './teilen.js';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 let health, cls = null, answers = [], marker = null, map = null, dem = null, munis = [];
+let selfBuild = false; // website: the class sends its answers in; building it yourself is folded away
 let worldLang = lang, qset = 'short', qpick = [];
 let answerView = 'pupil', pinMap = null, pinned = null;
 let exact = null, site = null, schoolList = [], photoBox = null, autoPoll = 0, poll = null; // exact = {E, N} of the school
@@ -287,7 +289,8 @@ function paint() {
   $('setupName').textContent = cls ? className(cls) : '';
   $('newClass').hidden = $('deleteClass').hidden = !cls;
   $('reopen').hidden = Boolean(cls);
-  for (const id of ['invite', 'answersCard', 'generate']) $(id).hidden = !cls;
+  for (const id of ['invite', 'answersCard']) $(id).hidden = !cls;
+  $('send').hidden = cls?.code !== 'LOCAL'; $('generate').hidden = !cls || (cls.code === 'LOCAL' && !selfBuild);
   if (!cls) return;
   const isLocal = cls.code === 'LOCAL';
   paintInvite();
@@ -297,6 +300,9 @@ function paint() {
   $('genNote').innerHTML = !health.ok || isLocal ? '' : health.mock ? `<span class="muted">${esc(t('tMock'))}</span>` : !health.claude ? `<span class="err">${esc(t('tServerNoKey'))}</span>` : '';
   $('collect').hidden = $('shareWorld').hidden = !isLocal; $('refresh').hidden = isLocal;
   $('exportAnswers').textContent = t(isLocal ? 'tSaveClass' : 'tExportAnswers');
+  $('genTitle').textContent = t(isLocal ? 'tSelfBuild' : 'tGenerate'); $('selfBuild').setAttribute('aria-expanded', !$('generate').hidden);
+  $('sendFile').disabled = !$('pubOk').checked || !usableAnswers(answers).some(a => !a.demo);
+  $('futureLink').href = $('futureLink').textContent = new URL(`welt.html?klasse=${cls.id}`, location.href).href;
   $('genHelp').textContent = t(isLocal ? 'tGenerateWeb' : 'tGenerateHelp'); $('manualTitle').textContent = t(isLocal ? 'tManualWeb' : 'tManual'); $('privacy').textContent = t(isLocal ? 'tPrivacyWeb' : 'tPrivacy');
   $('genBtn').hidden = !canClaude;
   $('genBtn').disabled = !usable || Boolean(poll);
@@ -315,8 +321,6 @@ function paint() {
 
 // ---------- reading the answers ----------
 const PIN_COLOR = {today: '#2f7d55', climate: '#2f7fc4', daily: '#b9791f', together: '#d9604c', decide: '#1f8580', ai: '#4b4fa8', own: '#6d5d4b', vision: '#9c4488'};
-// mail addresses, links and phone numbers do not belong in an answer
-const personal = s => /\S+@\S+\.\w|https?:|www\./i.test(s) || (s.match(/\+?\d[\d\s/().-]{7,}\d/g) || []).some(n => n.replace(/\D/g, '').length >= 9);
 function paintAnswers() {
   const box = $('answers'), usable = usableAnswers(answers), demo = answers.some(a => a.demo), withMap = Boolean(cls.place?.realMap && site);
   if (answerView === 'map' && !withMap) answerView = 'pupil';
@@ -376,6 +380,15 @@ async function refresh() {
   paint();
 }
 $('refresh').onclick = refresh;
+// ---------- the website: sending the class in ----------
+$('pubOk').onchange = paint;
+$('selfBuild').onclick = () => { selfBuild = !selfBuild; paint(); if (!$('generate').hidden) $('generate').scrollIntoView({behavior: 'smooth'}); };
+$('sendFile').onclick = () => {
+  const data = forTeam(cls, settings(), answers, {title: $('pubName').value.trim(), list: $('pubList').checked}), name = `klasse-${fileName()}-${cls.id}.json`;
+  download(name, data);
+  const {mail} = KONTAKT, subject = encodeURIComponent(`Unser Ort 2050: ${cls.place?.name || ''} (${cls.id})`);
+  $('sendMsg').innerHTML = `<p class="note"><b>✓ ${esc(t('tSendSaved', {f: name, n: data.answers.length}))}</b><br>${mail ? `${esc(t('tSendTo'))} <a href="mailto:${esc(mail)}?subject=${subject}">${esc(mail)}</a>` : esc(t('tSendBack'))}<br>${esc(t('tSendThen'))}</p>`;
+};
 const fileName = () => (cls.place?.name || 'ort').toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-');
 $('exportAnswers').onclick = async () => download(cls.code === 'LOCAL' ? `klasse-${fileName()}.json` : `antworten-${cls.code}.json`, await teacher.everything(settings(), answers));
 $('classFile').addEventListener('change', async e => {
@@ -489,7 +502,7 @@ const paintStatus = () => { $('status').innerHTML = health?.ok ? `<span class="o
   const mapReady = initMap();
   cls = await teacher.load();
   if (cls) {
-    if (cls.code === 'LOCAL') cls.hasWorld = Boolean(localStorage.getItem('zk-world'));
+    if (cls.code === 'LOCAL') selfBuild = cls.hasWorld = Boolean(localStorage.getItem('zk-world'));
     fill(cls); $('setup').open = false; teacher.name(className(cls));
     site = cls.place?.realMap ? await teacher.loadSite() : null; paintSite();
     await refresh();

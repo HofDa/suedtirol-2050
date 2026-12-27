@@ -3,4 +3,4 @@
 set -e
 cd "$(dirname "$0")/.."
 rm -rf _site && mkdir _site
-cp -r ./*.html css js data demo img vendor _site/
+cp -r ./*.html css js data demo img vendor welten _site/

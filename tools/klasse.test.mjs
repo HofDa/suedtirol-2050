@@ -1,7 +1,7 @@
 // The questionnaire from the questions to the world plan, and the classroom server.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile, readdir, mkdtemp, rm} from 'node:fs/promises';
+import {readFile, readdir, writeFile, mkdir, mkdtemp, rm, rmdir} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
@@ -97,6 +97,10 @@ test('the classroom server, from setting up to deleting', async t => {
   t.after(async () => { srv.kill(); await rm(store, {recursive: true, force: true}); });
   const call = async (method, p, body, key) => { const r = await fetch(`http://127.0.0.1:${PORT}/api/${p}`, {method, headers: {'content-type': 'application/json', ...(key ? {'x-teacher-key': key} : {})}, body: body && JSON.stringify(body)}); return {s: r.status, ...await r.json()}; };
   for (let i = 0; ; i++) { try { await call('GET', 'health'); break; } catch (e) { if (i > 60) throw e; await new Promise(r => setTimeout(r, 80)); } }
+  const page = p => fetch(`http://127.0.0.1:${PORT}/${p}`).then(r => r.status);
+  await mkdir(path.join(ROOT, 'eingang'), {recursive: true}); const secret = await mkdtemp(path.join(ROOT, 'eingang', 'test-')); await writeFile(path.join(secret, 'klasse.json'), '{}');
+  t.after(async () => { await rm(secret, {recursive: true, force: true}); await rmdir(path.join(ROOT, 'eingang')).catch(() => {}); }); // the folder stays if classes are in it
+  assert.deepEqual([await page('welten/index.json'), await page(`eingang/${path.basename(secret)}/klasse.json`), await page(`./eingang%2F${path.basename(secret)}%2Fklasse.json`)], [200, 404, 404], 'answers sent in are not served');
   const {code, key} = await call('POST', 'classes', {place: {name: 'Klausen'}, lang: 'de', questions: 'custom', pick: ['love', 'nix'], own: ['a', 'b', 'c', 'd'], dictation: 'yes'});
   const c = await call('GET', 'classes/' + code); assert.deepEqual([c.pick, c.own, c.dictation, c.key], [['love'], ['a', 'b', 'c'], false, undefined]);
   const A = `classes/${code}/answers`, one = {cid: 'abc12345', nick: '🦊 Fuchs 1', answers: {love: 'Der Bach'}};

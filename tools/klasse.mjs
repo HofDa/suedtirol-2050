@@ -1,0 +1,84 @@
+// From a class file to a world on the website. For the project team.
+//   node tools/klasse.mjs neu <klasse-….json>   read the file, get the map, write the request for Claude
+//   node tools/klasse.mjs online <id>           check eingang/<id>/plan.json and put the world into welten/
+//   node tools/klasse.mjs weg <id>              take a world off the website
+// Answers stay in eingang/, which git ignores: this repository is public.
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {cleanEntry, freeNick, usableAnswers, answeredQuestions, personal} from '../js/questions.js';
+import {buildManualPrompt} from '../js/prompt.js';
+import {checkPlan} from '../js/plan.js';
+import {fetchSite, moveSite, packSite, unpackSite, catalog, inProvince} from '../js/geo.js';
+import {DEMOS} from '../js/orte.js';
+
+const ROOT = process.env.ZK_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), CODE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const IN = id => path.join(ROOT, 'eingang', id), OUT = path.join(ROOT, 'welten'), INDEX = path.join(OUT, 'index.json');
+const read = f => JSON.parse(fs.readFileSync(f, 'utf8')), write = (f, o) => { fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, typeof o === 'string' ? o : JSON.stringify(o)); };
+const str = (s, max) => typeof s === 'string' ? s.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max) : '';
+const stop = why => { console.error('✗ ' + why); process.exit(1); };
+const goodId = id => /^[a-z0-9]{4,20}$/.test(id || '') ? id : stop('Keine gültige Kennung: ' + id);
+const index = () => fs.existsSync(INDEX) ? read(INDEX) : [];
+
+async function mapFor({E, N}) {
+  const near = Object.values(DEMOS).map(d => [d, Math.hypot(d.E - E, d.N - N)]).sort((a, b) => a[1] - b[1])[0], shipped = () => moveSite(read(path.join(CODE, near[0].siteUrl)), E, N);
+  if (near[1] < 1) return shipped();
+  try { return await fetchSite(E, N, {onStep: (k, n) => k === 'wait' && console.log(`  OpenStreetMap ist ausgelastet, neuer Versuch (${n ?? ''})`)}); } catch (e) {
+    if (near[1] > 1300) throw e;
+    console.log(`  OpenStreetMap antwortet nicht (${e.message}). Mitgelieferte Karte von ${near[0].id}, am Rand kann etwas fehlen.`); return shipped();
+  }
+}
+
+async function neu(file) {
+  const j = read(file); if (j.kind !== 'zukunft-klasse' || !j.settings?.place) stop('Das ist keine Klassendatei.');
+  const id = goodId(j.id), s = j.settings, p = s.place, nicks = [];
+  const answers = usableAnswers((j.answers || []).filter(a => !a.demo).map(a => { const nick = freeNick(str(a.nick, 40), nicks); nicks.push(nick); return {...cleanEntry(a), nick, hidden: a.hidden, off: a.off}; }));
+  if (!answers.length) stop('In der Datei sind keine Antworten.');
+  const real = p.realMap !== false && Number.isFinite(p.E) && Number.isFinite(p.N) && inProvince(p.E, p.N);
+  const cls = {id, title: str(j.title, 60), list: j.list === true, agreed: j.agreed === true, lang: ['de', 'it', 'en'].includes(s.lang) ? s.lang : 'de', age: str(s.age, 20), questions: s.questions, pick: s.pick, own: (s.own || []).map(q => str(q, 240)).filter(Boolean).slice(0, 3),
+    place: {name: str(p.name, 80), region: str(p.region, 80), terrain: str(p.terrain, 20) || null, terrainHint: str(p.terrainHint, 300), ...Object.fromEntries(['E', 'N', 'col', 'row', 'elevation'].filter(k => Number.isFinite(p[k])).map(k => [k, p[k]])), realMap: real}};
+  const site = real ? await mapFor(p) : null;
+  if (site) write(path.join(IN(id), 'karte.json'), packSite(site));
+  write(path.join(IN(id), 'klasse.json'), {...cls, answers});
+  write(path.join(IN(id), 'auftrag.md'), buildManualPrompt(cls, answers, site));
+  console.log(`✓ ${cls.place.name}${cls.title ? ` (${cls.title})` : ''}: ${answers.length} Kinder, ${answers.reduce((n, a) => n + Object.keys(a.answers).length, 0)} Antworten auf ${answeredQuestions(cls, answers).length} Fragen, Sprache ${cls.lang}`);
+  console.log(site ? `  Karte: ${site.buildings.length} Gebäude, ${catalog(site).length} benannte Orte` : '  Ohne echte Karte');
+  if (!cls.agreed) console.log('  ⚠ In der Datei fehlt das Einverständnis der Schule. Vor dem Veröffentlichen nachfragen.');
+  for (const a of answers) for (const [q, text] of Object.entries(a.answers)) if (personal(text)) console.log(`  ⚠ Kontaktdaten? ${a.nick}, Frage ${q}: ${text.slice(0, 120)}`);
+  console.log(`\n  Auftrag für Claude: eingang/${id}/auftrag.md\n  Antwort speichern:  eingang/${id}/plan.json\n  Danach:             node tools/klasse.mjs online ${id}`);
+}
+
+function online(id) {
+  const f = n => path.join(IN(goodId(id)), n); if (!fs.existsSync(f('klasse.json'))) stop(`eingang/${id}/ fehlt. Zuerst: node tools/klasse.mjs neu <Datei>`);
+  if (!fs.existsSync(f('plan.json'))) stop(`eingang/${id}/plan.json fehlt. Das ist die Antwort von Claude auf auftrag.md.`);
+  const cls = read(f('klasse.json')), site = fs.existsSync(f('karte.json')) ? read(f('karte.json')) : null, {plan, errors, warnings} = checkPlan(fs.readFileSync(f('plan.json'), 'utf8'));
+  if (!plan) stop('Der Plan passt nicht:\n  ' + errors.join('\n  '));
+  const bad = [], nicks = new Set(cls.answers.map(a => a.nick)), ids = new Set(site ? catalog(unpackSite(site)).map(o => o.id) : []);
+  const from = [...plan.places, ...plan.changes, ...plan.agreements, ...plan.first_steps];
+  for (const x of from) for (const n of x.contributors || []) if (!nicks.has(n)) bad.push(`„${x.name || x.title}“ nennt ${n}, das Kind gibt es nicht`);
+  for (const v of plan.voices) if (!nicks.has(v.from)) bad.push(`Botschaft von ${v.from}, das Kind gibt es nicht`);
+  for (const [what, a] of [...plan.places.map(x => [x.name, x.anchor]), ...plan.districts.map(x => [x.name, x.anchor]), ...plan.changes.map(x => [x.title, x.feature])]) if (a && !ids.has(a)) bad.push(`„${what}“ steht bei ${a}, das gibt es auf der Karte nicht`);
+  (function look(o, at) { if (typeof o === 'string') { if (personal(o)) bad.push(`Kontaktdaten in ${at}: ${o.slice(0, 100)}`); } else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) look(v, at ? `${at}.${k}` : k); })(plan, '');
+  if (bad.length) stop('Bitte im Plan ändern:\n  ' + bad.join('\n  '));
+  const told = new Set([...from.flatMap(x => x.contributors || []), ...plan.voices.map(v => v.from)]), missing = [...nicks].filter(n => !told.has(n));
+  const {terrainHint, ...place} = cls.place, world = path.join(OUT, `${id}.json`), again = fs.existsSync(world);
+  write(world, {lang: cls.lang, place, ...(site ? {siteUrl: `welten/${id}-karte.json`} : {}), generatedAt: new Date().toISOString(), answerCount: cls.answers.length, plan});
+  if (site) write(path.join(OUT, `${id}-karte.json`), site);
+  const rest = index().filter(w => w.id !== id); if (cls.list) rest.push({id, name: cls.title ? `${cls.place.name}: ${cls.title}` : cls.place.name});
+  write(INDEX, JSON.stringify(rest.sort((a, b) => a.name.localeCompare(b.name)), null, 1) + '\n');
+  console.log(`✓ ${again ? 'Neu gebaut' : 'Fertig'}: „${plan.title}“, ${plan.places.length} Ideen, ${plan.changes.length} Veränderungen, ${cls.list ? 'auf der Startseite genannt' : 'nur über den Link zu finden'}`);
+  for (const w of warnings) console.log('  ' + w);
+  if (missing.length) console.log(`  ⚠ Ohne eigene Idee in der Welt: ${missing.join(', ')}`);
+  if (!cls.agreed) console.log('  ⚠ Das Einverständnis der Schule fehlt noch.');
+  console.log(`\n  Ansehen:  npm run mock, dann http://localhost:8790/welt.html?klasse=${id}\n  Nach dem Veröffentlichen: https://hofda.github.io/suedtirol-2050/welt.html?klasse=${id}`);
+}
+
+function weg(id) {
+  let n = 0; for (const f of [`${goodId(id)}.json`, `${id}-karte.json`]) if (fs.existsSync(path.join(OUT, f))) { fs.rmSync(path.join(OUT, f)); n++; }
+  write(INDEX, JSON.stringify(index().filter(w => w.id !== id), null, 1) + '\n');
+  console.log(n ? `✓ ${id} ist aus welten/ entfernt. Nach dem Veröffentlichen ist die Seite weg, in der Git-Geschichte bleibt sie lesbar.` : `${id} war nicht in welten/.`);
+}
+
+const [what, arg] = process.argv.slice(2);
+if (what === 'neu' && arg) await neu(arg); else if (what === 'online' && arg) online(arg); else if (what === 'weg' && arg) weg(arg);
+else { console.log('node tools/klasse.mjs neu <Klassendatei> | online <Kennung> | weg <Kennung>'); process.exit(what ? 1 : 0); }

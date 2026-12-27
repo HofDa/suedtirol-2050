@@ -6,6 +6,8 @@
 
 Pupils describe the place where their school is as they imagine it in 2050: climate and nature, everyday life, living together, who decides, what AI is for, and wild ideas. Claude reads every answer from the class and plans a 3D model of the place, which the class can then explore.
 
+**How it goes:** a teacher sets up the class on the website, the pupils answer, and the teacher sends one class file to the project team. The team turns it into a world with Claude and publishes it at `welt.html?klasse=<id>` (see [From a class file to a world](#from-a-class-file-to-a-world)).
+
 - **Pupils** (`index.html`) go through up to eight **stations**: our place today, climate and nature, everyday life, living together, making decisions, artificial intelligence, questions from the teacher, your 2050. Each station opens with a little background (checked facts with their source, simpler wording for ages 6 to 9), then come its open questions, one per screen.
   - Tap-to-add "idea sparks", and "Show on the map" to mark the spot an answer is about on the class's own map.
   - An animal nickname instead of a name. Before sending, the page shows everything once more and says who will read it (the teacher, then possibly an AI).
@@ -17,7 +19,7 @@ Pupils describe the place where their school is as they imagine it in 2050: clim
   - the school's location: a tap on a map of South Tyrol, or a landscape type for places elsewhere. In South Tyrol an aerial photo of the spot then appears, with the schools nearby from OpenStreetMap. A tap on the photo, or on a school, sets the exact spot;
   - "Use the real map of the place" (on by default): when the class is saved, the page downloads the real place around the school (see *The real place* below).
 
-  Teachers then share a link and QR code (also full screen for the projector) and read the answers by pupil, by question or on the map. They can hide a pupil or a single answer, delete answers or the whole class, load example answers to try things out. Answers that look like they contain contact details are marked. The world comes from Claude, or from **Build instantly from answers** (`⚡`), which looks for keywords in the browser and needs no AI (`js/sofortplan.js`).
+  Teachers then share a link and QR code (also full screen for the projector) and read the answers by pupil, by question or on the map. They can hide a pupil or a single answer, delete answers or the whole class, load example answers to try things out. Answers that look like they contain contact details are marked. On the website they then save the **class file** and send it to the project team, which builds the world. For a preview they can unfold **Build instantly from answers** (`⚡`), which looks for keywords in the browser and needs no AI (`js/sofortplan.js`).
 - **Lesson material** (`unterricht.html`), on the screen or printed: a plan for two lessons, ten discussion cards, a role play about deciding, notes on the AI used here and on climate worries, an editable letter to parents, the class's questions on paper with a map to mark, and all sources.
 - **The world** (`welt.html`) offers:
   - an opening on a real map: the place as it is today, then 2050 spreads out from the school across the town. The **Today / 2050** switch replays it at any time. *Today* shows the real buildings with the aerial photo on the ground and hides every idea; *2050* shows the class's plan. Every real building with a name can be clicked;
@@ -45,10 +47,30 @@ Nothing to install, and no server stores anything. The class, the answers and th
 1. The teacher sets up the class on `lehrer.html`. Its link and QR code carry the place and the questions, but not the name of the school.
 2. Pupils scan the code with their own tablet or phone and answer. If the school is within 1.3 km of a municipality centre, the map to point at comes with the website, so a whole class does not have to ask OpenStreetMap at once.
 3. At the end each device shows the answers as a QR code, or as several in turn. The teacher collects them with the camera (**Scan answers**). Without a camera, pupils send an answer link or a file. Handing in again replaces the first version.
-4. The teacher builds the world, instantly or with Claude by copying the request into claude.ai and pasting the reply back.
-5. The class gets the world as a link (5,000 to 13,000 characters), or by scanning a row of QR codes from the projector.
+4. The teacher reads the answers, hides what should not be passed on, ticks that the families have agreed, and saves the class file. It holds the place, the questions and the visible answers with the animal nicknames, but not the name of the school. The teacher sends it to the project team and gets the address of the future world straight away; until the world is published, that page says it is not ready yet.
+5. The project team builds and publishes the world (next section), and the class opens the address.
+
+The teacher can also build a world alone, as a preview: instantly, or by copying the request into claude.ai and pasting the reply back. It then travels as a link (5,000 to 13,000 characters) or as a row of QR codes from the projector.
 
 One browser holds one class. **Save class as a file** keeps answers and world, and **Open a saved class** brings them back on any device. Browsers may clear storage that has not been used for a while (Safari after about a week), so save the class between lessons.
+
+### From a class file to a world
+
+For the project team, in this folder. In Claude Code, "Neue Klasse: <file>" is enough: the skill in `.claude/skills/klassenwelt/` walks through these steps.
+
+```bash
+node tools/klasse.mjs neu <class file>   # checks the file, writes the request for Claude to eingang/<id>/auftrag.md
+                                         # Claude reads it and writes eingang/<id>/plan.json
+node tools/klasse.mjs online <id>        # checks the plan and puts the world into welten/
+npm run mock                             # look at it: http://localhost:8790/welt.html?klasse=<id>
+git add welten && git commit && git push # publish
+node tools/klasse.mjs weg <id>           # take a world down again (then commit and push)
+```
+
+- `online` stops if the plan names a pupil or a spot on the map that does not exist, or contains something that looks like contact details. It warns about pupils whose ideas do not appear and about a missing agreement of the families.
+- `eingang/` holds the pupils' answers. It is git-ignored and must stay so, because this repository is public. Delete `eingang/<id>/` when the class is finished.
+- `welten/` holds what the public sees: the plan, the map, and in `index.json` the classes whose teacher wants to be listed on the start page. A world that was taken down stays in the git history.
+- `js/kontakt.js` holds the address teachers send the file to. As long as it is empty, the pages say "send it back to the person you got this website from".
 
 ### With your own classroom server
 
@@ -131,7 +153,8 @@ Address options of `welt.html`: `?ruhig` skips the opening and all large animati
 - No names are collected. Pupils are asked not to write real names, and Claude is told to leave them out.
 - Teachers see every answer and can hide or delete any of them before generating. Deleting a class removes its file, its map and its world.
 - Marks on the map: pupils are asked not to mark their home.
-- Only visible answers are sent to the Claude API, and only when the teacher presses *generate* (or pastes the request into claude.ai). Get whatever consent your school needs for that first.
+- On the website, answers leave the class only in the class file that the teacher sends. It contains the visible answers and no school name. The project team gives them to Claude (Anthropic, USA) and publishes the resulting world, with the animal nicknames, for everyone to see. The questionnaire and the letter to parents say so, and the teacher has to confirm the families' agreement before saving the file.
+- With your own server, only visible answers are sent to the Claude API, and only when the teacher presses *generate*. Get whatever consent your school needs for that first.
 - On a real map the school's coordinates go to the OpenStreetMap Overpass servers and to the Province of South Tyrol's map services, from the teacher's browser when the class is saved and from every browser that opens the world. No class data, answers or names are sent with them. Untick *Use the real map* to avoid this.
 - Claude Opus 5.6 requires 30-day data retention at Anthropic; with zero data retention set `ZK_MODEL=claude-opus-5-5`.
 
@@ -151,6 +174,9 @@ Address options of `welt.html`: `?ruhig` skips the opening and all large animati
 | `js/scan.js` | shows QR codes in turn and reads them with the camera |
 | `js/qr.js` | QR code generator (ISO/IEC 18004, all 40 sizes, no dependencies) |
 | `lehrer.html`, `js/lehrer.js` | teacher page |
+| `js/kontakt.js` | where teachers send the class file |
+| `tools/klasse.mjs`, `.claude/skills/klassenwelt/` | from a class file to a published world |
+| `welten/` | the published worlds of school classes |
 | `welt.html`, `js/welt.js`, `css/welt.css` | 3D world viewer |
 | `js/move.js` | the four ways to move, collisions |
 | `js/play.js` | sounds, small map, found ideas, confetti, postcard, eagle |
@@ -194,4 +220,4 @@ Questions, stations and facts live in `js/questions.js`. Never rename a question
 - Large towns still build thousands of real buildings in the browser, though Deflate terrain, progressive photo streaming, parallel shader compilation and incremental 2050 prefab building keep startup fast. Phones and slow computers get a lighter version automatically.
 - *Today* blends close-up procedural paving, asphalt and turf grain over the aerial photo when walking; building facades and small street furniture still follow the OpenStreetMap footprint rather than street-level photos.
 - Text-to-speech uses the browser's voices. Some browsers have no Italian voice.
-- The example world was written by hand. A real run with Claude was not part of testing, because no API access was configured here.
+- The way from a class file to a world was tried with Claude Code and three invented pupils, not yet with a real class. The server's direct call to the Claude API was not tested, because no API access was configured here.

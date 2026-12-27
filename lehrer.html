@@ -105,8 +105,21 @@
     <div class="answer-list" id="answers"></div>
   </section>
 
+  <section class="card" id="send" hidden>
+    <h2>📨 <span data-t="tSend"></span></h2>
+    <p data-t="tSendHelp"></p>
+    <label class="f" for="pubName" data-t="tSendName"></label>
+    <input class="t" id="pubName" maxlength="60" data-t="tSendNameEx" data-t-attr="placeholder">
+    <label class="row check"><input type="checkbox" id="pubList"> <span data-t="tSendList"></span></label>
+    <label class="row check"><input type="checkbox" id="pubOk"> <span data-t="tSendOk"></span></label>
+    <p class="row"><button type="button" class="btn big" id="sendFile" disabled>💾 <span data-t="tSendFile"></span></button></p>
+    <div id="sendMsg" role="status"></div>
+    <p class="muted"><span data-t="tSendWhere"></span> <a id="futureLink" target="_blank"></a></p>
+    <p><button type="button" class="btn ghost small" id="selfBuild" aria-expanded="false">⚡ <span data-t="tSelfBuild"></span></button></p>
+  </section>
+
   <section class="card" id="generate" hidden>
-    <h2>✨ <span data-t="tGenerate"></span></h2>
+    <h2>✨ <span id="genTitle"></span></h2>
     <p class="muted" id="genHelp"></p>
     <p class="row"><button class="btn big" id="genBtn" data-t="tGenerateBtn"></button> <button type="button" class="btn sec big" id="instantBtn">⚡ <span data-t="tInstantBtn"></span></button></p>
     <p id="genNote"></p>

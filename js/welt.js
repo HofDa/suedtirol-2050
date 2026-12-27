@@ -34,6 +34,7 @@ const demo = demoFor(params.get('ort'));
 const liveE = params.has('E') ? Number(params.get('E')) : NaN, liveN = params.has('N') ? Number(params.get('N')) : NaN;
 const isLiveSpot = Number.isFinite(liveE) && Number.isFinite(liveN) && inProvince(liveE, liveN);
 const linked = /^#plan=([jz][\w-]+)/.exec(location.hash)?.[1] || null; // a whole world inside the link
+const klasse = /^[a-z0-9]{4,20}$/.exec(params.get('klasse') || '')?.[0] || null; // a class world published on this website
 const isAuto2050 = isLiveSpot && params.get('auto') === '1';
 
 const BUILD_PALETTE = [
@@ -66,6 +67,7 @@ async function loadBundle() {
     const {readWorld} = await import('./teilen.js');
     return readWorld(linked).catch(() => { throw new Error(t('wBadLink')); });
   }
+  if (klasse) { const r = await fetch(`welten/${klasse}.json`); if (!r.ok) throw new Error(t('wNotYet')); return r.json(); }
   if (params.has('datei')) { const b = JSON.parse(sessionStorage.getItem('zk-file-world') || 'null'); if (b) return b; }
   if (isLiveSpot) return exploreBundle({name: params.get('name') || '', school: params.get('school') || '', E: liveE, N: liveN, lang});
   if (demo) return fetch(demo.worldUrl).then(r => r.json());
@@ -84,7 +86,7 @@ async function main() {
   const bundleP = loadBundle();
   try { openPicture(); } catch { picture = null; }
   const canRender = picture?.renderer?.capabilities?.isWebGL2;
-  const isDemo = !isLiveSpot && !params.get('k') && !params.has('lokal') && !params.has('datei') && !linked;
+  const isDemo = !isLiveSpot && !params.get('k') && !params.has('lokal') && !params.has('datei') && !linked && !klasse;
   const earlyDemo = canRender && isDemo ? (demo || DEMOS.brixen) : null;
   const earlySiteUrl = earlyDemo ? earlyDemo.siteUrl : null;
   const earlyDemoSite = earlySiteUrl ? fetch(earlySiteUrl).then(r => r.ok ? r.json() : null).catch(() => null) : null;
@@ -1046,7 +1048,7 @@ function paintPanel() {
     }).join('')}</div>` : ''}
     <h2>🏔️ ${esc(t('wSouthTyrol'))}</h2>
     <div class="row" style="gap:6px">
-      ${Object.values(DEMOS).map(d => `<a class="btn small ${demo?.id === d.id || (!demo && !isLiveSpot && !params.get('k') && !linked && d.id === 'brixen') ? '' : 'sec'}" href="welt.html?ort=${d.id}">${d.icon} ${esc(pick(d.name))} 2050</a>`).join('')}
+      ${Object.values(DEMOS).map(d => `<a class="btn small ${demo?.id === d.id || (!demo && !isLiveSpot && !params.get('k') && !linked && !klasse && d.id === 'brixen') ? '' : 'sec'}" href="welt.html?ort=${d.id}">${d.icon} ${esc(pick(d.name))} 2050</a>`).join('')}
       <a class="btn small" href="suedtirol.html">🗺️ ${esc(t('wAllSouthTyrol'))}</a>
     </div>
     <p class="muted" style="margin-top:22px">${esc(t(world?.site ? 'wRealMap' : world?.real ? 'wRealTerrain' : 'wFakeTerrain'))}${bundle.generatedAt ? ` · ${new Date(bundle.generatedAt).toLocaleDateString(lang)}` : ''}</p>

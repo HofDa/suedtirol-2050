@@ -36,7 +36,7 @@ When the class information includes a real map of the place (a list of real stre
 - Do not invent real things that are not on the list. Refer to real names as they appear there. Do not replace churches, castles or other monuments.
 Without a real map, set every anchor to null and leave "changes" empty.
 
-Size of the plan: 4 to 7 districts (exactly one with direction "center"), 18 to 40 places, every place in an existing district. Ids are short ("d1", "p1"). Choose setting.terrain from the class information when it is given. Write every text in the language named in the class information, in simple words that a child of the given age understands. Descriptions are 1 to 3 short sentences.
+Size of the plan: 4 to 7 districts (exactly one with direction "center"), 18 to 40 places (with only a few pupils fewer, as many as their answers support, at least 8), every place in an existing district. Ids are short ("d1", "p1"). Choose setting.terrain from the class information when it is given. Write every text in the language named in the class information, in simple words that a child of the given age understands. Descriptions are 1 to 3 short sentences.
 
 Climate is the background of the whole project. Take it seriously and keep it factual: heat, heavy rain, less snow. Do not frighten, do not promise that technology alone solves it, and show that what people do together makes a difference.
 

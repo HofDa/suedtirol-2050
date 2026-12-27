@@ -1,6 +1,7 @@
 // Material for the lesson, to read on the screen or print: plan, discussion
 // cards, role play, notes on AI and on worries, a letter for parents, the
 // class's questions on paper, and the sources of every fact.
+import {KONTAKT} from './kontakt.js';
 import {t, pick, lang, setLang, applyTexts, langSwitch} from './texts.js';
 import './texts-klasse.js';
 import {CHAPTERS, flowFor, minutesFor, factsFor, wording, isYoung} from './questions.js';
@@ -41,6 +42,10 @@ const PLAN = {
       [10, T('Hinter dem Knopf ℹ️ in der Welt stehen Vereinbarungen und erste Schritte. Die Klasse streicht, ändert, ergänzt und wählt einen Schritt, der wirklich beginnt.', 'Nel mondo, dietro il pulsante ℹ️, ci sono accordi e primi passi. La classe cancella, modifica, aggiunge e sceglie un passo che inizia davvero.', 'Behind the ℹ️ button in the world there are agreements and first steps. The class deletes, changes, adds, and picks one step that really starts.')],
     ]],
   ],
+  sendIn: [T('Dazwischen (plant dafür genug Zeit ein)', 'Nel frattempo (prevedete abbastanza tempo)', 'In between (allow enough time)'), [
+    [null, T('Antworten lesen, Unpassendes ausblenden und uns die Klassendatei schicken. Das dauert ungefähr 15 Minuten.', 'Leggere le risposte, nascondere quelle inadatte e mandarci il file della classe. Ci vogliono circa 15 minuti.', 'Read the answers, hide what does not fit and send us the class file. This takes about 15 minutes.')],
+    [null, T('Wir bauen die Welt mit der KI Claude und stellen sie online. Legt Stunde 2 erst fest, wenn der Link funktioniert.', 'Noi costruiamo il mondo con l’IA Claude e lo mettiamo online. Fissate la lezione 2 solo quando il link funziona.', 'We build the world with the AI Claude and put it online. Only fix the date of lesson 2 once the link works.')],
+  ]],
   other: [T('Wenn es anders sein muss', 'Se serve fare diversamente', 'If it has to be different'), [
     [T('Wenig Zeit:', 'Poco tempo:', 'Little time:'), T('Fragen „Kurz“ wählen, das sind sechs Fragen, eine je Thema.', 'Scegliere le domande “Breve”: sono sei, una per tema.', 'Choose the “Short” questions: six of them, one per topic.')],
     [T('6 bis 9 Jahre:', '6–9 anni:', 'Ages 6 to 9:'), T('Altersgruppe einstellen, dann sind Fragen und Fakten einfacher. Zu zweit arbeiten oder gemeinsam erzählen und mitschreiben.', 'Impostare la fascia d’età: domande e informazioni diventano più semplici. Lavorare in coppia oppure raccontare insieme mentre voi scrivete.', 'Set the age group: questions and facts become simpler. Work in pairs, or talk together while you write.')],
@@ -116,6 +121,7 @@ const LETTER = {
   what: T('unsere Klasse beschäftigt sich mit der Frage, wie {ort} im Jahr 2050 aussehen soll: Klima und Natur, Zusammenleben, Mitbestimmen und der Umgang mit künstlicher Intelligenz (KI). Die Kinder beantworten dazu offene Fragen. Aus den Antworten entsteht eine 3D-Welt, die die Klasse gemeinsam erkundet.', 'la nostra classe si chiede come dovrà essere {ort} nel 2050: clima e natura, convivenza, partecipazione e uso dell’intelligenza artificiale (IA). I ragazzi rispondono a domande aperte. Dalle risposte nasce un mondo 3D che la classe esplora insieme.', 'our class is working on the question of what {ort} should look like in 2050: climate and nature, living together, having a say and dealing with artificial intelligence (AI). The children answer open questions. Their answers become a 3D world that the class explores together.'),
   data: T('Die Kinder verwenden Tiernamen, zum Beispiel „Fuchs 3“. Echte Namen, Adressen oder Fotos werden nicht erfasst. Die Antworten liegen auf den Geräten oder dem Server der Klasse und können jederzeit gelöscht werden.', 'I ragazzi usano nomi di animali, per esempio “Volpe 3”. Non vengono raccolti nomi veri, indirizzi o foto. Le risposte restano sui dispositivi o sul server della classe e possono essere cancellate in qualsiasi momento.', 'The children use animal names, for example “Fox 3”. No real names, addresses or photos are collected. The answers are kept on the class’s devices or server and can be deleted at any time.'),
   ai: T('Zum Bauen der Welt schickt die Lehrperson die Antworten ohne Namen an die KI Claude der Firma Anthropic (USA). Dort werden sie gespeichert (über eine Schnittstelle in der Regel 30 Tage, bei claude.ai im Konto der Lehrperson, bis sie den Chat löscht). Die Lehrperson liest vorher alle Antworten und nimmt heraus, was nicht weitergegeben werden soll.', 'Per costruire il mondo l’insegnante invia le risposte, senza nomi, all’IA Claude dell’azienda Anthropic (USA). Lì vengono conservate (tramite interfaccia di norma per 30 giorni, su claude.ai nell’account dell’insegnante finché non elimina la chat). Prima l’insegnante legge tutte le risposte e toglie ciò che non deve essere trasmesso.', 'To build the world, the teacher sends the answers, without names, to the AI Claude made by the company Anthropic (USA). They are stored there (normally 30 days through the interface for programs; on claude.ai in the teacher’s account until the chat is deleted). The teacher reads all answers first and takes out anything that should not be passed on.'),
+  aiWeb: T('Die Lehrperson liest alle Antworten und nimmt heraus, was nicht weitergegeben werden soll. Den Rest schickt sie mit Tiernamen an das Projekt „Unser Ort 2050“ ({team}). Dort baut die KI Claude der Firma Anthropic (USA) daraus die 3D-Welt. Die fertige Welt steht öffentlich im Internet. Darin kommen Tiernamen und Ideen vor, aber keine Namen von Kindern. Auf Wunsch wird sie wieder entfernt.', 'L’insegnante legge tutte le risposte e toglie ciò che non deve essere trasmesso. Il resto lo invia, con i nomi di animali, al progetto “Unser Ort 2050” ({team}). Lì l’IA Claude dell’azienda Anthropic (USA) ne ricava il mondo 3D. Il mondo finito è pubblico su internet. Vi compaiono nomi di animali e idee, ma nessun nome dei ragazzi. Su richiesta viene rimosso.', 'The teacher reads all answers and takes out anything that should not be passed on. The rest is sent, with animal names, to the project “Unser Ort 2050” ({team}). There the AI Claude made by the company Anthropic (USA) turns it into the 3D world. The finished world is public on the internet. It shows animal names and ideas, but no names of children. It is removed again on request.'),
   none: T('Die Welt wird auf dem Gerät oder Server der Schule gebaut. Es wird keine KI verwendet, die Antworten werden nicht weitergegeben.', 'Il mondo viene costruito sul dispositivo o sul server della scuola. Non viene usata nessuna IA e le risposte non vengono trasmesse.', 'The world is built on the school’s device or server. No AI is used, and the answers are not passed on.'),
   free: T('Die Teilnahme ist freiwillig. Kinder, die nicht mitmachen, bekommen eine gleichwertige Aufgabe. Bei Fragen meldet euch gern bei: ____________________', 'La partecipazione è facoltativa. Chi non partecipa riceve un compito equivalente. Per domande: ____________________', 'Taking part is voluntary. Children who do not take part get an equivalent task. If you have questions, contact: ____________________'),
   yes: T('☐ Mein Kind darf mitmachen.   ☐ Mein Kind soll nicht mitmachen.', '☐ Mio figlio / mia figlia può partecipare.   ☐ Preferisco che non partecipi.', '☐ My child may take part.   ☐ My child should not take part.'),
@@ -136,6 +142,7 @@ const SOURCES = {id: 'quellen', e: '🔎', name: T('Quellen der Fakten', 'Fonti 
   text: T('Diese Fakten stehen im Fragebogen. Jeder wurde im Dezember 2026 auf der genannten Seite nachgelesen.', 'Queste informazioni compaiono nel questionario. Ognuna è stata verificata a dicembre 2026 sulla pagina indicata.', 'These facts appear in the questionnaire. Each was checked against the page named in December 2026.')};
 
 // ---------- the page ----------
+const onServer = document.documentElement.hasAttribute('data-server');
 const view = document.getElementById('view'), params = new URLSearchParams(location.search);
 let cls = {questions: 'short', place: {name: ''}}, store = null, withAi = true, only = params.get('blatt'), map = null;
 
@@ -147,7 +154,7 @@ function paper() {
   return `<div class="seg noprint" id="set">${['mini', 'short', 'long', ...(cls.questions === 'custom' ? ['custom'] : [])].map(v => `<button type="button" data-v="${v}" aria-pressed="${cls.questions === v}">${esc(t({mini: 'tMini', short: 'tShort', long: 'tLong', custom: 'tCustom'}[v]))}</button>`).join('')}</div>
     <p class="muted noprint">${esc(t('tQCount', {q: flow.filter(s => s.q).length, s: flow.stations, m: minutesFor(cls)}))}. ${p(PAPER.type)}</p>
     <div class="top-line"><span>${esc(t('appName'))}${cls.place?.name ? ` · ${esc(cls.place.name)}` : ''}</span><span>${p(PAPER.nick)} ______________</span></div>
-    <p>${esc(t('kPrivacy'))}</p>
+    <p>${esc(t(onServer ? 'kPrivacy' : 'kPrivacyWeb'))}</p>
     ${flow.map(s => {
       if (s.chapter) { const facts = factsFor(s.chapter, cls); return `<div class="st"><h3>${s.chapter.e} ${p(s.chapter.name)}</h3><p>${p(s.chapter.intro)}</p>${facts.map(f => `<p>💡 ${p(young && f.kid || f.text)} <small>(${esc(f.src)})</small></p>`).join('')}${s.chapter.id === 'climate' ? `<p>💛 ${esc(t('kFeel'))}</p>` : ''}</div>`; }
       const q = wording(s.q, young), sparks = pick(q.sparks);
@@ -159,13 +166,13 @@ function paper() {
 function paint() {
   const facts = CHAPTERS.flatMap(c => c.facts);
   const all = [
-    [PLAN, PLAN.name, () => `<p>${p(PLAN.fits)}</p>${PLAN.parts.map(([h, rows]) => `<h3>${p(h)}</h3><table>${rows.map(([m, x]) => `<tr><td>${m ? `${m} min` : '•'}</td><td>${p(x)}</td></tr>`).join('')}</table>`).join('')}<h3>${p(PLAN.other[0])}</h3>${list(PLAN.other[1])}`],
+    [PLAN, PLAN.name, () => `<p>${p(PLAN.fits)}</p>${PLAN.parts.map(part => !onServer && part === PLAN.parts[2] ? PLAN.sendIn : part).map(([h, rows]) => `<h3>${p(h)}</h3><table>${rows.map(([m, x]) => `<tr><td>${m ? `${m} min` : '•'}</td><td>${p(x)}</td></tr>`).join('')}</table>`).join('')}<h3>${p(PLAN.other[0])}</h3>${list(PLAN.other[1])}`],
     [{id: 'karten', e: '💬'}, T('Gesprächskarten', 'Carte di discussione', 'Discussion cards'), () => `<div class="cards">${CARDS.map(([k, n, x], i) => `<article><span class="cap">${i + 1} · ${p(k)}</span><b>${p(n)}</b><p>${p(x)}</p></article>`).join('')}</div>`],
     [PLAY, PLAY.name, () => `<p>${p(PLAY.text)}</p><div class="cards">${PLAY.roles.map(([n, x]) => `<article><b>${p(n)}</b><p>${p(x)}</p></article>`).join('')}</div>${list(PLAY.steps, 'ol')}`],
     [KI, KI.name, () => list(KI.items)],
     [FEEL, FEEL.name, () => list(FEEL.items)],
     [LETTER, LETTER.name, () => { const ort = cls.place?.name || pick(LETTER.town); return `<p class="muted noprint">${p(LETTER.note)}</p><div class="seg noprint" id="letterAi"><button type="button" data-v="1" aria-pressed="${withAi}">${p(LETTER.withAi)}</button><button type="button" data-v="" aria-pressed="${!withAi}">${p(LETTER.noAi)}</button></div>
-      <div class="letter" contenteditable="true" spellcheck="false" style="margin-top:12px">${[LETTER.hello, LETTER.what, LETTER.data, withAi ? LETTER.ai : LETTER.none, LETTER.free, LETTER.yes, LETTER.sign].map(x => `<p>${esc(pick(x).replace('{ort}', ort))}</p>`).join('')}</div>`; }],
+      <div class="letter" contenteditable="true" spellcheck="false" style="margin-top:12px">${[LETTER.hello, LETTER.what, LETTER.data, withAi ? onServer ? LETTER.ai : LETTER.aiWeb : LETTER.none, LETTER.free, LETTER.yes, LETTER.sign].map(x => `<p>${esc(pick(x).replace('{ort}', ort).replace('{team}', [KONTAKT.name, KONTAKT.mail].filter(Boolean).join(', ') || '____________________'))}</p>`).join('')}</div>`; }],
     [PAPER, {[lang]: t('tPaper')}, paper, 'paper'],
     [SOURCES, SOURCES.name, () => `<p>${p(SOURCES.text)}</p><ul class="srcs">${facts.map(f => `<li>${p(f.text)}<br><a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.src)}</a></li>`).join('')}</ul>`],
   ];

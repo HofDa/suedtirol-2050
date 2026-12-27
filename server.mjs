@@ -400,7 +400,7 @@ async function file(req, res, rel) {
   if (rel === '' || rel.endsWith('/')) rel += 'index.html';
   const full = path.join(ROOT, rel);
   const top = rel.split('/')[0];
-  if (!full.startsWith(ROOT + path.sep) || rel.split('/').some(s => s.startsWith('.')) || ['node_modules', 'klassen'].includes(top)) {
+  if (!full.startsWith(ROOT + path.sep) || rel.split('/').some(s => s.startsWith('.')) || ['node_modules', 'klassen', 'eingang'].includes(top) || /^klasse-.*\.json$/.test(top)) { // pupils' answers stay private
     res.writeHead(404); return res.end();
   }
   try {

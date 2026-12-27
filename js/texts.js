@@ -219,6 +219,7 @@ const UI = {
   wFlyTouch: {de: 'Du fliegst wie ein Adler! Ziehen oder der Kreis zum Lenken.', it: 'Voli come un’aquila! Trascina o usa il cerchio per virare.', en: 'You are flying like an eagle! Drag or use the circle to steer.'},
   wOverviewHelp: {de: 'Ziehen zum Drehen, Mausrad oder zwei Finger zum Zoomen. Tippe auf ein Symbol.', it: 'Trascina per ruotare, rotella o due dita per lo zoom. Tocca un simbolo.', en: 'Drag to turn, wheel or two fingers to zoom. Tap a symbol.'},
   wLoading: {de: 'Die Welt wird gebaut …', it: 'Il mondo è in costruzione …', en: 'Building the world …'},
+  wNotYet: {de: 'Diese Welt ist noch nicht fertig. Schaut später noch einmal vorbei.', it: 'Questo mondo non è ancora pronto. Tornate più tardi.', en: 'This world is not ready yet. Come back later.'},
   wBadLink: {de: 'Dieser Link ist unvollständig. Lass ihn dir noch einmal schicken.', it: 'Questo link è incompleto. Fattelo mandare di nuovo.', en: 'This link is incomplete. Ask for it again.'},
   wNoPlan: {de: 'Kein Plan gefunden. Es wird die Beispielwelt gezeigt.', it: 'Nessun piano trovato. Viene mostrato il mondo di esempio.', en: 'No plan found, showing the example world.'},
   wNoWebgl: {de: 'Dieses Gerät kann keine 3D-Grafik (WebGL) anzeigen. Hier ist der Plan als Text.', it: 'Questo dispositivo non può mostrare grafica 3D (WebGL). Ecco il piano come testo.', en: 'This device cannot show 3D graphics (WebGL). Here is the plan as text.'},

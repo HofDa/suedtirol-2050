@@ -47,6 +47,10 @@ function start() {
   applyTexts();
   const strip = view.querySelector('#valleyStrip');
   if (strip) strip.innerHTML = Object.values(DEMOS).map(d => `<a class="v-chip" href="welt.html?ort=${d.id}" title="${esc(pick(d.name))}">${d.icon} ${esc(pick(d.short || d.name))}</a>`).join('');
+  fetch('welten/index.json').then(r => r.ok ? r.json() : []).then(list => {
+    if (!list.length || !strip?.isConnected) return;
+    strip.closest('.card').insertAdjacentHTML('beforebegin', `<div class="card" id="classWorlds" style="margin-top:16px"><p class="muted" style="margin:0 0 8px;font-weight:700">🏫 ${esc(t('wClassWorlds'))}</p><div class="valley-strip">${list.map(w => `<a class="v-chip" href="welt.html?klasse=${esc(w.id)}">${esc(w.name)}</a>`).join('')}</div></div>`);
+  }).catch(() => {});
   const form = view.querySelector('#join');
   if (!onServer) { website(form); return; }
   form.addEventListener('submit', async e => {
@@ -135,7 +139,7 @@ function intro() {
       <p class="muted" style="margin:0">${esc(t('pickAnimalHelp'))}</p>
       <div class="animals">${ANIMALS.map((a, i) => `<button type="button" class="animal" data-i="${i}" aria-pressed="${state.animal === i}"><span class="e">${a.e}</span>${esc(pick(a))}</button>`).join('')}</div>
     </div>
-    <p class="note">🔒 ${esc(t('kPrivacy'))}</p>
+    <p class="note">🔒 ${esc(t(onServer ? 'kPrivacy' : 'kPrivacyWeb'))}</p>
     <div class="nav"><span class="grow"></span><button class="btn big" id="go" ${state.animal === null ? 'disabled' : ''}>${esc(t('join'))} →</button></div>`;
   view.querySelector('.animals').addEventListener('click', e => {
     const b = e.target.closest('.animal'); if (!b) return;
@@ -281,7 +285,7 @@ function review() {
       return `<dt>${esc(pick(wording(q, young).q))} <button type="button" class="btn ghost small" data-key="${key}">${esc(t('editAnswer'))}</button></dt>
         <dd class="${a ? '' : 'empty'}">${esc(a || t(p ? 'kPinWrite' : 'reviewEmpty'))}${p ? `<span class="pinned">📍 ${esc(p.n || t('kPinSpot'))}</span>` : ''}</dd>`;
     }).join('')}</dl>`).join('')}</div>
-    <p class="note">🔒 ${esc(t('kPrivacy'))}</p>
+    <p class="note">🔒 ${esc(t(onServer ? 'kPrivacy' : 'kPrivacyWeb'))}</p>
     <p id="msg" role="status"></p>
     <div class="nav"><button class="btn ghost" id="back">← ${esc(t('back'))}</button><span class="grow"></span><button class="btn big" id="send">${esc(t(cls.link && !probe ? 'kHandIn' : 'send'))} ✓</button></div>`;
   view.querySelector('.review').addEventListener('click', e => {
@@ -344,10 +348,9 @@ function thanks(sent, entry) {
   view.innerHTML = `${probeNote()}<div class="thanks card">
     <div class="e" aria-hidden="true">🎉</div>
     <h1 tabindex="-1">${esc(t(key, {name: entry.nick}))}</h1>
-    <p id="ready" role="status"></p>
+    <p id="ready" role="status">${sent.link ? `${esc(t('kWorldLater'))}<br><a href="welt.html?klasse=${esc(cls.id)}">${esc(new URL(`welt.html?klasse=${cls.id}`, location.href).href.replace(/^https?:\/\//, ''))}</a>` : ''}</p>
     <div class="row center">
       <button class="btn ghost" id="change">${esc(t('kChange'))}</button>
-      ${sent.link ? `<button class="btn big" id="world">📷 ${esc(t('kWorldScan'))}</button>` : ''}
       ${sent.local && !probe ? `<button class="btn sec" id="file">${esc(t('tDownloadMine'))}</button>` : ''}
       <button class="btn ${sent.local ? 'big' : 'sec'}" id="again">${esc(t('nextStudent'))}</button>
     </div></div>
@@ -355,7 +358,6 @@ function thanks(sent, entry) {
   scrollTo(0, 0);
   view.querySelector('#change').onclick = () => go('review'); // sent again under the same id: replaces the first
   view.querySelector('#file')?.addEventListener('click', () => saveMine(entry));
-  view.querySelector('#world')?.addEventListener('click', scanShared);
   view.querySelector('#again').onclick = () => { state = fresh(); go('intro'); };
   heading();
   // the world the class is waiting for: only one built after these answers counts
