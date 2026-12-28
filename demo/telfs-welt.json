@@ -1,0 +1,604 @@
+{
+ "note": "Erfundene Beispielwelt für Telfs, keine echte Klasse. Auf echten Daten von OpenStreetMap und Land Tirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T20:00:00.000Z",
+ "answerCount": 15,
+ "place": {
+  "name": "Telfs",
+  "school": "Beispielklasse (erfunden)",
+  "region": "Tyrol, Austria (Alps)",
+  "col": 417.94,
+  "row": 309.5,
+  "elevation": 622,
+  "terrain": "valley",
+  "E": 656588,
+  "N": 5241101,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Telfs 2050 – Viele Sprachen, ein Tisch",
+  "tagline": "Kirche, Moschee und Fasnacht: Hier feiern alle miteinander",
+  "summary": "In Telfs leben 2050 Menschen aus vielen Ländern, und einmal im Jahr essen alle an einem Tisch, der durch den ganzen Ort reicht. Aus alten Industrieflächen sind Wohnungen und Gärten geworden. Unter der Hohen Munde wächst ein starker Schutzwald. Und bei der Fasnacht dürfen alle mitmachen, die wollen.",
+  "setting": {
+   "terrain": "valley",
+   "river": true,
+   "lake": false,
+   "size": "town",
+   "season": "summer",
+   "weather": "sunny"
+  },
+  "streets": {
+   "car_level": "few",
+   "car_free_center": true,
+   "tram": false,
+   "cable_car": false,
+   "bike_paths": true,
+   "e_buses": true
+  },
+  "districts": [
+   {
+    "id": "d1",
+    "name": "Ortskern",
+    "kind": "center",
+    "direction": "center",
+    "size": "medium",
+    "features": [
+     "car_free",
+     "benches",
+     "street_trees"
+    ],
+    "description": "Rund um den Wallnöfer-Platz trifft man sich.",
+    "anchor": "a9"
+   },
+   {
+    "id": "d2",
+    "name": "Schulen & Sport",
+    "kind": "school",
+    "direction": "w",
+    "size": "medium",
+    "features": [
+     "solar_roofs",
+     "green_roofs",
+     "bike_lanes"
+    ],
+    "description": "Das große Schulzentrum mit Platz für alle.",
+    "anchor": "a7"
+   },
+   {
+    "id": "d3",
+    "name": "Ganner-Areal",
+    "kind": "housing",
+    "direction": "w",
+    "size": "medium",
+    "features": [
+     "wooden_buildings",
+     "rain_gardens"
+    ],
+    "description": "Früher Industrie, heute ein Viertel für Familien.",
+    "anchor": "a12"
+   },
+   {
+    "id": "d4",
+    "name": "Am Inn",
+    "kind": "water",
+    "direction": "se",
+    "size": "medium",
+    "features": [
+     "flower_strips"
+    ],
+    "description": "Radweg, Bahnhof und ein Fluss mit mehr Platz.",
+    "anchor": "l15"
+   },
+   {
+    "id": "d5",
+    "name": "St. Georgen",
+    "kind": "nature",
+    "direction": "n",
+    "size": "medium",
+    "features": [
+     "flower_strips",
+     "street_trees"
+    ],
+    "description": "Wiesen am Fuß der Hohen Munde.",
+    "anchor": "s20"
+   }
+  ],
+  "places": [
+   {
+    "id": "p1",
+    "district": "d1",
+    "type": "plaza",
+    "shape": "none",
+    "color": null,
+    "name": "Der lange Tisch",
+    "description": "Einmal im Jahr essen alle Telferinnen und Telfer an einem Tisch, der durch den ganzen Ort geht. Jede Familie bringt etwas mit.",
+    "why": "Wer zusammen isst, redet miteinander.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦫 Murmeltier 7",
+     "🐻 Bär 7"
+    ],
+    "anchor": "a9"
+   },
+   {
+    "id": "p2",
+    "district": "d1",
+    "type": "stage",
+    "shape": "none",
+    "color": null,
+    "name": "Werkstatt der Masken",
+    "description": "Hier schnitzt und näht man für das Schleicherlaufen. Mädchen und neue Nachbarn sind dabei.",
+    "why": "Ein alter Brauch bleibt lebendig, wenn mehr Leute mitmachen dürfen.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦡 Dachs 9",
+     "🐱 Luchs 5"
+    ],
+    "anchor": "l7"
+   },
+   {
+    "id": "p3",
+    "district": "d1",
+    "type": "neighbour_help",
+    "shape": "none",
+    "color": null,
+    "name": "Tür an Tür",
+    "description": "Moschee und Pfarre laden abwechselnd ein: zum Fastenbrechen und zum Osterfrühstück.",
+    "why": "Vor Leuten, mit denen man gefrühstückt hat, fürchtet man sich nicht.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 6",
+     "🦫 Murmeltier 7"
+    ],
+    "anchor": "l10"
+   },
+   {
+    "id": "p4",
+    "district": "d3",
+    "type": "council_circle",
+    "shape": "none",
+    "color": null,
+    "name": "Theater der Entscheidungen",
+    "description": "Bevor der Ort etwas entscheidet, spielen Jugendliche beide Seiten auf der Bühne vor.",
+    "why": "Man versteht die anderen besser, wenn man sie einmal gespielt hat.",
+    "theme": "democracy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 4",
+     "🦉 Uhu 6"
+    ],
+    "anchor": "l11"
+   },
+   {
+    "id": "p5",
+    "district": "d3",
+    "type": "multigenerational_house",
+    "shape": "none",
+    "color": null,
+    "name": "Höfe statt Hallen",
+    "description": "Aus dem alten Firmengelände sind Wohnungen mit Innenhöfen geworden.",
+    "why": "Man baut neu, ohne eine Wiese zu verlieren.",
+    "theme": "housing",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐿️ Eichhörnchen 9",
+     "🐻 Bär 7"
+    ],
+    "anchor": "a12"
+   },
+   {
+    "id": "p6",
+    "district": "d2",
+    "type": "digital_lab",
+    "shape": "none",
+    "color": null,
+    "name": "Übersetzer-Werkstatt",
+    "description": "Jugendliche bringen einer KI den Telfer Dialekt bei, und Türkisch und Bosnisch dazu.",
+    "why": "Beim Arzt oder im Amt soll jeder alles verstehen.",
+    "theme": "digital",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 4",
+     "🦉 Uhu 6"
+    ],
+    "anchor": "l27"
+   },
+   {
+    "id": "p7",
+    "district": "d3",
+    "type": "youth_center",
+    "shape": "none",
+    "color": null,
+    "name": "Chilli bis spät",
+    "description": "Kochen, Boxen, Musik. Am Eingang hängt eine Liste mit Ideen, und jede wird besprochen.",
+    "why": "Hier zählt nicht, was du hast, sondern was du machst.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 5",
+     "🦊 Fuchs 4"
+    ],
+    "anchor": "l14"
+   },
+   {
+    "id": "p8",
+    "district": "d1",
+    "type": "library",
+    "shape": "none",
+    "color": null,
+    "name": "Spielothek mit Terrasse",
+    "description": "Brettspiele, Bücher und Werkzeug zum Ausleihen, draußen unter dem Sonnensegel.",
+    "why": "Teilen spart Geld und Platz.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐿️ Eichhörnchen 9",
+     "🦌 Hirsch 1"
+    ],
+    "anchor": "l8"
+   },
+   {
+    "id": "p9",
+    "district": "d3",
+    "type": "swimming_pond",
+    "shape": "none",
+    "color": null,
+    "name": "Badeteich",
+    "description": "Pflanzen halten das Wasser sauber. Am Rand gibt es viel Schatten.",
+    "why": "Im Sommer ist es im Oberinntal oft sehr heiß.",
+    "theme": "climate",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦎 Salamander 2"
+    ],
+    "anchor": "a6"
+   },
+   {
+    "id": "p10",
+    "district": "d5",
+    "type": "protection_forest",
+    "shape": "none",
+    "color": null,
+    "name": "Wald unter der Munde",
+    "description": "Lärchen, Kiefern und Laubbäume schützen vor Steinen und Muren.",
+    "why": "Ein gesunder Wald ist billiger als jede Mauer.",
+    "theme": "nature",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐐 Steinbock 3",
+     "🦅 Adler 8"
+    ],
+    "anchor": "s25"
+   },
+   {
+    "id": "p11",
+    "district": "d1",
+    "type": "community_garden",
+    "shape": "none",
+    "color": null,
+    "name": "Garten der Rezepte",
+    "description": "An jedem Beet hängt ein Rezept in zwei Sprachen.",
+    "why": "Über Essen kommt man leicht ins Reden.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 3",
+     "🦫 Murmeltier 7"
+    ],
+    "anchor": "a8"
+   },
+   {
+    "id": "p12",
+    "district": "d1",
+    "type": "workshop",
+    "shape": "none",
+    "color": null,
+    "name": "Lehrwerkstatt Metall & Sonne",
+    "description": "Hier lernt man, Biogasanlagen und Halterungen für Sonnenzellen zu bauen.",
+    "why": "Für den Umbau braucht es viele Fachleute.",
+    "theme": "work",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦡 Dachs 9",
+     "🦔 Igel 4"
+    ],
+    "anchor": "a3"
+   },
+   {
+    "id": "p13",
+    "district": "d1",
+    "type": "custom",
+    "shape": "giant_tree",
+    "color": "#c0563f",
+    "name": "Masken-Baum",
+    "description": "Ein riesiger Baum, an dem statt Blättern Masken hängen. Bei Wind lachen sie.",
+    "why": "Jedes Gesicht ist anders, und alle hängen am selben Baum.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 5",
+     "🐦 Specht 5"
+    ],
+    "anchor": "a19"
+   },
+   {
+    "id": "p14",
+    "district": "d5",
+    "type": "custom",
+    "shape": "spiral",
+    "color": "#5aa7a0",
+    "name": "Murmelbahn von der Munde",
+    "description": "Eine Spirale vom Berg bis ins Dorf. Eine Murmel braucht genau eine Schulstunde.",
+    "why": "So weiß man, wann Pause ist.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦌 Hirsch 1",
+     "🦊 Fuchs 4"
+    ],
+    "anchor": "s35"
+   }
+  ],
+  "changes": [
+   {
+    "id": "c1",
+    "feature": "s3",
+    "change": "car_free",
+    "title": "Untermarkt ohne Durchfahrt",
+    "text": "Nur Bus, Rad und Lieferungen am Morgen.",
+    "theme": "mobility",
+    "contributors": [
+     "🐿️ Eichhörnchen 9",
+     "🦊 Fuchs 4"
+    ]
+   },
+   {
+    "id": "c2",
+    "feature": "a18",
+    "change": "depave_park",
+    "title": "Park beim Markt",
+    "text": "Bäume, ein Brunnen und Schachtische.",
+    "theme": "climate",
+    "contributors": [
+     "🦎 Salamander 2",
+     "🐦 Specht 5"
+    ]
+   },
+   {
+    "id": "c3",
+    "feature": "w1",
+    "change": "river_restore",
+    "title": "Kies für den Inn",
+    "text": "Hier rasten Vögel, und Hochwasser hat Platz.",
+    "theme": "nature",
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦅 Adler 8"
+    ]
+   },
+   {
+    "id": "c4",
+    "feature": "a2",
+    "change": "solar_roofs",
+    "title": "Sonne für das Sportzentrum",
+    "text": "Das große Dach lädt die Busse auf, während drinnen gespielt wird.",
+    "theme": "energy",
+    "contributors": [
+     "🦔 Igel 4"
+    ]
+   },
+   {
+    "id": "c5",
+    "feature": "s13",
+    "change": "bike_street",
+    "title": "Radstraße zum Bahnhof",
+    "text": "In zehn Minuten am Zug, sicher und unter Bäumen.",
+    "theme": "mobility",
+    "contributors": [
+     "🦌 Hirsch 1",
+     "🦊 Fuchs 4"
+    ]
+   },
+   {
+    "id": "c6",
+    "feature": "l12",
+    "change": "keep",
+    "title": "Kirchtürme und Minarett bleiben",
+    "text": "Sie gehören zum Bild von Telfs.",
+    "theme": "culture",
+    "contributors": [
+     "🦉 Uhu 6"
+    ]
+   },
+   {
+    "id": "c7",
+    "feature": "a15",
+    "change": "flower_meadow",
+    "title": "Blumen statt Asphalt",
+    "text": "Weniger Autos brauchen weniger Platz.",
+    "theme": "nature",
+    "contributors": [
+     "🐝 Biene 3"
+    ]
+   }
+  ],
+  "energy": [
+   {
+    "source": "solar",
+    "share": 38
+   },
+   {
+    "source": "hydro",
+    "share": 28
+   },
+   {
+    "source": "biomass",
+    "share": 18
+   },
+   {
+    "source": "heat_pump",
+    "share": 16
+   }
+  ],
+  "tour": [
+   {
+    "place": "p1",
+    "text": "Willkommen in Telfs! Dieser Tisch reicht einmal im Jahr durch den ganzen Ort. Setz dich dazu."
+   },
+   {
+    "place": "p3",
+    "text": "Moschee und Pfarre laden sich gegenseitig ein. Das Frühstück ist berühmt."
+   },
+   {
+    "place": "p2",
+    "text": "Alle fünf Jahre ziehen beim Schleicherlaufen Hunderte mit Masken und Hüten durch den Ort. Hier entstehen sie."
+   },
+   {
+    "place": "p4",
+    "text": "Hier spielt man Streit, bevor es echten gibt."
+   },
+   {
+    "place": "p5",
+    "text": "Wo früher eine Firma war, spielen Kinder im Hof."
+   },
+   {
+    "place": "p6",
+    "text": "Diese KI versteht sogar Telferisch. Meistens."
+   },
+   {
+    "place": "p13",
+    "text": "Und wenn der Wind geht, lachen die Masken."
+   }
+  ],
+  "voices": [
+   {
+    "from": "🦫 Murmeltier 7",
+    "text": "Meine Eltern sind woanders geboren, ich hier. Ich bin beides."
+   },
+   {
+    "from": "🐱 Luchs 5",
+    "text": "Ich will bei der Fasnacht mitgehen, auch als Mädchen."
+   },
+   {
+    "from": "🐟 Forelle 8",
+    "text": "Es ist im Sommer zu heiß am Schulweg."
+   },
+   {
+    "from": "🦊 Fuchs 4",
+    "text": "Probiert Sachen aus, bevor ihr Nein sagt."
+   }
+  ],
+  "tensions": [
+   {
+    "topic": "Alter Brauch, neue Leute",
+    "sides": [
+     "Ein Brauch lebt davon, dass man ihn so macht wie früher.",
+     "Er lebt auch davon, dass neue Leute dazukommen."
+    ],
+    "question": "Was darf sich bei der Fasnacht ändern und was nicht?"
+   },
+   {
+    "topic": "Bauen oder Wiese?",
+    "sides": [
+     "Viele Familien suchen eine Wohnung.",
+     "Jede verbaute Wiese fehlt den Bauern und dem Klima."
+    ],
+    "question": "Welche alten Flächen könnte man zuerst nutzen?"
+   }
+  ],
+  "agreements": [
+   {
+    "topic": "together",
+    "title": "Eingeladen wird abwechselnd",
+    "text": "Jedes Fest hat Gäste von nebenan.",
+    "contributors": [
+     "🦫 Murmeltier 7",
+     "🦉 Uhu 6"
+    ]
+   },
+   {
+    "topic": "decisions",
+    "title": "Erst spielen, dann abstimmen",
+    "text": "Beide Seiten kommen auf die Bühne.",
+    "contributors": [
+     "🦊 Fuchs 4",
+     "🐱 Luchs 5"
+    ]
+   },
+   {
+    "topic": "ai",
+    "title": "Wichtiges übersetzt auch ein Mensch",
+    "text": "Beim Arzt reicht die KI allein nicht.",
+    "contributors": [
+     "🦔 Igel 4"
+    ]
+   },
+   {
+    "topic": "climate",
+    "title": "Alte Flächen vor neuen Wiesen",
+    "text": "So wird gebaut.",
+    "contributors": [
+     "🐿️ Eichhörnchen 9",
+     "🐻 Bär 7"
+    ]
+   }
+  ],
+  "first_steps": [
+   {
+    "title": "Frühstück der Sprachen",
+    "text": "Jeder bringt etwas von daheim mit und sagt, wie es heißt.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🦫 Murmeltier 7",
+     "🐻 Bär 7"
+    ]
+   },
+   {
+    "title": "Heißer Schulweg",
+    "text": "Zeichnet ein, wo auf eurem Schulweg Schatten fehlt, und gebt die Karte der Gemeinde.",
+    "who": "eure Klasse und die Gemeinde",
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦎 Salamander 2"
+    ]
+   }
+  ],
+  "missing": [
+   "Wo können Menschen beten oder still sein, die zu keiner Kirche oder Moschee gehören?",
+   "Was tut Telfs, wenn die Mure vom Berg kommt?"
+  ]
+ },
+ "siteUrl": "demo/tirol/telfs.json"
+}

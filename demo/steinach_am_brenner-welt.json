@@ -1,0 +1,604 @@
+{
+ "note": "Erfundene Beispielwelt für Steinach am Brenner, keine echte Klasse. Auf echten Daten von OpenStreetMap und Land Tirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T20:00:00.000Z",
+ "answerCount": 15,
+ "place": {
+  "name": "Steinach am Brenner",
+  "school": "Beispielklasse (erfunden)",
+  "region": "Tyrol, Austria (Alps)",
+  "col": 571,
+  "row": 424,
+  "elevation": 1054,
+  "terrain": "valley",
+  "E": 687201,
+  "N": 5218201,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Steinach am Brenner 2050 – Das leise Wipptal",
+  "tagline": "Die Lastwagen fahren im Tunnel mit dem Zug, und man hört wieder die Sill",
+  "summary": "Über Steinach führt eine der meistbefahrenen Straßen der Alpen. 2050 rollen die meisten Waren auf der Schiene durch den Brennertunnel, und im Dorf hört man wieder den Bach. Am Bahnhof steigen Wanderer aus, und die Kinder messen, ob es wirklich leiser wird. Die Nachbarn in Südtirol sind nur ein paar Minuten weg.",
+  "setting": {
+   "terrain": "valley",
+   "river": true,
+   "lake": false,
+   "size": "village",
+   "season": "summer",
+   "weather": "sunny"
+  },
+  "streets": {
+   "car_level": "few",
+   "car_free_center": true,
+   "tram": false,
+   "cable_car": true,
+   "bike_paths": true,
+   "e_buses": true
+  },
+  "districts": [
+   {
+    "id": "d1",
+    "name": "Rathausplatz",
+    "kind": "center",
+    "direction": "center",
+    "size": "medium",
+    "features": [
+     "car_free",
+     "benches",
+     "street_trees"
+    ],
+    "description": "Alte Gasthäuser und ein ruhiger Platz.",
+    "anchor": "a4"
+   },
+   {
+    "id": "d2",
+    "name": "Schulen",
+    "kind": "school",
+    "direction": "nw",
+    "size": "medium",
+    "features": [
+     "solar_roofs",
+     "green_roofs"
+    ],
+    "description": "Lernen mit Blick auf den Kirchturm.",
+    "anchor": "l6"
+   },
+   {
+    "id": "d3",
+    "name": "Bergeralm",
+    "kind": "leisure",
+    "direction": "sw",
+    "size": "medium",
+    "features": [
+     "flower_strips"
+    ],
+    "description": "Der Hausberg für das ganze Jahr.",
+    "anchor": "l10"
+   },
+   {
+    "id": "d4",
+    "name": "Mauern",
+    "kind": "farm",
+    "direction": "n",
+    "size": "medium",
+    "features": [
+     "wooden_buildings",
+     "flower_strips"
+    ],
+    "description": "Höfe und Felder über dem Tal.",
+    "anchor": "q2"
+   },
+   {
+    "id": "d5",
+    "name": "Bahnhof",
+    "kind": "mixed",
+    "direction": "se",
+    "size": "medium",
+    "features": [
+     "bike_lanes",
+     "solar_roofs"
+    ],
+    "description": "Züge nach Innsbruck und über den Brenner.",
+    "anchor": "l3"
+   }
+  ],
+  "places": [
+   {
+    "id": "p1",
+    "district": "d5",
+    "type": "train_station",
+    "shape": "none",
+    "color": null,
+    "name": "Bahnhof der kurzen Grenze",
+    "description": "Züge nach Innsbruck und Sterzing, alle halbe Stunde. Ein Ticket gilt in beiden Ländern.",
+    "why": "Hier fahren Menschen zur Arbeit, zur Schule und zu Freunden über die Grenze.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 8",
+     "🦌 Hirsch 1"
+    ],
+    "anchor": "a6"
+   },
+   {
+    "id": "p2",
+    "district": "d2",
+    "type": "digital_lab",
+    "shape": "none",
+    "color": null,
+    "name": "Lärm-Detektive",
+    "description": "Mikrofone messen den Lärm von Straße und Bahn. Eine KI erkennt, was Lastwagen ist und was Traktor. Stimmen speichert sie nicht.",
+    "why": "Mit Zahlen wird man ernst genommen.",
+    "theme": "digital",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 4",
+     "🦉 Uhu 6"
+    ],
+    "anchor": "l9"
+   },
+   {
+    "id": "p3",
+    "district": "d1",
+    "type": "council_circle",
+    "shape": "none",
+    "color": null,
+    "name": "Brenner-Rat der Kinder",
+    "description": "Klassen aus Nordtirol und Südtirol treffen sich zweimal im Jahr und schreiben an die Verkehrsminister.",
+    "why": "Der Verkehr hat zwei Seiten, der Brenner auch.",
+    "theme": "democracy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 4",
+     "🦅 Adler 8"
+    ],
+    "anchor": "l1"
+   },
+   {
+    "id": "p4",
+    "district": "d3",
+    "type": "landmark",
+    "shape": "none",
+    "color": null,
+    "name": "Tunnel zum Anfassen",
+    "description": "Hier sieht man, wie der lange Bahntunnel unter dem Brenner gebaut wurde.",
+    "why": "Wer weiß, wie viel Arbeit darin steckt, fährt gern Zug.",
+    "theme": "work",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦡 Dachs 9",
+     "🐐 Steinbock 3"
+    ],
+    "anchor": "l12"
+   },
+   {
+    "id": "p5",
+    "district": "d3",
+    "type": "cable_car",
+    "shape": "none",
+    "color": null,
+    "name": "Bergeralm ohne Auto",
+    "description": "Vom Bahnhof bringt ein kleiner Bus alle zur Bahn.",
+    "why": "So bleibt es im Dorf ruhig.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐐 Steinbock 3",
+     "🦌 Hirsch 1"
+    ],
+    "anchor": "l10"
+   },
+   {
+    "id": "p6",
+    "district": "d2",
+    "type": "multigenerational_house",
+    "shape": "none",
+    "color": null,
+    "name": "Gasthof der Familien",
+    "description": "In einem leeren Gasthof wohnen jetzt Familien und alte Leute. Die Stube gehört allen.",
+    "why": "Leere Häuser machen ein Dorf traurig.",
+    "theme": "housing",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐻 Bär 7",
+     "🦫 Murmeltier 7"
+    ],
+    "anchor": "a3"
+   },
+   {
+    "id": "p7",
+    "district": "d4",
+    "type": "swimming_pond",
+    "shape": "none",
+    "color": null,
+    "name": "Bad mit Bergwasser",
+    "description": "Kalt, klar und mit einer warmen Ecke für die Kleinen.",
+    "why": "Auch auf 1.000 Metern wird es im Sommer heiß.",
+    "theme": "climate",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦎 Salamander 2"
+    ],
+    "anchor": "a12"
+   },
+   {
+    "id": "p8",
+    "district": "d5",
+    "type": "farm",
+    "shape": "none",
+    "color": null,
+    "name": "Bauernhof mit Klassenzimmer",
+    "description": "Die Klasse kommt zu jeder Jahreszeit. Kartoffeln setzt man selbst.",
+    "why": "Dann weiß man, was Essen wert ist.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 3",
+     "🐿️ Eichhörnchen 9"
+    ],
+    "anchor": "q5"
+   },
+   {
+    "id": "p9",
+    "district": "d3",
+    "type": "protection_forest",
+    "shape": "none",
+    "color": null,
+    "name": "Wald am Steinacher Berg",
+    "description": "Junge Bäume halten Hänge fest, die früher ins Rutschen kamen.",
+    "why": "Unter dem Berg liegen Dorf, Bahn und Straße.",
+    "theme": "nature",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐦 Specht 5",
+     "🐐 Steinbock 3"
+    ],
+    "anchor": "q3"
+   },
+   {
+    "id": "p10",
+    "district": "d2",
+    "type": "youth_center",
+    "shape": "none",
+    "color": null,
+    "name": "Werkstatt der Lehrlinge",
+    "description": "Tagsüber Schule, abends Band und Moped-Umbau auf Elektro.",
+    "why": "Wer hier etwas lernen kann, muss nicht wegziehen.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 5",
+     "🦡 Dachs 9"
+    ],
+    "anchor": "l8"
+   },
+   {
+    "id": "p11",
+    "district": "d2",
+    "type": "neighbour_help",
+    "shape": "none",
+    "color": null,
+    "name": "Mitfahr-Bankerl",
+    "description": "Wer sich auf die Bank setzt, zeigt ein Schild mit dem Dorf. Bald hält jemand, der hinfährt.",
+    "why": "Ins Gschnitztal fährt nicht immer ein Bus.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦫 Murmeltier 7",
+     "🐻 Bär 7"
+    ],
+    "anchor": "l4"
+   },
+   {
+    "id": "p12",
+    "district": "d5",
+    "type": "solar_field",
+    "shape": "none",
+    "color": null,
+    "name": "Sonne an der Autobahn",
+    "description": "Lärmschutzwände und Dächer tragen Sonnenzellen.",
+    "why": "Wo es schon laut war, stört es niemanden.",
+    "theme": "energy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 4",
+     "🦎 Salamander 2"
+    ],
+    "anchor": "a14"
+   },
+   {
+    "id": "p13",
+    "district": "d1",
+    "type": "custom",
+    "shape": "spiral",
+    "color": "#7cae6a",
+    "name": "Lärm-Fresser",
+    "description": "Ein großes Ohr, das Lärm verschluckt und als Vogelgesang wieder ausspuckt.",
+    "why": "Weil wir es so lange laut hatten.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 6",
+     "🐦 Specht 5"
+    ],
+    "anchor": "l5"
+   },
+   {
+    "id": "p14",
+    "district": "d1",
+    "type": "custom",
+    "shape": "arch",
+    "color": "#e58f6b",
+    "name": "Tunnel-Rutsche nach Italien",
+    "description": "Man rutscht unter dem Brenner durch und landet in einer Eisdiele.",
+    "why": "Schneller kommt keiner zu einem Gelato.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 5",
+     "🦊 Fuchs 4"
+    ],
+    "anchor": "a1"
+   }
+  ],
+  "changes": [
+   {
+    "id": "c1",
+    "feature": "s2",
+    "change": "car_free",
+    "title": "Dorfstraße ohne Ausweichverkehr",
+    "text": "Wenn auf der Autobahn Stau ist, darf niemand mehr durchs Dorf ausweichen.",
+    "theme": "mobility",
+    "contributors": [
+     "🐿️ Eichhörnchen 9",
+     "🦊 Fuchs 4"
+    ]
+   },
+   {
+    "id": "c2",
+    "feature": "w1",
+    "change": "river_restore",
+    "title": "Die Sill hören",
+    "text": "Flache Ufer und Sitzsteine. Jetzt ist es leise genug, um das Wasser zu hören.",
+    "theme": "nature",
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦉 Uhu 6"
+    ]
+   },
+   {
+    "id": "c3",
+    "feature": "a7",
+    "change": "depave_park",
+    "title": "Bergwiese statt P2",
+    "text": "Hier beginnt der Themenweg.",
+    "theme": "nature",
+    "contributors": [
+     "🐝 Biene 3",
+     "🐐 Steinbock 3"
+    ]
+   },
+   {
+    "id": "c4",
+    "feature": "s7",
+    "change": "tree_avenue",
+    "title": "Bäume bis zum Bahnhof",
+    "text": "Ein kühler Weg zum Zug.",
+    "theme": "climate",
+    "contributors": [
+     "🐦 Specht 5"
+    ]
+   },
+   {
+    "id": "c5",
+    "feature": "s4",
+    "change": "bike_street",
+    "title": "Radweg ins Gschnitztal",
+    "text": "Sicher nach Trins und wieder heim.",
+    "theme": "mobility",
+    "contributors": [
+     "🦌 Hirsch 1",
+     "🦊 Fuchs 4"
+    ]
+   },
+   {
+    "id": "c6",
+    "feature": "l6",
+    "change": "solar_roofs",
+    "title": "Sonnenschule",
+    "text": "Am Eingang zeigt eine Tafel, wie viel Strom gerade entsteht.",
+    "theme": "energy",
+    "contributors": [
+     "🦔 Igel 4"
+    ]
+   },
+   {
+    "id": "c7",
+    "feature": "l2",
+    "change": "keep",
+    "title": "Kirche und alte Gasthäuser bleiben",
+    "text": "Seit Jahrhunderten machen Reisende hier Rast.",
+    "theme": "culture",
+    "contributors": [
+     "🦉 Uhu 6"
+    ]
+   }
+  ],
+  "energy": [
+   {
+    "source": "hydro",
+    "share": 46
+   },
+   {
+    "source": "solar",
+    "share": 28
+   },
+   {
+    "source": "biomass",
+    "share": 16
+   },
+   {
+    "source": "heat_pump",
+    "share": 10
+   }
+  ],
+  "tour": [
+   {
+    "place": "p2",
+    "text": "Willkommen in Steinach! Hier misst die Klasse jeden Tag, wie laut es ist."
+   },
+   {
+    "place": "c2",
+    "text": "Hörst du das? Das ist die Sill. Früher war sie vom Verkehr übertönt."
+   },
+   {
+    "place": "p4",
+    "text": "Unter dem Brenner fährt heute die Bahn durch einen der längsten Tunnel der Welt."
+   },
+   {
+    "place": "p1",
+    "text": "In kurzer Zeit ist man in Sterzing. Die Grenze merkt man kaum."
+   },
+   {
+    "place": "p3",
+    "text": "Kinder aus beiden Ländern schreiben zusammen Briefe. Die Minister antworten inzwischen."
+   },
+   {
+    "place": "p11",
+    "text": "Setz dich hin, und bald nimmt dich jemand mit."
+   },
+   {
+    "place": "p13",
+    "text": "Und was noch zu laut ist, verschluckt das große Ohr."
+   }
+  ],
+  "voices": [
+   {
+    "from": "🦉 Uhu 6",
+    "text": "Ich schlafe im Sommer bei geschlossenem Fenster, weil die Autobahn so laut ist."
+   },
+   {
+    "from": "🦅 Adler 8",
+    "text": "Die Kinder auf der anderen Seite vom Brenner haben dasselbe Problem. Reden wir miteinander."
+   },
+   {
+    "from": "🦡 Dachs 9",
+    "text": "Baut die Schienen fertig."
+   },
+   {
+    "from": "🦫 Murmeltier 7",
+    "text": "Meine Oma hat keinen Führerschein. Der Bus ist ihr Leben."
+   }
+  ],
+  "tensions": [
+   {
+    "topic": "Waren durch die Alpen",
+    "sides": [
+     "Obst, Autos und Möbel müssen irgendwie über die Alpen.",
+     "Wer an der Strecke wohnt, hat Lärm und schlechte Luft."
+    ],
+    "question": "Was müsste gar nicht so weit fahren?"
+   },
+   {
+    "topic": "Straße, Schiene oder beides?",
+    "sides": [
+     "Ohne Straße kommt die Rettung nicht ins Dorf.",
+     "Je breiter die Straße, desto mehr Verkehr kommt."
+    ],
+    "question": "Was soll man zuerst reparieren und was zuerst bauen?"
+   }
+  ],
+  "agreements": [
+   {
+    "topic": "together",
+    "title": "Am Bankerl fährt niemand vorbei",
+    "text": "Wer Platz hat, nimmt jemanden mit.",
+    "contributors": [
+     "🦫 Murmeltier 7",
+     "🐻 Bär 7"
+    ]
+   },
+   {
+    "topic": "decisions",
+    "title": "Zwei Länder, ein Brief",
+    "text": "Den Brief unterschreiben beide Seiten.",
+    "contributors": [
+     "🦊 Fuchs 4",
+     "🦅 Adler 8"
+    ]
+   },
+   {
+    "topic": "ai",
+    "title": "Lärm messen ja, Leute abhören nein",
+    "text": "Die Mikrofone speichern keine Stimmen.",
+    "contributors": [
+     "🦔 Igel 4",
+     "🦉 Uhu 6"
+    ]
+   },
+   {
+    "topic": "climate",
+    "title": "Was mit dem Zug geht, fährt mit dem Zug",
+    "text": "Das gilt für Waren und für Ausflüge.",
+    "contributors": [
+     "🦡 Dachs 9",
+     "🦌 Hirsch 1"
+    ]
+   }
+  ],
+  "first_steps": [
+   {
+    "title": "Lautstärke messen",
+    "text": "Messt mit einer App eine Woche lang vor der Schule und zeichnet eine Kurve.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🦔 Igel 4",
+     "🦉 Uhu 6"
+    ]
+   },
+   {
+    "title": "Klassenfreundschaft",
+    "text": "Schreibt einer Klasse in Sterzing und macht einen gemeinsamen Ausflug mit dem Zug.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🦊 Fuchs 4",
+     "🦅 Adler 8"
+    ]
+   }
+  ],
+  "missing": [
+   "Wovon leben die Raststätten und Werkstätten, wenn weniger Lastwagen fahren?",
+   "Wie bleibt die Luft auch im Winter sauber?"
+  ]
+ },
+ "siteUrl": "demo/tirol/steinach_am_brenner.json"
+}

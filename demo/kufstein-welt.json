@@ -1,0 +1,604 @@
+{
+ "note": "Erfundene Beispielwelt für Kufstein, keine echte Klasse. Auf echten Daten von OpenStreetMap und Land Tirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T20:00:00.000Z",
+ "answerCount": 11,
+ "place": {
+  "name": "Kufstein",
+  "school": "Beispielklasse (erfunden)",
+  "region": "Tyrol, Austria (Alps)",
+  "col": 826.49,
+  "row": 140.9,
+  "elevation": 487,
+  "terrain": "valley",
+  "E": 738297,
+  "N": 5274821,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Kufstein 2050 – Klingende Stadt am Fluss",
+  "tagline": "Die Orgel klingt, der Inn hat Platz, und die Grenze merkt man kaum",
+  "summary": "Im Kufstein von 2050 hört man zu Mittag die Orgel, weil in der Stadt kaum noch Motoren laufen. Der Inn hat bei Hochwasser Platz, und auf dem alten Kasernenareal wohnen viele Familien. Kinder aus Tirol und Bayern gehen zusammen ins Jugendparlament. An heißen Tagen sitzt man im Schatten unter der Festung.",
+  "setting": {
+   "terrain": "valley",
+   "river": true,
+   "lake": false,
+   "size": "town",
+   "season": "summer",
+   "weather": "sunny"
+  },
+  "streets": {
+   "car_level": "few",
+   "car_free_center": true,
+   "tram": false,
+   "cable_car": true,
+   "bike_paths": true,
+   "e_buses": true
+  },
+  "districts": [
+   {
+    "id": "d1",
+    "name": "Altstadt & Festung",
+    "kind": "center",
+    "direction": "center",
+    "size": "medium",
+    "features": [
+     "car_free",
+     "benches",
+     "water_channels"
+    ],
+    "description": "Enge Gassen, die Festung darüber und mittags Musik für alle.",
+    "anchor": "s4"
+   },
+   {
+    "id": "d2",
+    "name": "Am Inn",
+    "kind": "water",
+    "direction": "n",
+    "size": "medium",
+    "features": [
+     "benches",
+     "flower_strips"
+    ],
+    "description": "Hier darf der Fluss breit werden, wenn viel Regen kommt.",
+    "anchor": "a7"
+   },
+   {
+    "id": "d3",
+    "name": "Kasernenareal",
+    "kind": "housing",
+    "direction": "sw",
+    "size": "medium",
+    "features": [
+     "wooden_buildings",
+     "solar_roofs",
+     "rain_gardens"
+    ],
+    "description": "Wo früher Soldaten übten, wohnen heute Familien.",
+    "anchor": "a1"
+   },
+   {
+    "id": "d4",
+    "name": "Sparchen & Kaisertal",
+    "kind": "nature",
+    "direction": "ne",
+    "size": "medium",
+    "features": [
+     "street_trees",
+     "bike_lanes"
+    ],
+    "description": "Das Tor zum Kaisergebirge.",
+    "anchor": "q11"
+   },
+   {
+    "id": "d5",
+    "name": "Zell",
+    "kind": "mixed",
+    "direction": "w",
+    "size": "medium",
+    "features": [
+     "solar_roofs",
+     "street_trees"
+    ],
+    "description": "Bahnhof, Werkstätten und Gärten auf der anderen Seite des Inns.",
+    "anchor": "q5"
+   }
+  ],
+  "places": [
+   {
+    "id": "p1",
+    "district": "d1",
+    "type": "stage",
+    "shape": "none",
+    "color": null,
+    "name": "Orgel für alle Lieder",
+    "description": "Zu Mittag spielt die Orgel auf der Festung. Einmal in der Woche sucht eine Schulklasse das Lied aus.",
+    "why": "Eine ganze Stadt hört gemeinsam zu. Das gibt es fast nirgends.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 9",
+     "🦫 Murmeltier 1"
+    ],
+    "anchor": "l7"
+   },
+   {
+    "id": "p2",
+    "district": "d1",
+    "type": "cooling_fountain",
+    "shape": "none",
+    "color": null,
+    "name": "Nebelbrunnen",
+    "description": "Am Stadtplatz sprüht feiner Nebel. Rundherum stehen Tische im Schatten.",
+    "why": "Im engen Stadtkern wird es im Sommer sehr heiß.",
+    "theme": "climate",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦎 Salamander 5",
+     "🐟 Forelle 2"
+    ],
+    "anchor": "l1"
+   },
+   {
+    "id": "p3",
+    "district": "d1",
+    "type": "council_circle",
+    "shape": "none",
+    "color": null,
+    "name": "Parlament ohne Grenze",
+    "description": "Kinder aus Kufstein und aus Bayern beraten zusammen über Busse, Radwege und den Fluss.",
+    "why": "Der Inn und die Luft kennen keine Grenze.",
+    "theme": "democracy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🦅 Adler 2"
+    ],
+    "anchor": "l6"
+   },
+   {
+    "id": "p4",
+    "district": "d1",
+    "type": "digital_lab",
+    "shape": "none",
+    "color": null,
+    "name": "KI-Sprechstunde",
+    "description": "Studierende erklären, wie eine KI rechnet und wo sie sich irrt. Jeder darf Fragen stellen, auch Oma und Opa.",
+    "why": "Wer nachfragt, lässt sich nicht so leicht täuschen.",
+    "theme": "digital",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 7",
+     "🦉 Uhu 9"
+    ],
+    "anchor": "l21"
+   },
+   {
+    "id": "p5",
+    "district": "d1",
+    "type": "youth_center",
+    "shape": "none",
+    "color": null,
+    "name": "Jugendhaus mit Nachtküche",
+    "description": "Am Wochenende kocht jemand, und alle essen an einem langen Tisch.",
+    "why": "Manche Kinder sind am Abend allein. Hier nicht.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🐟 Forelle 2"
+    ],
+    "anchor": "l20"
+   },
+   {
+    "id": "p6",
+    "district": "d3",
+    "type": "multigenerational_house",
+    "shape": "none",
+    "color": null,
+    "name": "Kasernenhof der Familien",
+    "description": "Holzhäuser mit gemeinsamen Höfen, Werkstatt und Gästezimmer. Die Mieten bleiben leistbar.",
+    "why": "So müssen Junge nicht wegziehen.",
+    "theme": "housing",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐿️ Eichhörnchen 3",
+     "🦫 Murmeltier 1"
+    ],
+    "anchor": "a1"
+   },
+   {
+    "id": "p7",
+    "district": "d3",
+    "type": "repair_cafe",
+    "shape": "none",
+    "color": null,
+    "name": "Glas im Kreis",
+    "description": "Kaputtes Glas wird hier eingeschmolzen und bekommt eine neue Form. Zuschauen ist erlaubt.",
+    "why": "Altes Glas zu schmelzen braucht weniger Energie, als neues zu machen.",
+    "theme": "work",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦡 Dachs 3",
+     "🦔 Igel 7"
+    ],
+    "anchor": "a21"
+   },
+   {
+    "id": "p8",
+    "district": "d4",
+    "type": "cable_car",
+    "shape": "none",
+    "color": null,
+    "name": "Kaiserlift bis zum Bahnhof",
+    "description": "Man steigt aus dem Zug, nimmt den Bus zum Lift und ist ohne Auto am Berg.",
+    "why": "Weniger Autos im Tal, und der Wald bleibt ruhig.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 2",
+     "🐐 Steinbock 6"
+    ],
+    "anchor": "a22"
+   },
+   {
+    "id": "p9",
+    "district": "d4",
+    "type": "protection_forest",
+    "shape": "none",
+    "color": null,
+    "name": "Bunter Schutzwald",
+    "description": "Tannen, Buchen und Ahorn wachsen gemischt. Wild und Käfer halten sich die Waage.",
+    "why": "Ein gemischter Wald hält Steine und Starkregen besser auf.",
+    "theme": "nature",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐐 Steinbock 6",
+     "🦅 Adler 2"
+    ],
+    "anchor": "q9"
+   },
+   {
+    "id": "p10",
+    "district": "d2",
+    "type": "community_garden",
+    "shape": "none",
+    "color": null,
+    "name": "Garten der Stadt",
+    "description": "Die Stadtgärtnerei teilt ihre Beete. Wer jätet, nimmt Gemüse mit.",
+    "why": "Frisches Essen und neue Bekannte.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐿️ Eichhörnchen 3",
+     "🐝 Biene 6"
+    ],
+    "anchor": "a34"
+   },
+   {
+    "id": "p11",
+    "district": "d1",
+    "type": "library",
+    "shape": "none",
+    "color": null,
+    "name": "Bibliothek der Dinge",
+    "description": "Hier leiht man Bücher, aber auch Zelte, Bohrmaschinen und Schlitten.",
+    "why": "Nicht jede Familie muss alles kaufen.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 9",
+     "🦡 Dachs 3"
+    ],
+    "anchor": "l15"
+   },
+   {
+    "id": "p12",
+    "district": "d2",
+    "type": "swimming_pond",
+    "shape": "none",
+    "color": null,
+    "name": "Bad am Fluss",
+    "description": "Ein Naturteich mit flachem Einstieg. Bei großer Hitze ist er bis spät offen.",
+    "why": "Der Inn ist zum Schwimmen zu gefährlich, dieser Teich nicht.",
+    "theme": "climate",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦎 Salamander 5",
+     "🐟 Forelle 2"
+    ],
+    "anchor": "a24"
+   },
+   {
+    "id": "p13",
+    "district": "d1",
+    "type": "custom",
+    "shape": "dome",
+    "color": "#8f7fd1",
+    "name": "Klangkuppel",
+    "description": "Wer hineingeht und singt, hört die eigene Stimme als Echo aus dem Kaisergebirge.",
+    "why": "Auch wer nicht wandern kann, soll das Echo hören.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦫 Murmeltier 1",
+     "🦉 Uhu 9"
+    ],
+    "anchor": "a28"
+   },
+   {
+    "id": "p14",
+    "district": "d1",
+    "type": "custom",
+    "shape": "spiral",
+    "color": "#e98aa6",
+    "name": "Wolkenleiter",
+    "description": "Eine Spirale, auf der man bis in die Wolken steigt. Oben gibt es Himbeersaft.",
+    "why": "Weil man von oben sieht, wie klein die Grenze ist.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 6",
+     "🦊 Fuchs 7"
+    ],
+    "anchor": "s34"
+   }
+  ],
+  "changes": [
+   {
+    "id": "c1",
+    "feature": "s24",
+    "change": "car_free",
+    "title": "Stadtplatz ohne Autos",
+    "text": "Pakete kommen mit dem Lastenrad. Wer schlecht gehen kann, ruft das kleine E-Taxi.",
+    "theme": "mobility",
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🐿️ Eichhörnchen 3"
+    ]
+   },
+   {
+    "id": "c2",
+    "feature": "w1",
+    "change": "river_restore",
+    "title": "Mehr Platz für den Inn",
+    "text": "Flache Ufer mit Kies und Weiden. Bei Hochwasser darf der Fluss dort breit werden.",
+    "theme": "climate",
+    "contributors": [
+     "🐟 Forelle 2",
+     "🦎 Salamander 5"
+    ]
+   },
+   {
+    "id": "c3",
+    "feature": "a20",
+    "change": "depave_park",
+    "title": "Park statt Parkplatz",
+    "text": "Der Asphalt ist weg. Regen versickert, und es gibt Bäume zum Klettern.",
+    "theme": "nature",
+    "contributors": [
+     "🐿️ Eichhörnchen 3",
+     "🦡 Dachs 3"
+    ]
+   },
+   {
+    "id": "c4",
+    "feature": "s5",
+    "change": "bike_street",
+    "title": "Radweg nach Süden",
+    "text": "Räder haben Vorrang, von der Stadt bis zu den Betrieben.",
+    "theme": "mobility",
+    "contributors": [
+     "🦅 Adler 2",
+     "🐐 Steinbock 6"
+    ]
+   },
+   {
+    "id": "c5",
+    "feature": "l5",
+    "change": "keep",
+    "title": "Die Altstadt bleibt",
+    "text": "Alte Mauern, Erker und Wirtshausschilder werden gepflegt und nicht ersetzt.",
+    "theme": "culture",
+    "contributors": [
+     "🦉 Uhu 9"
+    ]
+   },
+   {
+    "id": "c6",
+    "feature": "a27",
+    "change": "solar_roofs",
+    "title": "Sonne auf den Hallen",
+    "text": "Die großen Dächer machen Strom für die Betriebe und die Nachbarn.",
+    "theme": "energy",
+    "contributors": [
+     "🦔 Igel 7"
+    ]
+   },
+   {
+    "id": "c7",
+    "feature": "s22",
+    "change": "tree_avenue",
+    "title": "Schattenweg zur Schule",
+    "text": "Unter Bäumen kommt man auch im Juni kühl zur Schule.",
+    "theme": "climate",
+    "contributors": [
+     "🐝 Biene 6",
+     "🦎 Salamander 5"
+    ]
+   }
+  ],
+  "energy": [
+   {
+    "source": "hydro",
+    "share": 40
+   },
+   {
+    "source": "solar",
+    "share": 30
+   },
+   {
+    "source": "heat_pump",
+    "share": 18
+   },
+   {
+    "source": "biomass",
+    "share": 12
+   }
+  ],
+  "tour": [
+   {
+    "place": "p1",
+    "text": "Willkommen in Kufstein 2050! Hör genau hin: Zu Mittag spielt die Orgel hoch oben in der Festung."
+   },
+   {
+    "place": "c1",
+    "text": "Am Stadtplatz fahren keine Autos mehr. Darum hört man die Musik so gut."
+   },
+   {
+    "place": "c2",
+    "text": "Der Inn war oft gefährlich. Heute darf er sich an den Ufern ausbreiten, ohne Keller zu fluten."
+   },
+   {
+    "place": "p3",
+    "text": "Hier beraten Kinder aus zwei Ländern. Beide brauchen denselben Fluss."
+   },
+   {
+    "place": "p6",
+    "text": "Wo früher Soldaten übten, spielen heute Kinder im Hof."
+   },
+   {
+    "place": "p7",
+    "text": "Aus Scherben wird wieder Glas. Vorsicht, heiß!"
+   },
+   {
+    "place": "p13",
+    "text": "Zum Schluss: Sing etwas in die Kuppel. Der Berg antwortet."
+   }
+  ],
+  "voices": [
+   {
+    "from": "🦊 Fuchs 7",
+    "text": "Fragt auch die Kinder auf der anderen Seite der Grenze."
+   },
+   {
+    "from": "🐿️ Eichhörnchen 3",
+    "text": "Ich will später eine Wohnung hier haben, die ich bezahlen kann."
+   },
+   {
+    "from": "🐟 Forelle 2",
+    "text": "Der Fluss war zuerst da. Lasst ihm Platz."
+   },
+   {
+    "from": "🦔 Igel 7",
+    "text": "Eine KI darf helfen, aber sie soll sagen, wenn sie etwas nicht weiß."
+   }
+  ],
+  "tensions": [
+   {
+    "topic": "Ausflugsverkehr und Ruhe",
+    "sides": [
+     "Viele Menschen kommen gern zum Einkaufen und Wandern.",
+     "An manchen Tagen stehen die Autos bis zur Autobahn."
+    ],
+    "question": "Wie kommen Gäste her, ohne dass die Stadt im Stau steht?"
+   },
+   {
+    "topic": "Platz am Fluss",
+    "sides": [
+     "Der Inn braucht bei Hochwasser freie Flächen.",
+     "Dort stehen heute Wege, Plätze und Parkplätze."
+    ],
+    "question": "Was dürfte ruhig einmal im Jahr nass werden?"
+   }
+  ],
+  "agreements": [
+   {
+    "topic": "together",
+    "title": "Am langen Tisch ist immer ein Platz frei",
+    "text": "Wer neu ist, setzt sich dazu.",
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🐟 Forelle 2"
+    ]
+   },
+   {
+    "topic": "decisions",
+    "title": "Zwei Länder, eine Abstimmung",
+    "text": "Beim Fluss entscheiden beide Seiten zusammen.",
+    "contributors": [
+     "🦅 Adler 2"
+    ]
+   },
+   {
+    "topic": "ai",
+    "title": "Die KI sagt, was sie nicht weiß",
+    "text": "Bei Hochwasser rechnet sie mit. Den Alarm geben Menschen.",
+    "contributors": [
+     "🦔 Igel 7"
+    ]
+   },
+   {
+    "topic": "climate",
+    "title": "Der Fluss bekommt seine Ufer zurück",
+    "text": "Dort wird nichts mehr gebaut.",
+    "contributors": [
+     "🐟 Forelle 2",
+     "🦎 Salamander 5"
+    ]
+   }
+  ],
+  "first_steps": [
+   {
+    "title": "Lärm messen",
+    "text": "Messt zu Mittag, wie laut es am Stadtplatz ist: einmal mit Verkehr und einmal an einem ruhigen Tag.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🦉 Uhu 9"
+    ]
+   },
+   {
+    "title": "Brief über die Grenze",
+    "text": "Schreibt einer Schule in Bayern und fragt, was sie sich für den Inn wünscht.",
+    "who": "eure Klasse und eine Partnerschule",
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🦅 Adler 2"
+    ]
+   }
+  ],
+  "missing": [
+   "Wie kommen Menschen im Rollstuhl auf die Festung?",
+   "Wer hilft den Betrieben, wenn das Wasser doch einmal kommt?"
+  ]
+ },
+ "siteUrl": "demo/tirol/kufstein.json"
+}

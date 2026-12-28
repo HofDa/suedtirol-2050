@@ -467,15 +467,20 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
         const r0 = rng(hash(ch.id));
         const lines = o.kind === 'water' ? o.ways.map(i => site.waterways[i].p) : site.waterways.filter(w => w.k === 'river' && insideItem(o, w.p[0], w.p[1], 300)).map(w => w.p);
         for (const p of lines) {
-          stamp(p, 22, c => { if (!(occ[c] & (OCC.building | OCC.road | OCC.rail | OCC.water)) && landFuture[c] !== L.water) landFuture[c] = (c * 7) % 5 ? L.gravel : L.wetland; });
-          const pts = resample(p, 14);
+          const natural = c => { if (!(occ[c] & (OCC.building | OCC.road | OCC.rail | OCC.water)) && landFuture[c] !== L.water) landFuture[c] = (c * 7) % 5 ? L.gravel : L.wetland; };
+          stamp(p, 22, natural);
+          const pts = resample(p, 14), bank = {'-1': [], 1: []}; // a wide river: measured from its banks
           for (let k = 1; k < pts.length; k++) {
             const a = pts[k - 1], b = pts[k], dx = b.x - a.x, dz = b.z - a.z, Ls = Math.hypot(dx, dz) || 1;
             for (const sg of [-1, 1]) {
-              const off = 14 + r0() * 10, x = b.x - dz / Ls * off * sg, z = b.z + dx / Ls * off * sg, c = cellOf(x, z);
+              let e = 4; while (e < 75 && wet(b.x - dz / Ls * e * sg, b.z + dx / Ls * e * sg)) e += 3;
+              if (e > 14 && e < 75) bank[sg].push(b.x - dz / Ls * (e + 4) * sg, b.z + dx / Ls * (e + 4) * sg);
+              else { if (bank[sg].length > 2) stamp(bank[sg], 16, natural); bank[sg] = []; }
+              const off = Math.max(14, e + 3) + r0() * 10, x = b.x - dz / Ls * off * sg, z = b.z + dx / Ls * off * sg, c = cellOf(x, z);
               if (c >= 0 && !(occ[c] & (OCC.building | OCC.road | OCC.rail | OCC.water)) && r0() < .7) futureTrees.push({x, z, kind: 'willow', s: .8 + r0() * .4});
             }
           }
+          for (const sg of [-1, 1]) if (bank[sg].length > 2) stamp(bank[sg], 16, natural);
         }
         break;
       }
@@ -550,7 +555,7 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
     const ok = (x, z, f = foot) => slopeAt(x, z) < maxSlope && free(x, z, f, {road: p.type === 'wildlife_bridge' || onStreet, minor: true, water: overWater});
     if (a && copy === 0 && a.kind === 'landmark') {
       const b = a.b != null ? bld[a.b] : null;
-      if (UPGRADE.has(p.type) || p.type === 'custom' && !b) return {x: b ? b.cx : a.x, z: b ? b.cz : a.z, upgrade: true, top: b ? b.top : H(a.x, a.z) + 6, foot: b ? Math.sqrt(b.area) * .7 : 15};
+      if (UPGRADE.has(p.type)) return {x: b ? b.cx : a.x, z: b ? b.cz : a.z, upgrade: true, top: b ? b.top : H(a.x, a.z) + 6, foot: b ? Math.sqrt(b.area) * .7 : 15};
       if (b && !flat && !['church', 'castle', 'townhall', 'museum', 'tower', 'city_gate', 'monument', 'ruins', 'station'].includes(a.poi)) return {x: b.cx, z: b.cz, ry: faceRoad(b.cx, b.cz), replace: [b.i]};
     }
     if (p.type === 'wind_turbine') {
@@ -626,14 +631,14 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
         if (area && grow === 1) { const x = lerp(bb.x0, bb.x1, r()), z = lerp(bb.z0, bb.z1, r()); if (inRings(area.rings, x, z)) cands.push({x, z}); continue; }
         if ((a?.kind === 'street' || a?.kind === 'water') && grow < 3) {
           const q = onItem(a, r), sg = r() < .5 ? 1 : -1, off = overWater ? r() * 4 : onStreet ? r() * foot * .3 * grow : (a.kind === 'water' ? 14 : 6) + foot * (.6 + r() * grow * .6);
-          cands.push({x: q.x + q.nx * off * sg, z: q.z + q.nz * off * sg}); continue;
+          cands.push({x: q.x + q.nx * off * sg, z: q.z + q.nz * off * sg, across: Math.atan2(-q.nz, q.nx)}); continue;
         }
         const aa = r() * 6.283, dd = Math.sqrt(r()) * rad * grow; cands.push({x: ref.x + Math.cos(aa) * dd, z: ref.z + Math.sin(aa) * dd});
       }
       const good = cands.filter(c => ok(c.x, c.z));
       if (good.length) {
         const c = pickBest(good, c => -Math.hypot(c.x - ref.x, c.z - ref.z) / rad * (a ? 40 : 18) + landScore(p, c.x, c.z) - slopeAt(c.x, c.z) * 1.5 - (nearRoad ? Math.min(60, roadDist(c.x, c.z)) * 1.5 : 0) + r() * 3);
-        return {...c, ry: faceRoad(c.x, c.z)};
+        return {...c, ry: overWater && p.shape === 'bridge' && c.across !== undefined ? c.across : faceRoad(c.x, c.z)}; // an invented bridge spans the river
       }
     }
     // nothing free: replace the fewest, smallest buildings
@@ -655,13 +660,23 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
   }
   const replacedSoFar = new Set();
 
+  // first view: between the school and the real town centre, whatever the plan's districts say.
+  // If hardly any idea is there and another part of the village has more than twice as many, start in that part.
+  function firstView() {
+    const v = cat.centre.name && Math.hypot(cat.centre.x, cat.centre.z) < 1500 ? {x: cat.centre.x * .6, z: cat.centre.z * .6} : {x: 0, z: 0};
+    const at = [...plan.places.map(p => p.anchor), ...(plan.changes || []).map(c => c.feature)].map(id => byId.get(id)).filter(Boolean).map(itemPoint);
+    const around = q => at.filter(p => Math.hypot(p.x - q.x, p.z - q.z) < 600), here = around(v).length;
+    if (at.length < 6 || here > at.length * .3) return v;
+    const best = at.map(around).reduce((a, b) => b.length > a.length ? b : a), mean = k => best.reduce((n, p) => n + p[k], 0) / best.length;
+    return best.length > here * 2 ? {x: mean('x'), z: mean('z')} : v;
+  }
+
   // ---------- after the places are set: build everything ----------
   const out = {
     H, R, e0, real: true, slopeAt, wet, districts, centerD, spot, today, future, lake: null, river: riverPts.length ? riverPts : null,
     roadY: (x, z) => H(x, z) + .35, districtMeshes: [], solids: [], lamps: [], trees: [], futureTrees, bushes: [], routes: [],
     school: {x: 0, z: 0, name: site.school?.n || null}, changes: changeOut, catalog: cat,
-    // first view: between the school and the real town centre, whatever the plan's districts say
-    view: cat.centre.name && Math.hypot(cat.centre.x, cat.centre.z) < 1500 ? {x: cat.centre.x * .6, z: cat.centre.z * .6} : {x: 0, z: 0},
+    view: firstView(),
     solidAt: (x, z) => { const c = cellOf(x, z); return c >= 0 && (occ[c] & OCC.building) && !replacedSoFar.has(bid[c] - 1); },
   };
   // makes the ground level under a place (a pond, a pitch), with soft edges; rivers keep their bed
@@ -1891,6 +1906,7 @@ export function groundMaterial(winter, half) {
       if (uHasCore + uHasWide > .5 && (edge > -30. || farK + photoK > 0.)) {
         vec2 uc = (P - uCoreBox.xy) / (uCoreBox.zw - uCoreBox.xy), uw = (P - uWideBox.xy) / (uWideBox.zw - uWideBox.xy);
         if (uHasWide > .5 && uw.x > 0. && uw.y > 0. && uw.x < 1. && uw.y < 1.) ph = texture2D(uWide, vec2(uw.x, 1. - uw.y)).rgb;
+        if (min(ph.x, min(ph.y, ph.z)) > .985) ph = vec3(-1.); // white: no photo beyond the border
         vec2 ue = min(uc, 1. - uc); float inC = uHasCore * smoothstep(0., .02, min(ue.x, ue.y));
         if (inC > 0.) ph = mix(ph.x < 0. ? vec3(.3) : ph, texture2D(uCore, vec2(uc.x, 1. - uc.y)).rgb, inC);
         if (ph.x >= 0.) ph = pow(ph, vec3(2.05)) * 1.45;

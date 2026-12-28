@@ -186,6 +186,7 @@ details summary { cursor: pointer; font-weight: 700; }
 .st3d-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .st3d-pin { position: absolute; left: 0; top: 0; z-index: 4; transform-origin: 50% 100%; margin: -30px 0 0 -50px; min-width: 100px; pointer-events: auto; border: 2px solid var(--green); background: rgba(255,255,255,.94); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-size: .8rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; box-shadow: 0 4px 14px rgba(15,35,28,.24); transition: transform .05s linear, background .15s; }
 .st3d-pin i { font-style: normal; }
+.st3d-pin.town { box-sizing: border-box; width: 112px; min-width: 0; margin-left: -56px; padding: 1px 4px; border-width: 1px; font-size: .72rem; font-weight: 600; }
 .st3d-pin:hover { background: var(--ink); color: #fff; border-color: var(--sun); z-index: 10; }
 .st3d-peak { position: absolute; left: 0; top: 0; z-index: 1; margin: -12px 0 0 -46px; width: 92px; text-align: center; font-size: .7rem; font-weight: 700; color: rgba(24,48,40,.88); text-shadow: 0 1px 4px rgba(255,255,255,.95), 0 0 8px rgba(255,255,255,.95); white-space: nowrap; pointer-events: none; }
 .st3d-hud { position: absolute; right: 10px; bottom: 10px; z-index: 6; background: rgba(29,59,48,.86); color: #fff; padding: 4px 11px; border-radius: 999px; font-size: .8rem; font-weight: 700; pointer-events: none; box-shadow: 0 3px 12px rgba(0,0,0,.22); }

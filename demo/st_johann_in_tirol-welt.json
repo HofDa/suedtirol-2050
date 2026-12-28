@@ -1,0 +1,605 @@
+{
+ "note": "Erfundene Beispielwelt für St. Johann in Tirol, keine echte Klasse. Auf echten Daten von OpenStreetMap und Land Tirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T20:00:00.000Z",
+ "answerCount": 16,
+ "place": {
+  "name": "St. Johann in Tirol",
+  "school": "Beispielklasse (erfunden)",
+  "region": "Tyrol, Austria (Alps)",
+  "col": 925.51,
+  "row": 170.4,
+  "elevation": 658,
+  "terrain": "valley",
+  "E": 758102,
+  "N": 5268920,
+  "realMap": true
+ },
+ "plan": {
+  "title": "St. Johann in Tirol 2050 – Ein Dorf zwischen den Achen",
+  "tagline": "Die Achen haben Platz, und im Haus der Generationen klingelt ständig jemand",
+  "summary": "In St. Johann fließen mehrere Achen zusammen. Früher machte das bei Regen Angst, 2050 haben die Flüsse breite Ufer. Am Hauptplatz ist jede Woche Markt. Alte und Junge treffen sich beim Kochen, und in den Schulen wird viel ausprobiert. Vom Kitzbüheler Horn schaut man auf ein Dorf im Grünen.",
+  "setting": {
+   "terrain": "valley",
+   "river": true,
+   "lake": false,
+   "size": "town",
+   "season": "summer",
+   "weather": "sunny"
+  },
+  "streets": {
+   "car_level": "few",
+   "car_free_center": true,
+   "tram": false,
+   "cable_car": true,
+   "bike_paths": true,
+   "e_buses": true
+  },
+  "districts": [
+   {
+    "id": "d1",
+    "name": "Hauptplatz",
+    "kind": "center",
+    "direction": "center",
+    "size": "medium",
+    "features": [
+     "car_free",
+     "benches",
+     "street_trees"
+    ],
+    "description": "Bunte Häuser, Kirche und Wochenmarkt.",
+    "anchor": "l2"
+   },
+   {
+    "id": "d2",
+    "name": "Schulen",
+    "kind": "school",
+    "direction": "n",
+    "size": "medium",
+    "features": [
+     "green_roofs",
+     "solar_roofs",
+     "bike_lanes"
+    ],
+    "description": "Gymnasium, Mittelschulen und Tourismusschule.",
+    "anchor": "l22"
+   },
+   {
+    "id": "d3",
+    "name": "Koasastadion & Ache",
+    "kind": "leisure",
+    "direction": "nw",
+    "size": "medium",
+    "features": [
+     "flower_strips",
+     "benches"
+    ],
+    "description": "Sport und Ufer an der Kitzbüheler Ache.",
+    "anchor": "a1"
+   },
+   {
+    "id": "d4",
+    "name": "Haus der Generationen",
+    "kind": "housing",
+    "direction": "sw",
+    "size": "medium",
+    "features": [
+     "wooden_buildings",
+     "rain_gardens"
+    ],
+    "description": "Wohnen für alle Lebensalter.",
+    "anchor": "a4"
+   },
+   {
+    "id": "d5",
+    "name": "Oberhofen",
+    "kind": "farm",
+    "direction": "e",
+    "size": "medium",
+    "features": [
+     "solar_roofs",
+     "flower_strips"
+    ],
+    "description": "Höfe und Werkstätten im Osten.",
+    "anchor": "q5"
+   }
+  ],
+  "places": [
+   {
+    "id": "p1",
+    "district": "d1",
+    "type": "market",
+    "shape": "none",
+    "color": null,
+    "name": "Markt mit Suppentopf",
+    "description": "Aus dem, was übrig bleibt, wird Suppe. Man zahlt, was man kann.",
+    "why": "Essen verbindet, und nichts wird weggeworfen.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 3",
+     "🐿️ Eichhörnchen 9"
+    ],
+    "anchor": "l2"
+   },
+   {
+    "id": "p2",
+    "district": "d4",
+    "type": "multigenerational_house",
+    "shape": "none",
+    "color": null,
+    "name": "Klingelhaus",
+    "description": "Neben jeder Klingel steht, was man gut kann: stricken, Rad flicken, Latein.",
+    "why": "Man klingelt lieber, wenn man weiß, worüber man reden kann.",
+    "theme": "housing",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐻 Bär 7",
+     "🦉 Uhu 6"
+    ],
+    "anchor": "a4"
+   },
+   {
+    "id": "p3",
+    "district": "d1",
+    "type": "water_retention",
+    "shape": "none",
+    "color": null,
+    "name": "Ruheplatz für Hochwasser",
+    "description": "Eine breite Wiese am Ufer darf volllaufen. Danach bleibt eine Pfütze mit Fröschen.",
+    "why": "Wenn alle Achen gleichzeitig steigen, wird es sonst eng.",
+    "theme": "climate",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦎 Salamander 2"
+    ],
+    "anchor": "w3"
+   },
+   {
+    "id": "p4",
+    "district": "d1",
+    "type": "council_circle",
+    "shape": "none",
+    "color": null,
+    "name": "Brezen-Rat",
+    "description": "Beim Jugendrat gibt es immer Brezen. Erst wenn alle geredet haben, wird die letzte gegessen.",
+    "why": "Wer isst, hört besser zu.",
+    "theme": "democracy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 4",
+     "🐱 Luchs 5"
+    ],
+    "anchor": "l5"
+   },
+   {
+    "id": "p5",
+    "district": "d1",
+    "type": "digital_lab",
+    "shape": "none",
+    "color": null,
+    "name": "KI-Gericht",
+    "description": "Die Klasse spielt Gericht: Hat die KI richtig entschieden? Es gibt eine Anklage und eine Verteidigung.",
+    "why": "So lernt man, gute Gründe zu finden.",
+    "theme": "digital",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 4",
+     "🦉 Uhu 6"
+    ],
+    "anchor": "l10"
+   },
+   {
+    "id": "p6",
+    "district": "d1",
+    "type": "cafe",
+    "shape": "none",
+    "color": null,
+    "name": "Restaurant der Lehrlinge",
+    "description": "Junge Köchinnen kochen mit dem, was im Umkreis von 30 Kilometern wächst.",
+    "why": "Gäste schmecken, wo sie sind.",
+    "theme": "work",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 3",
+     "🦡 Dachs 9"
+    ],
+    "anchor": "l14"
+   },
+   {
+    "id": "p7",
+    "district": "d3",
+    "type": "youth_center",
+    "shape": "none",
+    "color": null,
+    "name": "Juz am Wasser",
+    "description": "Mit Kletterwand, Werkbank und einem Steg zum Sitzen.",
+    "why": "Ein Platz ohne Eltern und ohne Eintritt.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 5",
+     "🦊 Fuchs 4"
+    ],
+    "anchor": "l19"
+   },
+   {
+    "id": "p8",
+    "district": "d4",
+    "type": "cable_car",
+    "shape": "none",
+    "color": null,
+    "name": "Hornbahn mit Sommerplan",
+    "description": "Zum Wandern, zum Beerenpflücken und für die Schule am Berg.",
+    "why": "Der Berg ist mehr als eine Skipiste.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 8",
+     "🐐 Steinbock 3"
+    ],
+    "anchor": "l16"
+   },
+   {
+    "id": "p9",
+    "district": "d3",
+    "type": "makerspace",
+    "shape": "none",
+    "color": null,
+    "name": "Gerberei der Ideen",
+    "description": "Konzerte unten, Werkstatt oben. Hier wurde aus einem alten Webstuhl eine Harfe.",
+    "why": "Alte Häuser haben die besten Ecken.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦫 Murmeltier 7",
+     "🐦 Specht 5"
+    ],
+    "anchor": "l20"
+   },
+   {
+    "id": "p10",
+    "district": "d1",
+    "type": "health_center",
+    "shape": "none",
+    "color": null,
+    "name": "Gesundheit zum Mitmachen",
+    "description": "Kochen, tanzen, reden. Die Ärztin schreibt auch einmal „Spaziergang“ aufs Rezept.",
+    "why": "Gesund bleiben ist besser als gesund werden.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐻 Bär 7",
+     "🦫 Murmeltier 7"
+    ],
+    "anchor": "l15"
+   },
+   {
+    "id": "p11",
+    "district": "d1",
+    "type": "playground",
+    "shape": "none",
+    "color": null,
+    "name": "Obstangerl",
+    "description": "Auf die Apfelbäume darf man klettern. Im Herbst wird Saft gepresst.",
+    "why": "Spielen und ernten passt zusammen.",
+    "theme": "nature",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐿️ Eichhörnchen 9",
+     "🦌 Hirsch 1"
+    ],
+    "anchor": "a19"
+   },
+   {
+    "id": "p12",
+    "district": "d4",
+    "type": "biomass_heating",
+    "shape": "none",
+    "color": null,
+    "name": "Holzwärme",
+    "description": "Reste aus den Holzbetrieben heizen das halbe Dorf.",
+    "why": "Was sonst Abfall wäre, macht warm.",
+    "theme": "energy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐦 Specht 5",
+     "🦔 Igel 4"
+    ],
+    "anchor": "q3"
+   },
+   {
+    "id": "p13",
+    "district": "d5",
+    "type": "custom",
+    "shape": "dome",
+    "color": "#cfe0f2",
+    "name": "Wolkenmelkerei",
+    "description": "Hier werden Wolken gemolken, wenn es zu trocken ist. Ein Eimer reicht für ein Feld.",
+    "why": "Dann hat jeder Bauer genug Regen.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦡 Dachs 9"
+    ],
+    "anchor": "l28"
+   },
+   {
+    "id": "p14",
+    "district": "d4",
+    "type": "custom",
+    "shape": "spiral",
+    "color": "#c98a4b",
+    "name": "Hirsch-Karussell",
+    "description": "Echte Hirsche ziehen es natürlich nicht. Es dreht sich, wenn jemand lacht.",
+    "why": "Lachen ist auch eine Energie.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦌 Hirsch 1",
+     "🦋 Apollofalter 1"
+    ],
+    "anchor": "a27"
+   }
+  ],
+  "changes": [
+   {
+    "id": "c1",
+    "feature": "s6",
+    "change": "car_free",
+    "title": "Hauptplatz ohne Blech",
+    "text": "Platz für Markt, Musik und Kinder mit Kreide.",
+    "theme": "mobility",
+    "contributors": [
+     "🐿️ Eichhörnchen 9",
+     "🦊 Fuchs 4"
+    ]
+   },
+   {
+    "id": "c2",
+    "feature": "w2",
+    "change": "river_restore",
+    "title": "Breite Ufer für die Ache",
+    "text": "Kies, Weiden und ein Weg, der im Notfall nass werden darf.",
+    "theme": "climate",
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦎 Salamander 2"
+    ]
+   },
+   {
+    "id": "c3",
+    "feature": "a7",
+    "change": "depave_park",
+    "title": "Schulgarten statt Parkplatz",
+    "text": "Vor der Volksschule wachsen Karotten.",
+    "theme": "nature",
+    "contributors": [
+     "🐝 Biene 3",
+     "🐿️ Eichhörnchen 9"
+    ]
+   },
+   {
+    "id": "c4",
+    "feature": "s1",
+    "change": "tree_avenue",
+    "title": "Kastanien für die Speckbacherstraße",
+    "text": "Kühl im Sommer, Kastanien im Herbst.",
+    "theme": "climate",
+    "contributors": [
+     "🐦 Specht 5"
+    ]
+   },
+   {
+    "id": "c5",
+    "feature": "s4",
+    "change": "bike_street",
+    "title": "Rad-Bus zur Schule",
+    "text": "Jeden Morgen fährt eine Gruppe gemeinsam los. Wer zusteigt, klingelt.",
+    "theme": "mobility",
+    "contributors": [
+     "🦌 Hirsch 1",
+     "🦊 Fuchs 4"
+    ]
+   },
+   {
+    "id": "c6",
+    "feature": "a1",
+    "change": "solar_roofs",
+    "title": "Sonnenstadion",
+    "text": "Das Flutlicht leuchtet mit Strom vom eigenen Dach.",
+    "theme": "energy",
+    "contributors": [
+     "🦔 Igel 4"
+    ]
+   },
+   {
+    "id": "c7",
+    "feature": "l1",
+    "change": "keep",
+    "title": "Die Kirche mit den zwei Türmen bleibt",
+    "text": "Ohne sie wäre es nicht St. Johann.",
+    "theme": "culture",
+    "contributors": [
+     "🦉 Uhu 6"
+    ]
+   }
+  ],
+  "energy": [
+   {
+    "source": "hydro",
+    "share": 38
+   },
+   {
+    "source": "biomass",
+    "share": 26
+   },
+   {
+    "source": "solar",
+    "share": 26
+   },
+   {
+    "source": "heat_pump",
+    "share": 10
+   }
+  ],
+  "tour": [
+   {
+    "place": "p1",
+    "text": "Willkommen in St. Johann! Riechst du die Suppe? Sie besteht aus dem, was am Markt übrig blieb."
+   },
+   {
+    "place": "c2",
+    "text": "Hier fließen die Achen zusammen. Sie haben jetzt breite Ufer."
+   },
+   {
+    "place": "p3",
+    "text": "Diese Wiese darf überschwemmt werden. Den Fröschen gefällt das."
+   },
+   {
+    "place": "p2",
+    "text": "Lies die Klingeln: Hier wohnt jemand, der Latein kann, und jemand, der Räder flickt."
+   },
+   {
+    "place": "p4",
+    "text": "Beim Brezen-Rat reden alle, bevor die letzte Breze weg ist."
+   },
+   {
+    "place": "p5",
+    "text": "Heute vor Gericht: eine KI, die einen Aufsatz schlecht benotet hat."
+   },
+   {
+    "place": "p14",
+    "text": "Lach einmal laut, dann dreht es sich."
+   }
+  ],
+  "voices": [
+   {
+    "from": "🐻 Bär 7",
+    "text": "Meine Oma sagt, sie redet manchmal zwei Tage mit niemandem."
+   },
+   {
+    "from": "🐟 Forelle 8",
+    "text": "Wenn es stark regnet, schauen bei uns alle auf den Fluss."
+   },
+   {
+    "from": "🐱 Luchs 5",
+    "text": "Ein Dorf ohne Juz ist nur für Erwachsene."
+   },
+   {
+    "from": "🐝 Biene 3",
+    "text": "Man kann Essen nicht wegwerfen und dann sagen, wir haben zu wenig."
+   }
+  ],
+  "tensions": [
+   {
+    "topic": "Schutz vor Hochwasser",
+    "sides": [
+     "Dämme und Becken schützen Häuser.",
+     "Sie brauchen Land, das jemandem gehört."
+    ],
+    "question": "Was ist ein fairer Preis für eine Wiese, die das Dorf schützt?"
+   },
+   {
+    "topic": "Holz und Lärm",
+    "sides": [
+     "Die Holzbetriebe geben vielen Arbeit.",
+     "Maschinen und Lastwagen sind laut."
+    ],
+    "question": "Welche Abmachung hilft beiden?"
+   }
+  ],
+  "agreements": [
+   {
+    "topic": "together",
+    "title": "An der Klingel steht, was du kannst",
+    "text": "Dann traut man sich eher.",
+    "contributors": [
+     "🐻 Bär 7",
+     "🦉 Uhu 6"
+    ]
+   },
+   {
+    "topic": "decisions",
+    "title": "Erst reden alle, dann gibt es die letzte Breze",
+    "text": "So kommt niemand zu kurz.",
+    "contributors": [
+     "🦊 Fuchs 4",
+     "🐱 Luchs 5"
+    ]
+   },
+   {
+    "topic": "ai",
+    "title": "Jede KI-Entscheidung darf vor Gericht",
+    "text": "Man kann immer einen Menschen fragen.",
+    "contributors": [
+     "🦔 Igel 4",
+     "🦉 Uhu 6"
+    ]
+   },
+   {
+    "topic": "climate",
+    "title": "Die Ache darf breit sein",
+    "text": "Am Ufer wird nichts Neues gebaut.",
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦎 Salamander 2"
+    ]
+   }
+  ],
+  "first_steps": [
+   {
+    "title": "Klingel-Liste",
+    "text": "Schreibt auf, wer in der Klasse was gut kann, und hängt die Liste an die Tür.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🐻 Bär 7"
+    ]
+   },
+   {
+    "title": "Rad-Bus",
+    "text": "Findet heraus, wer denselben Schulweg hat, und fahrt einen Monat gemeinsam.",
+    "who": "eure Klasse und die Eltern",
+    "contributors": [
+     "🦌 Hirsch 1",
+     "🦊 Fuchs 4"
+    ]
+   }
+  ],
+  "missing": [
+   "Wie erfahren alle rechtzeitig vom Hochwasser, auch Gäste?",
+   "Was brauchen Jugendliche, die nicht aufs Gymnasium gehen?"
+  ]
+ },
+ "siteUrl": "demo/tirol/st_johann_in_tirol.json"
+}

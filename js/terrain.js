@@ -1,4 +1,6 @@
-// South Tyrol elevation model (200 m grid): loading, sampling,
+import {REGIONS} from './region.js';
+
+// Elevation model of a land (200 m grid): loading, sampling,
 // a hillshaded map for picking the school's location, and a short description
 // of the landscape around a point that goes into Claude's request.
 
@@ -30,19 +32,16 @@ function decodeInside(buf, n) {
   return u8;
 }
 
-let cache = null, insideCache = null;
-export async function loadDem({withInside = false} = {}) {
-  if (!cache) {
-    cache = Promise.all([
-      fetch('data/grid.json').then(r => r.json()),
-      fetch('data/dem.bin').then(r => r.arrayBuffer()),
-    ]).then(([meta, buf]) => ({...meta, h: decodeDem(buf, meta.width, meta.height), inside: null}));
-  }
-  const d = await cache;
-  if (withInside && !d.inside) {
-    insideCache ||= fetch('data/inside.bin').then(r => r.arrayBuffer()).then(b => decodeInside(b, d.width * d.height));
-    d.inside = await insideCache;
-  }
+const loaded = {};
+export async function loadDem({withInside = false, region = 'suedtirol'} = {}) {
+  const land = REGIONS[region] || REGIONS.suedtirol;
+  const c = loaded[land.id] ||= {dem: Promise.all([
+    fetch(land.grid).then(r => r.json()),
+    fetch(land.dem).then(r => r.arrayBuffer()),
+  ]).then(([meta, buf]) => ({...meta, region: land.id, h: decodeDem(buf, meta.width, meta.height), inside: null}))};
+  c.dem.catch(() => { delete loaded[land.id]; });
+  const d = await c.dem;
+  if (withInside && !d.inside) d.inside = await (c.inside ||= fetch(land.inside).then(r => r.arrayBuffer()).then(b => decodeInside(b, d.width * d.height)));
   return d;
 }
 
@@ -127,14 +126,17 @@ export function drawMap(canvas, d) {
   base.getContext('2d').putImageData(img, 0, 0);
   const draw = marker => {
     ctx.drawImage(base, 0, 0);
-    ctx.font = '600 13px system-ui, sans-serif'; ctx.textAlign = 'center';
+    const k = W / 840, seen = []; // the wider map is shown smaller
+    ctx.font = `600 ${13 * k}px system-ui, sans-serif`; ctx.textAlign = 'center';
     for (const l of d.labels) if (l.kind === 'town' && l.name !== 'Predazzo') {
-      ctx.fillStyle = '#1d3b30'; ctx.beginPath(); ctx.arc(l.col, l.row, 3, 0, 7); ctx.fill();
-      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.strokeText(l.name, l.col, l.row - 7); ctx.fillText(l.name, l.col, l.row - 7);
+      ctx.fillStyle = '#1d3b30'; ctx.beginPath(); ctx.arc(l.col, l.row, 3 * k, 0, 7); ctx.fill();
+      const w = ctx.measureText(l.name).width / 2; if (seen.some(o => Math.abs(o.col - l.col) < o.w + w && Math.abs(o.row - l.row) < 14 * k)) continue;
+      seen.push({...l, w});
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.strokeText(l.name, l.col, l.row - 7 * k); ctx.fillText(l.name, l.col, l.row - 7 * k);
     }
     if (marker) {
       ctx.fillStyle = '#e8725f'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(marker.col, marker.row, 9, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(marker.col, marker.row, 9 * k, 0, 7); ctx.fill(); ctx.stroke();
     }
   };
   const toGrid = e => {

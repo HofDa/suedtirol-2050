@@ -1,0 +1,608 @@
+{
+ "note": "Erfundene Beispielwelt für Wattens, keine echte Klasse. Auf echten Daten von OpenStreetMap und Land Tirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T20:00:00.000Z",
+ "answerCount": 15,
+ "place": {
+  "name": "Wattens",
+  "school": "Beispielklasse (erfunden)",
+  "region": "Tyrol, Austria (Alps)",
+  "col": 614.38,
+  "row": 309.77,
+  "elevation": 556,
+  "terrain": "valley",
+  "E": 695875,
+  "N": 5241045,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Wattens 2050 – Werkstatt aus Glas und Papier",
+  "tagline": "Hier wird getüftelt, verwertet und zum Funkeln gebracht",
+  "summary": "Wattens lebt vom Erfinden: Kristallglas und Papier kommen seit langem von hier. 2050 arbeiten beide Fabriken mit sauberer Energie, und ihre Abwärme heizt die Häuser. Mitten durch den Ort fließt der Wattenbach mit Sitzstufen. Jugendliche haben eine eigene Fabrik, in der alles ausprobiert werden darf.",
+  "setting": {
+   "terrain": "valley",
+   "river": true,
+   "lake": false,
+   "size": "town",
+   "season": "summer",
+   "weather": "sunny"
+  },
+  "streets": {
+   "car_level": "few",
+   "car_free_center": true,
+   "tram": false,
+   "cable_car": false,
+   "bike_paths": true,
+   "e_buses": true
+  },
+  "districts": [
+   {
+    "id": "d1",
+    "name": "Kirchplatz",
+    "kind": "center",
+    "direction": "center",
+    "size": "medium",
+    "features": [
+     "car_free",
+     "benches",
+     "street_trees"
+    ],
+    "description": "Zwei Kirchen, Museum und viele Bänke.",
+    "anchor": "s6"
+   },
+   {
+    "id": "d2",
+    "name": "Fabriken",
+    "kind": "work",
+    "direction": "n",
+    "size": "medium",
+    "features": [
+     "green_roofs",
+     "solar_roofs"
+    ],
+    "description": "Glas, Papier und viele Ideen.",
+    "anchor": "a2"
+   },
+   {
+    "id": "d3",
+    "name": "Kristallwelten",
+    "kind": "leisure",
+    "direction": "e",
+    "size": "medium",
+    "features": [
+     "flower_strips"
+    ],
+    "description": "Gärten, Kunst und Spielen.",
+    "anchor": "a9"
+   },
+   {
+    "id": "d4",
+    "name": "Alpenbad & Stadion",
+    "kind": "leisure",
+    "direction": "w",
+    "size": "medium",
+    "features": [
+     "rain_gardens",
+     "bike_lanes"
+    ],
+    "description": "Baden, Fußball und Schatten.",
+    "anchor": "a4"
+   },
+   {
+    "id": "d5",
+    "name": "Kreuzbichl",
+    "kind": "housing",
+    "direction": "sw",
+    "size": "medium",
+    "features": [
+     "wooden_buildings",
+     "facade_greening"
+    ],
+    "description": "Wohnen am Hang.",
+    "anchor": "q2"
+   }
+  ],
+  "places": [
+   {
+    "id": "p1",
+    "district": "d2",
+    "type": "makerspace",
+    "shape": "none",
+    "color": null,
+    "name": "Fabrik der Jugend",
+    "description": "Schleifen, löten, drucken: Hier darf man Maschinen benutzen, die sonst nur Firmen haben.",
+    "why": "Aus dem Ausprobieren entstehen neue Berufe.",
+    "theme": "work",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 2",
+     "🦔 Igel 1"
+    ],
+    "anchor": "l15"
+   },
+   {
+    "id": "p2",
+    "district": "d2",
+    "type": "factory",
+    "shape": "none",
+    "color": null,
+    "name": "Papier aus alten Pullovern",
+    "description": "Papier entsteht hier auch aus Stoffresten und Stroh. Das Wasser wird immer wieder verwendet.",
+    "why": "Bäume dürfen länger stehen bleiben.",
+    "theme": "work",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐦 Specht 2",
+     "🦡 Dachs 6"
+    ],
+    "anchor": "a2"
+   },
+   {
+    "id": "p3",
+    "district": "d2",
+    "type": "geothermal",
+    "shape": "none",
+    "color": null,
+    "name": "Wärme aus der Fabrik",
+    "description": "Die Öfen sind heiß. Ihre Abwärme heizt Schulen und Wohnungen.",
+    "why": "Wärme, die schon da ist, muss niemand neu machen.",
+    "theme": "energy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 1",
+     "🦎 Salamander 8"
+    ],
+    "anchor": "l16"
+   },
+   {
+    "id": "p4",
+    "district": "d1",
+    "type": "council_circle",
+    "shape": "none",
+    "color": null,
+    "name": "Schul-Parlament",
+    "description": "Jede Klasse schickt zwei Kinder. Über den Schulhof entscheiden sie ganz allein.",
+    "why": "Mitbestimmen lernt man, indem man es tut.",
+    "theme": "democracy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 1",
+     "🦉 Uhu 3"
+    ],
+    "anchor": "l2"
+   },
+   {
+    "id": "p5",
+    "district": "d1",
+    "type": "digital_lab",
+    "shape": "none",
+    "color": null,
+    "name": "Erfinder-KI",
+    "description": "Die KI schlägt hundert Ideen vor. Welche gut ist, entscheiden die Kinder.",
+    "why": "Ideen sind billig. Auswählen ist die Kunst.",
+    "theme": "digital",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 1",
+     "🐱 Luchs 2"
+    ],
+    "anchor": "l7"
+   },
+   {
+    "id": "p6",
+    "district": "d1",
+    "type": "library",
+    "shape": "none",
+    "color": null,
+    "name": "Briefe-Werkstatt",
+    "description": "Auf alten Schreibmaschinen tippt man echte Briefe, zum Beispiel an jemanden, der sich einsam fühlt.",
+    "why": "Über einen Brief freut man sich länger als über eine Nachricht.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 3",
+     "🦫 Murmeltier 4"
+    ],
+    "anchor": "l6"
+   },
+   {
+    "id": "p7",
+    "district": "d4",
+    "type": "swimming_pond",
+    "shape": "none",
+    "color": null,
+    "name": "Alpenbad im Schatten",
+    "description": "Neue Bäume, frisches Wasser und ein Eintritt, den sich jede Familie leisten kann.",
+    "why": "Baden soll niemanden ausschließen.",
+    "theme": "climate",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 5",
+     "🐻 Bär 4"
+    ],
+    "anchor": "a4"
+   },
+   {
+    "id": "p8",
+    "district": "d4",
+    "type": "sports_field",
+    "shape": "none",
+    "color": null,
+    "name": "Stadion der Fairness",
+    "description": "Beim Jugendturnier gibt es Punkte für Tore und für Fairness.",
+    "why": "Gewinnen kann man auf zwei Arten.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦌 Hirsch 7",
+     "🦊 Fuchs 1"
+    ],
+    "anchor": "a5"
+   },
+   {
+    "id": "p9",
+    "district": "d5",
+    "type": "community_garden",
+    "shape": "none",
+    "color": null,
+    "name": "Glashaus-Gärten",
+    "description": "Alte Fenster werden zu kleinen Glashäusern.",
+    "why": "So wachsen Tomaten auch am Hang.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 9",
+     "🐿️ Eichhörnchen 6"
+    ],
+    "anchor": "q2"
+   },
+   {
+    "id": "p10",
+    "district": "d3",
+    "type": "stage",
+    "shape": "none",
+    "color": null,
+    "name": "Funkel-Bühne",
+    "description": "Wo früher Autos standen, tanzt jetzt der ganze Ort. Kristalle werfen bunte Punkte auf den Boden.",
+    "why": "Schönheit gehört allen.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦫 Murmeltier 4",
+     "🦋 Apollofalter 7"
+    ],
+    "anchor": "a9"
+   },
+   {
+    "id": "p11",
+    "district": "d2",
+    "type": "multigenerational_house",
+    "shape": "none",
+    "color": null,
+    "name": "Haus mit Musik",
+    "description": "Unten wird geübt, oben wohnen Leute, die gern zuhören.",
+    "why": "Endlich beschwert sich niemand über die Trompete.",
+    "theme": "housing",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐻 Bär 4",
+     "🦫 Murmeltier 4"
+    ],
+    "anchor": "l12"
+   },
+   {
+    "id": "p12",
+    "district": "d2",
+    "type": "train_station",
+    "shape": "none",
+    "color": null,
+    "name": "Bahnhof mit Radbrücke",
+    "description": "Ein breiter Radweg führt über den Inn direkt zum Zug.",
+    "why": "In einer Viertelstunde ist man in Innsbruck, ohne Stau.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 5",
+     "🦌 Hirsch 7"
+    ],
+    "anchor": "l20"
+   },
+   {
+    "id": "p13",
+    "district": "d1",
+    "type": "custom",
+    "shape": "giant_tree",
+    "color": "#7fd1cf",
+    "name": "Kristall-Baum",
+    "description": "Ein Baum aus Glas, der das Licht für den Winter sammelt.",
+    "why": "Im Jänner ist es im Tal oft grau.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦋 Apollofalter 7",
+     "🦎 Salamander 8"
+    ],
+    "anchor": "l4"
+   },
+   {
+    "id": "p14",
+    "district": "d4",
+    "type": "custom",
+    "shape": "arch",
+    "color": "#f4f1e6",
+    "name": "Papierflieger-Flughafen",
+    "description": "Man steigt in einen riesigen Papierflieger und segelt bis zum Achensee.",
+    "why": "Kein Treibstoff, nur guter Wind.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 5",
+     "🦊 Fuchs 1"
+    ],
+    "anchor": "a7"
+   }
+  ],
+  "changes": [
+   {
+    "id": "c1",
+    "feature": "w2",
+    "change": "river_restore",
+    "title": "Stufen zum Wattenbach",
+    "text": "Mitten im Ort kann man die Füße ins Wasser hängen. Bei Unwetter warnt ein Licht.",
+    "theme": "nature",
+    "contributors": [
+     "🐟 Forelle 5",
+     "🦎 Salamander 8"
+    ]
+   },
+   {
+    "id": "c2",
+    "feature": "s6",
+    "change": "car_free",
+    "title": "Kirchplatz zum Verweilen",
+    "text": "Tische, Spiele und keine Autos.",
+    "theme": "mobility",
+    "contributors": [
+     "🐿️ Eichhörnchen 6",
+     "🐻 Bär 4"
+    ]
+   },
+   {
+    "id": "c3",
+    "feature": "a1",
+    "change": "solar_roofs",
+    "title": "Glitzerndes Dach",
+    "text": "Die Sonnenzellen auf den Hallen versorgen die Öfen.",
+    "theme": "energy",
+    "contributors": [
+     "🦔 Igel 1"
+    ]
+   },
+   {
+    "id": "c4",
+    "feature": "a10",
+    "change": "depave_park",
+    "title": "Baumgarten P2b",
+    "text": "Statt Autos stehen hier Kirschbäume.",
+    "theme": "climate",
+    "contributors": [
+     "🐦 Specht 2",
+     "🐝 Biene 9"
+    ]
+   },
+   {
+    "id": "c5",
+    "feature": "s5",
+    "change": "tree_avenue",
+    "title": "Grüne Salzburger Straße",
+    "text": "Bäume schützen vor Hitze und Staub.",
+    "theme": "climate",
+    "contributors": [
+     "🐦 Specht 2"
+    ]
+   },
+   {
+    "id": "c6",
+    "feature": "s20",
+    "change": "bike_street",
+    "title": "Radstraße zum Alpenbad",
+    "text": "Kinder fahren allein zum Baden.",
+    "theme": "mobility",
+    "contributors": [
+     "🦌 Hirsch 7",
+     "🦊 Fuchs 1"
+    ]
+   },
+   {
+    "id": "c7",
+    "feature": "l1",
+    "change": "keep",
+    "title": "Die Laurentiuskirche bleibt",
+    "text": "Alt neben neu, das ist typisch für Wattens.",
+    "theme": "culture",
+    "contributors": [
+     "🦉 Uhu 3"
+    ]
+   }
+  ],
+  "energy": [
+   {
+    "source": "hydro",
+    "share": 34
+   },
+   {
+    "source": "solar",
+    "share": 34
+   },
+   {
+    "source": "geothermal",
+    "share": 8
+   },
+   {
+    "source": "heat_pump",
+    "share": 14
+   },
+   {
+    "source": "biomass",
+    "share": 10
+   }
+  ],
+  "tour": [
+   {
+    "place": "p1",
+    "text": "Willkommen in Wattens! In dieser Fabrik sind die Chefs unter 18."
+   },
+   {
+    "place": "p2",
+    "text": "Aus einem alten Pullover wird hier Papier. Vielleicht für dein nächstes Heft."
+   },
+   {
+    "place": "p3",
+    "text": "Spürst du die Wärme? Sie kommt aus den Öfen und heizt die Schule."
+   },
+   {
+    "place": "c1",
+    "text": "Am Wattenbach sitzt man auf Stufen. Leuchtet das rote Licht, geht man weg."
+   },
+   {
+    "place": "p6",
+    "text": "Tipp einen Brief! Fehler darf man durchstreichen."
+   },
+   {
+    "place": "p5",
+    "text": "Die KI hat hundert Ideen. Aber welche ist gut? Das entscheidest du."
+   },
+   {
+    "place": "p13",
+    "text": "Dieser Baum hebt Sommerlicht für den Jänner auf."
+   }
+  ],
+  "voices": [
+   {
+    "from": "🐱 Luchs 2",
+    "text": "Lasst uns an die echten Maschinen."
+   },
+   {
+    "from": "🦔 Igel 1",
+    "text": "Eine KI hat keine Angst, etwas Dummes vorzuschlagen. Wir auch nicht."
+   },
+   {
+    "from": "🐻 Bär 4",
+    "text": "Ein Eintritt ins Bad kostet uns zu viert zu viel."
+   },
+   {
+    "from": "🐦 Specht 2",
+    "text": "Schreibt auf beide Seiten vom Blatt."
+   }
+  ],
+  "tensions": [
+   {
+    "topic": "Große Firmen im Ort",
+    "sides": [
+     "Große Betriebe geben vielen Familien Arbeit.",
+     "Wenn es einem Betrieb schlecht geht, trifft das den ganzen Ort."
+    ],
+    "question": "Wie wird ein Ort stark, der von wenigen Firmen lebt?"
+   },
+   {
+    "topic": "Maschinen statt Menschen?",
+    "sides": [
+     "Roboter können schwere und gefährliche Arbeit machen.",
+     "Manche Menschen verlieren dadurch ihren Beruf."
+    ],
+    "question": "Wer soll davon etwas haben, wenn Maschinen arbeiten?"
+   }
+  ],
+  "agreements": [
+   {
+    "topic": "together",
+    "title": "Fairness gibt Punkte",
+    "text": "Nicht nur beim Fußball.",
+    "contributors": [
+     "🦌 Hirsch 7",
+     "🦊 Fuchs 1"
+    ]
+   },
+   {
+    "topic": "decisions",
+    "title": "Der Schulhof gehört den Kindern",
+    "text": "Sie entscheiden, was dort steht.",
+    "contributors": [
+     "🦊 Fuchs 1",
+     "🦉 Uhu 3"
+    ]
+   },
+   {
+    "topic": "ai",
+    "title": "Die KI schlägt vor, wir wählen aus",
+    "text": "Und wir sagen, warum.",
+    "contributors": [
+     "🦔 Igel 1",
+     "🐱 Luchs 2"
+    ]
+   },
+   {
+    "topic": "climate",
+    "title": "Keine Wärme geht verloren",
+    "text": "Jeder Ofen heizt ein zweites Mal.",
+    "contributors": [
+     "🦔 Igel 1",
+     "🦎 Salamander 8"
+    ]
+   }
+  ],
+  "first_steps": [
+   {
+    "title": "Papier schöpfen",
+    "text": "Macht aus altem Papier neues. Das geht mit Sieb und Mixer.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🐦 Specht 2",
+     "🦡 Dachs 6"
+    ]
+   },
+   {
+    "title": "Briefe verschicken",
+    "text": "Schreibt Menschen im Altenheim einen Brief und wartet auf Antwort.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🦉 Uhu 3",
+     "🦫 Murmeltier 4"
+    ]
+   }
+  ],
+  "missing": [
+   "Wie laut dürfen Fabriken in der Nacht sein?",
+   "Was passiert mit dem Autobahnlärm im Tal?"
+  ]
+ },
+ "siteUrl": "demo/tirol/wattens.json"
+}

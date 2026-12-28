@@ -20,7 +20,7 @@ const W = {
 
 const PLAN = {
   id: 'plan', e: '🗓️', name: T('Stundenplan', 'Programma', 'Lesson plan'),
-  fits: T('Passt in Südtirols Schulen zum Lernbereich „Gesellschaftliche Bildung“ (Nachhaltigkeit, Politik und Recht, Digitalisierung), dazu Geografie und Sprachen.', 'Nelle scuole altoatesine si collega all’educazione civica, alla geografia e alle lingue.', 'In South Tyrol’s schools it fits civic education, geography and languages.'),
+  fits: T('Passt in Südtirols Schulen zum Lernbereich „Gesellschaftliche Bildung“ (Nachhaltigkeit, Politik und Recht, Digitalisierung), dazu Geografie und Sprachen. In Tirol passt es zu den fächerübergreifenden Themen Politische Bildung, Umweltbildung für nachhaltige Entwicklung, Informatische Bildung und Medienbildung.', 'Nelle scuole altoatesine si collega all’educazione civica, alla geografia e alle lingue. In Tirolo si collega ai temi trasversali: educazione politica, educazione ambientale per lo sviluppo sostenibile, informatica e media.', 'In South Tyrol’s schools it fits civic education, geography and languages. In Tyrol it fits the cross-curricular themes: civic education, environmental education for sustainable development, computing and media literacy.'),
   parts: [
     [T('Vorher (ungefähr 20 Minuten)', 'Prima (circa 20 minuti)', 'Beforehand (about 20 minutes)'), [
       [null, T('Klasse anlegen, Alter und Fragen wählen, den Fragebogen selbst einmal ausprobieren.', 'Creare la classe, scegliere età e domande, provare una volta il questionario.', 'Set up the class, choose age group and questions, try the questionnaire once yourselves.')],

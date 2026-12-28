@@ -1,0 +1,603 @@
+{
+ "note": "Erfundene Beispielwelt für Mayrhofen, keine echte Klasse. Auf echten Daten von OpenStreetMap und Land Tirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T20:00:00.000Z",
+ "answerCount": 16,
+ "place": {
+  "name": "Mayrhofen",
+  "school": "Beispielklasse (erfunden)",
+  "region": "Tyrol, Austria (Alps)",
+  "col": 720.33,
+  "row": 376.42,
+  "elevation": 637,
+  "terrain": "valley",
+  "E": 717065,
+  "N": 5227716,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Mayrhofen 2050 – Leise Bahn, wache Täler",
+  "tagline": "Mit der Zillertalbahn auf den Berg, ganz ohne Auspuff",
+  "summary": "2050 fährt die Zillertalbahn ohne Diesel und bringt fast alle Gäste nach Mayrhofen. Am großen Parkplatz wachsen Bäume. Wer in den Hotels arbeitet, wohnt gut und das ganze Jahr. Auf den Almen macht man Käse, und die Kletterwände sind auch im Februar voll.",
+  "setting": {
+   "terrain": "valley",
+   "river": true,
+   "lake": false,
+   "size": "village",
+   "season": "summer",
+   "weather": "sunny"
+  },
+  "streets": {
+   "car_level": "few",
+   "car_free_center": true,
+   "tram": false,
+   "cable_car": true,
+   "bike_paths": true,
+   "e_buses": true
+  },
+  "districts": [
+   {
+    "id": "d1",
+    "name": "Ortsmitte",
+    "kind": "center",
+    "direction": "center",
+    "size": "medium",
+    "features": [
+     "car_free",
+     "benches",
+     "street_trees"
+    ],
+    "description": "Hauptstraße, Marktplatz und Kirche ohne Autos.",
+    "anchor": "a1"
+   },
+   {
+    "id": "d2",
+    "name": "Bahnhof & Penken",
+    "kind": "mixed",
+    "direction": "nw",
+    "size": "medium",
+    "features": [
+     "bike_lanes",
+     "solar_roofs"
+    ],
+    "description": "Zug, Bus und Seilbahn an einem Ort.",
+    "anchor": "l7"
+   },
+   {
+    "id": "d3",
+    "name": "Waldfeld & Ziller",
+    "kind": "water",
+    "direction": "sw",
+    "size": "medium",
+    "features": [
+     "flower_strips",
+     "benches"
+    ],
+    "description": "Ziller und Zemmbach treffen sich hier.",
+    "anchor": "q5"
+   },
+   {
+    "id": "d4",
+    "name": "Laubichl",
+    "kind": "farm",
+    "direction": "n",
+    "size": "medium",
+    "features": [
+     "wooden_buildings",
+     "flower_strips"
+    ],
+    "description": "Bauernhöfe, Wiesen und Blick zum Ahorn.",
+    "anchor": "q8"
+   },
+   {
+    "id": "d5",
+    "name": "Kumbichl",
+    "kind": "leisure",
+    "direction": "s",
+    "size": "medium",
+    "features": [
+     "street_trees"
+    ],
+    "description": "Tor zu Ahorn und Zillergrund.",
+    "anchor": "q7"
+   }
+  ],
+  "places": [
+   {
+    "id": "p1",
+    "district": "d2",
+    "type": "train_station",
+    "shape": "none",
+    "color": null,
+    "name": "Zillertalbahn mit Rückenwind",
+    "description": "Die Bahn fährt leise und ohne Diesel. Für alle unter 18 ist sie gratis.",
+    "why": "Das Tal ist lang. Wenn alle mit dem Auto fahren, steht alles.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 2",
+     "🦌 Hirsch 4"
+    ],
+    "anchor": "l7"
+   },
+   {
+    "id": "p2",
+    "district": "d3",
+    "type": "multigenerational_house",
+    "shape": "none",
+    "color": null,
+    "name": "Haus der Saisonleute",
+    "description": "Köche, Skilehrerinnen und Zimmermädchen wohnen hier das ganze Jahr. Unten ist ein Café für das ganze Dorf.",
+    "why": "Wer für Gäste arbeitet, soll selbst gut wohnen.",
+    "theme": "housing",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐻 Bär 1",
+     "🐿️ Eichhörnchen 3"
+    ],
+    "anchor": "q2"
+   },
+   {
+    "id": "p3",
+    "district": "d1",
+    "type": "council_circle",
+    "shape": "none",
+    "color": null,
+    "name": "Tal-Parlament",
+    "description": "Kinder aus allen Dörfern vom Zillertal treffen sich zweimal im Jahr und stellen einen Antrag. Über den wird wirklich abgestimmt.",
+    "why": "Ein Dorf allein kann den Verkehr nicht ändern.",
+    "theme": "democracy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🐐 Steinbock 6"
+    ],
+    "anchor": "l9"
+   },
+   {
+    "id": "p4",
+    "district": "d4",
+    "type": "landmark",
+    "shape": "none",
+    "color": null,
+    "name": "Stein der offenen Tür",
+    "description": "1837 mussten mehr als 400 Menschen das Zillertal verlassen, weil sie anders glaubten. Hier liest man ihre Namen.",
+    "why": "Damit so etwas nie wieder passiert.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 9",
+     "🦫 Murmeltier 1"
+    ],
+    "anchor": "l20"
+   },
+   {
+    "id": "p5",
+    "district": "d2",
+    "type": "climbing_wall",
+    "shape": "none",
+    "color": null,
+    "name": "Himmelsleiter für alle",
+    "description": "Kinder, Omas und Leute mit Handicap klettern mit Partner. Sichern lernt man zuerst.",
+    "why": "Man vertraut einander, wenn man am selben Seil hängt.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐐 Steinbock 6",
+     "🐱 Luchs 8"
+    ],
+    "anchor": "l18"
+   },
+   {
+    "id": "p6",
+    "district": "d4",
+    "type": "farm",
+    "shape": "none",
+    "color": null,
+    "name": "Sennerei mit gläsernen Wänden",
+    "description": "Man sieht, wie aus Heumilch Käse wird. Die Molke bekommt eine zweite Verwendung.",
+    "why": "Gutes Essen beginnt bei zufriedenen Kühen.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦡 Dachs 3",
+     "🐝 Biene 6"
+    ],
+    "anchor": "l19"
+   },
+   {
+    "id": "p7",
+    "district": "d3",
+    "type": "hydro_plant",
+    "shape": "none",
+    "color": null,
+    "name": "Batterie in den Bergen",
+    "description": "Die Stauseen speichern Sonnenstrom. Scheint die Sonne nicht, fließt das Wasser wieder herunter.",
+    "why": "So hat man auch an trüben Tagen Strom.",
+    "theme": "energy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 7",
+     "🐟 Forelle 2"
+    ],
+    "anchor": "a13"
+   },
+   {
+    "id": "p8",
+    "district": "d1",
+    "type": "digital_lab",
+    "shape": "none",
+    "color": null,
+    "name": "Berg-Wetter-Klasse",
+    "description": "Sensoren messen Schnee, Wind und Steinschlag. Die Klasse vergleicht die Werte mit der Vorhersage der KI.",
+    "why": "Am Berg kann ein Fehler gefährlich sein.",
+    "theme": "digital",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 7",
+     "🦅 Adler 2"
+    ],
+    "anchor": "a1"
+   },
+   {
+    "id": "p9",
+    "district": "d1",
+    "type": "swimming_pond",
+    "shape": "none",
+    "color": null,
+    "name": "Waldbad",
+    "description": "Schwimmen zwischen Bäumen, geheizt von der Sonne.",
+    "why": "Auch Kinder ohne Hotel sollen baden können.",
+    "theme": "climate",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 2",
+     "🦎 Salamander 5"
+    ],
+    "anchor": "a6"
+   },
+   {
+    "id": "p10",
+    "district": "d4",
+    "type": "protection_forest",
+    "shape": "none",
+    "color": null,
+    "name": "Wald über der Bahn",
+    "description": "Junge Bäume wachsen zwischen alten. Sie halten Steine auf.",
+    "why": "Ohne Wald wäre das Tal nicht bewohnbar.",
+    "theme": "nature",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐦 Specht 8",
+     "🐐 Steinbock 6"
+    ],
+    "anchor": "l17"
+   },
+   {
+    "id": "p11",
+    "district": "d1",
+    "type": "neighbour_help",
+    "shape": "none",
+    "color": null,
+    "name": "Sprach-Tandem",
+    "description": "Du lernst Ungarisch, ich lerne Zillertalerisch. Treffpunkt ist zwischen den Büchern.",
+    "why": "Viele Menschen im Ort kommen von weit her.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦫 Murmeltier 1",
+     "🦉 Uhu 9"
+    ],
+    "anchor": "l5"
+   },
+   {
+    "id": "p12",
+    "district": "d3",
+    "type": "workshop",
+    "shape": "none",
+    "color": null,
+    "name": "Seil-Schmiede",
+    "description": "Alte Seilbahnseile und Kabinen werden zu Schaukeln, Zäunen und Gartenhäusern.",
+    "why": "Was einen Berg ausgehalten hat, hält auch im Garten.",
+    "theme": "work",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦡 Dachs 3",
+     "🐦 Specht 8"
+    ],
+    "anchor": "l10"
+   },
+   {
+    "id": "p13",
+    "district": "d5",
+    "type": "custom",
+    "shape": "floating_island",
+    "color": "#6f9fc9",
+    "name": "Adler-Taxi",
+    "description": "Ein riesiger Adler bringt Leute auf den Ahorn, die nicht gehen können.",
+    "why": "Die schönste Aussicht soll allen gehören.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 2",
+     "🦋 Apollofalter 4"
+    ],
+    "anchor": "l14"
+   },
+   {
+    "id": "p14",
+    "district": "d1",
+    "type": "custom",
+    "shape": "arch",
+    "color": "#f0c63d",
+    "name": "Käse-Rutsche",
+    "description": "Eine Rutsche mit Löchern. Man weiß nie, wo man herauskommt.",
+    "why": "Weil das lustig ist. Das reicht als Grund.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 8",
+     "🦊 Fuchs 7"
+    ],
+    "anchor": "a3"
+   }
+  ],
+  "changes": [
+   {
+    "id": "c1",
+    "feature": "s2",
+    "change": "car_free",
+    "title": "Hauptstraße gehört uns",
+    "text": "Man hört Kuhglocken und Rollkoffer, aber keine Motoren.",
+    "theme": "mobility",
+    "contributors": [
+     "🐿️ Eichhörnchen 3",
+     "🦊 Fuchs 7"
+    ]
+   },
+   {
+    "id": "c2",
+    "feature": "a4",
+    "change": "depave_park",
+    "title": "Park Mitte",
+    "text": "Der größte Parkplatz im Ort ist jetzt ein Park mit Teich.",
+    "theme": "climate",
+    "contributors": [
+     "🦎 Salamander 5",
+     "🐦 Specht 8"
+    ]
+   },
+   {
+    "id": "c3",
+    "feature": "w1",
+    "change": "river_restore",
+    "title": "Kies am Ziller",
+    "text": "Flache Ufer mit Weiden. Vorsicht: Das Wasser kann schnell steigen, wenn das Kraftwerk läuft.",
+    "theme": "nature",
+    "contributors": [
+     "🐟 Forelle 2",
+     "🦅 Adler 2"
+    ]
+   },
+   {
+    "id": "c4",
+    "feature": "s1",
+    "change": "tree_avenue",
+    "title": "Bäume an der Zillertalstraße",
+    "text": "Schatten und weniger Lärm für die Häuser daneben.",
+    "theme": "climate",
+    "contributors": [
+     "🐦 Specht 8"
+    ]
+   },
+   {
+    "id": "c5",
+    "feature": "s3",
+    "change": "bike_street",
+    "title": "Radweg nach Laubichl",
+    "text": "Sicher in die Schule und zur Sennerei.",
+    "theme": "mobility",
+    "contributors": [
+     "🦌 Hirsch 4",
+     "🦊 Fuchs 7"
+    ]
+   },
+   {
+    "id": "c6",
+    "feature": "l6",
+    "change": "keep",
+    "title": "Kirche und Marktplatz bleiben",
+    "text": "Hier trifft sich das Dorf seit jeher.",
+    "theme": "culture",
+    "contributors": [
+     "🦉 Uhu 9"
+    ]
+   },
+   {
+    "id": "c7",
+    "feature": "a18",
+    "change": "flower_meadow",
+    "title": "Wiese statt Reisebusse",
+    "text": "Die Gäste kommen mit dem Zug.",
+    "theme": "nature",
+    "contributors": [
+     "🐝 Biene 6"
+    ]
+   }
+  ],
+  "energy": [
+   {
+    "source": "hydro",
+    "share": 62
+   },
+   {
+    "source": "solar",
+    "share": 20
+   },
+   {
+    "source": "biomass",
+    "share": 10
+   },
+   {
+    "source": "heat_pump",
+    "share": 8
+   }
+  ],
+  "tour": [
+   {
+    "place": "p1",
+    "text": "Willkommen in Mayrhofen! Hast du die Bahn gehört? Eben. Sie fährt ohne Diesel."
+   },
+   {
+    "place": "c2",
+    "text": "Hier war einmal der größte Parkplatz im Ort."
+   },
+   {
+    "place": "p2",
+    "text": "In diesem Haus wohnen die Leute, die für die Gäste kochen und putzen. Das Café ist für alle."
+   },
+   {
+    "place": "p4",
+    "text": "1837 mussten Menschen gehen, weil sie anders glaubten. Heute steht die Tür offen."
+   },
+   {
+    "place": "p5",
+    "text": "Am Seil muss man einander vertrauen."
+   },
+   {
+    "place": "p7",
+    "text": "In den Stauseen oben wartet Strom für trübe Tage."
+   },
+   {
+    "place": "p14",
+    "text": "Und jetzt: ab in die Käse-Rutsche!"
+   }
+  ],
+  "voices": [
+   {
+    "from": "🐻 Bär 1",
+    "text": "Meine Mama arbeitet im Hotel. Wir suchen seit zwei Jahren eine Wohnung."
+   },
+   {
+    "from": "🦌 Hirsch 4",
+    "text": "Der Zug soll gratis sein, dann fahren alle."
+   },
+   {
+    "from": "🦉 Uhu 9",
+    "text": "Niemand soll gehen müssen, weil er anders glaubt."
+   },
+   {
+    "from": "🐱 Luchs 8",
+    "text": "Nicht alles muss nützlich sein. Baut auch etwas Lustiges."
+   }
+  ],
+  "tensions": [
+   {
+    "topic": "Wie viele Gäste sind genug?",
+    "sides": [
+     "Gäste bringen Arbeit für fast jede Familie.",
+     "Zu viele machen das Tal eng und teuer."
+    ],
+    "question": "Woran würdet ihr merken, dass es zu viele sind?"
+   },
+   {
+    "topic": "Neue Lifte?",
+    "sides": [
+     "Neue Bahnen locken Gäste an.",
+     "Jeder Bau verändert den Berg für immer."
+    ],
+    "question": "Was soll am Berg so bleiben, wie es ist?"
+   }
+  ],
+  "agreements": [
+   {
+    "topic": "together",
+    "title": "Alle im Dorf grüßen einander",
+    "text": "Auch die, die erst seit gestern da sind.",
+    "contributors": [
+     "🦫 Murmeltier 1",
+     "🦉 Uhu 9"
+    ]
+   },
+   {
+    "topic": "decisions",
+    "title": "Ein Antrag pro Jahr gehört den Kindern",
+    "text": "Darüber wird wirklich abgestimmt.",
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🐐 Steinbock 6"
+    ]
+   },
+   {
+    "topic": "ai",
+    "title": "Am Berg entscheidet der Mensch",
+    "text": "Die KI warnt, die Bergrettung entscheidet.",
+    "contributors": [
+     "🦔 Igel 7",
+     "🦅 Adler 2"
+    ]
+   },
+   {
+    "topic": "climate",
+    "title": "Der Berg bekommt Ruhezeiten",
+    "text": "Im Mai und im November gehört er den Tieren.",
+    "contributors": [
+     "🐦 Specht 8",
+     "🐐 Steinbock 6"
+    ]
+   }
+  ],
+  "first_steps": [
+   {
+    "title": "Autos zählen",
+    "text": "Zählt eine Stunde lang Autos auf der Hauptstraße, einmal in der Saison und einmal danach.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🦌 Hirsch 4"
+    ]
+   },
+   {
+    "title": "Sprach-Tandem starten",
+    "text": "Fragt in der Schule, wer welche Sprachen kann, und bildet Paare.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🦫 Murmeltier 1",
+     "🦉 Uhu 9"
+    ]
+   }
+  ],
+  "missing": [
+   "Was passiert mit den Bergbahnen, wenn der Schnee ausbleibt?",
+   "Wie kommen Jugendliche nachts sicher aus Mayrhofen heim?"
+  ]
+ },
+ "siteUrl": "demo/tirol/mayrhofen.json"
+}

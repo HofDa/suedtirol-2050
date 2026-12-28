@@ -1,0 +1,590 @@
+{
+ "note": "Erfundene Beispielwelt für Eben am Achensee, keine echte Klasse. Auf echten Daten von OpenStreetMap und Land Tirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T20:00:00.000Z",
+ "answerCount": 16,
+ "place": {
+  "name": "Eben am Achensee",
+  "school": "Beispielklasse (erfunden)",
+  "region": "Tyrol, Austria (Alps)",
+  "col": 675.88,
+  "row": 239.98,
+  "elevation": 959,
+  "terrain": "valley",
+  "E": 708176,
+  "N": 5255004,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Eben am Achensee 2050 – Notburgas gedeckter Tisch",
+  "tagline": "Teilen wie Notburga, und ein See, der sauber bleibt",
+  "summary": "In Eben lebte der Sage nach die heilige Notburga, die ihr Essen mit den Armen teilte. 2050 nimmt man das ernst: Niemand im Dorf isst allein, und niemand hungert. Gäste kommen mit der Zahnradbahn und dem Zug statt mit dem Auto. Und am Achensee gibt es klare Regeln, damit das Wasser so sauber bleibt.",
+  "setting": {
+   "terrain": "valley",
+   "river": false,
+   "lake": false,
+   "size": "village",
+   "season": "summer",
+   "weather": "sunny"
+  },
+  "streets": {
+   "car_level": "few",
+   "car_free_center": true,
+   "tram": false,
+   "cable_car": true,
+   "bike_paths": true,
+   "e_buses": true
+  },
+  "districts": [
+   {
+    "id": "d1",
+    "name": "Eben",
+    "kind": "center",
+    "direction": "center",
+    "size": "medium",
+    "features": [
+     "car_free",
+     "benches",
+     "flower_strips"
+    ],
+    "description": "Die Notburgakirche, das Museum und weite Wiesen.",
+    "anchor": "l2"
+   },
+   {
+    "id": "d2",
+    "name": "Maurach",
+    "kind": "mixed",
+    "direction": "nw",
+    "size": "medium",
+    "features": [
+     "street_trees",
+     "bike_lanes"
+    ],
+    "description": "Schule, Läden und das Gemeindeleben.",
+    "anchor": "l8"
+   },
+   {
+    "id": "d3",
+    "name": "Rofan",
+    "kind": "leisure",
+    "direction": "nw",
+    "size": "medium",
+    "features": [
+     "flower_strips"
+    ],
+    "description": "Mit der Seilbahn zu den Almrosen.",
+    "anchor": "l5"
+   },
+   {
+    "id": "d4",
+    "name": "Lärchenwiese",
+    "kind": "housing",
+    "direction": "w",
+    "size": "medium",
+    "features": [
+     "wooden_buildings",
+     "rain_gardens"
+    ],
+    "description": "Holzhäuser zwischen Lärchen.",
+    "anchor": "q5"
+   },
+   {
+    "id": "d5",
+    "name": "Kasbach",
+    "kind": "nature",
+    "direction": "s",
+    "size": "medium",
+    "features": [
+     "water_channels"
+    ],
+    "description": "Wo sich die Zahnradbahn den Berg hinaufschnauft.",
+    "anchor": "q6"
+   }
+  ],
+  "places": [
+   {
+    "id": "p1",
+    "district": "d1",
+    "type": "community_center",
+    "shape": "none",
+    "color": null,
+    "name": "Notburgas Tisch",
+    "description": "Jeden Tag steht hier ein großer Topf. Wer hat, gibt etwas dazu. Wer nichts hat, isst einfach mit.",
+    "why": "Teilen ist hier schon eine alte Geschichte.",
+    "theme": "community",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🦫 Murmeltier 1",
+     "🐻 Bär 1"
+    ],
+    "anchor": "l3"
+   },
+   {
+    "id": "p2",
+    "district": "d1",
+    "type": "train_station",
+    "shape": "none",
+    "color": null,
+    "name": "Dampf und Sonne",
+    "description": "Am Sonntag fährt die alte Dampf-Zahnradbahn, an den anderen Tagen fährt ein leiser Zug mit Strom.",
+    "why": "Man kann Altes behalten und trotzdem jeden Tag leise unterwegs sein.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 2",
+     "🦌 Hirsch 4"
+    ],
+    "anchor": "l1"
+   },
+   {
+    "id": "p3",
+    "district": "d2",
+    "type": "council_circle",
+    "shape": "none",
+    "color": null,
+    "name": "See-Rat",
+    "description": "Kinder, Fischer, Wirte und Bauern entscheiden gemeinsam, was am See erlaubt ist.",
+    "why": "Der See gehört niemandem allein.",
+    "theme": "democracy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🐟 Forelle 2"
+    ],
+    "anchor": "l12"
+   },
+   {
+    "id": "p4",
+    "district": "d2",
+    "type": "digital_lab",
+    "shape": "none",
+    "color": null,
+    "name": "Wasser-Wächter",
+    "description": "Die Klasse misst Temperatur und Sauberkeit vom See. Eine KI sucht nach Mustern, die Kinder suchen nach Gründen.",
+    "why": "Wärmeres Wasser verändert das Leben im See.",
+    "theme": "digital",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 7",
+     "🐟 Forelle 2"
+    ],
+    "anchor": "l16"
+   },
+   {
+    "id": "p5",
+    "district": "d3",
+    "type": "cable_car",
+    "shape": "none",
+    "color": null,
+    "name": "Rofanbahn für alle Beine",
+    "description": "Mit Platz für Rollstuhl, Kinderwagen und Hund. Oben gibt es einen ebenen Weg.",
+    "why": "Die Berge sind für alle da.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐐 Steinbock 6",
+     "🐻 Bär 1"
+    ],
+    "anchor": "l5"
+   },
+   {
+    "id": "p6",
+    "district": "d5",
+    "type": "farm",
+    "shape": "none",
+    "color": null,
+    "name": "Hof mit Sichel und Drohne",
+    "description": "Steile Wiesen mäht man mit der Hand. Vorher sucht eine Drohne nach Rehkitzen im Gras.",
+    "why": "Neue Technik kann Leben retten.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 6",
+     "🦌 Hirsch 4"
+    ],
+    "anchor": "l11"
+   },
+   {
+    "id": "p7",
+    "district": "d2",
+    "type": "library",
+    "shape": "none",
+    "color": null,
+    "name": "Bücherei am Kachelofen",
+    "description": "Vorlesen am Nachmittag, Spiele am Abend. Tee ist gratis.",
+    "why": "Im Winter tut Gesellschaft gut.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 9",
+     "🐿️ Eichhörnchen 3"
+    ],
+    "anchor": "l13"
+   },
+   {
+    "id": "p8",
+    "district": "d2",
+    "type": "multigenerational_house",
+    "shape": "none",
+    "color": null,
+    "name": "Haus Seewind",
+    "description": "Wohnungen für Junge aus dem Dorf und für Leute, die hier arbeiten.",
+    "why": "Wer am See arbeitet, soll auch hier wohnen können.",
+    "theme": "housing",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐻 Bär 1",
+     "🐿️ Eichhörnchen 3"
+    ],
+    "anchor": "q4"
+   },
+   {
+    "id": "p9",
+    "district": "d3",
+    "type": "kindergarten",
+    "shape": "none",
+    "color": null,
+    "name": "Waldkindergarten",
+    "description": "Dreck erlaubt. Bei Sturm gibt es eine Hütte.",
+    "why": "Wer im Wald groß wird, passt später auf ihn auf.",
+    "theme": "nature",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦫 Murmeltier 1",
+     "🦎 Salamander 5"
+    ],
+    "anchor": "l19"
+   },
+   {
+    "id": "p10",
+    "district": "d2",
+    "type": "protection_forest",
+    "shape": "none",
+    "color": null,
+    "name": "Bergwald Häusern",
+    "description": "Zwischen den Fichten wachsen Buchen und Tannen nach.",
+    "why": "Er hält Schnee und Steine auf.",
+    "theme": "nature",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐦 Specht 8",
+     "🐐 Steinbock 6"
+    ],
+    "anchor": "q7"
+   },
+   {
+    "id": "p11",
+    "district": "d4",
+    "type": "workshop",
+    "shape": "none",
+    "color": null,
+    "name": "Steinöl-Werkstatt",
+    "description": "Hier lernt man altes Handwerk: Sensen dengeln, Körbe flechten, Schindeln machen.",
+    "why": "Manches altes Wissen spart viel Strom.",
+    "theme": "work",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦡 Dachs 3",
+     "🐦 Specht 8"
+    ],
+    "anchor": "l14"
+   },
+   {
+    "id": "p12",
+    "district": "d3",
+    "type": "solar_field",
+    "shape": "none",
+    "color": null,
+    "name": "Sonnenparkplatz",
+    "description": "Über den letzten Parkplätzen liegen Sonnendächer. Sie laden Busse und Räder.",
+    "why": "Eine Fläche, zwei Aufgaben.",
+    "theme": "energy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 7",
+     "🦎 Salamander 5"
+    ],
+    "anchor": "a7"
+   },
+   {
+    "id": "p13",
+    "district": "d1",
+    "type": "custom",
+    "shape": "arch",
+    "color": "#d8b24a",
+    "name": "Schwebende Sichel",
+    "description": "Notburga soll ihre Sichel an einen Sonnenstrahl gehängt haben. Hier hängt sie wieder und zeigt an, wann Feierabend ist.",
+    "why": "Niemand soll mehr arbeiten, als gut ist.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦋 Apollofalter 4",
+     "🦫 Murmeltier 1"
+    ],
+    "anchor": "l10"
+   },
+   {
+    "id": "p14",
+    "district": "d3",
+    "type": "custom",
+    "shape": "floating_island",
+    "color": "#4b8fc4",
+    "name": "Walfisch-Boot",
+    "description": "Ein Wal, der durch die Luft zum See schwimmt. Hinten darf man rutschen.",
+    "why": "Weil der Achensee fast wie ein Meer aussieht.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 2",
+     "🐱 Luchs 8"
+    ],
+    "anchor": "l15"
+   }
+  ],
+  "changes": [
+   {
+    "id": "c1",
+    "feature": "s2",
+    "change": "bike_street",
+    "title": "Radstraße Eben – Maurach",
+    "text": "Kinder fahren sicher zur Schule.",
+    "theme": "mobility",
+    "contributors": [
+     "🦌 Hirsch 4",
+     "🦊 Fuchs 7"
+    ]
+   },
+   {
+    "id": "c2",
+    "feature": "s5",
+    "change": "car_free",
+    "title": "Maurach ohne Durchfahrt",
+    "text": "Die Autos bleiben draußen, und die Tische kommen auf die Straße.",
+    "theme": "mobility",
+    "contributors": [
+     "🐿️ Eichhörnchen 3",
+     "🦊 Fuchs 7"
+    ]
+   },
+   {
+    "id": "c3",
+    "feature": "w1",
+    "change": "river_restore",
+    "title": "Wilder Kasbach",
+    "text": "Der Bach darf wieder springen. Unten fängt ein Becken das Holz auf.",
+    "theme": "nature",
+    "contributors": [
+     "🐟 Forelle 2",
+     "🦎 Salamander 5"
+    ]
+   },
+   {
+    "id": "c4",
+    "feature": "a19",
+    "change": "solar_roofs",
+    "title": "Sonnendach der Volksschule",
+    "text": "Der Strom reicht auch für die Schulküche.",
+    "theme": "energy",
+    "contributors": [
+     "🦔 Igel 7"
+    ]
+   },
+   {
+    "id": "c5",
+    "feature": "s1",
+    "change": "tree_avenue",
+    "title": "Bäume an der Achenseestraße",
+    "text": "Sie bremsen Lärm, Wind und Autos.",
+    "theme": "climate",
+    "contributors": [
+     "🐦 Specht 8"
+    ]
+   },
+   {
+    "id": "c6",
+    "feature": "l2",
+    "change": "keep",
+    "title": "Die Notburgakirche bleibt",
+    "text": "Seit Jahrhunderten kommen Menschen hierher und bitten um Hilfe.",
+    "theme": "culture",
+    "contributors": [
+     "🦉 Uhu 9"
+    ]
+   }
+  ],
+  "energy": [
+   {
+    "source": "hydro",
+    "share": 50
+   },
+   {
+    "source": "solar",
+    "share": 28
+   },
+   {
+    "source": "biomass",
+    "share": 14
+   },
+   {
+    "source": "heat_pump",
+    "share": 8
+   }
+  ],
+  "tour": [
+   {
+    "place": "p1",
+    "text": "Willkommen in Eben! An diesem Tisch darf jeder essen. Notburga hätte das gefallen."
+   },
+   {
+    "place": "p2",
+    "text": "Am Sonntag schnauft die Dampfbahn den Berg herauf. Unter der Woche ist es leise."
+   },
+   {
+    "place": "p3",
+    "text": "Der See-Rat hat laute Boote verboten. Es war knapp."
+   },
+   {
+    "place": "p4",
+    "text": "Die Klasse misst jede Woche, wie es dem See geht."
+   },
+   {
+    "place": "p6",
+    "text": "Bevor gemäht wird, sucht die Drohne nach Rehkitzen."
+   },
+   {
+    "place": "p11",
+    "text": "Hier lernt man Handwerk, das ganz ohne Strom geht."
+   },
+   {
+    "place": "p13",
+    "text": "Hängt die Sichel am Sonnenstrahl, ist Feierabend."
+   }
+  ],
+  "voices": [
+   {
+    "from": "🦫 Murmeltier 1",
+    "text": "Wer teilt, hat nachher nicht weniger Freunde."
+   },
+   {
+    "from": "🐟 Forelle 2",
+    "text": "Der See ist kein Schwimmbad. Er lebt."
+   },
+   {
+    "from": "🐻 Bär 1",
+    "text": "Ich will hier arbeiten und auch hier wohnen."
+   },
+   {
+    "from": "🦌 Hirsch 4",
+    "text": "Bitte kein Kitz mehr im Mähwerk."
+   }
+  ],
+  "tensions": [
+   {
+    "topic": "Ein See für alle",
+    "sides": [
+     "Viele wollen baden, segeln und am Ufer liegen.",
+     "Pflanzen, Fische und Vögel brauchen ruhige Ufer."
+    ],
+    "question": "Wo soll niemand hindürfen, auch wir nicht?"
+   },
+   {
+    "topic": "Dampflok behalten?",
+    "sides": [
+     "Die alte Bahn ist einzigartig und lockt Gäste an.",
+     "Dampf braucht Kohle und macht Rauch."
+    ],
+    "question": "Womit könnte eine alte Lok in Zukunft fahren?"
+   }
+  ],
+  "agreements": [
+   {
+    "topic": "together",
+    "title": "Am Tisch wird nicht gefragt",
+    "text": "Wer Hunger hat, bekommt etwas.",
+    "contributors": [
+     "🦫 Murmeltier 1",
+     "🐻 Bär 1"
+    ]
+   },
+   {
+    "topic": "decisions",
+    "title": "Am See reden alle mit",
+    "text": "Auch die, die kein Boot haben.",
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🐟 Forelle 2"
+    ]
+   },
+   {
+    "topic": "ai",
+    "title": "Die Drohne sucht Kitze, keine Leute",
+    "text": "Für etwas anderes fliegt sie nicht.",
+    "contributors": [
+     "🦌 Hirsch 4",
+     "🦔 Igel 7"
+    ]
+   },
+   {
+    "topic": "climate",
+    "title": "Sauberes Wasser geht vor",
+    "text": "Was dem See schadet, kommt nicht hinein.",
+    "contributors": [
+     "🐟 Forelle 2",
+     "🦎 Salamander 5"
+    ]
+   }
+  ],
+  "first_steps": [
+   {
+    "title": "Topf für alle",
+    "text": "Kocht einmal für die ganze Schule. Jede Klasse bringt eine Zutat.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🦫 Murmeltier 1",
+     "🐝 Biene 6"
+    ]
+   },
+   {
+    "title": "Kitze retten",
+    "text": "Fragt Bauern und Jägerinnen, wie Kitze gefunden werden, und helft mit.",
+    "who": "eure Klasse und die Bauern",
+    "contributors": [
+     "🦌 Hirsch 4"
+    ]
+   }
+  ],
+  "missing": [
+   "Was passiert am See, wenn das Wasser immer wärmer wird?",
+   "Wie kommen Menschen aus Steinberg und Achenkirch ohne Auto zum Einkaufen?"
+  ]
+ },
+ "siteUrl": "demo/tirol/eben_am_achensee.json"
+}

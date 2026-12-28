@@ -1,0 +1,579 @@
+{
+ "note": "Erfundene Beispielwelt für Sölden, keine echte Klasse. Auf echten Daten von OpenStreetMap und Land Tirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T20:00:00.000Z",
+ "answerCount": 15,
+ "place": {
+  "name": "Sölden",
+  "school": "Beispielklasse (erfunden)",
+  "region": "Tyrol, Austria (Alps)",
+  "col": 398.49,
+  "row": 497.94,
+  "elevation": 1351,
+  "terrain": "valley",
+  "E": 652698,
+  "N": 5203412,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Sölden 2050 – Dorf unter dem Gletscher",
+  "tagline": "Der Gletscher ist klein geworden, der Zusammenhalt groß",
+  "summary": "Oberhalb von Sölden liegen Gletscher, die jedes Jahr kleiner werden. 2050 erzählt das Dorf davon, statt es zu verstecken. Gäste bleiben länger und kommen ohne Auto. Im Sommer und Herbst gibt es genauso viel Arbeit wie im Winter. Und an der Ache kann man endlich sitzen.",
+  "setting": {
+   "terrain": "valley",
+   "river": true,
+   "lake": false,
+   "size": "village",
+   "season": "summer",
+   "weather": "sunny"
+  },
+  "streets": {
+   "car_level": "few",
+   "car_free_center": true,
+   "tram": false,
+   "cable_car": true,
+   "bike_paths": true,
+   "e_buses": true
+  },
+  "districts": [
+   {
+    "id": "d1",
+    "name": "Dorfmitte",
+    "kind": "center",
+    "direction": "center",
+    "size": "medium",
+    "features": [
+     "car_free",
+     "benches",
+     "street_trees"
+    ],
+    "description": "Kirche, Schule und Dorfstraße ohne Autos.",
+    "anchor": "l2"
+   },
+   {
+    "id": "d2",
+    "name": "Gaislachkogl & Windau",
+    "kind": "leisure",
+    "direction": "s",
+    "size": "medium",
+    "features": [
+     "solar_roofs",
+     "bike_lanes"
+    ],
+    "description": "Tor zu Gletscher und Gipfeln.",
+    "anchor": "l13"
+   },
+   {
+    "id": "d3",
+    "name": "Grünwald & Rechenau",
+    "kind": "nature",
+    "direction": "nw",
+    "size": "medium",
+    "features": [
+     "flower_strips"
+    ],
+    "description": "Wald und Wiesen am Eingang des Dorfes.",
+    "anchor": "q4"
+   },
+   {
+    "id": "d4",
+    "name": "Innerwald",
+    "kind": "housing",
+    "direction": "sw",
+    "size": "medium",
+    "features": [
+     "wooden_buildings",
+     "solar_roofs"
+    ],
+    "description": "Bauernhäuser und neue Holzhäuser am Hang.",
+    "anchor": "l14"
+   }
+  ],
+  "places": [
+   {
+    "id": "p1",
+    "district": "d1",
+    "type": "library",
+    "shape": "none",
+    "color": null,
+    "name": "Gletscher-Archiv",
+    "description": "In einem Kühlraum liegen Eisstücke vom Gletscher. Dazu hört man die Leute, die ihn noch groß gekannt haben.",
+    "why": "Was verschwindet, soll nicht vergessen werden.",
+    "theme": "climate",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 3",
+     "🐐 Steinbock 9"
+    ],
+    "anchor": "l3"
+   },
+   {
+    "id": "p2",
+    "district": "d1",
+    "type": "council_circle",
+    "shape": "none",
+    "color": null,
+    "name": "Rat am runden Stein",
+    "description": "Im Kreis sitzen Bauern, Liftleute, Hotelköche und Kinder. Jeder hat eine Stimme.",
+    "why": "Über den Berg soll nicht nur einer bestimmen.",
+    "theme": "democracy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 1",
+     "🦅 Adler 5"
+    ],
+    "anchor": "l8"
+   },
+   {
+    "id": "p3",
+    "district": "d2",
+    "type": "cable_car",
+    "shape": "none",
+    "color": null,
+    "name": "Bahn mit zwei Fahrplänen",
+    "description": "Im Winter für Skifahrer, im Sommer für Wanderinnen, Hirten und Heu.",
+    "why": "Eine Bahn, die das ganze Jahr nützt, lohnt sich.",
+    "theme": "work",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐐 Steinbock 9",
+     "🦡 Dachs 6"
+    ],
+    "anchor": "l13"
+   },
+   {
+    "id": "p4",
+    "district": "d2",
+    "type": "multigenerational_house",
+    "shape": "none",
+    "color": null,
+    "name": "Mitarbeiter-Hof",
+    "description": "Wohnungen für alle, die hier arbeiten. Mit Garten, Musikraum und Kinderbetreuung.",
+    "why": "Viele kommen allein und bleiben, wenn es schön ist.",
+    "theme": "housing",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐻 Bär 4",
+     "🐿️ Eichhörnchen 6"
+    ],
+    "anchor": "q8"
+   },
+   {
+    "id": "p5",
+    "district": "d3",
+    "type": "bus_stop",
+    "shape": "none",
+    "color": null,
+    "name": "Ötztal-Bus alle zehn Minuten",
+    "description": "Vom Bahnhof bis ins Dorf ohne Stau. Skier und Räder fahren hinten mit.",
+    "why": "Das Tal ist eng, und eine zweite Straße passt nicht hinein.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 5",
+     "🦌 Hirsch 7"
+    ],
+    "anchor": "a4"
+   },
+   {
+    "id": "p6",
+    "district": "d3",
+    "type": "protection_forest",
+    "shape": "none",
+    "color": null,
+    "name": "Zirbenwald der Klassen",
+    "description": "Jedes Kind pflanzt eine Zirbe. Sie wird älter als wir alle.",
+    "why": "Der Wald schützt vor Lawinen.",
+    "theme": "nature",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐦 Specht 2",
+     "🐐 Steinbock 9"
+    ],
+    "anchor": "q6"
+   },
+   {
+    "id": "p7",
+    "district": "d1",
+    "type": "mudflow_barrier",
+    "shape": "none",
+    "color": null,
+    "name": "Netz im Rettenbach",
+    "description": "Starke Netze fangen Steine auf, wenn oben der Boden auftaut.",
+    "why": "Wenn das Eis im Boden schmilzt, wird der Berg locker.",
+    "theme": "climate",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 5",
+     "🐐 Steinbock 9"
+    ],
+    "anchor": "w4"
+   },
+   {
+    "id": "p8",
+    "district": "d1",
+    "type": "digital_lab",
+    "shape": "none",
+    "color": null,
+    "name": "Lawinen-Rechner",
+    "description": "Die Klasse füttert eine KI mit Schneedaten. Die Lawinenkommission sagt danach, was sie anders sieht.",
+    "why": "Erfahrung und Rechnen zusammen sind am besten.",
+    "theme": "digital",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 1",
+     "🦅 Adler 5"
+    ],
+    "anchor": "l5"
+   },
+   {
+    "id": "p9",
+    "district": "d1",
+    "type": "farm",
+    "shape": "none",
+    "color": null,
+    "name": "Bergbauernhof mit Schulstunde",
+    "description": "Hier mäht man steile Wiesen von Hand. Wer mithilft, bekommt Speckbrot.",
+    "why": "Gemähte Wiesen sind bunter und rutschen weniger ab.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 9",
+     "🦡 Dachs 6"
+    ],
+    "anchor": "a2"
+   },
+   {
+    "id": "p10",
+    "district": "d2",
+    "type": "youth_center",
+    "shape": "none",
+    "color": null,
+    "name": "Jugendraum Windau",
+    "description": "Tischfußball, Tonstudio und ein Kasten für Ideen.",
+    "why": "Auch wer nicht Ski fährt, will etwas erleben.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 2",
+     "🦊 Fuchs 1"
+    ],
+    "anchor": "l20"
+   },
+   {
+    "id": "p11",
+    "district": "d1",
+    "type": "hydro_plant",
+    "shape": "none",
+    "color": null,
+    "name": "Kleines Wasserwerk",
+    "description": "Ein kleines Rad im Seitenarm macht Strom für die Schule. Fische schwimmen außen herum.",
+    "why": "Man kann Wasser nutzen und trotzdem fließen lassen.",
+    "theme": "energy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 1",
+     "🐟 Forelle 5"
+    ],
+    "anchor": "w1"
+   },
+   {
+    "id": "p12",
+    "district": "d1",
+    "type": "health_center",
+    "shape": "none",
+    "color": null,
+    "name": "Dorfpraxis",
+    "description": "Ärztin, Hebamme und Bergrettung sind unter einem Dach.",
+    "why": "Bis zum nächsten Krankenhaus ist es weit.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐻 Bär 4",
+     "🦫 Murmeltier 4"
+    ],
+    "anchor": "l1"
+   },
+   {
+    "id": "p13",
+    "district": "d3",
+    "type": "custom",
+    "shape": "sphere",
+    "color": "#a6dcef",
+    "name": "Eis-Orakel",
+    "description": "Eine Kugel aus Gletschereis, die Fragen beantwortet. Sie sagt immer die Wahrheit, auch wenn sie unangenehm ist.",
+    "why": "Manchmal braucht man jemanden, der ehrlich ist.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 3",
+     "🦎 Salamander 8"
+    ],
+    "anchor": "q7"
+   },
+   {
+    "id": "p14",
+    "district": "d1",
+    "type": "custom",
+    "shape": "bridge",
+    "color": "#efe6d2",
+    "name": "Schafbrücke",
+    "description": "Einmal im Jahr ziehen Schafe über die Berge ins Ötztal. Für sie gibt es eine Brücke aus Wolle.",
+    "why": "Damit niemand nasse Füße bekommt.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦫 Murmeltier 4",
+     "🐿️ Eichhörnchen 6"
+    ],
+    "anchor": "q2"
+   }
+  ],
+  "changes": [
+   {
+    "id": "c1",
+    "feature": "s1",
+    "change": "car_free",
+    "title": "Dorfstraße für Stiefel und Schuhe",
+    "text": "Autos bleiben am Ortsrand. Ein kleiner Bus bringt Koffer und müde Beine.",
+    "theme": "mobility",
+    "contributors": [
+     "🐿️ Eichhörnchen 6",
+     "🦌 Hirsch 7"
+    ]
+   },
+   {
+    "id": "c2",
+    "feature": "w1",
+    "change": "river_restore",
+    "title": "Platz an der Ache",
+    "text": "Sitzsteine und Weiden dort, wo das Ufer sicher ist.",
+    "theme": "nature",
+    "contributors": [
+     "🐟 Forelle 5",
+     "🐦 Specht 2"
+    ]
+   },
+   {
+    "id": "c3",
+    "feature": "a8",
+    "change": "depave_park",
+    "title": "Dorfwiese statt P5",
+    "text": "Hier spielt man Fangen und lässt Drachen steigen.",
+    "theme": "climate",
+    "contributors": [
+     "🐱 Luchs 2",
+     "🦎 Salamander 8"
+    ]
+   },
+   {
+    "id": "c4",
+    "feature": "a6",
+    "change": "solar_roofs",
+    "title": "Sonnendach der Schule",
+    "text": "In den Bergen ist die Sonne stark. Das nützt man.",
+    "theme": "energy",
+    "contributors": [
+     "🦔 Igel 1"
+    ]
+   },
+   {
+    "id": "c5",
+    "feature": "s6",
+    "change": "bike_street",
+    "title": "Radweg am Sonnenhang",
+    "text": "Mit dem E-Bike zur Schule, auch bergauf.",
+    "theme": "mobility",
+    "contributors": [
+     "🦌 Hirsch 7",
+     "🦊 Fuchs 1"
+    ]
+   },
+   {
+    "id": "c6",
+    "feature": "l2",
+    "change": "keep",
+    "title": "Die Kirche bleibt der höchste Turm",
+    "text": "Kein Hotel darf höher werden.",
+    "theme": "culture",
+    "contributors": [
+     "🦉 Uhu 3"
+    ]
+   }
+  ],
+  "energy": [
+   {
+    "source": "hydro",
+    "share": 58
+   },
+   {
+    "source": "solar",
+    "share": 28
+   },
+   {
+    "source": "biomass",
+    "share": 8
+   },
+   {
+    "source": "heat_pump",
+    "share": 6
+   }
+  ],
+  "tour": [
+   {
+    "place": "c1",
+    "text": "Willkommen in Sölden 2050! Die Dorfstraße gehört jetzt den Menschen."
+   },
+   {
+    "place": "p1",
+    "text": "Hier liegt ein Stück vom Rettenbachferner. Früher reichte er viel weiter hinunter."
+   },
+   {
+    "place": "p2",
+    "text": "Am runden Stein hat jeder eine Stimme, egal ob Bauer, Köchin oder Kind."
+   },
+   {
+    "place": "p3",
+    "text": "Im Sommer fährt die Bahn für Wanderer und bringt Heu ins Tal."
+   },
+   {
+    "place": "p7",
+    "text": "Wenn oben der Boden auftaut, wird der Berg locker. Darum die Netze."
+   },
+   {
+    "place": "p8",
+    "text": "Die KI rechnet, die Lawinenkommission entscheidet."
+   },
+   {
+    "place": "p13",
+    "text": "Frag das Orakel etwas. Aber nur, wenn du die Antwort hören willst."
+   }
+  ],
+  "voices": [
+   {
+    "from": "🐐 Steinbock 9",
+    "text": "Mein Uropa konnte vom Dorf weg auf dem Eis gehen, sagt er. Ich nicht mehr."
+   },
+   {
+    "from": "🐻 Bär 4",
+    "text": "Meine Freunde ziehen jeden Frühling weg, weil die Saison aus ist. Das nervt."
+   },
+   {
+    "from": "🦊 Fuchs 1",
+    "text": "Redet offen darüber, was kommt."
+   },
+   {
+    "from": "🦌 Hirsch 7",
+    "text": "Einmal ohne Stau zur Oma!"
+   }
+  ],
+  "tensions": [
+   {
+    "topic": "Skifahren am Gletscher",
+    "sides": [
+     "Der Gletscher bringt Gäste schon im Herbst.",
+     "Er schmilzt, und jede Baustelle belastet ihn."
+    ],
+    "question": "Wann soll man aufhören, und wer entscheidet das?"
+   },
+   {
+    "topic": "Wachsen oder bleiben?",
+    "sides": [
+     "Mehr Betten bedeuten mehr Arbeit.",
+     "Mehr Betten brauchen auch mehr Wasser, Straßen und Personal."
+    ],
+    "question": "Wie groß soll Sölden sein?"
+   }
+  ],
+  "agreements": [
+   {
+    "topic": "together",
+    "title": "Wer hier arbeitet, gehört dazu",
+    "text": "Vom ersten Tag an.",
+    "contributors": [
+     "🐻 Bär 4",
+     "🦫 Murmeltier 4"
+    ]
+   },
+   {
+    "topic": "decisions",
+    "title": "Der runde Stein hat keine Spitze",
+    "text": "Niemand sitzt weiter oben.",
+    "contributors": [
+     "🦊 Fuchs 1",
+     "🦅 Adler 5"
+    ]
+   },
+   {
+    "topic": "ai",
+    "title": "Die Kommission hat das letzte Wort",
+    "text": "Bei Lawinen entscheidet nie die KI allein.",
+    "contributors": [
+     "🦔 Igel 1",
+     "🦅 Adler 5"
+    ]
+   },
+   {
+    "topic": "climate",
+    "title": "Kein Bau mehr auf dem Eis",
+    "text": "Was vom Gletscher übrig ist, bekommt Ruhe.",
+    "contributors": [
+     "🐐 Steinbock 9",
+     "🦉 Uhu 3"
+    ]
+   }
+  ],
+  "first_steps": [
+   {
+    "title": "Gletscher-Fotos",
+    "text": "Sucht alte Fotos vom Gletscher und fotografiert dieselbe Stelle heute.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🦉 Uhu 3",
+     "🐐 Steinbock 9"
+    ]
+   },
+   {
+    "title": "Frag die Küche",
+    "text": "Ladet jemanden ein, der im Hotel arbeitet, und fragt nach dem Alltag.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🐻 Bär 4"
+    ]
+   }
+  ],
+  "missing": [
+   "Woher kommt im Sommer das Wasser, wenn der Gletscher weg ist?",
+   "Was machen Familien, die nur vom Skifahren leben?"
+  ]
+ },
+ "siteUrl": "demo/tirol/soelden.json"
+}

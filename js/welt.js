@@ -4,8 +4,9 @@ import * as THREE from '../vendor/three.js';
 import {t, pick, lang, applyTexts, langSwitch, THEME_INFO, ENERGY_INFO, CHANGE_INFO, RIDE_INFO, AGREEMENT_INFO} from './texts.js';
 import {checkPlan} from './plan.js';
 import {terrainRequests, decodeTerrain} from './height-grid.js';
-import {orthoUrl, inProvince, ORTHO_YEAR, unpackSite, SITE_HALF} from './geo.js';
-import {DEMOS, demoFor, exploreBundle, loadLiveSite, nearbyTowns, townLabel, compassDir, getCachedTerrain, putCachedTerrain} from './orte.js';
+import {orthoUrl, unpackSite, SITE_HALF} from './geo.js';
+import {REGIONS, covered, regionAt, regionOfPlace} from './region.js';
+import {DEMOS, DISTRICTS, demoFor, exploreBundle, loadLiveSite, nearbyTowns, townLabel, compassDir, getCachedTerrain, putCachedTerrain} from './orte.js';
 import {loadDem} from './terrain.js';
 import {buildWorld} from './world-build.js';
 import {Picture, TIERS} from './render.js';
@@ -32,7 +33,7 @@ const WEATHERS = ['sunny', 'cloudy', 'rain', 'snow'];
 const W_ICON = {sunny: '☀️', cloudy: '⛅', rain: '🌧️', snow: '❄️'};
 const demo = demoFor(params.get('ort'));
 const liveE = params.has('E') ? Number(params.get('E')) : NaN, liveN = params.has('N') ? Number(params.get('N')) : NaN;
-const isLiveSpot = Number.isFinite(liveE) && Number.isFinite(liveN) && inProvince(liveE, liveN);
+const isLiveSpot = Number.isFinite(liveE) && Number.isFinite(liveN) && covered(liveE, liveN);
 const linked = /^#plan=([jz][\w-]+)/.exec(location.hash)?.[1] || null; // a whole world inside the link
 const klasse = /^[a-z0-9]{4,20}$/.exec(params.get('klasse') || '')?.[0] || null; // a class world published on this website
 const isAuto2050 = isLiveSpot && params.get('auto') === '1';
@@ -113,7 +114,7 @@ async function main() {
   if (earlyDemoSite && bundle?.siteUrl === earlySiteUrl && bundle.place?.realMap !== false) {
     site = unpackSite(await earlyDemoSite);
   } else if (isLiveSpot) {
-    $('loading').querySelector('p').textContent = t('wLoadingSite', {o: bundle.place.name});
+    $('loading').querySelector('p').textContent = t('wLoadingSite', {o: bundle.place.name, c: pick(regionAt(liveE, liveN).credit)});
     site = await loadLiveSite(liveE, liveN, {
       schoolName: bundle.place.school || null,
       onStep: (k, n) => { if (k === 'wait') $('loading').querySelector('p').textContent = `${t('tSiteWait')} (${n})`; },
@@ -134,7 +135,8 @@ async function main() {
       plan = translatePlan(plan, bundle.refs, site ? catalog(site) : []);
     }
   }
-  const real = Boolean(site && inProvince(site.E, site.N));
+  const real = Boolean(site && covered(site.E, site.N)), region = regionOfPlace(site || bundle.place) || 'suedtirol';
+  const holes = g => !g || g.data.some(v => v !== v); // the exact heights end at the border of the land
   const winter = plan.setting.season === 'winter';
   const play = Boolean(site && !quiet && !exploreOnly);
   warmed ??= [warmToday(picture, {winter, half: site?.half || 0, playIntro: play, weather: plan.setting.weather})];
@@ -144,9 +146,9 @@ async function main() {
     const terrainP = sameCoords && earlyTerrainP ? earlyTerrainP : loadTerrain(site);
     if (play || exploreOnly) photoWide = sameCoords && earlyPhotoWide ? earlyPhotoWide : orthoWide(site);
     terrain = await terrainP;
-    if (!terrain?.wide) dem = await loadDem().catch(() => null);
+    if (holes(terrain?.wide)) dem = await loadDem({region}).catch(() => null);
   } else {
-    if (site || Number.isFinite(bundle.place?.col)) dem = await loadDem().catch(() => null);
+    if (site || Number.isFinite(bundle.place?.col)) dem = await loadDem({region}).catch(() => null);
   }
   $('loading').querySelector('p').textContent = t('wLoading');
   const deferFuture = play;
@@ -241,7 +243,7 @@ const orthoWide = site => orthoSquare(site, 9000, 1, lite ? 1024 : 1280).catch((
 const orthoCore = site => orthoSquare(site, site.half, lite ? 1 : 2, lite ? 1280 : 1024).catch(() => null);
 let orthoCoreStarted = false;
 function ensureOrthoCore() {
-  if (orthoCoreStarted || !site || !inProvince(site.E, site.N)) return;
+  if (orthoCoreStarted || !site || !covered(site.E, site.N)) return;
   orthoCoreStarted = true;
   orthoCore(site).then(c => { if (c) world.setOrtho({core: orthoTex(c)}); }).catch(e => console.warn('ortho core', e));
 }
@@ -297,7 +299,7 @@ function setEra(e, now = false) {
   if (!world?.site || (e === era && !wave && world.wave.z === (e === 'future' ? 1e6 : 0))) { paintEra(); paintImpact(); return Promise.resolve(); }
   era = e; paintEra(); paintImpact();
   if (e === 'future') world.finishFuture?.();
-  if (e === 'today') { ensureOrthoCore(); if (tour) endTour(true); closeCard(); bubble(null); toast(t('wTodayHint', {y: ORTHO_YEAR}), 6000); } else if (!intro) hint();
+  if (e === 'today') { ensureOrthoCore(); if (tour) endTour(true); closeCard(); bubble(null); toast(t('wTodayHint', {y: regionAt(site.E, site.N).photoYear}), 6000); } else if (!intro) hint();
   const W = world.wave, s = world.school; wave?.done();
   if (rig.mode === 'ride') setMode('walk');
   if (now || quiet) { W.z = e === 'future' ? 1e6 : 0; W.w = 0; world.setEra(e); shadowDirty = true; return Promise.resolve(); }
@@ -349,7 +351,7 @@ function setup() {
   buildRing.renderOrder = 3; buildRing.visible = false;
   scene.add(buildRing);
   setupPicking();
-  if (world.site) { $('era').hidden = false; $('attrib').hidden = false; $('mini').hidden = touch && innerWidth < 760; $('mapBtn').hidden = false; $('mapBtn').setAttribute('aria-pressed', !$('mini').hidden); }
+  if (world.site) { $('era').hidden = false; $('attrib').hidden = false; { const l = regionAt(site.E, site.N), a = $('attribLand'); a.href = l.creditUrl; a.textContent = pick(l.credit); $('stBtn').href = l.page; } $('mini').hidden = touch && innerWidth < 760; $('mapBtn').hidden = false; $('mapBtn').setAttribute('aria-pressed', !$('mini').hidden); }
   $('modes').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (b) setMode(b.dataset.m); });
   $('era').addEventListener('click', e => { const b = e.target.closest('button[data-e]'); if (b) setEra(b.dataset.e); });
   $('waveSlider').addEventListener('input', e => applyScrub(e.target.value));
@@ -1046,12 +1048,12 @@ function paintPanel() {
       const href = m.demo ? `welt.html?ort=${m.demo}` : `welt.html?${new URLSearchParams({E: String(m.E), N: String(m.N), name: townLabel(m, lang), auto: '1'})}`;
       return `<a class="btn small sec" href="${href}">${m.demo ? '✨ ' : ''}${esc(townLabel(m, lang))} <small style="opacity:.7;font-weight:600">${(d / 1000).toFixed(0)} km ${compassDir(dx, dz)}</small></a>`;
     }).join('')}</div>` : ''}
-    <h2>🏔️ ${esc(t('wSouthTyrol'))}</h2>
+    <h2>🏔️ ${esc(t('wOtherPlaces'))}</h2>
     <div class="row" style="gap:6px">
-      ${Object.values(DEMOS).map(d => `<a class="btn small ${demo?.id === d.id || (!demo && !isLiveSpot && !params.get('k') && !linked && !klasse && d.id === 'brixen') ? '' : 'sec'}" href="welt.html?ort=${d.id}">${d.icon} ${esc(pick(d.name))} 2050</a>`).join('')}
-      <a class="btn small" href="suedtirol.html">🗺️ ${esc(t('wAllSouthTyrol'))}</a>
+      ${Object.values(DEMOS).filter(d => (DISTRICTS[d.g].r || 'suedtirol') === (regionOfPlace(site || bundle.place) || 'suedtirol')).map(d => `<a class="btn small ${demo?.id === d.id || (!demo && !isLiveSpot && !params.get('k') && !linked && !klasse && d.id === 'brixen') ? '' : 'sec'}" href="welt.html?ort=${d.id}">${d.icon} ${esc(pick(d.name))} 2050</a>`).join('')}
+      ${Object.values(REGIONS).map(r => `<a class="btn small" href="${r.page}">🗺️ ${esc(t('wLandMap', {l: pick(r.name)}))}</a>`).join('')}
     </div>
-    <p class="muted" style="margin-top:22px">${esc(t(world?.site ? 'wRealMap' : world?.real ? 'wRealTerrain' : 'wFakeTerrain'))}${bundle.generatedAt ? ` · ${new Date(bundle.generatedAt).toLocaleDateString(lang)}` : ''}</p>
+    <p class="muted" style="margin-top:22px">${esc(t(world?.site ? 'wRealMap' : world?.real ? 'wRealTerrain' : 'wFakeTerrain', {c: site ? pick(regionAt(site.E, site.N).credit) : ''}))}${bundle.generatedAt ? ` · ${new Date(bundle.generatedAt).toLocaleDateString(lang)}` : ''}</p>
     <p><label class="btn small ghost">📂 ${esc(t('wLoadPlan'))}<input type="file" id="planFile" accept=".json,application/json" hidden></label></p>`;
   $('readSummary').onclick = () => speak(plan.summary);
   const ideaList = $('panelBody').querySelector('.idea-list');

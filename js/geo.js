@@ -6,19 +6,17 @@
 //     named places. © OpenStreetMap contributors, ODbL.
 //   Autonome Provinz Bozen – Südtirol (geoservices, open data): 2.5 m terrain and
 //     surface models (WCS) and aerial photos (WMS).
+//   Land Tirol (tiris, open data): the same for North Tyrol, see hoehen-tirol.js.
 //
 // Local coordinates: metres from the school, x to the east, z to the south
 // (three.js: y is up). Projection: ETRS89 / UTM 32N (EPSG:25832).
 
+import {regionOf, regionAt, covered} from './region.js';
+import {tirolHeights} from './hoehen-tirol.js';
+
 export const SITE_HALF = 1600;   // the detailed square reaches this far from the school
 export const WCS = 'https://geoservices9.civis.bz.it/geoserver/ows';
-export const WMS = 'https://geoservices.buergernetz.bz.it/mapproxy/ows';
-export const ORTHO_LAYER = 'p_bz-Orthoimagery:Aerial-2023-RGB';
-export const ORTHO_YEAR = 2023;
 const OVERPASS = ['https://overpass.openstreetmap.fr/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass-api.de/api/interpreter'];
-// what the province's services cover (EPSG:25832), a little generous
-export const PROVINCE = {E0: 600000, E1: 775000, N0: 5113000, N1: 5226000}; // the province plus a margin (same extent as data/grid.json)
-export const inProvince = (E, N) => E > PROVINCE.E0 && E < PROVINCE.E1 && N > PROVINCE.N0 && N < PROVINCE.N1;
 
 // ---------- UTM 32N ----------
 const A = 6378137, F = 1 / 298.257223563, E2 = F * (2 - F), EP2 = E2 / (1 - E2), K0 = .9996, LON0 = 9 * Math.PI / 180;
@@ -94,6 +92,7 @@ export function readTiff(buf) {
 // A height grid from the WCS: box in EPSG:25832, res in metres (2.5 × 1/scale).
 // Returned grid: values at cell centres, row 0 in the north.
 export async function fetchHeights({E0, N0, E1, N1}, res = 5, coverage = 'DigitalTerrainModel-2.5m', signal) {
+  if (regionOf((E0 + E1) / 2, (N0 + N1) / 2) === 'tirol') return tirolHeights({E0, N0, E1, N1}, res, coverage === 'DigitalElevationModel-2.5m', signal, {readTiff, toLatLon});
   const base = `${WCS}?service=WCS&version=2.0.1&request=GetCoverage&coverageId=p_bz-Elevation__${coverage}&format=image/tiff`
     + `&subset=E(${E0},${E1})&subset=N(${N0},${N1})` + (res !== 2.5 ? `&SCALEFACTOR=${2.5 / res}` : '');
   let r = await fetch(base + '&geotiff:compression=Deflate', {signal});
@@ -109,8 +108,9 @@ export function heightAt(g, E, N) {
   return (d[y * W + x] * (1 - u) + d[y * W + x + 1] * u) * (1 - w) + (d[(y + 1) * W + x] * (1 - u) + d[(y + 1) * W + x + 1] * u) * w;
 }
 
-export const orthoUrl = ({E0, N0, E1, N1}, px, layer = ORTHO_LAYER) =>
-  `${WMS}?service=WMS&version=1.3.0&request=GetMap&styles=&crs=EPSG:25832&format=image/jpeg&layers=${layer}&bbox=${E0},${N0},${E1},${N1}&width=${px}&height=${px}`;
+/** The aerial photo of a box; `land` is needed only where its middle says nothing, as for a whole land. */
+export const orthoUrl = ({E0, N0, E1, N1}, px, py = px, land = regionAt((E0 + E1) / 2, (N0 + N1) / 2)) =>
+  `${land.wms}?service=WMS&version=1.3.0&request=GetMap&styles=&crs=EPSG:25832&format=image/jpeg&layers=${land.photo}&bbox=${E0},${N0},${E1},${N1}&width=${px}&height=${py}`;
 
 // ---------- OpenStreetMap ----------
 export function overpassQuery(E, N, half = SITE_HALF) {
@@ -313,8 +313,9 @@ export function buildSite({E, N, osm, dtm, dsm, half = SITE_HALF, school = null}
     }
     if (t.aerialway && el.type === 'way') { site.aerialways.push({p: flat(el.geometry), k: t.aerialway, n: shortName(t.name)}); continue; }
     if (t.waterway && el.type === 'way' && !closed(el) && ['river', 'stream', 'canal', 'ditch', 'drain', 'brook'].includes(t.waterway)) {
-      if (t.tunnel === 'culvert' || t.tunnel === 'yes') continue;
-      for (const p of clipLine(flat(el.geometry), lim)) site.waterways.push({p, k: t.waterway === 'river' || t.waterway === 'canal' ? t.waterway : 'stream', ...(t.name ? {n: shortName(t.name)} : {})});
+      const way = flat(el.geometry), under = t.tunnel === 'culvert' || t.tunnel === 'yes';
+      if (under && !(t.waterway === 'river' && lineLength(way) > 1500)) continue; // the Inn in Innsbruck was mapped as one long tunnel in 2026: nobody buries a river
+      for (const p of clipLine(way, lim)) site.waterways.push({p, k: t.waterway === 'river' || t.waterway === 'canal' ? t.waterway : 'stream', ...(t.name ? {n: shortName(t.name)} : {})});
       continue;
     }
     // areas
@@ -365,13 +366,13 @@ export function buildSite({E, N, osm, dtm, dsm, half = SITE_HALF, school = null}
   return site;
 }
 
-// All in one: OSM plus the two height models (when the province covers the place).
-export async function fetchSite(E, N, {schoolName, onStep, signal} = {}) {
+// All in one: OSM plus the two height models (where there are any).
+export async function fetchSite(E, N, {schoolName, onStep, signal, osm: given} = {}) {
   const half = SITE_HALF, box = {E0: E - half - 100, N0: N - half - 100, E1: E + half + 100, N1: N + half + 100};
   onStep?.('osm');
-  const osmP = fetchOsm(E, N, {signal, onWait: n => onStep?.('wait', n)});
+  const osmP = given || fetchOsm(E, N, {signal, onWait: n => onStep?.('wait', n)});
   let dtm = null, dsm = null;
-  if (inProvince(E, N)) {
+  if (covered(E, N)) {
     onStep?.('heights');
     for (let attempt = 0; attempt < 3 && !dsm; attempt++) {
       try {
@@ -650,7 +651,7 @@ export function describeSite(rawSite) {
   const line = o => `- ${o.id}: ${o.name ? `"${o.name}" (${o.label})` : o.label}${o.m2 ? `, ${o.m2 >= 10000 ? (o.m2 / 10000).toFixed(1) + ' ha' : o.m2.toLocaleString('en') + ' m²'}` : ''}${o.len ? `, ${o.len} m long here` : ''}, ${where(o)}${o.near ? `, by ${o.near}` : ''}`;
   const count = k => site.areas.filter(a => a.k === k).reduce((s, a) => s + a.m2, 0);
   const lines = [];
-  lines.push(`Real map of the ${site.half * 2 / 1000} × ${site.half * 2 / 1000} km around the school (OpenStreetMap${site.e0 ? ', heights from the province of South Tyrol' : ''}). Directions are seen from the school.`);
+  lines.push(`Real map of the ${site.half * 2 / 1000} × ${site.half * 2 / 1000} km around the school (OpenStreetMap${site.e0 ? `, heights from ${regionAt(site.E, site.N).heights}` : ''}). Directions are seen from the school.`);
   lines.push(`Today: ${site.buildings.length} buildings, ${Math.round(site.roads.filter(r => ROAD_RANK[r.c] >= 2).reduce((s, r) => s + lineLength(r.p), 0) / 1000)} km of streets, ${Math.round(count('parking') / 1000) / 10} ha of car parks, ${Math.round(count('orchard') / 10000)} ha orchards, ${Math.round(count('vineyard') / 10000)} ha vineyards, ${Math.round(count('forest') / 10000)} ha forest.`);
   if (site.school?.n) lines.push(`The school: "${site.school.n}".`);
   if (cat.centre.name) lines.push(`Town or village centre: "${cat.centre.name}", ${where(cat.centre)}.`);

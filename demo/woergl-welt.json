@@ -1,0 +1,604 @@
+{
+ "note": "Erfundene Beispielwelt für Wörgl, keine echte Klasse. Auf echten Daten von OpenStreetMap und Land Tirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T20:00:00.000Z",
+ "answerCount": 14,
+ "place": {
+  "name": "Wörgl",
+  "school": "Beispielklasse (erfunden)",
+  "region": "Tyrol, Austria (Alps)",
+  "col": 788.95,
+  "row": 195.67,
+  "elevation": 509,
+  "terrain": "valley",
+  "E": 730789,
+  "N": 5263866,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Wörgl 2050 – Stadt des Zeitgeldes",
+  "tagline": "1932 erfand Wörgl eigenes Geld, 2050 tauscht man hier Zeit",
+  "summary": "1932 druckte Wörgl eigenes Geld, damit wieder mehr Menschen Arbeit fanden. Daran erinnert man sich 2050: Wer hilft, bekommt Stunden gutgeschrieben. Die Stadt saugt Regen auf wie ein Schwamm, und am Bahnhof treffen sich Züge aus allen Richtungen. Über das Geld der Stadt reden auch Kinder mit.",
+  "setting": {
+   "terrain": "valley",
+   "river": true,
+   "lake": false,
+   "size": "town",
+   "season": "summer",
+   "weather": "sunny"
+  },
+  "streets": {
+   "car_level": "few",
+   "car_free_center": true,
+   "tram": false,
+   "cable_car": false,
+   "bike_paths": true,
+   "e_buses": true
+  },
+  "districts": [
+   {
+    "id": "d1",
+    "name": "Bahnhofstraße",
+    "kind": "center",
+    "direction": "center",
+    "size": "medium",
+    "features": [
+     "car_free",
+     "street_trees",
+     "benches",
+     "rain_gardens"
+    ],
+    "description": "Einkaufen, reden und im Schatten sitzen.",
+    "anchor": "s4"
+   },
+   {
+    "id": "d2",
+    "name": "Bahnhof",
+    "kind": "mixed",
+    "direction": "n",
+    "size": "medium",
+    "features": [
+     "bike_lanes",
+     "solar_roofs"
+    ],
+    "description": "Züge nach Innsbruck, Kufstein und Salzburg.",
+    "anchor": "a6"
+   },
+   {
+    "id": "d3",
+    "name": "Schulviertel",
+    "kind": "school",
+    "direction": "e",
+    "size": "medium",
+    "features": [
+     "green_roofs",
+     "solar_roofs"
+    ],
+    "description": "Hier lernen Kinder und Jugendliche aus der ganzen Gegend.",
+    "anchor": "a5"
+   },
+   {
+    "id": "d4",
+    "name": "Am Gießen",
+    "kind": "nature",
+    "direction": "w",
+    "size": "medium",
+    "features": [
+     "rain_gardens",
+     "flower_strips"
+    ],
+    "description": "Klares Wasser, Schilf und Platz für Hochwasser.",
+    "anchor": "a1"
+   },
+   {
+    "id": "d5",
+    "name": "Egerndorf",
+    "kind": "work",
+    "direction": "ne",
+    "size": "medium",
+    "features": [
+     "solar_roofs",
+     "green_roofs"
+    ],
+    "description": "Betriebe, Holz und Handwerk.",
+    "anchor": "a4"
+   }
+  ],
+  "places": [
+   {
+    "id": "p1",
+    "district": "d3",
+    "type": "neighbour_help",
+    "shape": "none",
+    "color": null,
+    "name": "Zeitbank Wörgl",
+    "description": "Eine Stunde Schnee schaufeln gibt eine Stunde Mathehilfe. Die Scheine sehen aus wie das Notgeld von 1932.",
+    "why": "Jede Stunde ist gleich viel wert, egal wer sie gibt.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦡 Dachs 3",
+     "🦉 Uhu 9"
+    ],
+    "anchor": "l4"
+   },
+   {
+    "id": "p2",
+    "district": "d1",
+    "type": "market",
+    "shape": "none",
+    "color": null,
+    "name": "Markt mit Zeitscheinen",
+    "description": "Hier zahlt man mit Euro oder mit Zeitscheinen. Übriges Gemüse geht in die Stadtküche.",
+    "why": "Das Geld bleibt in der Gegend, und niemand geht hungrig heim.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 6",
+     "🐿️ Eichhörnchen 3"
+    ],
+    "anchor": "l8"
+   },
+   {
+    "id": "p3",
+    "district": "d1",
+    "type": "council_circle",
+    "shape": "none",
+    "color": null,
+    "name": "Kinder-Haushalt",
+    "description": "Ein Teil vom Geld der Stadt gehört den Ideen der Kinder. Sie stimmen selbst ab, wofür.",
+    "why": "Wer über Geld mitredet, lernt, gut zu entscheiden.",
+    "theme": "democracy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🐱 Luchs 8"
+    ],
+    "anchor": "l10"
+   },
+   {
+    "id": "p4",
+    "district": "d2",
+    "type": "train_station",
+    "shape": "none",
+    "color": null,
+    "name": "Bahnhof der vier Richtungen",
+    "description": "Alle paar Minuten fährt ein Zug. Im Warteraum gibt es Bücher, ein Klavier und warme Suppe.",
+    "why": "Gute Züge ersetzen viele Autos.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 2",
+     "🦊 Fuchs 7"
+    ],
+    "anchor": "l7"
+   },
+   {
+    "id": "p5",
+    "district": "d4",
+    "type": "water_retention",
+    "shape": "none",
+    "color": null,
+    "name": "Schwammwiese",
+    "description": "Im Alltag ein Spielfeld, bei Starkregen ein See. Danach versickert das Wasser wieder.",
+    "why": "2005 stand das Wasser in vielen Häusern. Das soll nie mehr passieren.",
+    "theme": "climate",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 2",
+     "🦎 Salamander 5"
+    ],
+    "anchor": "a1"
+   },
+   {
+    "id": "p6",
+    "district": "d1",
+    "type": "skate_park",
+    "shape": "none",
+    "color": null,
+    "name": "Rollbahn für alle",
+    "description": "Vormittags für Rollstühle, nachmittags für Skates, abends mit Musik.",
+    "why": "Sport macht mehr Spaß, wenn alle mitkönnen.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 8",
+     "🐻 Bär 1"
+    ],
+    "anchor": "a9"
+   },
+   {
+    "id": "p7",
+    "district": "d4",
+    "type": "digital_lab",
+    "shape": "none",
+    "color": null,
+    "name": "Klick-Werkstatt",
+    "description": "Jugendliche bauen eine KI, die sagt, welcher Bus voll ist. Namen und Gesichter speichert sie nicht.",
+    "why": "Technik soll helfen und nicht ausspionieren.",
+    "theme": "digital",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 7",
+     "🦉 Uhu 9"
+    ],
+    "anchor": "a2"
+   },
+   {
+    "id": "p8",
+    "district": "d5",
+    "type": "workshop",
+    "shape": "none",
+    "color": null,
+    "name": "Holz im Kreis",
+    "description": "Alte Möbel werden zu neuen Platten. Dafür muss kein Baum extra gefällt werden.",
+    "why": "Holz speichert Kohlenstoff, solange man es benutzt.",
+    "theme": "work",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐦 Specht 8",
+     "🦡 Dachs 3"
+    ],
+    "anchor": "a4"
+   },
+   {
+    "id": "p9",
+    "district": "d2",
+    "type": "library",
+    "shape": "none",
+    "color": null,
+    "name": "Haus der Sprachen",
+    "description": "Hier gibt es Bücher in über zwanzig Sprachen und jeden Tag jemanden, der vorliest.",
+    "why": "Zamenhof erfand eine Sprache, damit sich alle verstehen. Vorlesen hilft auch.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 9",
+     "🦫 Murmeltier 1"
+    ],
+    "anchor": "l30"
+   },
+   {
+    "id": "p10",
+    "district": "d3",
+    "type": "multigenerational_house",
+    "shape": "none",
+    "color": null,
+    "name": "Wohnen am Winkl",
+    "description": "Kleine Wohnungen rund um eine große Küche. Oben wohnen Studierende, unten Großeltern.",
+    "why": "Weniger Platz pro Person, mehr Gesellschaft.",
+    "theme": "housing",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐿️ Eichhörnchen 3",
+     "🐻 Bär 1"
+    ],
+    "anchor": "q4"
+   },
+   {
+    "id": "p11",
+    "district": "d3",
+    "type": "greenhouse",
+    "shape": "none",
+    "color": null,
+    "name": "Wintergarten der Stadt",
+    "description": "Die Wärme von den Maschinen heizt ein Glashaus. Dort wächst Salat im Jänner.",
+    "why": "Wärme wegzuwerfen ist schade.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 6",
+     "🦔 Igel 7"
+    ],
+    "anchor": "a35"
+   },
+   {
+    "id": "p12",
+    "district": "d4",
+    "type": "biomass_heating",
+    "shape": "none",
+    "color": null,
+    "name": "Wärme vom Kühlen",
+    "description": "Riesige Kühlschränke machen hinten warm. Diese Wärme heizt die Nachbarhäuser.",
+    "why": "Zweimal nutzen ist besser als einmal.",
+    "theme": "energy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 7",
+     "🦎 Salamander 5"
+    ],
+    "anchor": "a3"
+   },
+   {
+    "id": "p13",
+    "district": "d1",
+    "type": "custom",
+    "shape": "sphere",
+    "color": "#f2c14e",
+    "name": "Uhr ohne Zeiger",
+    "description": "Eine Kugel, die nicht zeigt, wie spät es ist, sondern wie viel Zeit heute verschenkt wurde.",
+    "why": "Zeit ist wertvoller als Geld.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦡 Dachs 3",
+     "🦫 Murmeltier 1"
+    ],
+    "anchor": "a14"
+   },
+   {
+    "id": "p14",
+    "district": "d3",
+    "type": "custom",
+    "shape": "arch",
+    "color": "#e2725b",
+    "name": "Känguru-Schanze",
+    "description": "Mit Federschuhen springt man bis zum nächsten Bus.",
+    "why": "Den Bus verpassen ist dann unmöglich.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 8",
+     "🐐 Steinbock 6"
+    ],
+    "anchor": "a31"
+   }
+  ],
+  "changes": [
+   {
+    "id": "c1",
+    "feature": "s4",
+    "change": "car_free",
+    "title": "Bahnhofstraße für Menschen",
+    "text": "Tische, Bäume und Musik. Geliefert wird vor acht Uhr früh.",
+    "theme": "mobility",
+    "contributors": [
+     "🐿️ Eichhörnchen 3",
+     "🦊 Fuchs 7"
+    ]
+   },
+   {
+    "id": "c2",
+    "feature": "a14",
+    "change": "depave_park",
+    "title": "Zentral-Park",
+    "text": "Aus dem größten Parkplatz wird der erste Park mitten in Wörgl.",
+    "theme": "climate",
+    "contributors": [
+     "🦎 Salamander 5",
+     "🐦 Specht 8"
+    ]
+   },
+   {
+    "id": "c3",
+    "feature": "w1",
+    "change": "river_restore",
+    "title": "Der Bach bekommt Stufen",
+    "text": "Man kann sich ans Wasser setzen. Bei Regen wird rechtzeitig gewarnt.",
+    "theme": "nature",
+    "contributors": [
+     "🐟 Forelle 2"
+    ]
+   },
+   {
+    "id": "c4",
+    "feature": "a5",
+    "change": "green_roofs",
+    "title": "Schule mit Wiese am Dach",
+    "text": "Pause auf dem Dach, zwischen Blumen und Hummeln.",
+    "theme": "nature",
+    "contributors": [
+     "🐝 Biene 6",
+     "🐿️ Eichhörnchen 3"
+    ]
+   },
+   {
+    "id": "c5",
+    "feature": "s5",
+    "change": "tree_avenue",
+    "title": "Bäume ins Brixental",
+    "text": "Schatten für den Radweg, der hier entlangführt.",
+    "theme": "climate",
+    "contributors": [
+     "🐦 Specht 8"
+    ]
+   },
+   {
+    "id": "c6",
+    "feature": "s7",
+    "change": "bike_street",
+    "title": "Radstraße durch die Mitte",
+    "text": "Räder zuerst, Autos zu Gast.",
+    "theme": "mobility",
+    "contributors": [
+     "🦅 Adler 2",
+     "🐱 Luchs 8"
+    ]
+   },
+   {
+    "id": "c7",
+    "feature": "l2",
+    "change": "keep",
+    "title": "Der alte Kirchplatz bleibt",
+    "text": "Hier wird geheiratet, gefeiert und getrauert, seit vielen hundert Jahren.",
+    "theme": "culture",
+    "contributors": [
+     "🦉 Uhu 9"
+    ]
+   }
+  ],
+  "energy": [
+   {
+    "source": "hydro",
+    "share": 30
+   },
+   {
+    "source": "solar",
+    "share": 35
+   },
+   {
+    "source": "heat_pump",
+    "share": 22
+   },
+   {
+    "source": "biomass",
+    "share": 13
+   }
+  ],
+  "tour": [
+   {
+    "place": "p1",
+    "text": "Willkommen in Wörgl! 1932 hatte die Stadt eigenes Geld, weil viele keine Arbeit hatten. Heute tauscht man Zeit."
+   },
+   {
+    "place": "p3",
+    "text": "Hier entscheiden Kinder über echtes Geld. Letztes Jahr gewann ein Trinkbrunnen."
+   },
+   {
+    "place": "c1",
+    "text": "In der Bahnhofstraße hört man Stimmen statt Motoren."
+   },
+   {
+    "place": "p5",
+    "text": "Diese Wiese darf überschwemmt werden. Dafür bleiben die Keller trocken."
+   },
+   {
+    "place": "p8",
+    "text": "Aus alten Kästen werden neue Tische. Kein Baum musste dafür umfallen."
+   },
+   {
+    "place": "p4",
+    "text": "Am Bahnhof gibt es Suppe und ein Klavier. Manche kommen absichtlich zu früh."
+   },
+   {
+    "place": "p13",
+    "text": "Diese Uhr zeigt, wie viel Zeit heute verschenkt wurde."
+   }
+  ],
+  "voices": [
+   {
+    "from": "🦡 Dachs 3",
+    "text": "Warum ist eine Stunde von einem Chef mehr wert als eine von meiner Mama?"
+   },
+   {
+    "from": "🦊 Fuchs 7",
+    "text": "Gebt uns einen Teil vom Geld. Wir machen damit keinen Blödsinn."
+   },
+   {
+    "from": "🐟 Forelle 2",
+    "text": "Unser Keller war einmal voll Wasser. Macht Platz für den Bach."
+   },
+   {
+    "from": "🐻 Bär 1",
+    "text": "Rampen statt Stufen, überall."
+   }
+  ],
+  "tensions": [
+   {
+    "topic": "Eigenes Geld?",
+    "sides": [
+     "Eigenes Geld kann einer Stadt helfen, wenn es schlecht läuft.",
+     "Wer woanders einkauft, kann damit nichts anfangen."
+    ],
+    "question": "Wofür würdet ihr Zeitscheine nehmen und wofür nicht?"
+   },
+   {
+    "topic": "Betriebe und Boden",
+    "sides": [
+     "Betriebe geben Arbeit und brauchen Platz.",
+     "Wiesen nehmen Wasser auf und kühlen."
+    ],
+    "question": "Wie kann man bauen, ohne neue Wiesen zu verbrauchen?"
+   }
+  ],
+  "agreements": [
+   {
+    "topic": "together",
+    "title": "Eine Stunde ist eine Stunde",
+    "text": "Beim Helfen zählt jede Zeit gleich viel.",
+    "contributors": [
+     "🦡 Dachs 3",
+     "🦉 Uhu 9"
+    ]
+   },
+   {
+    "topic": "decisions",
+    "title": "Kinder haben ein eigenes Budget",
+    "text": "Sie entscheiden und sagen danach allen, was daraus wurde.",
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🐱 Luchs 8"
+    ]
+   },
+   {
+    "topic": "ai",
+    "title": "Keine Gesichter speichern",
+    "text": "Eine KI darf zählen, aber nicht wissen, wer du bist.",
+    "contributors": [
+     "🦔 Igel 7"
+    ]
+   },
+   {
+    "topic": "climate",
+    "title": "Regen bleibt, wo er fällt",
+    "text": "Neue Plätze müssen Wasser aufnehmen können.",
+    "contributors": [
+     "🐟 Forelle 2",
+     "🦎 Salamander 5"
+    ]
+   }
+  ],
+  "first_steps": [
+   {
+    "title": "Zeitbank in der Klasse",
+    "text": "Schreibt auf, was ihr gut könnt und wobei ihr Hilfe braucht. Tauscht einen Monat lang.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🦡 Dachs 3"
+    ]
+   },
+   {
+    "title": "Wo steht das Wasser?",
+    "text": "Geht nach einem starken Regen durch den Ort und zeichnet alle großen Pfützen in einen Plan.",
+    "who": "eure Klasse und das Bauamt",
+    "contributors": [
+     "🐟 Forelle 2",
+     "🦎 Salamander 5"
+    ]
+   }
+  ],
+  "missing": [
+   "Wer hilft Menschen, die keine Zeit zum Tauschen haben?",
+   "Wie wird der Bahnhof auch nachts ein sicherer Ort?"
+  ]
+ },
+ "siteUrl": "demo/tirol/woergl.json"
+}

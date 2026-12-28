@@ -1,15 +1,19 @@
-// Interactive 3D South Tyrol Atlas: orbit all 168 × 108 km of South Tyrol in real WebGL 3D,
+// Interactive 3D atlas, for South Tyrol (suedtirol.html) and North Tyrol (tirol.html,
+// `data-land` on the page says which): orbit the whole land in real WebGL 3D,
 // filter all 116 municipalities in German, Italian and Ladin, jump into all 116 curated 2050 worlds
-// (100% of South Tyrol across all 8 districts), or click any spot for a live 3D view or class project.
+// (100% of South Tyrol across all 8 districts) or one of the 21 of North Tyrol, or click any spot for a live 3D view or class project.
 import {t, pick, lang, applyTexts, langSwitch} from './texts.js';
 import {loadDem, drawMap, describe, nearestTown} from './terrain.js';
-import {fetchSchools, orthoUrl, inProvince} from './geo.js';
-import {DEMOS, DISTRICTS, loadGemeinden, townLabel} from './orte.js';
+import {fetchSchools, orthoUrl} from './geo.js';
+import {REGIONS, covered} from './region.js';
+import {DEMOS, DISTRICTS, districtsOf, loadGemeinden, townLabel} from './orte.js';
 import {createSouthTyrol3D} from './suedtirol-3d.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
+const land = REGIONS[document.documentElement.dataset.land] || REGIONS.suedtirol, districts = districtsOf(land.id);
+const demos = Object.fromEntries(Object.entries(DEMOS).filter(([, d]) => districts.some(([k]) => k === d.g)));
 let dem = null, map3d = null, map2d = null, marker = null, exact = null, photoBox = null, schoolList = [];
 let munis = [], district = '', demoDistrict = '', pickedName = '', pickedSchool = '', pickedDemo = null, pickedMuni = null;
 
@@ -18,9 +22,10 @@ applyTexts();
 
 function paintDemoDistricts() {
   const el = $('demoDistricts'); if (!el) return;
-  const all = Object.values(DEMOS);
+  const all = Object.values(demos);
+  if (el.hidden = all.length < 9) return;
   el.innerHTML = `<button type="button" data-g="" aria-pressed="${!demoDistrict}">${esc(t('wAll'))} (${all.length})</button>` +
-    Object.entries(DISTRICTS).map(([k, v]) => {
+    districts.map(([k, v]) => {
       const n = all.filter(d => d.g === k).length;
       return `<button type="button" data-g="${k}" aria-pressed="${demoDistrict === k}">${esc(pick(v))} <small>${n}</small></button>`;
     }).join('');
@@ -32,7 +37,7 @@ $('demoDistricts')?.addEventListener('click', e => {
 });
 
 function paintDemos() {
-  const list = Object.values(DEMOS).filter(d => !demoDistrict || d.g === demoDistrict);
+  const list = Object.values(demos).filter(d => !demoDistrict || d.g === demoDistrict);
   $('demos').innerHTML = list.map(d => `
     <a class="demo-card" href="welt.html?ort=${d.id}">
       <span class="ic">${d.icon}</span>
@@ -45,8 +50,8 @@ function paintDemos() {
 }
 
 function paintDistricts() {
-  $('districts').innerHTML = `<button type="button" data-g="" aria-pressed="${!district}">${esc(t('wAll'))} (${munis.length || 116})</button>` +
-    Object.entries(DISTRICTS).map(([k, v]) => {
+  $('districts').innerHTML = `<button type="button" data-g="" aria-pressed="${!district}">${esc(t('wAll'))} (${munis.length || (land.id === 'tirol' ? 244 : 116)})</button>` +
+    districts.map(([k, v]) => {
       const n = munis.filter(m => m.g === k).length;
       return `<button type="button" data-g="${k}" aria-pressed="${district === k}">${esc(pick(v))}${n ? ` <small>${n}</small>` : ''}</button>`;
     }).join('');
@@ -100,7 +105,7 @@ $('flightBtn').onclick = () => {
 };
 
 function selectPoint(E, N, muni = null, {fly = false, scroll = false, deferPhoto = false} = {}) {
-  if (!inProvince(E, N)) return;
+  if (!covered(E, N)) return;
   exact = {E, N};
   if (!muni && munis.length) {
     let best = null, bd = 2600;
@@ -215,14 +220,14 @@ paintDemoDistricts();
 paintDemos();
 
 (async () => {
-  const [d, list] = await Promise.all([loadDem({withInside: true}), loadGemeinden()]);
+  const [d, list] = await Promise.all([loadDem({withInside: true, region: land.id}), loadGemeinden(land.id)]);
   dem = d; munis = list;
   paintDistricts();
   try {
     map3d = createSouthTyrol3D({
       container: $('map3d'),
       dem,
-      demos: DEMOS,
+      demos,
       towns: munis,
       getLang: () => lang,
       onPick: (E, N, tw) => selectPoint(E, N, tw ? (munis.find(m => m.id === tw.id || m.demo === tw.demo) || tw) : null),
@@ -240,8 +245,8 @@ paintDemos();
       selectPoint(dem.west + g.col * dem.step, dem.north - g.row * dem.step);
     });
   }
-  // Pre-select Bolzano so actions are ready immediately; defer off-screen Bozen photo & school lookup until relief is painted
-  const bz = munis.find(m => m.demo === 'bozen') || munis[0];
+  // Pre-select the capital so actions are ready immediately; defer off-screen Bozen photo & school lookup until relief is painted
+  const bz = munis.find(m => m.demo === (land.id === 'tirol' ? 'innsbruck' : 'bozen')) || munis[0];
   if (bz) selectPoint(bz.E, bz.N, bz, {fly: false, deferPhoto: true});
   else paintTowns();
 })();

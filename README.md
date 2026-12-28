@@ -14,9 +14,9 @@ Pupils describe the place where their school is as they imagine it in 2050: clim
   - A draft survives a reload. On a shared tablet the page asks whether the draft is yours. Sending twice, or changing something afterwards, replaces the first version.
   - No 3D code is loaded here, so it opens quickly on old tablets.
 - **Teachers** (`lehrer.html`) set up the class:
-  - place name with instant autocomplete across all 116 South Tyrol municipalities (DE/IT/Ladin), age group, language of the world (DE/IT/EN);
+  - place name with instant autocomplete across all 116 municipalities of South Tyrol (DE/IT/Ladin) and all 244 of North Tyrol, age group, language of the world (DE/IT/EN);
   - the questions: short (6), one lesson (11), all (19) or a free choice, plus up to three questions of their own about the place. Dictation (`🎤`, Web Speech API) is off unless the teacher allows it, because browsers send the voice to Google or Apple;
-  - the school's location: a tap on a map of South Tyrol, or a landscape type for places elsewhere. In South Tyrol an aerial photo of the spot then appears, with the schools nearby from OpenStreetMap. A tap on the photo, or on a school, sets the exact spot;
+  - the school's location: a tap on a map of South Tyrol or North Tyrol, or a landscape type for places elsewhere. In both lands an aerial photo of the spot then appears, with the schools nearby from OpenStreetMap. A tap on the photo, or on a school, sets the exact spot;
   - "Use the real map of the place" (on by default): when the class is saved, the page downloads the real place around the school (see *The real place* below).
 
   Teachers then share a link and QR code (also full screen for the projector) and read the answers by pupil, by question or on the map. They can hide a pupil or a single answer, delete answers or the whole class, load example answers to try things out. Answers that look like they contain contact details are marked. On the website they then save the **class file** and send it to the project team, which builds the world. For a preview they can unfold **Build instantly from answers** (`⚡`), which looks for keywords in the browser and needs no AI (`js/sofortplan.js`).
@@ -32,11 +32,13 @@ Pupils describe the place where their school is as they imagine it in 2050: clim
   - a live **2050 Climate & Future Scorecard** (`🌡️`) showing summer cooling, clean energy, nature and mobility metrics that update immediately as pupils toggle eras or build ideas;
   - an interactive **3D Idea Builder** (`➕ Idee bauen`) with a glowing 3D ground cursor ring, 12 models, undo, `localStorage` persistence, and zero-server shareable URL hashes (`#ideen=...`);
   - a **1-click Classroom Video Exporter** (`🎬`, WebM via `MediaRecorder`) supporting both a 10-second automated Today → 2050 reveal film and free live recording;
-  - subtle **3D horizon signposts** along the surrounding Alpine skyline linking directly to nearby South Tyrol municipalities;
+  - subtle **3D horizon signposts** along the surrounding Alpine skyline linking directly to nearby municipalities;
   - a panel with the summary, an energy mix, the pupils' messages to adults, points where the class disagreed ("Darüber sollten wir reden") and topics nobody raised;
   - in the same panel, the class's **agreements for 2050** (living together, decisions, AI, climate) and **first steps** that could start this school year. A place such as the council circle or the AI workshop shows the agreements that belong to it.
 
-  `welt.html` includes **all 116 curated 2050 worlds — 100% of ALL South Tyrol municipalities across all 8 districts (Bozen, Burggrafenamt, Eisacktal, Pustertal, Salten-Schlern, Überetsch-Unterland, Vinschgau, Wipptal) and all 8 Ladin valleys, plus 5 authentic Italian worlds** (`?ort=bozen`, `brixen`, `meran`, `bruneck`, `schlanders`, `mals`, `graun`, `prad`, `latsch`, `laas`, `schnals`, `glurns`, `taufers_im_muenstertal`, `martell`, `stilfs`, `schluderns`, `kastelbell_tschars`, `urtijei`, `st_christina`, `wolkenstein`, `corvara`, `abtei`, `enneberg`, `st_martin_in_thurn`, `wengen`, `sterzing`, `brenner`, `ratschings`, `franzensfeste`, `pfitsch`, `freienfeld`, `klausen`, `villnoess`, `vahrn`, `muehlbach`, `natz_schabs`, `luesen`, `waidbruck`, `villanders`, `feldthurns`, `lajen`, `barbian`, `rodeneck`, `kaltern`, `eppan`, `terlan`, `tramin`, `auer`, `neumarkt`, `salurn`, `aldein`, `leifers`, `branzoll`, `pfatten`, `kurtatsch`, `montan`, `margreid`, `truden`, `andrian`, `kurtinig`, `altrei`, `innichen`, `toblach`, `olang`, `sexten`, `st_lorenzen`, `rasen_antholz`, `gsies`, `welsberg_taisten`, `prags`, `sand_in_taufers`, `ahrntal`, `prettau`, `niederdorf`, `percha`, `gais`, `pfalzen`, `kiens`, `vintl`, `terenten`, `muehlwald`, `st_leonhard`, `st_martin_in_passeier`, `moos_in_passeier`, `ulten`, `naturns`, `algund`, `partschins`, `schenna`, `tirol`, `hafling`, `marling`, `tisens`, `nals`, `burgstall`, `gargazon`, `tscherms`, `st_pankraz`, `riffian`, `voeran`, `st_felix`, `plaus`, `kuens`, `laurein`, `proveis`, `sarntal`, `ritten`, `jenesien`, `karneid`, `moelten`, `kastelruth`, `voels`, `welschnofen`, `deutschnofen`, `tiers`, `lana`) plus **instant synthesized 2050 previews** (`&auto=1`, `js/autoplan.js`) and Today-only 3D exploration for any custom coordinate via the interactive 3D South Tyrol relief atlas (`suedtirol.html`, featuring aerial, climate/altitude and solar-potential GLSL shader layers plus an automated scenic flight). Live sites are cached both in browser IndexedDB and on the classroom server (`GET /api/site`, stored in `klassen/_sites/`) so a whole class can open any spot without repeating Overpass calls.
+  In North Tyrol, 21 places in all 8 districts have a designed 2050 world with invented example ideas (`?ort=innsbruck`, `kufstein`, `kitzbuehel`, `schwaz`, `woergl`, `hall_in_tirol`, `telfs`, `imst`, `landeck`, `reutte`, `mayrhofen`, `soelden`, `st_johann_in_tirol`, `seefeld_in_tirol`, `wattens`, `steinach_am_brenner`, `eben_am_achensee`, `alpbach`, `ehrwald`, `st_anton_am_arlberg`, `ischgl`); every other municipality opens as it is today or as an automatic preview of 2050 from `tirol.html`.
+
+  For South Tyrol, `welt.html` includes **all 116 curated 2050 worlds — 100% of ALL South Tyrol municipalities across all 8 districts (Bozen, Burggrafenamt, Eisacktal, Pustertal, Salten-Schlern, Überetsch-Unterland, Vinschgau, Wipptal) and all 8 Ladin valleys, plus 5 authentic Italian worlds** (`?ort=bozen`, `brixen`, `meran`, `bruneck`, `schlanders`, `mals`, `graun`, `prad`, `latsch`, `laas`, `schnals`, `glurns`, `taufers_im_muenstertal`, `martell`, `stilfs`, `schluderns`, `kastelbell_tschars`, `urtijei`, `st_christina`, `wolkenstein`, `corvara`, `abtei`, `enneberg`, `st_martin_in_thurn`, `wengen`, `sterzing`, `brenner`, `ratschings`, `franzensfeste`, `pfitsch`, `freienfeld`, `klausen`, `villnoess`, `vahrn`, `muehlbach`, `natz_schabs`, `luesen`, `waidbruck`, `villanders`, `feldthurns`, `lajen`, `barbian`, `rodeneck`, `kaltern`, `eppan`, `terlan`, `tramin`, `auer`, `neumarkt`, `salurn`, `aldein`, `leifers`, `branzoll`, `pfatten`, `kurtatsch`, `montan`, `margreid`, `truden`, `andrian`, `kurtinig`, `altrei`, `innichen`, `toblach`, `olang`, `sexten`, `st_lorenzen`, `rasen_antholz`, `gsies`, `welsberg_taisten`, `prags`, `sand_in_taufers`, `ahrntal`, `prettau`, `niederdorf`, `percha`, `gais`, `pfalzen`, `kiens`, `vintl`, `terenten`, `muehlwald`, `st_leonhard`, `st_martin_in_passeier`, `moos_in_passeier`, `ulten`, `naturns`, `algund`, `partschins`, `schenna`, `tirol`, `hafling`, `marling`, `tisens`, `nals`, `burgstall`, `gargazon`, `tscherms`, `st_pankraz`, `riffian`, `voeran`, `st_felix`, `plaus`, `kuens`, `laurein`, `proveis`, `sarntal`, `ritten`, `jenesien`, `karneid`, `moelten`, `kastelruth`, `voels`, `welschnofen`, `deutschnofen`, `tiers`, `lana`) plus **instant synthesized 2050 previews** (`&auto=1`, `js/autoplan.js`) and Today-only 3D exploration for any custom coordinate via the interactive 3D South Tyrol relief atlas (`suedtirol.html`, featuring aerial, climate/altitude and solar-potential GLSL shader layers plus an automated scenic flight). Live sites are cached both in browser IndexedDB and on the classroom server (`GET /api/site`, stored in `klassen/_sites/`) so a whole class can open any spot without repeating Overpass calls.
 
 ## Running it
 
@@ -88,19 +90,23 @@ The server listens on every network interface, so other devices on the same netw
 
 ### Publishing the website
 
-Every push to `main` runs the tests and publishes to GitHub Pages (`.github/workflows/website.yml`). `npm run build` collects the same files in `_site/`, about 25 MB, for any other static host. All paths are relative; only the link in `404.html` and the preview tags in the page heads name the address.
+Every push to `main` runs the tests and publishes to GitHub Pages (`.github/workflows/website.yml`). `npm run build` collects the same files in `_site/`, about 80 MB (50 MB of it the maps of North Tyrol), for any other static host. All paths are relative; only the link in `404.html` and the preview tags in the page heads name the address.
 
 ## The real place
 
-For a school in South Tyrol the world is built on the real place, a 3.2 × 3.2 km square around the school (`js/geo.js`):
+For a school in South Tyrol or North Tyrol the world is built on the real place, a 3.2 × 3.2 km square around the school (`js/geo.js`):
 
 | What | Source | Used for |
 |---|---|---|
 | Buildings, streets, railways, rivers, lakes, land use, named places, trees | OpenStreetMap through the Overpass API (several public servers are tried in turn) | the footprints and the map that Claude reads |
 | Terrain (DTM) and surface (DSM), 2.5 m | Province of South Tyrol, WCS `geoservices9.civis.bz.it` | the ground, and each building's height as surface minus terrain |
 | Aerial photo 2023 | Province of South Tyrol, WMS `geoservices.buergernetz.bz.it` | the teacher's photo picker and the *Today* view |
+| North Tyrol: terrain and surface, 50 cm, asked for at 2.5 m | Land Tirol, WCS `gis.tirol.gv.at` … `terrain/MapServer/WCSServer` (CC BY 4.0) | the same, `js/hoehen-tirol.js` |
+| North Tyrol: aerial photo 2023–2025 | Land Tirol, WMS `gis.tirol.gv.at` … `orthofoto/MapServer/WMSServer` | the same |
 
-The maps of all 116 municipalities come with the website (`demo/*-site.json`). For any other spot, usually the school itself, the teacher page fetches OpenStreetMap and the heights once, when the class is saved, and keeps the result as a compact delta-encoded **site** file (about 0.3–0.6 MB uncompressed, ~180 KB over Brotli): on the server in `klassen/<code>.site.json`, without a server in the browser's local storage. Use `node tools/make-site.mjs <E> <N> out.json ["School name"]` to make a site file on the command line (EPSG:25832).
+`js/region.js` knows the two lands: their borders, data files, services and credits. `regionOf(E, N)` says which one a spot belongs to. East Tyrol is not included. Everything uses ETRS89 / UTM 32N; `js/hoehen-tirol.js` converts to the Austrian Gauß-Krüger grids of Tyrol's height model. Beyond the border the heights come from the 200 m grid and the photo ends.
+
+The maps of all 116 municipalities of South Tyrol (`demo/*-site.json`) and all 244 of North Tyrol (`demo/tirol/*.json`) come with the website. The Tyrolean ones are made with `uv run tools/tirol-osm.py` (one download of OpenStreetMap for all) and `node tools/tirol-karten.mjs`; `uv run tools/tirol.py` makes the list of municipalities, the border and the 200 m grid. For any other spot, usually the school itself, the teacher page fetches OpenStreetMap and the heights once, when the class is saved, and keeps the result as a compact delta-encoded **site** file (about 0.3–0.6 MB uncompressed, ~180 KB over Brotli): on the server in `klassen/<code>.site.json`, without a server in the browser's local storage. Use `node tools/make-site.mjs <E> <N> out.json ["School name"]` to make a site file on the command line (EPSG:25832).
 
 ### Loading a world
 
@@ -114,7 +120,7 @@ All towns share the terrain and building renderer. Terrain tiles in each horizon
 
 For a startup comparison, use `welt.html?ort=<id>&q=2&ruhig` at a fixed viewport. Include a large city (Bozen or Meran), a mid-sized site (Martell) and a small one (Prettau). Measure both loading screen removal and the first frame after the mini-map draws. Repeat in the same context to check the browser cache. Report shader warm-up and subsequent image downloads separately.
 
-The map data is © OpenStreetMap contributors (ODbL), and the heights and aerial photos come from the Province of South Tyrol. The world shows both credits.
+The map data is © OpenStreetMap contributors (ODbL), and the heights and aerial photos come from the Province of South Tyrol or from Land Tirol ("Datenquelle: Land Tirol – data.tirol.gv.at"). The world shows both credits.
 
 ## How the world is made
 
@@ -130,7 +136,7 @@ The map data is © OpenStreetMap contributors (ODbL), and the heights and aerial
 
    The server calls `claude-opus-5-6` with adaptive thinking at effort `high`. Server-side refusal fallback is on (`fallbacks: "default"`). If the output does not match the schema, the server retries once. `checkPlan()` validates and repairs every plan, from the server or pasted in.
 3. `js/world-build.js` lays the plan out deterministically:
-   - **Terrain:** the real South Tyrol elevation model (200 m grid), smoothed in the village core. Places outside South Tyrol get an invented landscape.
+   - **Terrain:** the real elevation model (200 m grid), smoothed in the village core. Places outside South and North Tyrol get an invented landscape.
    - **Water:** a river that follows the valley floor and an optional lake.
    - **Layout:** districts around the centre, streets, the places (each type has its own placement rule: wind turbines on ridges, the hydro plant at the river, protective forest above the village, tram stops on the tram line), then houses along the streets that follow the district's features (solar roofs, green roofs, wooden houses), then trees, street lamps and moving cars, bikes, people, trams and cable-car cabins.
 
@@ -149,13 +155,13 @@ Address options of `welt.html`: `?ruhig` skips the opening and all large animati
 
 ## Privacy and safety
 
-- The website has no accounts, cookies, ads or statistics. GitHub Pages, the OpenStreetMap servers and the map services of the Province see the internet address of a device that loads from them.
+- The website has no accounts, cookies, ads or statistics. GitHub Pages, the OpenStreetMap servers and the map services of South Tyrol and Tyrol see the internet address of a device that loads from them.
 - No names are collected. Pupils are asked not to write real names, and Claude is told to leave them out.
 - Teachers see every answer and can hide or delete any of them before generating. Deleting a class removes its file, its map and its world.
 - Marks on the map: pupils are asked not to mark their home.
 - On the website, answers leave the class only in the class file that the teacher sends. It contains the visible answers and no school name. The project team gives them to Claude (Anthropic, USA) and publishes the resulting world, with the animal nicknames, for everyone to see. The questionnaire and the letter to parents say so, and the teacher has to confirm the families' agreement before saving the file.
 - With your own server, only visible answers are sent to the Claude API, and only when the teacher presses *generate*. Get whatever consent your school needs for that first.
-- On a real map the school's coordinates go to the OpenStreetMap Overpass servers and to the Province of South Tyrol's map services, from the teacher's browser when the class is saved and from every browser that opens the world. No class data, answers or names are sent with them. Untick *Use the real map* to avoid this.
+- On a real map the school's coordinates go to the OpenStreetMap Overpass servers and to the map services of the Province of South Tyrol or of Land Tirol, from the teacher's browser when the class is saved and from every browser that opens the world. No class data, answers or names are sent with them. Untick *Use the real map* to avoid this.
 - Claude Opus 5.6 requires 30-day data retention at Anthropic; with zero data retention set `ZK_MODEL=claude-opus-5-5`.
 
 ## Files
@@ -169,7 +175,10 @@ Address options of `welt.html`: `?ruhig` skips the opening and all large animati
 | `unterricht.html`, `js/unterricht.js`, `css/unterricht.css` | lesson material and paper questionnaire |
 | `js/sofortplan.js` | the instant builder: from answers to a plan without AI |
 | `suedtirol.html`, `js/suedtirol.js`, `js/suedtirol-3d.js`, `js/orte.js`, `data/gemeinden.json` | interactive 3D South Tyrol province atlas (aerial, climate & solar shader layers, scenic flight), all 116 municipalities (DE/IT/Ladin), 116 curated 2050 worlds (100% of South Tyrol) & site cache |
-| `js/autoplan.js` | deterministic 2050 vision synthesizer for all 116 municipalities (`synthesize2050Plan`) |
+| `tirol.html`, `data/tirol-*`, `data/gemeinden-tirol.json`, `demo/tirol/` | the same atlas for North Tyrol: 244 municipalities with their maps |
+| `js/region.js`, `js/grenze-tirol.js`, `js/hoehen-tirol.js` | the two lands, the border of North Tyrol, its height service |
+| `tools/tirol.py`, `tools/tirol-osm.py`, `tools/tirol-karten.mjs` | make the data and maps of North Tyrol |
+| `js/autoplan.js` | deterministic 2050 vision synthesizer for any municipality (`synthesize2050Plan`) |
 | `js/teilen.js` | a class, answers or a world as a link or a row of QR codes, and back |
 | `js/scan.js` | shows QR codes in turn and reads them with the camera |
 | `js/qr.js` | QR code generator (ISO/IEC 18004, all 40 sizes, no dependencies) |

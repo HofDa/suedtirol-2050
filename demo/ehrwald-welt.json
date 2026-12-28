@@ -1,0 +1,610 @@
+{
+ "note": "Erfundene Beispielwelt für Ehrwald, keine echte Klasse. Auf echten Daten von OpenStreetMap und Land Tirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T20:00:00.000Z",
+ "answerCount": 16,
+ "place": {
+  "name": "Ehrwald",
+  "school": "Beispielklasse (erfunden)",
+  "region": "Tyrol, Austria (Alps)",
+  "col": 359.58,
+  "row": 258.73,
+  "elevation": 995,
+  "terrain": "valley",
+  "E": 644916,
+  "N": 5251255,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Ehrwald 2050 – Unter der Zugspitze",
+  "tagline": "Sterne, Moos und ein Berg, den sich zwei Länder teilen",
+  "summary": "Ehrwald liegt in einem weiten grünen Kessel unter der Zugspitze. 2050 ist es hier nachts so dunkel, dass man die Milchstraße sieht. Der flache Talboden hält Wasser zurück, und Kinder beobachten Wetter und Tiere. Mit dem Zug ist man schnell in Garmisch und in Reutte.",
+  "setting": {
+   "terrain": "basin",
+   "river": false,
+   "lake": false,
+   "size": "village",
+   "season": "summer",
+   "weather": "sunny"
+  },
+  "streets": {
+   "car_level": "few",
+   "car_free_center": true,
+   "tram": false,
+   "cable_car": true,
+   "bike_paths": true,
+   "e_buses": true
+  },
+  "districts": [
+   {
+    "id": "d1",
+    "name": "Kirchplatz",
+    "kind": "center",
+    "direction": "center",
+    "size": "medium",
+    "features": [
+     "car_free",
+     "benches",
+     "street_trees"
+    ],
+    "description": "Kirche, Brunnen und das alte Dorf.",
+    "anchor": "l1"
+   },
+   {
+    "id": "d2",
+    "name": "Bahnhof & Zugspitzbahn",
+    "kind": "mixed",
+    "direction": "nw",
+    "size": "medium",
+    "features": [
+     "bike_lanes",
+     "solar_roofs"
+    ],
+    "description": "Hier kommt man ohne Auto an.",
+    "anchor": "l16"
+   },
+   {
+    "id": "d3",
+    "name": "Weidach & Moos",
+    "kind": "nature",
+    "direction": "sw",
+    "size": "medium",
+    "features": [
+     "water_channels",
+     "flower_strips"
+    ],
+    "description": "Weiter, flacher Talboden mit viel Wasser.",
+    "anchor": "s5"
+   },
+   {
+    "id": "d4",
+    "name": "Sonnenhang & Lische",
+    "kind": "farm",
+    "direction": "se",
+    "size": "medium",
+    "features": [
+     "wooden_buildings",
+     "flower_strips"
+    ],
+    "description": "Höfe, Wiesen und Almwege.",
+    "anchor": "q2"
+   }
+  ],
+  "places": [
+   {
+    "id": "p1",
+    "district": "d1",
+    "type": "landmark",
+    "shape": "none",
+    "color": null,
+    "name": "Sternen-Terrasse",
+    "description": "Um zehn Uhr gehen die Straßenlampen aus. Dann liegt man hier in Decken und schaut nach oben.",
+    "why": "Dunkle Nächte helfen Fledermäusen, Faltern und Menschen beim Schlafen.",
+    "theme": "nature",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 6",
+     "🦋 Apollofalter 1"
+    ],
+    "anchor": "l13"
+   },
+   {
+    "id": "p2",
+    "district": "d1",
+    "type": "digital_lab",
+    "shape": "none",
+    "color": null,
+    "name": "Wetter-Schule",
+    "description": "Die Klasse bekommt Daten von der Zugspitze und macht jeden Morgen eine eigene Vorhersage. Dann wird mit der KI verglichen.",
+    "why": "Wer selbst misst, glaubt nicht alles.",
+    "theme": "digital",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 4",
+     "🦅 Adler 8"
+    ],
+    "anchor": "a5"
+   },
+   {
+    "id": "p3",
+    "district": "d1",
+    "type": "council_circle",
+    "shape": "none",
+    "color": null,
+    "name": "Rat am Brunnen",
+    "description": "Beim Dorfrat steht immer ein leerer Stuhl. Er gehört denen, die noch nicht geboren sind.",
+    "why": "Man entscheidet anders, wenn man an sie denkt.",
+    "theme": "democracy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 4",
+     "🦉 Uhu 6"
+    ],
+    "anchor": "l7"
+   },
+   {
+    "id": "p4",
+    "district": "d2",
+    "type": "cable_car",
+    "shape": "none",
+    "color": null,
+    "name": "Zugspitzbahn mit zwei Fahnen",
+    "description": "Oben treffen sich Klassen aus Tirol und Bayern und frühstücken auf der Grenze.",
+    "why": "Ein Berg, zwei Länder, viele Freunde.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 8",
+     "🐐 Steinbock 3"
+    ],
+    "anchor": "l16"
+   },
+   {
+    "id": "p5",
+    "district": "d3",
+    "type": "pond",
+    "shape": "none",
+    "color": null,
+    "name": "Moos-Fenster",
+    "description": "Kleine Wasserflächen im flachen Tal. Von einem Steg aus sieht man Frösche und Libellen.",
+    "why": "Nasser Boden speichert Kohlenstoff und bremst Hochwasser.",
+    "theme": "climate",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦋 Apollofalter 1"
+    ],
+    "anchor": "s5"
+   },
+   {
+    "id": "p6",
+    "district": "d1",
+    "type": "multigenerational_house",
+    "shape": "none",
+    "color": null,
+    "name": "Haus am Sonnenhang",
+    "description": "Junge Familien und Großeltern teilen sich Garten und Werkstatt.",
+    "why": "Damit Junge im Dorf bleiben können.",
+    "theme": "housing",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐻 Bär 7",
+     "🐿️ Eichhörnchen 9"
+    ],
+    "anchor": "s3"
+   },
+   {
+    "id": "p7",
+    "district": "d4",
+    "type": "farm",
+    "shape": "none",
+    "color": null,
+    "name": "Schaf-Schule",
+    "description": "Man lernt, wie man Schafe ruft, schert und vor dem Wolf schützt.",
+    "why": "Auf der Alm braucht es Menschen, die sich auskennen.",
+    "theme": "work",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦌 Hirsch 1",
+     "🦡 Dachs 9"
+    ],
+    "anchor": "q2"
+   },
+   {
+    "id": "p8",
+    "district": "d1",
+    "type": "library",
+    "shape": "none",
+    "color": null,
+    "name": "Museum der Dachböden",
+    "description": "Jede Familie leiht einen Gegenstand vom Dachboden her und erzählt dazu.",
+    "why": "So lernt man das Dorf kennen.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 6",
+     "🦫 Murmeltier 7"
+    ],
+    "anchor": "l9"
+   },
+   {
+    "id": "p9",
+    "district": "d1",
+    "type": "youth_center",
+    "shape": "none",
+    "color": null,
+    "name": "Hütte der Jungen",
+    "description": "Selbst gebaut, selbst geputzt, selbst bestimmt.",
+    "why": "Verantwortung lernt man nicht aus dem Buch.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 5",
+     "🦊 Fuchs 4"
+    ],
+    "anchor": "a14"
+   },
+   {
+    "id": "p10",
+    "district": "d2",
+    "type": "neighbour_help",
+    "shape": "none",
+    "color": null,
+    "name": "Schaufel-Trupp",
+    "description": "Wenn es doch einmal viel schneit, räumen Jugendliche bei alten Leuten. Dafür gibt es Strudel.",
+    "why": "Hilfe, die nach Apfel schmeckt.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦫 Murmeltier 7",
+     "🐻 Bär 7"
+    ],
+    "anchor": "l18"
+   },
+   {
+    "id": "p11",
+    "district": "d1",
+    "type": "geothermal",
+    "shape": "none",
+    "color": null,
+    "name": "Dorfheizung",
+    "description": "Eine große Wärmepumpe holt Wärme aus dem Grundwasser im Talboden.",
+    "why": "Kein Öl mehr, und niemand friert.",
+    "theme": "energy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 4",
+     "🦎 Salamander 2"
+    ],
+    "anchor": "a3"
+   },
+   {
+    "id": "p12",
+    "district": "d2",
+    "type": "protection_forest",
+    "shape": "none",
+    "color": null,
+    "name": "Wald unter der Wand",
+    "description": "Unter den Felsen wachsen Ahorn, Tanne und Buche.",
+    "why": "Er fängt Steine auf, die von oben kommen.",
+    "theme": "nature",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐦 Specht 5",
+     "🐐 Steinbock 3"
+    ],
+    "anchor": "l14"
+   },
+   {
+    "id": "p13",
+    "district": "d1",
+    "type": "community_garden",
+    "shape": "none",
+    "color": null,
+    "name": "Garten am Baurenhof",
+    "description": "Kohl, Rüben und Beeren, die auch auf 1.000 Metern gut wachsen. Im Herbst wird gemeinsam eingekocht.",
+    "why": "Was hier wächst, muss niemand herfahren.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 3",
+     "🦡 Dachs 9"
+    ],
+    "anchor": "s11"
+   },
+   {
+    "id": "p14",
+    "district": "d1",
+    "type": "custom",
+    "shape": "sphere",
+    "color": "#dfeaf5",
+    "name": "Wolken-Trampolin",
+    "description": "Man springt von Wolke zu Wolke bis zum Gipfel.",
+    "why": "Dann spart man sich die Warteschlange.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 5",
+     "🦋 Apollofalter 1"
+    ],
+    "anchor": "l15"
+   },
+   {
+    "id": "p15",
+    "district": "d1",
+    "type": "custom",
+    "shape": "dome",
+    "color": "#f5e2a0",
+    "name": "Mond-Laterne",
+    "description": "Ein kleiner Mond zum Ausleihen, falls der echte Pause hat.",
+    "why": "Er ist hell genug zum Heimgehen und dunkel genug für die Sterne.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 6",
+     "🐝 Biene 3"
+    ],
+    "anchor": "l8"
+   }
+  ],
+  "changes": [
+   {
+    "id": "c1",
+    "feature": "s7",
+    "change": "car_free",
+    "title": "Kirchplatz ohne Autos",
+    "text": "Ein Platz für Musik, Markt und Schneeballschlachten.",
+    "theme": "mobility",
+    "contributors": [
+     "🐿️ Eichhörnchen 9",
+     "🦊 Fuchs 4"
+    ]
+   },
+   {
+    "id": "c2",
+    "feature": "w1",
+    "change": "river_restore",
+    "title": "Die Loisach macht Kurven",
+    "text": "Sie fließt langsamer, und in den Kurven laichen Fische.",
+    "theme": "nature",
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦡 Dachs 9"
+    ]
+   },
+   {
+    "id": "c3",
+    "feature": "s6",
+    "change": "bike_street",
+    "title": "Radstraße zum Zug",
+    "text": "Vom Dorf zum Bahnhof und zur Zugspitzbahn.",
+    "theme": "mobility",
+    "contributors": [
+     "🦌 Hirsch 1",
+     "🦊 Fuchs 4"
+    ]
+   },
+   {
+    "id": "c4",
+    "feature": "s2",
+    "change": "tree_avenue",
+    "title": "Ahorn an der Hauptstraße",
+    "text": "Schatten im Sommer, Farbe im Herbst.",
+    "theme": "climate",
+    "contributors": [
+     "🐦 Specht 5"
+    ]
+   },
+   {
+    "id": "c5",
+    "feature": "a5",
+    "change": "solar_roofs",
+    "title": "Sonnendach",
+    "text": "Auch im Winter scheint hier oft die Sonne.",
+    "theme": "energy",
+    "contributors": [
+     "🦔 Igel 4"
+    ]
+   },
+   {
+    "id": "c6",
+    "feature": "a7",
+    "change": "flower_meadow",
+    "title": "Blühender Martinsplatz",
+    "text": "Kräuter statt kurzem Rasen.",
+    "theme": "nature",
+    "contributors": [
+     "🐝 Biene 3"
+    ]
+   },
+   {
+    "id": "c7",
+    "feature": "l1",
+    "change": "keep",
+    "title": "Die Kirche vor dem Berg bleibt",
+    "text": "Den Blick auf die Zugspitze darf nichts verbauen.",
+    "theme": "culture",
+    "contributors": [
+     "🦉 Uhu 6"
+    ]
+   }
+  ],
+  "energy": [
+   {
+    "source": "hydro",
+    "share": 34
+   },
+   {
+    "source": "solar",
+    "share": 30
+   },
+   {
+    "source": "heat_pump",
+    "share": 20
+   },
+   {
+    "source": "biomass",
+    "share": 16
+   }
+  ],
+  "tour": [
+   {
+    "place": "c1",
+    "text": "Willkommen in Ehrwald! Schau hinauf: Dort oben ist die Zugspitze."
+   },
+   {
+    "place": "p4",
+    "text": "Auf dem Gipfel verläuft die Grenze. Man kann gleichzeitig in zwei Ländern sitzen."
+   },
+   {
+    "place": "p2",
+    "text": "Die Klasse sagt: morgen Sonne. Die KI sagt: Regen. Wer hat recht?"
+   },
+   {
+    "place": "p3",
+    "text": "Siehst du den leeren Stuhl? Er gehört denen, die noch nicht geboren sind."
+   },
+   {
+    "place": "p5",
+    "text": "Im nassen Boden steckt viel Kohlenstoff. Und viele Frösche."
+   },
+   {
+    "place": "p8",
+    "text": "Dieser Schlitten lag 80 Jahre auf einem Dachboden."
+   },
+   {
+    "place": "p1",
+    "text": "Um zehn gehen die Lampen aus. Jetzt beginnt das Beste."
+   }
+  ],
+  "voices": [
+   {
+    "from": "🦉 Uhu 6",
+    "text": "Die Milchstraße ist schöner als jede Werbung."
+   },
+   {
+    "from": "🐱 Luchs 5",
+    "text": "Wir bauen die Hütte selbst. Gebt uns nur den Platz."
+   },
+   {
+    "from": "🦊 Fuchs 4",
+    "text": "Denkt an die Kinder von 2100."
+   },
+   {
+    "from": "🐐 Steinbock 3",
+    "text": "Früher war im Winter alles weiß, sagt Opa. Heute oft nur ein Streifen."
+   }
+  ],
+  "tensions": [
+   {
+    "topic": "Licht aus?",
+    "sides": [
+     "In dunklen Nächten sieht man Sterne, und Tiere haben Ruhe.",
+     "Auf dunklen Wegen fühlen sich manche unsicher."
+    ],
+    "question": "Wo braucht es Licht und wo nicht?"
+   },
+   {
+    "topic": "Schafe und Wolf",
+    "sides": [
+     "Der Wolf gehört zur Natur und ist geschützt.",
+     "Hirten verlieren Tiere, die sie gern haben."
+    ],
+    "question": "Wie kann man beide schützen?"
+   }
+  ],
+  "agreements": [
+   {
+    "topic": "together",
+    "title": "Schaufeln für Strudel",
+    "text": "Junge helfen Alten, Alte backen.",
+    "contributors": [
+     "🦫 Murmeltier 7",
+     "🐻 Bär 7"
+    ]
+   },
+   {
+    "topic": "decisions",
+    "title": "Ein Stuhl bleibt frei",
+    "text": "Für alle, die nach uns kommen.",
+    "contributors": [
+     "🦊 Fuchs 4",
+     "🦉 Uhu 6"
+    ]
+   },
+   {
+    "topic": "ai",
+    "title": "Erst selbst schauen, dann die KI fragen",
+    "text": "Beim Wetter und auch sonst.",
+    "contributors": [
+     "🦔 Igel 4",
+     "🦅 Adler 8"
+    ]
+   },
+   {
+    "topic": "climate",
+    "title": "Der Talboden bleibt nass und frei",
+    "text": "Er schützt uns vor Hochwasser.",
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦋 Apollofalter 1"
+    ]
+   }
+  ],
+  "first_steps": [
+   {
+    "title": "Sternen-Nacht",
+    "text": "Bittet die Gemeinde, eine Nacht lang die Lampen auszuschalten, und zählt Sterne.",
+    "who": "eure Klasse und die Gemeinde",
+    "contributors": [
+     "🦉 Uhu 6",
+     "🦋 Apollofalter 1"
+    ]
+   },
+   {
+    "title": "Dachboden-Museum",
+    "text": "Bringt einen alten Gegenstand mit und erzählt seine Geschichte.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🦉 Uhu 6",
+     "🦫 Murmeltier 7"
+    ]
+   }
+  ],
+  "missing": [
+   "Was macht Ehrwald an Tagen, an denen alle gleichzeitig auf die Zugspitze wollen?",
+   "Wo finden junge Leute im Dorf eine Arbeit, die das ganze Jahr dauert?"
+  ]
+ },
+ "siteUrl": "demo/tirol/ehrwald.json"
+}

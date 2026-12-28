@@ -1,0 +1,609 @@
+{
+ "note": "Erfundene Beispielwelt für St. Anton am Arlberg, keine echte Klasse. Auf echten Daten von OpenStreetMap und Land Tirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T20:00:00.000Z",
+ "answerCount": 16,
+ "place": {
+  "name": "St. Anton am Arlberg",
+  "school": "Beispielklasse (erfunden)",
+  "region": "Tyrol, Austria (Alps)",
+  "col": 115.22,
+  "row": 413.67,
+  "elevation": 1292,
+  "terrain": "valley",
+  "E": 596044,
+  "N": 5220266,
+  "realMap": true
+ },
+ "plan": {
+  "title": "St. Anton am Arlberg 2050 – Neue Spuren am Arlberg",
+  "tagline": "Wo man Skifahren lernte, lernt man heute den Berg neu kennen",
+  "summary": "St. Anton hat das Skifahren mit erfunden. 2050 schneit es im Tal selten, und das Dorf erfindet sich noch einmal neu. Man kommt mit dem Zug, wandert, klettert und lernt, wie man den Berg schützt. Auch an schwere Zeiten erinnert man sich. Und im Frühling sperrt das Dorf nicht zu, weil hier Menschen wohnen bleiben.",
+  "setting": {
+   "terrain": "valley",
+   "river": true,
+   "lake": false,
+   "size": "village",
+   "season": "summer",
+   "weather": "sunny"
+  },
+  "streets": {
+   "car_level": "few",
+   "car_free_center": true,
+   "tram": false,
+   "cable_car": true,
+   "bike_paths": true,
+   "e_buses": true
+  },
+  "districts": [
+   {
+    "id": "d1",
+    "name": "Dorfstraße",
+    "kind": "center",
+    "direction": "center",
+    "size": "medium",
+    "features": [
+     "car_free",
+     "benches",
+     "wooden_buildings"
+    ],
+    "description": "Fußgängerzone zwischen Kirche und Bahnhof.",
+    "anchor": "q1"
+   },
+   {
+    "id": "d2",
+    "name": "Galzig & Museum",
+    "kind": "leisure",
+    "direction": "w",
+    "size": "medium",
+    "features": [
+     "flower_strips"
+    ],
+    "description": "Seilbahn, Park und alte Skigeschichten.",
+    "anchor": "l7"
+   },
+   {
+    "id": "d3",
+    "name": "Nasserein",
+    "kind": "housing",
+    "direction": "ne",
+    "size": "medium",
+    "features": [
+     "wooden_buildings",
+     "solar_roofs"
+    ],
+    "description": "Wohnen für Einheimische und Mitarbeiter.",
+    "anchor": "q2"
+   },
+   {
+    "id": "d4",
+    "name": "Rosanna",
+    "kind": "water",
+    "direction": "ne",
+    "size": "medium",
+    "features": [
+     "flower_strips",
+     "benches"
+    ],
+    "description": "Der Fluss mit Weg und Schatten.",
+    "anchor": "s12"
+   }
+  ],
+  "places": [
+   {
+    "id": "p1",
+    "district": "d2",
+    "type": "landmark",
+    "shape": "none",
+    "color": null,
+    "name": "Bank für Rudolf Gomperz",
+    "description": "Er hat den Skisport hier groß gemacht. Weil er Jude war, haben ihn die Nazis verschleppt und ermordet. Hier setzt man sich hin und denkt nach.",
+    "why": "Damit niemand mehr ausgeschlossen wird.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦉 Uhu 9",
+     "🦫 Murmeltier 1"
+    ],
+    "anchor": "l27"
+   },
+   {
+    "id": "p2",
+    "district": "d4",
+    "type": "school",
+    "shape": "none",
+    "color": null,
+    "name": "Berg-Schule",
+    "description": "Einmal in der Woche ist der Unterricht draußen: Lawinen, Blumen, Knoten.",
+    "why": "Wer den Berg kennt, bleibt sicher und passt auf ihn auf.",
+    "theme": "work",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐐 Steinbock 6",
+     "🦅 Adler 2"
+    ],
+    "anchor": "l17"
+   },
+   {
+    "id": "p3",
+    "district": "d1",
+    "type": "train_station",
+    "shape": "none",
+    "color": null,
+    "name": "Nachtzug ans Bett",
+    "description": "Züge aus ganz Europa halten hier. Das Gepäck fährt schon voraus.",
+    "why": "Fast niemand braucht mehr ein Auto oder ein Flugzeug.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 2",
+     "🦌 Hirsch 4"
+    ],
+    "anchor": "l2"
+   },
+   {
+    "id": "p4",
+    "district": "d2",
+    "type": "council_circle",
+    "shape": "none",
+    "color": null,
+    "name": "Rat für den Frühling",
+    "description": "Einheimische, Saisonleute und Kinder planen, was im Mai und November im Dorf los ist.",
+    "why": "Ein Dorf darf nicht das halbe Jahr schlafen.",
+    "theme": "democracy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🐻 Bär 1"
+    ],
+    "anchor": "a32"
+   },
+   {
+    "id": "p5",
+    "district": "d3",
+    "type": "multigenerational_house",
+    "shape": "none",
+    "color": null,
+    "name": "Haus Dauerlicht",
+    "description": "Hier wohnt man zwölf Monate im Jahr. Im Erdgeschoß ist der Dorfladen.",
+    "why": "Saisonleute werden zu Nachbarn.",
+    "theme": "housing",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐻 Bär 1",
+     "🐿️ Eichhörnchen 3"
+    ],
+    "anchor": "q2"
+   },
+   {
+    "id": "p6",
+    "district": "d4",
+    "type": "digital_lab",
+    "shape": "none",
+    "color": null,
+    "name": "Lawinen-Klasse",
+    "description": "Eine KI schätzt die Gefahr. Die Klasse gräbt selbst ein Schneeprofil und vergleicht.",
+    "why": "Am Berg darf man sich nicht blind auf ein Handy verlassen.",
+    "theme": "digital",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 7",
+     "🐐 Steinbock 6"
+    ],
+    "anchor": "l18"
+   },
+   {
+    "id": "p7",
+    "district": "d2",
+    "type": "cable_car",
+    "shape": "none",
+    "color": null,
+    "name": "Galzigbahn im Sommer",
+    "description": "Sie bringt Schulklassen, Wanderer und die Leute, die Bergwiesen mähen.",
+    "why": "Eine Bahn für das ganze Jahr.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐐 Steinbock 6",
+     "🐝 Biene 6"
+    ],
+    "anchor": "l7"
+   },
+   {
+    "id": "p8",
+    "district": "d2",
+    "type": "workshop",
+    "shape": "none",
+    "color": null,
+    "name": "Ski-Museum mit Werkbank",
+    "description": "Aus alten Ski baut man Bänke, Zäune und Spielgeräte. Daneben hängen die ersten Holzski.",
+    "why": "Dinge bekommen ein zweites Leben.",
+    "theme": "work",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦡 Dachs 3",
+     "🐦 Specht 8"
+    ],
+    "anchor": "l13"
+   },
+   {
+    "id": "p9",
+    "district": "d3",
+    "type": "protection_forest",
+    "shape": "none",
+    "color": null,
+    "name": "Bannwald der Kinder",
+    "description": "Jede Klasse pflegt ein Stück Wald und trägt ein, wie es wächst.",
+    "why": "Er schützt das Dorf vor Lawinen.",
+    "theme": "nature",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐦 Specht 8",
+     "🐐 Steinbock 6"
+    ],
+    "anchor": "a3"
+   },
+   {
+    "id": "p10",
+    "district": "d1",
+    "type": "hydro_plant",
+    "shape": "none",
+    "color": null,
+    "name": "Kraft der Rosanna",
+    "description": "Ein kleines Kraftwerk mit Fischtreppe versorgt die Bahnen mit Strom.",
+    "why": "Die Lifte sind die größten Stromverbraucher im Dorf.",
+    "theme": "energy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 7",
+     "🐟 Forelle 2"
+    ],
+    "anchor": "w1"
+   },
+   {
+    "id": "p11",
+    "district": "d4",
+    "type": "neighbour_help",
+    "shape": "none",
+    "color": null,
+    "name": "Willkommens-Küche",
+    "description": "Wer neu ist, kocht sein Lieblingsessen. Beim Abspülen lernt man Deutsch.",
+    "why": "Aus Fremden werden Freunde.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦫 Murmeltier 1",
+     "🐻 Bär 1"
+    ],
+    "anchor": "l16"
+   },
+   {
+    "id": "p12",
+    "district": "d4",
+    "type": "meadow",
+    "shape": "none",
+    "color": null,
+    "name": "Bergblumen-Wiese",
+    "description": "Einmal im Jahr wird gemäht, von Hand und mit Musik.",
+    "why": "Hier wachsen Blumen, die es anderswo nicht mehr gibt.",
+    "theme": "nature",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 6",
+     "🦋 Apollofalter 4"
+    ],
+    "anchor": "a5"
+   },
+   {
+    "id": "p13",
+    "district": "d1",
+    "type": "community_garden",
+    "shape": "none",
+    "color": null,
+    "name": "Erdäpfel auf 1.300 Metern",
+    "description": "Weil es wärmer wird, wachsen hier jetzt auch Erdäpfel und Karotten. Die Schulküche kocht damit.",
+    "why": "Frisches Essen ohne langen Weg über den Berg.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 6",
+     "🦌 Hirsch 4"
+    ],
+    "anchor": "s18"
+   },
+   {
+    "id": "p14",
+    "district": "d2",
+    "type": "custom",
+    "shape": "dome",
+    "color": "#d6ecf7",
+    "name": "Schneeflocken-Bibliothek",
+    "description": "In tausend Schubladen liegt je eine Schneeflocke. Keine ist gleich.",
+    "why": "Falls einmal lange keine mehr fällt.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦋 Apollofalter 4",
+     "🦉 Uhu 9"
+    ],
+    "anchor": "a8"
+   },
+   {
+    "id": "p15",
+    "district": "d2",
+    "type": "custom",
+    "shape": "spiral",
+    "color": "#cf5b4a",
+    "name": "Pisten-Drache",
+    "description": "Ein freundlicher Drache, der Müde nach Hause bringt und dabei kein CO₂ ausstößt.",
+    "why": "Nur ein bisschen Rauch.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 8",
+     "🦊 Fuchs 7"
+    ],
+    "anchor": "l9"
+   }
+  ],
+  "changes": [
+   {
+    "id": "c1",
+    "feature": "s2",
+    "change": "car_free",
+    "title": "Dorfstraße den ganzen Tag autofrei",
+    "text": "Auch die Lieferungen kommen nur noch am frühen Morgen.",
+    "theme": "mobility",
+    "contributors": [
+     "🐿️ Eichhörnchen 3",
+     "🦊 Fuchs 7"
+    ]
+   },
+   {
+    "id": "c2",
+    "feature": "w1",
+    "change": "river_restore",
+    "title": "Rosanna mit Ufern",
+    "text": "Kies, Erlen und Plätze zum Sitzen.",
+    "theme": "nature",
+    "contributors": [
+     "🐟 Forelle 2",
+     "🐦 Specht 8"
+    ]
+   },
+   {
+    "id": "c3",
+    "feature": "a11",
+    "change": "depave_park",
+    "title": "Spielwiese Nasserein",
+    "text": "Wer mit dem Zug kommt, braucht keinen Parkplatz.",
+    "theme": "climate",
+    "contributors": [
+     "🐱 Luchs 8",
+     "🦎 Salamander 5"
+    ]
+   },
+   {
+    "id": "c4",
+    "feature": "s1",
+    "change": "tree_avenue",
+    "title": "Bäume an der Arlbergstraße",
+    "text": "Ebereschen halten auch in dieser Höhe durch.",
+    "theme": "climate",
+    "contributors": [
+     "🐦 Specht 8"
+    ]
+   },
+   {
+    "id": "c5",
+    "feature": "s11",
+    "change": "bike_street",
+    "title": "Radweg nach Nasserein",
+    "text": "Sicher zur Schule.",
+    "theme": "mobility",
+    "contributors": [
+     "🦌 Hirsch 4",
+     "🦊 Fuchs 7"
+    ]
+   },
+   {
+    "id": "c6",
+    "feature": "l13",
+    "change": "solar_roofs",
+    "title": "Strom vom Museum",
+    "text": "Auch ein altes Haus darf Sonnenziegel tragen.",
+    "theme": "energy",
+    "contributors": [
+     "🦔 Igel 7"
+    ]
+   },
+   {
+    "id": "c7",
+    "feature": "l11",
+    "change": "keep",
+    "title": "Die Kirche bleibt der Mittelpunkt",
+    "text": "Sie ist älter als jeder Lift.",
+    "theme": "culture",
+    "contributors": [
+     "🦉 Uhu 9"
+    ]
+   }
+  ],
+  "energy": [
+   {
+    "source": "hydro",
+    "share": 60
+   },
+   {
+    "source": "solar",
+    "share": 22
+   },
+   {
+    "source": "biomass",
+    "share": 12
+   },
+   {
+    "source": "heat_pump",
+    "share": 6
+   }
+  ],
+  "tour": [
+   {
+    "place": "p3",
+    "text": "Willkommen in St. Anton! Die meisten sind heute Nacht im Zug angekommen."
+   },
+   {
+    "place": "c1",
+    "text": "Die Dorfstraße gehört den Menschen, zu jeder Jahreszeit."
+   },
+   {
+    "place": "p8",
+    "text": "Mit solchen Holzski hat hier vor über hundert Jahren alles angefangen."
+   },
+   {
+    "place": "p1",
+    "text": "Rudolf Gomperz hat viel für das Dorf getan. Die Nazis haben ihn ermordet, weil er Jude war. Wir vergessen ihn nicht."
+   },
+   {
+    "place": "p4",
+    "text": "Dieser Rat plant den Frühling. Früher war im Mai alles zu."
+   },
+   {
+    "place": "p6",
+    "text": "Die Klasse gräbt ein Loch in den Schnee und schaut, wie die Schichten halten."
+   },
+   {
+    "place": "p14",
+    "text": "Zieh eine Schublade auf. Aber nicht hineinatmen!"
+   }
+  ],
+  "voices": [
+   {
+    "from": "🐻 Bär 1",
+    "text": "Im Mai ist bei uns alles zu. Wir sind aber noch da."
+   },
+   {
+    "from": "🐐 Steinbock 6",
+    "text": "Bringt uns auch etwas anderes bei als Skifahren."
+   },
+   {
+    "from": "🦉 Uhu 9",
+    "text": "Man muss auch die traurigen Geschichten erzählen."
+   },
+   {
+    "from": "🦫 Murmeltier 1",
+    "text": "Mein Papa ist aus Kroatien und fährt seit 20 Jahren hier den Lift. Er gehört dazu."
+   }
+  ],
+  "tensions": [
+   {
+    "topic": "Schnee machen oder loslassen?",
+    "sides": [
+     "Mit Schneekanonen bleibt die Saison sicher.",
+     "Es wird immer wärmer, und Wasser ist kostbar."
+    ],
+    "question": "Woran merkt man, dass es Zeit für etwas Neues ist?"
+   },
+   {
+    "topic": "Party und Dorf",
+    "sides": [
+     "Feiern gehört für viele Gäste dazu.",
+     "Kinder wollen schlafen, und Familien wollen Ruhe."
+    ],
+    "question": "Welche Grenzen sind fair?"
+   }
+  ],
+  "agreements": [
+   {
+    "topic": "together",
+    "title": "Nach einem Jahr bist du von hier",
+    "text": "Dann darf man im Dorf mitstimmen.",
+    "contributors": [
+     "🦫 Murmeltier 1",
+     "🐻 Bär 1"
+    ]
+   },
+   {
+    "topic": "decisions",
+    "title": "Über den Mai entscheiden die, die da sind",
+    "text": "Und das sind auch Kinder.",
+    "contributors": [
+     "🦊 Fuchs 7",
+     "🐻 Bär 1"
+    ]
+   },
+   {
+    "topic": "ai",
+    "title": "Kein Handy ersetzt den Lawinenkurs",
+    "text": "Jedes Kind macht ihn.",
+    "contributors": [
+     "🦔 Igel 7",
+     "🐐 Steinbock 6"
+    ]
+   },
+   {
+    "topic": "climate",
+    "title": "Der Wald über dem Dorf ist tabu",
+    "text": "Dort wird nicht gebaut.",
+    "contributors": [
+     "🐦 Specht 8",
+     "🐐 Steinbock 6"
+    ]
+   }
+  ],
+  "first_steps": [
+   {
+    "title": "Lawinen-Tag",
+    "text": "Ladet die Bergrettung in die Schule ein.",
+    "who": "eure Klasse und die Bergrettung",
+    "contributors": [
+     "🐐 Steinbock 6"
+    ]
+   },
+   {
+    "title": "Wer war Rudolf Gomperz?",
+    "text": "Sucht im Museum nach seiner Geschichte und stellt sie der Schule vor.",
+    "who": "eure Klasse und das Museum",
+    "contributors": [
+     "🦉 Uhu 9",
+     "🦫 Murmeltier 1"
+    ]
+   }
+  ],
+  "missing": [
+   "Was machen die Skilehrerinnen und Skilehrer im Sommer?",
+   "Wie bleibt das Wohnen bezahlbar, wenn alle hierher wollen?"
+  ]
+ },
+ "siteUrl": "demo/tirol/st_anton_am_arlberg.json"
+}

@@ -7,8 +7,9 @@ import {buildManualPrompt} from './prompt.js';
 import {checkPlan} from './plan.js';
 import {teacher, server, download} from './store.js';
 import {loadDem, drawMap, describe, nearestTown} from './terrain.js';
-import {fetchSite, fetchSchools, orthoUrl, inProvince, catalog} from './geo.js';
-import {loadGemeinden, townLabel, DISTRICTS, shippedSite} from './orte.js';
+import {fetchSite, fetchSchools, orthoUrl, catalog} from './geo.js';
+import {REGIONS, regionOf, regionOfPlace, covered} from './region.js';
+import {loadAllGemeinden, townLabel, DISTRICTS, shippedSite} from './orte.js';
 import {synthesizeFromAnswers} from './sofortplan.js';
 import {qrSvg} from './qr.js';
 import {packClass, findShared} from './teilen.js';
@@ -19,6 +20,7 @@ let health, cls = null, answers = [], marker = null, map = null, dem = null, mun
 let selfBuild = false; // website: the class sends its answers in; building it yourself is folded away
 let worldLang = lang, qset = 'short', qpick = [];
 let answerView = 'pupil', pinMap = null, pinned = null;
+let land = 'suedtirol', landReady = null, oldSpot = null; // the land on the map; classes from before the exact spot know a grid cell
 let exact = null, site = null, schoolList = [], photoBox = null, autoPoll = 0, poll = null; // exact = {E, N} of the school
 
 langSwitch($('langs'), () => { applyTexts(); paintStatus(); paint(); paintWhere(); paintSite(); paintQuestions(); paintClasses(); });
@@ -59,8 +61,8 @@ $('age').addEventListener('change', paintQuestions);
 
 $('outside').addEventListener('change', () => { $('terrainBox').hidden = !$('outside').checked; showExact(false); paintWhere(); });
 
-// ---------- All-116 South Tyrol municipality autocomplete ----------
-loadGemeinden().then(list => { munis = list; }).catch(() => {});
+// ---------- the municipalities of both lands, while typing ----------
+loadAllGemeinden().then(list => { munis = list; });
 $('place').addEventListener('input', () => {
   const q = $('place').value.trim().toLowerCase(), box = $('muniAc');
   if (!q || !munis.length) { box.hidden = true; return; }
@@ -76,33 +78,48 @@ $('muniAc').addEventListener('click', e => {
   $('place').value = townLabel(m, lang);
   $('outside').checked = false; $('terrainBox').hidden = true; $('realMap').checked = true;
   exact = {E: m.E, N: m.N};
-  if (dem) { marker = {col: (m.E - dem.west) / dem.step, row: (dem.north - m.N) / dem.step}; map?.draw(marker); }
-  showExact(true); paintWhere();
+  showExact(true); showSpot();
 });
 document.addEventListener('click', e => { if (!e.target.closest('.muni-pick')) $('muniAc').hidden = true; });
 
-async function initMap() {
-  try {
-    dem = await loadDem({withInside: true});
-    map = drawMap($('map'), dem);
-    map.draw(marker);
-    $('map').addEventListener('click', e => {
-      marker = map.toGrid(e);
-      map.draw(marker);
-      $('outside').checked = false; $('terrainBox').hidden = true;
-      const town = nearestTown(dem, marker.col, marker.row);
-      if (!$('place').value && town && town.km < 1.5) $('place').value = town.name;
-      exact = {E: dem.west + marker.col * dem.step, N: dem.north - marker.row * dem.step};
-      showExact(true);
-      paintWhere();
-    });
-  } catch { $('outside').checked = true; $('terrainBox').hidden = false; }
+const gridOf = p => ({col: (p.E - dem.west) / dem.step, row: (dem.north - p.N) / dem.step});
+const syncLand = seg($('land'), () => land, v => showLand(v));
+// put one land on the map; the spot is marked if it lies there
+function showLand(id) {
+  land = id; syncLand();
+  return landReady = (async () => {
+    try {
+      const d = await loadDem({withInside: true, region: id});
+      if (land !== id) return;
+      dem = d; map = drawMap($('map'), d);
+      marker = exact ? regionOf(exact.E, exact.N) === id ? gridOf(exact) : null : id === 'suedtirol' ? oldSpot : null;
+      map.draw(marker); paintWhere();
+    } catch (e) { console.warn(e); if (land === id && !exact) { $('outside').checked = true; $('terrainBox').hidden = false; } }
+  })();
 }
+/** Mark the chosen spot, on the map of its land. */
+function showSpot() {
+  const id = exact && regionOf(exact.E, exact.N) || land;
+  if (id !== land || dem?.region !== id) return showLand(id);
+  if (exact) marker = gridOf(exact);
+  map.draw(marker); paintWhere();
+  return landReady;
+}
+$('map').addEventListener('click', e => {
+  if (!map) return;
+  const m = map.toGrid(e), spot = {E: dem.west + m.col * dem.step, N: dem.north - m.row * dem.step};
+  if (!covered(spot.E, spot.N)) { $('where').textContent = t('tBeyond'); return; }
+  $('outside').checked = false; $('terrainBox').hidden = true;
+  const town = nearestTown(dem, m.col, m.row);
+  if (!$('place').value && town && town.km < 1.5) $('place').value = town.name;
+  exact = spot;
+  showExact(true); showSpot();
+});
 
 // ---------- the exact spot: aerial photo and schools nearby ----------
 const PHOTO_HALF = 900;
 function showExact(newArea) {
-  const ok = exact && inProvince(exact.E, exact.N) && !$('outside').checked;
+  const ok = exact && covered(exact.E, exact.N) && !$('outside').checked;
   $('exact').hidden = !ok;
   if (!ok) return;
   if (newArea || !photoBox) {
@@ -137,8 +154,7 @@ document.querySelector('.photobox').addEventListener('click', e => {
   if (e.target.closest('.sp')) return;
   const r = $('photo').getBoundingClientRect(), f = (e.clientX - r.left) / r.width, g = (e.clientY - r.top) / r.height;
   exact = {E: photoBox.E0 + f * (photoBox.E1 - photoBox.E0), N: photoBox.N1 - g * (photoBox.N1 - photoBox.N0)};
-  if (dem) { marker = {col: (exact.E - dem.west) / dem.step, row: (dem.north - exact.N) / dem.step}; map?.draw(marker); }
-  paintPin(); paintSchools(); paintWhere();
+  paintPin(); paintSchools(); showSpot();
 });
 
 // ---------- the real map: fetched when the class is saved ----------
@@ -178,9 +194,14 @@ function paintWhere() {
 
 function settings() {
   const place = {name: $('place').value.trim(), school: $('school').value.trim(), region: ''};
-  if (!$('outside').checked && marker && dem) {
-    const d = describe(dem, marker.col, marker.row);
-    Object.assign(place, {col: +marker.col.toFixed(2), row: +marker.row.toFixed(2), elevation: d.elevation, terrain: d.terrain, terrainHint: d.hint, region: 'South Tyrol (Alps)'});
+  const seen = marker && dem, old = cls?.place; // seen = the map shows the land of the spot
+  if (!$('outside').checked && (seen || exact)) {
+    if (seen) {
+      const d = describe(dem, marker.col, marker.row);
+      Object.assign(place, {col: +marker.col.toFixed(2), row: +marker.row.toFixed(2), elevation: d.elevation, terrain: d.terrain, terrainHint: d.hint, region: REGIONS[dem.region].prompt});
+    } else if (old && Math.hypot(old.E - exact.E, old.N - exact.N) < 1) {
+      for (const k of ['col', 'row', 'elevation', 'terrain', 'terrainHint', 'region']) place[k] = old[k];
+    } else place.region = REGIONS[regionOf(exact.E, exact.N)]?.prompt || '';
     if (exact) Object.assign(place, {E: Math.round(exact.E * 10) / 10, N: Math.round(exact.N * 10) / 10, realMap: $('realMap').checked && !$('exact').hidden});
   } else {
     place.terrain = $('terrain').value; place.region = '';
@@ -197,14 +218,16 @@ function fill(c) {
   ownInputs.forEach((el, i) => { el.value = c.own?.[i] || ''; });
   $('dictation').checked = Boolean(c.dictation);
   paintQuestions();
-  if (Number.isFinite(c.place?.col)) { marker = {col: c.place.col, row: c.place.row}; $('outside').checked = false; $('terrainBox').hidden = true; }
+  if (Number.isFinite(c.place?.col)) { oldSpot = {col: c.place.col, row: c.place.row}; $('outside').checked = false; $('terrainBox').hidden = true; }
   if (Number.isFinite(c.place?.E)) { exact = {E: c.place.E, N: c.place.N}; $('realMap').checked = c.place.realMap !== false; photoBox = null; showExact(true); }
   else if (c.place?.terrain) { $('outside').checked = true; $('terrainBox').hidden = false; $('terrain').value = c.place.terrain; }
-  map?.draw(marker); paintWhere();
+  land = regionOfPlace(c.place) || land;
+  showLand(land);
 }
 
 $('setupForm').addEventListener('submit', async e => {
   e.preventDefault();
+  await showSpot(); // the landscape around the spot is part of the settings
   const s = settings(), isNew = !cls;
   $('saveSetup').disabled = true; $('setupMsg').textContent = '';
   try {
@@ -499,7 +522,8 @@ const paintStatus = () => { $('status').innerHTML = health?.ok ? `<span class="o
   health = await server();
   teacher.fromHash();
   paintStatus();
-  const mapReady = initMap();
+  const q = new URLSearchParams(location.search);
+  if (REGIONS[q.get('land')]) land = q.get('land');
   cls = await teacher.load();
   if (cls) {
     if (cls.code === 'LOCAL') selfBuild = cls.hasWorld = Boolean(localStorage.getItem('zk-world'));
@@ -507,17 +531,15 @@ const paintStatus = () => { $('status').innerHTML = health?.ok ? `<span class="o
     site = cls.place?.realMap ? await teacher.loadSite() : null; paintSite();
     await refresh();
   } else {
-    const q = new URLSearchParams(location.search);
     const qE = q.has('E') ? Number(q.get('E')) : NaN, qN = q.has('N') ? Number(q.get('N')) : NaN;
-    if (Number.isFinite(qE) && Number.isFinite(qN) && inProvince(qE, qN)) {
-      await mapReady;
+    if (Number.isFinite(qE) && Number.isFinite(qN) && covered(qE, qN)) {
       if (q.get('name')) $('place').value = q.get('name');
       if (q.get('school')) $('school').value = q.get('school');
       exact = {E: qE, N: qN};
-      if (dem) { marker = {col: (qE - dem.west) / dem.step, row: (dem.north - qN) / dem.step}; map?.draw(marker); }
       $('outside').checked = false; $('terrainBox').hidden = true; $('realMap').checked = true;
-      showExact(true); paintWhere();
+      showExact(true);
     }
+    showSpot();
     paintQuestions(); paint();
   }
   paintClasses();

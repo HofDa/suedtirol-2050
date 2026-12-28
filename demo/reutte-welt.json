@@ -1,0 +1,603 @@
+{
+ "note": "Erfundene Beispielwelt für Reutte, keine echte Klasse. Auf echten Daten von OpenStreetMap und Land Tirol verankert.",
+ "lang": "de",
+ "generatedAt": "2026-12-27T20:00:00.000Z",
+ "answerCount": 16,
+ "place": {
+  "name": "Reutte",
+  "school": "Beispielklasse (erfunden)",
+  "region": "Tyrol, Austria (Alps)",
+  "col": 282.37,
+  "row": 210.25,
+  "elevation": 853,
+  "terrain": "valley",
+  "E": 629473,
+  "N": 5260951,
+  "realMap": true
+ },
+ "plan": {
+  "title": "Reutte 2050 – Bunte Häuser am wilden Lech",
+  "tagline": "Der Lech darf wandern, und die Hauswände erzählen Geschichten",
+  "summary": "Der Lech ist einer der letzten wilden Flüsse der Alpen, und 2050 ist er noch wilder. In Reutte malen Kinder neue Bilder auf die Häuser, so wie es Künstler schon vor 300 Jahren getan haben. Die Betriebe arbeiten mit sauberem Strom. Und über die Fernpassstraße rollt viel weniger Verkehr.",
+  "setting": {
+   "terrain": "valley",
+   "river": true,
+   "lake": false,
+   "size": "town",
+   "season": "summer",
+   "weather": "sunny"
+  },
+  "streets": {
+   "car_level": "few",
+   "car_free_center": true,
+   "tram": false,
+   "cable_car": false,
+   "bike_paths": true,
+   "e_buses": true
+  },
+  "districts": [
+   {
+    "id": "d1",
+    "name": "Obermarkt & Untermarkt",
+    "kind": "center",
+    "direction": "center",
+    "size": "medium",
+    "features": [
+     "car_free",
+     "facade_greening",
+     "benches"
+    ],
+    "description": "Bemalte Häuser, Läden und Bänke.",
+    "anchor": "l3"
+   },
+   {
+    "id": "d2",
+    "name": "Schulzentrum",
+    "kind": "school",
+    "direction": "e",
+    "size": "medium",
+    "features": [
+     "solar_roofs",
+     "green_roofs",
+     "bike_lanes"
+    ],
+    "description": "HTL, Gymnasium und Pumptrack.",
+    "anchor": "a1"
+   },
+   {
+    "id": "d3",
+    "name": "Am Lech",
+    "kind": "water",
+    "direction": "w",
+    "size": "medium",
+    "features": [
+     "flower_strips"
+    ],
+    "description": "Kies, Weiden und Flussuferläufer.",
+    "anchor": "q3"
+   },
+   {
+    "id": "d4",
+    "name": "Mühl",
+    "kind": "work",
+    "direction": "ne",
+    "size": "medium",
+    "features": [
+     "solar_roofs"
+    ],
+    "description": "Handwerk und Industrie mit sauberem Strom.",
+    "anchor": "q4"
+   },
+   {
+    "id": "d5",
+    "name": "Neumühle & Therme",
+    "kind": "leisure",
+    "direction": "se",
+    "size": "medium",
+    "features": [
+     "wooden_buildings",
+     "street_trees"
+    ],
+    "description": "Baden, Sport und Ruhe.",
+    "anchor": "a10"
+   }
+  ],
+  "places": [
+   {
+    "id": "p1",
+    "district": "d1",
+    "type": "idea_wall",
+    "shape": "none",
+    "color": null,
+    "name": "Haus der neuen Bilder",
+    "description": "Jedes Jahr darf eine Klasse eine Hauswand bemalen. Vorher stimmt die ganze Straße ab.",
+    "why": "Reutte ist für bemalte Häuser bekannt. Die Geschichte geht weiter.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦫 Murmeltier 7",
+     "🐱 Luchs 5"
+    ],
+    "anchor": "l6"
+   },
+   {
+    "id": "p2",
+    "district": "d3",
+    "type": "river_restoration",
+    "shape": "none",
+    "color": null,
+    "name": "Zimmer für den Flussuferläufer",
+    "description": "Auf dieser Kiesbank brüten seltene Vögel. Menschen schauen vom Turm aus zu.",
+    "why": "Am Lech leben Tiere, die es sonst fast nirgends mehr gibt.",
+    "theme": "nature",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 8",
+     "🐟 Forelle 8"
+    ],
+    "anchor": "q3"
+   },
+   {
+    "id": "p3",
+    "district": "d1",
+    "type": "council_circle",
+    "shape": "none",
+    "color": null,
+    "name": "Rat der Dörfer",
+    "description": "Reutte, Breitenwang, Lechaschau und die anderen beraten zusammen. Kinder sind immer dabei.",
+    "why": "Der Fluss und der Bus halten sich nicht an Gemeindegrenzen.",
+    "theme": "democracy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦊 Fuchs 4",
+     "🦉 Uhu 6"
+    ],
+    "anchor": "a2"
+   },
+   {
+    "id": "p4",
+    "district": "d2",
+    "type": "digital_lab",
+    "shape": "none",
+    "color": null,
+    "name": "Fluss-Fühler",
+    "description": "Schülerinnen und Schüler bauen Sensoren. Eine KI warnt damit vor Hochwasser, und ein Mensch prüft jede Warnung.",
+    "why": "Eine Stunde früher Bescheid wissen rettet Keller und Leben.",
+    "theme": "digital",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 4",
+     "🐐 Steinbock 3"
+    ],
+    "anchor": "l22"
+   },
+   {
+    "id": "p5",
+    "district": "d2",
+    "type": "bike_park",
+    "shape": "none",
+    "color": null,
+    "name": "Pumptrack mit Werkstatt",
+    "description": "Rollen, üben, flicken. Leihhelme gibt es gratis.",
+    "why": "Wer sicher fährt, braucht kein Eltern-Taxi.",
+    "theme": "community",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦌 Hirsch 1",
+     "🦊 Fuchs 4"
+    ],
+    "anchor": "a20"
+   },
+   {
+    "id": "p6",
+    "district": "d2",
+    "type": "train_station",
+    "shape": "none",
+    "color": null,
+    "name": "Zug nach überall",
+    "description": "Die Außerfernbahn fährt jede halbe Stunde, nach Garmisch und nach Kempten.",
+    "why": "Dann bleiben viele Autos daheim.",
+    "theme": "mobility",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦅 Adler 8",
+     "🦌 Hirsch 1"
+    ],
+    "anchor": "l11"
+   },
+   {
+    "id": "p7",
+    "district": "d2",
+    "type": "factory",
+    "shape": "none",
+    "color": null,
+    "name": "Metall im Kreis",
+    "description": "Alte Maschinen werden sortiert. Aus ihnen werden neue Teile für Züge und Windräder.",
+    "why": "Metall kann man fast unendlich oft verwenden.",
+    "theme": "work",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦡 Dachs 9",
+     "🦔 Igel 4"
+    ],
+    "anchor": "a23"
+   },
+   {
+    "id": "p8",
+    "district": "d5",
+    "type": "geothermal",
+    "shape": "none",
+    "color": null,
+    "name": "Warmes Wasser für alle",
+    "description": "Die Abwärme aus der Therme heizt die Häuser rundherum.",
+    "why": "Erst baden, dann heizen.",
+    "theme": "energy",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦔 Igel 4",
+     "🦎 Salamander 2"
+    ],
+    "anchor": "a10"
+   },
+   {
+    "id": "p9",
+    "district": "d1",
+    "type": "multigenerational_house",
+    "shape": "none",
+    "color": null,
+    "name": "Haus der offenen Türen",
+    "description": "Alte Menschen und junge Familien wohnen Tür an Tür. Vorlesen gehört zur Miete.",
+    "why": "Niemand soll den ganzen Tag allein sein.",
+    "theme": "housing",
+    "wild": false,
+    "size": "large",
+    "count": 1,
+    "contributors": [
+     "🐻 Bär 7",
+     "🦫 Murmeltier 7"
+    ],
+    "anchor": "l30"
+   },
+   {
+    "id": "p10",
+    "district": "d1",
+    "type": "stage",
+    "shape": "none",
+    "color": null,
+    "name": "Kellerei-Bühne",
+    "description": "Konzerte von Volksmusik bis Rap. Dienstags spielt, wer sich traut.",
+    "why": "Junge Leute bleiben, wenn etwas los ist.",
+    "theme": "culture",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐱 Luchs 5",
+     "🦊 Fuchs 4"
+    ],
+    "anchor": "l7"
+   },
+   {
+    "id": "p11",
+    "district": "d3",
+    "type": "community_garden",
+    "shape": "none",
+    "color": null,
+    "name": "Baumschule",
+    "description": "Hier zieht man kleine Bäume für den Bergwald. Klassen pflanzen sie im Frühling aus.",
+    "why": "Der Wald von 2100 beginnt in diesem Topf.",
+    "theme": "nature",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐦 Specht 5",
+     "🐿️ Eichhörnchen 9"
+    ],
+    "anchor": "a28"
+   },
+   {
+    "id": "p12",
+    "district": "d1",
+    "type": "market",
+    "shape": "none",
+    "color": null,
+    "name": "Markt der kleinen Höfe",
+    "description": "Käse, Heublumen und Kartoffeln aus dem Lechtal.",
+    "why": "Kleine Höfe überleben, wenn man bei ihnen kauft.",
+    "theme": "food",
+    "wild": false,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐝 Biene 3",
+     "🦡 Dachs 9"
+    ],
+    "anchor": "a12"
+   },
+   {
+    "id": "p13",
+    "district": "d1",
+    "type": "custom",
+    "shape": "pyramid",
+    "color": "#b9b4a5",
+    "name": "Kiesel-Riese",
+    "description": "Ein Riese aus Lechkieseln, der bei Hochwasser aufsteht und das Wasser zurückhält.",
+    "why": "Besser ein netter Riese als eine graue Mauer.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🐟 Forelle 8",
+     "🐻 Bär 7"
+    ],
+    "anchor": "a13"
+   },
+   {
+    "id": "p14",
+    "district": "d1",
+    "type": "custom",
+    "shape": "dome",
+    "color": "#e0a33e",
+    "name": "Seilbrücken-Karussell",
+    "description": "Man hängt an langen Seilen und kreist einmal über den ganzen Talkessel.",
+    "why": "Reutte hat schon eine Hängebrücke. Das hier ist der Nachfolger.",
+    "theme": "fantasy",
+    "wild": true,
+    "size": "medium",
+    "count": 1,
+    "contributors": [
+     "🦋 Apollofalter 1",
+     "🐱 Luchs 5"
+    ],
+    "anchor": "l15"
+   }
+  ],
+  "changes": [
+   {
+    "id": "c1",
+    "feature": "s11",
+    "change": "car_free",
+    "title": "Untermarkt zum Schauen",
+    "text": "Ohne Autos sieht man die Bilder an den Häusern viel besser.",
+    "theme": "mobility",
+    "contributors": [
+     "🦫 Murmeltier 7",
+     "🐿️ Eichhörnchen 9"
+    ]
+   },
+   {
+    "id": "c2",
+    "feature": "w1",
+    "change": "river_restore",
+    "title": "Der Lech bekommt noch mehr Platz",
+    "text": "Dämme rücken zurück, und der Fluss sucht sich seinen Weg.",
+    "theme": "nature",
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦅 Adler 8"
+    ]
+   },
+   {
+    "id": "c3",
+    "feature": "a9",
+    "change": "depave_park",
+    "title": "Schattenplatz",
+    "text": "Bäume statt Parkplatz.",
+    "theme": "climate",
+    "contributors": [
+     "🦎 Salamander 2",
+     "🐦 Specht 5"
+    ]
+   },
+   {
+    "id": "c4",
+    "feature": "a3",
+    "change": "solar_roofs",
+    "title": "Sonne für die Mittelschule",
+    "text": "Die Schüler lesen jede Woche den Zähler ab.",
+    "theme": "energy",
+    "contributors": [
+     "🦔 Igel 4"
+    ]
+   },
+   {
+    "id": "c5",
+    "feature": "s6",
+    "change": "tree_avenue",
+    "title": "Linden für die Lindenstraße",
+    "text": "Endlich stimmt der Name wieder.",
+    "theme": "climate",
+    "contributors": [
+     "🐦 Specht 5"
+    ]
+   },
+   {
+    "id": "c6",
+    "feature": "s2",
+    "change": "bike_street",
+    "title": "Radstraße Richtung Plansee",
+    "text": "Mit dem Rad zum Baden.",
+    "theme": "mobility",
+    "contributors": [
+     "🦌 Hirsch 1",
+     "🦊 Fuchs 4"
+    ]
+   },
+   {
+    "id": "c7",
+    "feature": "l5",
+    "change": "keep",
+    "title": "Die bemalten Häuser bleiben",
+    "text": "Man bessert die Bilder aus, aber übermalt sie nicht.",
+    "theme": "culture",
+    "contributors": [
+     "🦉 Uhu 6"
+    ]
+   }
+  ],
+  "energy": [
+   {
+    "source": "hydro",
+    "share": 48
+   },
+   {
+    "source": "solar",
+    "share": 26
+   },
+   {
+    "source": "biomass",
+    "share": 16
+   },
+   {
+    "source": "heat_pump",
+    "share": 10
+   }
+  ],
+  "tour": [
+   {
+    "place": "c1",
+    "text": "Willkommen in Reutte! Schau dir die Häuser an: Jedes Bild erzählt etwas."
+   },
+   {
+    "place": "p1",
+    "text": "An dieser Wand malen Kinder weiter. Die ganze Straße hat abgestimmt."
+   },
+   {
+    "place": "c2",
+    "text": "Der Lech ist wild. Er sucht sich jedes Jahr ein neues Bett."
+   },
+   {
+    "place": "p2",
+    "text": "Psst! Auf dem Kies brütet der Flussuferläufer."
+   },
+   {
+    "place": "p4",
+    "text": "Diese Sensoren haben Schüler gebaut. Bei Hochwasser läutet es rechtzeitig."
+   },
+   {
+    "place": "p3",
+    "text": "Hier sitzen alle Dörfer im Kreis. Der Lech gehört ja allen."
+   },
+   {
+    "place": "p13",
+    "text": "Und falls es ganz schlimm kommt, steht der Kiesel-Riese auf."
+   }
+  ],
+  "voices": [
+   {
+    "from": "🐟 Forelle 8",
+    "text": "Baut dem Lech keine Mauern."
+   },
+   {
+    "from": "🦌 Hirsch 1",
+    "text": "Ich will mit dem Zug zur Lehre fahren können."
+   },
+   {
+    "from": "🦫 Murmeltier 7",
+    "text": "Lasst uns die Wand bei der Schule bemalen."
+   },
+   {
+    "from": "🐻 Bär 7",
+    "text": "Meine Uroma erzählt die besten Geschichten. Hört ihr zu, solange es geht."
+   }
+  ],
+  "tensions": [
+   {
+    "topic": "Die Fernpassstraße",
+    "sides": [
+     "Betriebe und Gäste brauchen eine gute Verbindung.",
+     "Die Dörfer an der Straße leiden unter Stau und Lärm."
+    ],
+    "question": "Was hilft mehr: eine größere Straße oder bessere Züge?"
+   },
+   {
+    "topic": "Platz für den Fluss",
+    "sides": [
+     "Der Lech braucht breite Ufer.",
+     "Bauern brauchen ihre Felder am Fluss."
+    ],
+    "question": "Wie kann man Bauern helfen, die Land hergeben?"
+   }
+  ],
+  "agreements": [
+   {
+    "topic": "together",
+    "title": "Vorlesen gehört dazu",
+    "text": "Jede Klasse hat Freunde im Altenheim.",
+    "contributors": [
+     "🐻 Bär 7",
+     "🦫 Murmeltier 7"
+    ]
+   },
+   {
+    "topic": "decisions",
+    "title": "Die Straße stimmt ab",
+    "text": "Bei jedem neuen Bild.",
+    "contributors": [
+     "🦫 Murmeltier 7",
+     "🐱 Luchs 5"
+    ]
+   },
+   {
+    "topic": "ai",
+    "title": "Ein Mensch prüft den Alarm",
+    "text": "Die KI schläft nie, aber sie irrt sich manchmal.",
+    "contributors": [
+     "🦔 Igel 4",
+     "🐐 Steinbock 3"
+    ]
+   },
+   {
+    "topic": "climate",
+    "title": "Der Lech hat Vorrang",
+    "text": "Am Ufer wird nichts gebaut.",
+    "contributors": [
+     "🐟 Forelle 8",
+     "🦅 Adler 8"
+    ]
+   }
+  ],
+  "first_steps": [
+   {
+    "title": "Unser Wandbild",
+    "text": "Zeichnet Entwürfe für eine Wand im Schulhof und stimmt ab.",
+    "who": "eure Klasse und die Direktion",
+    "contributors": [
+     "🦫 Murmeltier 7",
+     "🐱 Luchs 5"
+    ]
+   },
+   {
+    "title": "Müll am Lech",
+    "text": "Sammelt an einem Nachmittag, was nicht an den Fluss gehört, und zählt es.",
+    "who": "eure Klasse",
+    "contributors": [
+     "🐟 Forelle 8"
+    ]
+   }
+  ],
+  "missing": [
+   "Was brauchen Jugendliche, damit sie nach der Lehre im Außerfern bleiben?",
+   "Wie kommen Menschen aus den Seitentälern ohne Auto zum Arzt?"
+  ]
+ },
+ "siteUrl": "demo/tirol/reutte.json"
+}

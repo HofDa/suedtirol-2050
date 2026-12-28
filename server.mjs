@@ -17,7 +17,8 @@ import {fileURLToPath} from 'node:url';
 import Anthropic from '@anthropic-ai/sdk';
 import {PLAN_SCHEMA, checkPlan} from './js/plan.js';
 import {SYSTEM_PROMPT, buildUserMessage} from './js/prompt.js';
-import {checkSite, packSite, unpackSite, fetchSite, inProvince, SITE_HALF} from './js/geo.js';
+import {checkSite, packSite, unpackSite, fetchSite, SITE_HALF} from './js/geo.js';
+import {covered} from './js/region.js';
 import {DEMOS} from './js/orte.js';
 import {terrainRequests, encodeTerrain} from './js/height-grid.js';
 import {synthesizeFromAnswers} from './js/sofortplan.js';
@@ -247,7 +248,7 @@ async function api(req, res, parts, url) {
   if (parts[0] === 'health') return send(res, 200, {ok: true, claude: MOCK || hasCredentials, mock: MOCK, ...(fromHere(req) ? {lan: lanUrls()} : {})});
   if (parts[0] === 'site' && req.method === 'GET') {
     const E = Number(url?.searchParams.get('E')), N = Number(url?.searchParams.get('N'));
-    if (!Number.isFinite(E) || !Number.isFinite(N) || !inProvince(E, N)) return send(res, 400, {error: 'Koordinaten außerhalb Südtirols'});
+    if (!Number.isFinite(E) || !Number.isFinite(N) || !covered(E, N)) return send(res, 400, {error: 'Koordinaten außerhalb von Südtirol und Nordtirol'});
     const raw = await getOrFetchLiveSite(E, N, clean(url?.searchParams.get('school') || '', 120));
     const enc = raw.length > 1024 ? pickEnc(req) : null;
     const out = enc ? zipBuf(raw, enc) : raw;
