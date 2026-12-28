@@ -1,11 +1,11 @@
-// Interactive 3D WebGL Relief Atlas of South Tyrol (168 × 108 km) or North Tyrol (216 × 132 km).
-// Renders the full 200 m DEM, the land's border, its live aerial orthophoto drape, live Climate & Solar Potential GLSL shaders, automated
-// scenic flight, the curated 2050 worlds as beacons (all 116 of South Tyrol; 21 places in North Tyrol),
-// and Alpine peaks with click-anywhere raycasting and smooth fly-to.
+// Interactive 3D WebGL Relief Atlas of all of South Tyrol (168 × 108 km).
+// Renders the full 200 m DEM, provincial border, live 2023 Province of South Tyrol
+// aerial orthophoto drape, live Climate & Solar Potential GLSL shaders, automated
+// scenic flight, all 116 curated 2050 flagship beacons (100% of South Tyrol),
+// and 13 Dolomite/Alpine peaks with click-anywhere raycasting and smooth fly-to.
 import * as THREE from '../vendor/three.js';
 import {OrbitControls} from '../vendor/three.js';
-import {orthoUrl} from './geo.js';
-import {REGIONS, covered} from './region.js';
+import {WMS, ORTHO_LAYER, inProvince} from './geo.js';
 
 const EXAG = 2.25; // vertical exaggeration in km-scale world units (1 unit = 1 km)
 
@@ -35,8 +35,6 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
   const spanX = (W0 - 1) * step / 1000; // ~167.8 km
   const spanZ = (H0 - 1) * step / 1000; // ~107.8 km
   const halfX = spanX / 2, halfZ = spanZ / 2;
-  const land = REGIONS[dem.region] || REGIONS.suedtirol, big = spanX / 167.8; // North Tyrol is wider: look from further away
-  const HOME = [new THREE.Vector3(6, 76, 86).multiplyScalar(big), new THREE.Vector3(0, 2.2, 2)];
 
   const toWorld = (E, N) => {
     const col = (E - dem.west) / step, row = (dem.north - N) / step;
@@ -54,15 +52,15 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
 
   // --- Camera & Controls ---
   const camera = new THREE.PerspectiveCamera(40, 16 / 10, .4, 600);
-  camera.position.copy(HOME[0]);
+  camera.position.set(6, 76, 86);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = .08;
   controls.maxPolarAngle = Math.PI * .45;
   controls.minPolarAngle = .15;
   controls.minDistance = 16;
-  controls.maxDistance = 185 * big;
-  controls.target.copy(HOME[1]);
+  controls.maxDistance = 185;
+  controls.target.set(0, 2.2, 2);
   controls.update();
 
   // --- Lighting ---
@@ -266,10 +264,10 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     scene.add(new THREE.Mesh(sg, new THREE.MeshLambertMaterial({color: '#2e473d'})));
   }
 
-  // Stream the land's real aerial orthophoto asynchronously (250 KB)
+  // Stream real province-wide 2023 aerial orthophoto asynchronously (250 KB)
   {
     const E0 = dem.west, N1 = dem.north, E1 = dem.west + (W0 - 1) * step, N0 = dem.north - (H0 - 1) * step;
-    const url = orthoUrl({E0, N0, E1, N1}, 1440, Math.round(1440 * spanZ / spanX), land);
+    const url = `${WMS}?service=WMS&version=1.3.0&request=GetMap&styles=&crs=EPSG:25832&format=image/jpeg&layers=${ORTHO_LAYER}&bbox=${E0},${N0},${E1},${N1}&width=1440&height=926`;
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = () => {
@@ -344,12 +342,6 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
   });
   stemMesh.instanceMatrix.needsUpdate = true;
   scene.add(stemMesh);
-  // few worlds: the larger towns get a label too
-  if (demoList.length < 20) for (const l of dem.labels || []) {
-    const tw = l.kind === 'town' && towns.find(x => x.de === l.name); if (!tw || demos[tw.demo]) continue;
-    const p = toWorld(tw.E, tw.N);
-    makeLabel('st3d-pin demo town', `<span>${l.name}</span>`, new THREE.Vector3(p.x, p.y + 2, p.z), () => { flyTo(tw.E, tw.N, 38); onPick(tw.E, tw.N, tw); }, {demoId: null, townId: tw.id, hw: Math.max(30, l.name.length * 4.1 + 10)});
-  }
 
   // Peak labels from dem.labels
   for (const l of dem.labels || []) {
@@ -377,14 +369,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
   // --- Smooth Fly-To & Guided Scenic Province Flight ---
   let flight = null, tourStops = null, tourIdx = 0, tourOnEnd = null, dirty = true, labelsDirty = true, running = true;
   controls.addEventListener('change', () => { dirty = true; labelsDirty = true; });
-  const TOUR_WAYPOINTS = land.id === 'tirol' ? [
-    {E: 615000, N: 5222000, dist: 54, dx: -.35, dz: .94, label: {de: '⛰️ Oberland · Landeck, Imst, Kaunertal & Pitztal', it: '⛰️ Oberland · Landeck, Imst, Kaunertal e Pitztal', en: '⛰️ Oberland · Landeck, Imst, Kaunertal & Pitztal'}},
-    {E: 632000, N: 5256000, dist: 50, dx: .2, dz: .98, label: {de: '🌲 Außerfern · Reutte, Lechtal & Ehrwald', it: '🌲 Außerfern · Reutte, valle del Lech ed Ehrwald', en: '🌲 Außerfern · Reutte, Lech valley & Ehrwald'}},
-    {E: 681000, N: 5237400, dist: 42, dx: -.15, dz: .99, label: {de: '🏙️ Innsbruck & Nordkette · Hall, Wattens & Seefeld', it: '🏙️ Innsbruck e Nordkette · Hall, Wattens e Seefeld', en: '🏙️ Innsbruck & Nordkette · Hall, Wattens & Seefeld'}},
-    {E: 680000, N: 5222000, dist: 48, dx: .3, dz: .95, label: {de: '🏔️ Wipptal & Stubai · Matrei, Steinach & Neustift', it: '🏔️ Wipptal e Stubai · Matrei, Steinach e Neustift', en: '🏔️ Wipptal & Stubai · Matrei, Steinach & Neustift'}},
-    {E: 714000, N: 5232000, dist: 52, dx: -.25, dz: .97, label: {de: '🚂 Zillertal & Achensee · Schwaz, Jenbach & Mayrhofen', it: '🚂 Zillertal e Achensee · Schwaz, Jenbach e Mayrhofen', en: '🚂 Zillertal & Achensee · Schwaz, Jenbach & Mayrhofen'}},
-    {E: 748000, N: 5264000, dist: 54, dx: .3, dz: .95, label: {de: '🏰 Unterland · Kufstein, Wörgl, Kitzbühel & St. Johann', it: '🏰 Unterland · Kufstein, Wörgl, Kitzbühel e St. Johann', en: '🏰 Unterland · Kufstein, Wörgl, Kitzbühel & St. Johann'}},
-  ] : [
+  const TOUR_WAYPOINTS = [
     {E: 626000, N: 5170000, dist: 50, dx: -.35, dz: .94, label: {de: '☀️ Vinschgau & Ortler · Graun, Mals, Prad & Schlanders', it: '☀️ Val Venosta e Ortles · Curon, Malles, Prato e Silandro', en: '☀️ Vinschgau & Ortler · Graun, Mals, Prad & Schlanders'}},
     {E: 662000, N: 5169000, dist: 46, dx: -.2, dz: .98, label: {de: '🌴 Burggrafenamt · Meran, Lana, Ulten & Passeier', it: '🌴 Burgraviato · Merano, Lana, Ultimo e Passiria', en: '🌴 Burggrafenamt · Merano, Lana, Ulten & Passeier'}},
     {E: 675500, N: 5138000, dist: 52, dx: .28, dz: .96, label: {de: '🏙️ Etschtal & Überetsch · Bozen, Eppan, Kaltern, Leifers & Salurn', it: '🏙️ Val d’Adige e Oltradige · Bolzano, Appiano, Laives e Salorno', en: '🏙️ Adige Valley · Bolzano, Eppan, Laives, Kaltern & Salorno'}},
@@ -401,7 +386,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     if (!tourStops) return;
     if (tourIdx >= tourStops.length) {
       stopTour();
-      flight = {p0: camera.position.clone(), t0: controls.target.clone(), p1: HOME[0].clone(), t1: HOME[1].clone(), start: performance.now(), ms: 1200};
+      flight = {p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(6, 76, 86), t1: new THREE.Vector3(0, 2.2, 2), start: performance.now(), ms: 1200};
       return;
     }
     const s = tourStops[tourIdx++];
@@ -433,7 +418,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
   }
 
   function setMarker(E, N, shouldFly = false) {
-    if (!covered(E, N)) { selGroup.visible = false; return; }
+    if (!inProvince(E, N)) { selGroup.visible = false; return; }
     const p = toWorld(E, N);
     selGroup.position.set(p.x, p.y, p.z);
     selGroup.visible = true;
@@ -469,7 +454,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     const hits = ray.intersectObject(terrain, false);
     if (!hits.length) { hud.hidden = true; return; }
     const pt = hits[0].point, {E, N} = toUtmFromWorld(pt.x, pt.z);
-    if (!covered(E, N)) { hud.hidden = true; return; }
+    if (!inProvince(E, N)) { hud.hidden = true; return; }
     const elev = Math.round(pt.y * 1000 / EXAG);
     let near = null, nd = 5500;
     for (const tw of towns) { const d = Math.hypot(tw.E - E, tw.N - N); if (d < nd) { nd = d; near = tw; } }
@@ -494,7 +479,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     if (hits.length) {
       const pt = hits[0].point;
       const {E, N} = toUtmFromWorld(pt.x, pt.z);
-      if (covered(E, N)) { setMarker(E, N, false); onPick(E, N, null); }
+      if (inProvince(E, N)) { setMarker(E, N, false); onPick(E, N, null); }
     }
   });
 
@@ -525,7 +510,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     // Project flagship 2050 town pins first (cleanly spacing or culling extras at wide zoom), then peaks
     for (const lb of labels) {
       if (lb.isDemo && activeFilter) {
-        const tid = lb.townId || demoToTownId.get(lb.demoId);
+        const tid = demoToTownId.get(lb.demoId);
         if (tid && !activeFilter.has(tid)) { if (lb.shown !== false) { lb.el.style.display = 'none'; lb.shown = false; } continue; }
       }
       v3.copy(lb.pos).project(camera);
@@ -595,7 +580,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     stopFlight: stopTour,
     reset() {
       if (tourStops) stopTour();
-      flight = {p0: camera.position.clone(), t0: controls.target.clone(), p1: HOME[0].clone(), t1: HOME[1].clone(), start: performance.now(), ms: 850};
+      flight = {p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(6, 76, 86), t1: new THREE.Vector3(0, 2.2, 2), start: performance.now(), ms: 850};
     },
     dispose() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls.dispose(); renderer.dispose(); },
   };

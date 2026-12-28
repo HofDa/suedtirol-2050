@@ -9,9 +9,8 @@ import {fileURLToPath} from 'node:url';
 import {cleanEntry, freeNick, usableAnswers, answeredQuestions, personal} from '../js/questions.js';
 import {buildManualPrompt} from '../js/prompt.js';
 import {checkPlan} from '../js/plan.js';
-import {fetchSite, moveSite, packSite, unpackSite, catalog} from '../js/geo.js';
-import {covered, regionOf} from '../js/region.js';
-import {DEMOS, tyrolMap} from '../js/orte.js';
+import {fetchSite, moveSite, packSite, unpackSite, catalog, inProvince} from '../js/geo.js';
+import {DEMOS} from '../js/orte.js';
 
 const ROOT = process.env.ZK_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), CODE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const IN = id => path.join(ROOT, 'eingang', id), OUT = path.join(ROOT, 'welten'), INDEX = path.join(OUT, 'index.json');
@@ -22,9 +21,7 @@ const goodId = id => /^[a-z0-9]{4,20}$/.test(id || '') ? id : stop('Keine gülti
 const index = () => fs.existsSync(INDEX) ? read(INDEX) : [];
 
 async function mapFor({E, N}) {
-  const maps = Object.values(DEMOS); // the maps that come with the website
-  if (regionOf(E, N) === 'tirol') maps.push(...read(path.join(CODE, 'data/gemeinden-tirol.json')).map(m => ({...m, siteUrl: tyrolMap(m.id)})).filter(m => fs.existsSync(path.join(CODE, m.siteUrl))));
-  const near = maps.map(d => [d, Math.hypot(d.E - E, d.N - N)]).sort((a, b) => a[1] - b[1])[0], shipped = () => moveSite(read(path.join(CODE, near[0].siteUrl)), E, N);
+  const near = Object.values(DEMOS).map(d => [d, Math.hypot(d.E - E, d.N - N)]).sort((a, b) => a[1] - b[1])[0], shipped = () => moveSite(read(path.join(CODE, near[0].siteUrl)), E, N);
   if (near[1] < 1) return shipped();
   try { return await fetchSite(E, N, {onStep: (k, n) => k === 'wait' && console.log(`  OpenStreetMap ist ausgelastet, neuer Versuch (${n ?? ''})`)}); } catch (e) {
     if (near[1] > 1300) throw e;
@@ -37,7 +34,7 @@ async function neu(file) {
   const id = goodId(j.id), s = j.settings, p = s.place, nicks = [];
   const answers = usableAnswers((j.answers || []).filter(a => !a.demo).map(a => { const nick = freeNick(str(a.nick, 40), nicks); nicks.push(nick); return {...cleanEntry(a), nick, hidden: a.hidden, off: a.off}; }));
   if (!answers.length) stop('In der Datei sind keine Antworten.');
-  const real = p.realMap !== false && Number.isFinite(p.E) && Number.isFinite(p.N) && covered(p.E, p.N);
+  const real = p.realMap !== false && Number.isFinite(p.E) && Number.isFinite(p.N) && inProvince(p.E, p.N);
   const cls = {id, title: str(j.title, 60), list: j.list === true, agreed: j.agreed === true, lang: ['de', 'it', 'en'].includes(s.lang) ? s.lang : 'de', age: str(s.age, 20), questions: s.questions, pick: s.pick, own: (s.own || []).map(q => str(q, 240)).filter(Boolean).slice(0, 3),
     place: {name: str(p.name, 80), region: str(p.region, 80), terrain: str(p.terrain, 20) || null, terrainHint: str(p.terrainHint, 300), ...Object.fromEntries(['E', 'N', 'col', 'row', 'elevation'].filter(k => Number.isFinite(p[k])).map(k => [k, p[k]])), realMap: real}};
   const site = real ? await mapFor(p) : null;

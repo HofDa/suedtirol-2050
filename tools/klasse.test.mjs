@@ -39,9 +39,7 @@ test('each set asks about living together, deciding and AI as well as the climat
   assert.deepEqual(ids(questionsFor({questions: 'custom', pick: []})), ids(questionsFor({questions: 'short'})), 'never an empty questionnaire');
   const flow = flowFor({questions: 'mini'}); assert.equal(flow.stations, 6); assert.ok(flow[0].chapter && flow[1].q);
   assert.ok(ids(answeredQuestions({questions: 'mini'}, [{answers: {food: 'Äpfel'}}])).includes('food'), 'answers survive a change of the set');
-  const lands = place => new Set(CHAPTERS.flatMap(c => factsFor(c, {place})).map(f => f.at)), only = (place, land) => assert.deepEqual([...lands(place)].filter(Boolean), [land], place.name);
-  only({name: 'Hamburg'}, 'else'); only({name: 'Klausen', E: 697000, N: 5169000}, 'suedtirol'); only({name: 'Innsbruck', E: 681005, N: 5237438}, 'tirol');
-  only({name: 'alte Klasse', col: 380, row: 350}, 'suedtirol');
+  assert.ok(factsFor(CHAPTERS.find(c => c.id === 'climate'), {place: {name: 'Hamburg'}}).every(f => f.st !== true), 'facts about South Tyrol only there');
 });
 
 test('hidden pupils and answers switched off never go further', () => {

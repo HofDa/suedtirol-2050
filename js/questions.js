@@ -8,14 +8,11 @@
 //
 // Question ids end up in saved answers: never rename one.
 
-import {regionOfPlace} from './region.js';
-
 const T = (de, it, en) => ({de, it, en});
 const S = (de, it, en) => ({de: de.split(' | ').filter(Boolean), it: it.split(' | ').filter(Boolean), en: en.split(' | ').filter(Boolean)});
 
 // Every number here was checked against the page named in `src`.
-// `at` says who sees a fact: places in 'suedtirol', in 'tirol' (North Tyrol),
-// or anywhere 'else'. Without it everyone does.
+// `st: true` facts are only shown to places in South Tyrol.
 export const CHAPTERS = [
   {id: 'today', e: '📍',
     name: T('Unser Ort heute', 'Il nostro paese oggi', 'Our place today'),
@@ -25,25 +22,16 @@ export const CHAPTERS = [
     name: T('Klima und Natur', 'Clima e natura', 'Climate and nature'),
     intro: T('Das Klima ändert sich, auch hier. Wie stark, das hängt davon ab, was wir Menschen tun. Und wir können unsere Orte darauf vorbereiten.', 'Il clima cambia, anche qui. Quanto, dipende da quello che facciamo noi. E possiamo preparare i nostri paesi.', 'The climate is changing, here too. How much depends on what we humans do. And we can prepare our places for it.'),
     facts: [
-      {at: 'suedtirol', text: T('In Südtirol ist es seit den 1960er Jahren im Durchschnitt um 1,5 Grad wärmer geworden, im Sommer in Bozen und Brixen sogar um 3 Grad.', 'In Alto Adige la temperatura media è aumentata di 1,5 gradi dagli anni Sessanta; d’estate a Bolzano e Bressanone addirittura di 3 gradi.', 'In South Tyrol the average temperature has risen by 1.5 degrees since the 1960s, and summers in Bolzano and Brixen by as much as 3 degrees.'),
+      {st: true, text: T('In Südtirol ist es seit den 1960er Jahren im Durchschnitt um 1,5 Grad wärmer geworden, im Sommer in Bozen und Brixen sogar um 3 Grad.', 'In Alto Adige la temperatura media è aumentata di 1,5 gradi dagli anni Sessanta; d’estate a Bolzano e Bressanone addirittura di 3 gradi.', 'In South Tyrol the average temperature has risen by 1.5 degrees since the 1960s, and summers in Bolzano and Brixen by as much as 3 degrees.'),
         kid: T('In Südtirol ist es wärmer geworden als früher, als Oma und Opa Kinder waren.', 'In Alto Adige fa più caldo di quando i nonni erano bambini.', 'South Tyrol is warmer now than when your grandparents were children.'),
         src: 'Eurac Research, Klimareport Südtirol 2018', url: 'https://webassets.eurac.edu/31538/1709124425-klimareport-2018.pdf'},
-      {at: 'suedtirol', text: T('Nächte, in denen es nie unter 20 Grad abkühlt, konnte man in Bozen in den 1960er Jahren an einer Hand abzählen. 2015 waren es 29.', 'Negli anni Sessanta a Bolzano le notti in cui la temperatura non scende sotto i 20 gradi si contavano sulle dita di una mano. Nel 2015 sono state 29.', 'In the 1960s you could count the nights in Bolzano that never got cooler than 20 degrees on one hand. In 2015 there were 29.'),
+      {st: true, text: T('Nächte, in denen es nie unter 20 Grad abkühlt, konnte man in Bozen in den 1960er Jahren an einer Hand abzählen. 2015 waren es 29.', 'Negli anni Sessanta a Bolzano le notti in cui la temperatura non scende sotto i 20 gradi si contavano sulle dita di una mano. Nel 2015 sono state 29.', 'In the 1960s you could count the nights in Bolzano that never got cooler than 20 degrees on one hand. In 2015 there were 29.'),
         kid: T('Im Sommer ist es in Bozen manchmal sogar in der Nacht richtig heiß.', 'D’estate a Bolzano a volte fa molto caldo anche di notte.', 'In summer it is sometimes really hot in Bolzano even at night.'),
         src: 'Eurac Research, Klimareport Südtirol 2018', url: 'https://webassets.eurac.edu/31538/1709124425-klimareport-2018.pdf'},
-      {at: 'tirol', text: T('2025 gab es in Innsbruck 33 Tage mit mehr als 30 Grad. Das sind rund dreieinhalb Mal so viele wie früher, in den Jahren 1961 bis 1990.', 'Nel 2025 a Innsbruck ci sono stati 33 giorni con più di 30 gradi: circa tre volte e mezzo quelli di una volta, tra il 1961 e il 1990.', 'In 2025 Innsbruck had 33 days hotter than 30 degrees. That is about three and a half times as many as there used to be from 1961 to 1990.'),
-        kid: T('In Innsbruck gibt es im Sommer viel mehr heiße Tage als früher, als Oma und Opa Kinder waren.', 'A Innsbruck d’estate ci sono molti più giorni caldi di quando i nonni erano bambini.', 'Innsbruck has many more hot summer days than when your grandparents were children.'),
-        src: 'Land Tirol, 18.5.2026', url: 'https://www.tirol.gv.at/presse/meldungen/meldung/tirol-wird-heisser-und-trockener/'},
-      {at: 'tirol', text: T('In Österreich ist es seit 1880 im Durchschnitt um rund 2 Grad wärmer geworden.', 'In Austria la temperatura media è aumentata di circa 2 gradi dal 1880.', 'In Austria the average temperature has risen by about 2 degrees since 1880.'),
-        kid: T('In Österreich ist es wärmer geworden.', 'In Austria fa più caldo di una volta.', 'Austria has become warmer.'),
-        src: 'Stadt Innsbruck, Klimawandel in Innsbruck', url: 'https://www.innsbruck.gv.at/freizeit/natur-umwelt/klima/bedeutung-klimawandel-innsbruck'},
-      {at: 'tirol', text: T('Tirol hat ein Ziel für 2050: Das Land will seinen ganzen Energiebedarf aus erneuerbaren Quellen decken. Heute sind es rund 60 Prozent.', 'Il Tirolo ha un obiettivo per il 2050: coprire tutto il suo fabbisogno di energia con fonti rinnovabili. Oggi siamo a circa il 60 per cento.', 'Tyrol has a goal for 2050: the whole land wants to cover its energy needs from renewable sources. Today it is about 60 percent.'),
-        kid: T('Tirol will bis 2050 nur noch Energie nutzen, die nicht ausgeht, zum Beispiel aus Sonne und Wasser.', 'Entro il 2050 il Tirolo vuole usare solo energia che non finisce, per esempio dal sole e dall’acqua.', 'By 2050 Tyrol wants to use only energy that never runs out, for example from sun and water.'),
-        src: 'Land Tirol, 24.1.2026', url: 'https://www.tirol.gv.at/presse/meldungen/meldung/tirol-knackt-60-prozent-marke-bei-erneuerbarer-energie/'},
-      {at: 'else', text: T('Europa erwärmt sich schneller als jeder andere Kontinent: mehr als doppelt so schnell wie die Erde im Durchschnitt.', 'L’Europa si riscalda più in fretta di ogni altro continente: più del doppio della media mondiale.', 'Europe is warming faster than any other continent: more than twice as fast as the world on average.'),
+      {st: false, text: T('Europa erwärmt sich schneller als jeder andere Kontinent: mehr als doppelt so schnell wie die Erde im Durchschnitt.', 'L’Europa si riscalda più in fretta di ogni altro continente: più del doppio della media mondiale.', 'Europe is warming faster than any other continent: more than twice as fast as the world on average.'),
         kid: T('In Europa wird es schneller warm als anderswo.', 'In Europa la temperatura sale più in fretta che altrove.', 'Europe is getting warmer faster than other places.'),
         src: 'Copernicus / WMO, European State of the Climate 2025', url: 'https://climate.copernicus.eu/ten-charts-discover-european-state-climate-2025-report'},
-      {at: 'suedtirol', text: T('Der Klimaplan des Landes hat ein Ziel: Südtirol soll bis 2040 klimaneutral sein.', 'Il Piano Clima della Provincia ha un obiettivo: un Alto Adige a impatto climatico zero entro il 2040.', 'The province’s climate plan has a goal: South Tyrol is to be climate neutral by 2040.'),
+      {st: true, text: T('Der Klimaplan des Landes hat ein Ziel: Südtirol soll bis 2040 klimaneutral sein.', 'Il Piano Clima della Provincia ha un obiettivo: un Alto Adige a impatto climatico zero entro il 2040.', 'The province’s climate plan has a goal: South Tyrol is to be climate neutral by 2040.'),
         kid: T('Südtirol hat versprochen, das Klima viel besser zu schützen.', 'L’Alto Adige ha promesso di proteggere molto meglio il clima.', 'South Tyrol has promised to protect the climate much better.'),
         src: 'Klimaplan Südtirol 2040 (Universität Innsbruck, 2025)', url: 'https://www.uibk.ac.at/de/italienisches-recht/news/archiv/2025/klima-und-suedtirol-autonomie/'},
     ]},
@@ -51,18 +39,15 @@ export const CHAPTERS = [
     name: T('Wege, Wohnen, Essen', 'Muoversi, abitare, mangiare', 'Getting around, homes, food'),
     intro: T('So leben die Menschen 2050 jeden Tag.', 'Così vivono le persone ogni giorno nel 2050.', 'This is how people live from day to day in 2050.'),
     facts: [
-      {at: 'suedtirol', text: T('In einer Umfrage nannten 80 von 100 Menschen in Südtirol hohe Miet- und Kaufpreise als größtes Problem beim Wohnen. Mehr als ein Drittel fand es schwierig, die Wohnkosten zu bezahlen.', 'In un sondaggio 80 persone su 100 in Alto Adige hanno indicato gli affitti e i prezzi alti come il problema più grande della casa. Più di un terzo ha faticato a pagare le spese per l’abitazione.', 'In a survey, 80 out of 100 people in South Tyrol named high rents and prices as the biggest housing problem. More than a third found it hard to pay for their home.'),
+      {st: true, text: T('In einer Umfrage nannten 80 von 100 Menschen in Südtirol hohe Miet- und Kaufpreise als größtes Problem beim Wohnen. Mehr als ein Drittel fand es schwierig, die Wohnkosten zu bezahlen.', 'In un sondaggio 80 persone su 100 in Alto Adige hanno indicato gli affitti e i prezzi alti come il problema più grande della casa. Più di un terzo ha faticato a pagare le spese per l’abitazione.', 'In a survey, 80 out of 100 people in South Tyrol named high rents and prices as the biggest housing problem. More than a third found it hard to pay for their home.'),
         kid: T('Viele Familien finden Wohnungen zu teuer.', 'Per molte famiglie le case costano troppo.', 'Many families find homes too expensive.'),
         src: 'Eurac Research, Wohnkostendruck (Umfrage Ende 2024)', url: 'https://works.eurac.edu/Wohnkostendruck-zwischen-%C3%96kologie-Politik-und-Gesellschaft.pdf'},
-      {at: 'tirol', text: T('In einer Umfrage von 2025 gaben Menschen in Tirol für das Wohnen im Durchschnitt 758 Euro im Monat aus. In ganz Österreich waren es 660 Euro.', 'In un sondaggio del 2025 le persone in Tirolo spendevano per la casa in media 758 euro al mese. In tutta l’Austria erano 660 euro.', 'In a 2025 survey, people in Tyrol spent 758 euros a month on housing on average. In Austria as a whole it was 660 euros.'),
-        kid: T('Wohnen kostet in Tirol mehr als im Rest von Österreich.', 'In Tirolo la casa costa più che nel resto dell’Austria.', 'Homes cost more in Tyrol than in the rest of Austria.'),
-        src: 'Tiroler Sparkasse, Wohnbaustudie 2025', url: 'https://www.sparkasse.at/tirolersparkasse/presseaussendungen/2025/07/10/wohnbaustudie-2025-tirol'},
     ]},
   {id: 'together', e: '🤝',
     name: T('Zusammenleben', 'Vivere insieme', 'Living together'),
     intro: T('Ein guter Ort besteht nicht nur aus Häusern und Solarzellen, sondern aus Menschen, die aufeinander schauen.', 'Un buon paese non è fatto solo di case e pannelli solari, ma di persone che si prendono cura le une delle altre.', 'A good place is more than houses and solar panels. It is people who look out for each other.'),
     facts: [
-      {text: T('Hitze trifft nicht alle gleich: Alte Menschen, Kinder und Kranke leiden mehr darunter. Auch wer wenig Geld hat, ist oft stärker betroffen.', 'Il caldo non colpisce tutti allo stesso modo: anziani, bambini e malati ne soffrono di più. Anche chi ha pochi soldi è spesso più colpito.', 'Heat does not hit everyone equally: older people, children and the sick suffer more. People with little money are often hit harder too.'),
+      {st: null, text: T('Hitze trifft nicht alle gleich: Alte Menschen, Kinder und Kranke leiden mehr darunter. Auch wer wenig Geld hat, ist oft stärker betroffen.', 'Il caldo non colpisce tutti allo stesso modo: anziani, bambini e malati ne soffrono di più. Anche chi ha pochi soldi è spesso più colpito.', 'Heat does not hit everyone equally: older people, children and the sick suffer more. People with little money are often hit harder too.'),
         kid: T('Große Hitze ist für alte Menschen, kleine Kinder und Kranke besonders anstrengend.', 'Il grande caldo è faticoso soprattutto per anziani, bambini piccoli e malati.', 'Great heat is hardest on old people, small children and people who are ill.'),
         src: 'Europäische Umweltagentur (EEA)', url: 'https://www.eea.europa.eu/en/about/contact-us/faqs/are-climate-change-impacts-the-same-for-all-of-us'},
     ]},
@@ -70,27 +55,24 @@ export const CHAPTERS = [
     name: T('Entscheiden', 'Decidere', 'Making decisions'),
     intro: T('Wer bestimmt, wie der Ort aussieht? Auch das kann 2050 anders sein als heute.', 'Chi decide come sarà il paese? Anche questo nel 2050 può essere diverso da oggi.', 'Who decides what the place looks like? That, too, can be different in 2050.'),
     facts: [
-      {text: T('Du hast ein Recht darauf, gehört zu werden, wenn es um dich geht. Das steht in Artikel 12 der UN-Kinderrechtskonvention.', 'Hai il diritto di essere ascoltato/a quando si tratta di te. Lo dice l’articolo 12 della Convenzione ONU sui diritti dell’infanzia.', 'You have a right to be heard when something concerns you. That is Article 12 of the UN Convention on the Rights of the Child.'),
+      {st: null, text: T('Du hast ein Recht darauf, gehört zu werden, wenn es um dich geht. Das steht in Artikel 12 der UN-Kinderrechtskonvention.', 'Hai il diritto di essere ascoltato/a quando si tratta di te. Lo dice l’articolo 12 della Convenzione ONU sui diritti dell’infanzia.', 'You have a right to be heard when something concerns you. That is Article 12 of the UN Convention on the Rights of the Child.'),
         kid: T('Kinder haben das Recht, ihre Meinung zu sagen. Erwachsene müssen zuhören.', 'I bambini hanno il diritto di dire la loro opinione. Gli adulti devono ascoltare.', 'Children have the right to say what they think. Grown-ups have to listen.'),
         src: 'Bundeszentrale für politische Bildung', url: 'https://www.bpb.de/lernen/angebote/grafstat/partizipation-vor-ort/155131/m-02-10-das-recht-gehoert-zu-werden/'},
-      {at: 'suedtirol', text: T('2026 haben 15 Südtiroler Gemeinden den Jugendhaushalt ausprobiert: Junge Leute von 14 bis 25 stimmen ab, wofür ein Teil des Gemeindegeldes ausgegeben wird.', 'Nel 2026 15 Comuni altoatesini hanno provato il bilancio giovani: ragazzi e ragazze dai 14 ai 25 anni votano come spendere una parte dei soldi del Comune.', 'In 2026, 15 municipalities in South Tyrol tried a youth budget: people aged 14 to 25 vote on how part of the municipality’s money is spent.'),
+      {st: true, text: T('2026 haben 15 Südtiroler Gemeinden den Jugendhaushalt ausprobiert: Junge Leute von 14 bis 25 stimmen ab, wofür ein Teil des Gemeindegeldes ausgegeben wird.', 'Nel 2026 15 Comuni altoatesini hanno provato il bilancio giovani: ragazzi e ragazze dai 14 ai 25 anni votano come spendere una parte dei soldi del Comune.', 'In 2026, 15 municipalities in South Tyrol tried a youth budget: people aged 14 to 25 vote on how part of the municipality’s money is spent.'),
         kid: T('In manchen Gemeinden stimmen Jugendliche ab, was gebaut wird, zum Beispiel ein Beachvolleyballplatz.', 'In alcuni Comuni i giovani votano che cosa costruire, per esempio un campo da beach volley.', 'In some towns, young people vote on what gets built, for example a beach volleyball court.'),
         src: 'ORF Südtirol, 24.11.2026', url: 'https://suedtirol.orf.at/stories/3380922'},
-      {at: 'tirol', text: T('Im November 2026 haben 26 Jugendliche zwischen 16 und 20 Jahren im Tiroler Jugendlandtag neun Anträge beschlossen. Jetzt berät ein Ausschuss des Landtags darüber.', 'Nel novembre 2026 26 giovani tra i 16 e i 20 anni hanno approvato nove mozioni nel Jugendlandtag, il parlamento dei giovani del Tirolo. Ora ne discute una commissione del Landtag.', 'In November 2026, 26 young people aged 16 to 20 passed nine motions in Tyrol’s youth parliament. A committee of the Landtag, Tyrol’s parliament, is now discussing them.'),
-        kid: T('In Tirol haben Jugendliche im Landtag über ihre Ideen abgestimmt. Jetzt reden die Erwachsenen darüber.', 'In Tirolo i giovani hanno votato le loro idee nel Landtag. Ora ne parlano gli adulti.', 'In Tyrol, young people voted on their ideas in the parliament building. Now the grown-ups are talking about them.'),
-        src: 'Land Tirol, 11.11.2026', url: 'https://tirol.gv.at/presse/meldungen/meldung/tirols-jugend-macht-politik/'},
     ]},
   {id: 'ai', e: '🤖',
     name: T('Künstliche Intelligenz', 'Intelligenza artificiale', 'Artificial intelligence'),
     intro: T('Künstliche Intelligenz (KI) sind Computerprogramme, die aus vielen Beispielen lernen. Sie können viel, aber sie machen Fehler und haben keine Gefühle. Wie viel KI braucht euer Ort?', 'L’intelligenza artificiale (IA) sono programmi che imparano da tantissimi esempi. Sanno fare molto, ma sbagliano e non hanno sentimenti. Di quanta IA ha bisogno il vostro paese?', 'Artificial intelligence (AI) means computer programs that learn from huge numbers of examples. They can do a lot, but they make mistakes and have no feelings. How much AI does your place need?'),
     facts: [
-      {text: T('KI kann helfen: Seit 2025 rechnet der europäische Wetterdienst ECMWF seine Vorhersagen auch mit KI.', 'L’IA può aiutare: dal 2025 il centro meteo europeo ECMWF calcola le previsioni anche con l’IA.', 'AI can help: since 2025 the European weather centre ECMWF has also used AI for its forecasts.'),
+      {st: null, text: T('KI kann helfen: Seit 2025 rechnet der europäische Wetterdienst ECMWF seine Vorhersagen auch mit KI.', 'L’IA può aiutare: dal 2025 il centro meteo europeo ECMWF calcola le previsioni anche con l’IA.', 'AI can help: since 2025 the European weather centre ECMWF has also used AI for its forecasts.'),
         kid: T('KI hilft zum Beispiel, das Wetter vorherzusagen.', 'L’IA aiuta per esempio a prevedere il tempo.', 'AI helps to forecast the weather, for example.'),
         src: 'ECMWF, 25.2.2025', url: 'https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational'},
-      {text: T('KI braucht Strom: Rechenzentren verbrauchten 2024 rund 1,5 % des Stroms der Welt. Bis 2030 könnte es mehr als doppelt so viel Strom sein, vor allem wegen KI.', 'L’IA consuma elettricità: nel 2024 i centri dati hanno usato circa l’1,5 % dell’elettricità mondiale. Entro il 2030 il consumo potrebbe più che raddoppiare, soprattutto per l’IA.', 'AI needs power: data centres used about 1.5% of the world’s electricity in 2024. By 2030 their use could more than double, mostly because of AI.'),
+      {st: null, text: T('KI braucht Strom: Rechenzentren verbrauchten 2024 rund 1,5 % des Stroms der Welt. Bis 2030 könnte es mehr als doppelt so viel Strom sein, vor allem wegen KI.', 'L’IA consuma elettricità: nel 2024 i centri dati hanno usato circa l’1,5 % dell’elettricità mondiale. Entro il 2030 il consumo potrebbe più che raddoppiare, soprattutto per l’IA.', 'AI needs power: data centres used about 1.5% of the world’s electricity in 2024. By 2030 their use could more than double, mostly because of AI.'),
         kid: T('KI läuft auf riesigen Computern. Die brauchen sehr viel Strom.', 'L’IA funziona su computer giganteschi che consumano molta elettricità.', 'AI runs on giant computers. They need a lot of electricity.'),
         src: 'Internationale Energieagentur (IEA), Energy and AI, 2025', url: 'https://www.iea.org/reports/energy-and-ai/executive-summary'},
-      {text: T('KI braucht Regeln: In der EU ist es verboten, dass KI in der Schule an deinem Gesicht oder deiner Stimme ablesen soll, wie du dich fühlst.', 'L’IA ha bisogno di regole: nell’UE è vietato usare a scuola un’IA che legga le tue emozioni dal viso o dalla voce.', 'AI needs rules: in the EU it is forbidden to use AI at school to read your feelings from your face or voice.'),
+      {st: null, text: T('KI braucht Regeln: In der EU ist es verboten, dass KI in der Schule an deinem Gesicht oder deiner Stimme ablesen soll, wie du dich fühlst.', 'L’IA ha bisogno di regole: nell’UE è vietato usare a scuola un’IA che legga le tue emozioni dal viso o dalla voce.', 'AI needs rules: in the EU it is forbidden to use AI at school to read your feelings from your face or voice.'),
         kid: T('Für KI gibt es Regeln. In der Schule darf sie nicht an deinem Gesicht ablesen, wie du dich fühlst.', 'Per l’IA ci sono regole. A scuola non può leggere sul tuo viso come ti senti.', 'There are rules for AI. At school it may not read your feelings from your face.'),
         src: 'EU-KI-Verordnung, Artikel 5', url: 'https://ai-act-service-desk.ec.europa.eu/de/ai-act/article-5'},
     ]},
@@ -213,7 +195,8 @@ export function answeredQuestions(cls, answers) {
 export const isYoung = cls => cls?.age === '6-9';
 export const wording = (q, young) => young && q.kid ? {...q, ...q.kid} : q;
 
-export const factsFor = (ch, cls) => { const land = regionOfPlace(cls?.place) || 'else'; return ch.facts.filter(f => !f.at || f.at === land); };
+export const inSouthTyrol = cls => Boolean(cls?.place && (Number.isFinite(cls.place.E) || Number.isFinite(cls.place.col) || /south tyrol/i.test(cls.place.region || '')));
+export const factsFor = (ch, cls) => { const st = inSouthTyrol(cls); return ch.facts.filter(f => f.st === null || f.st === undefined || f.st === st); };
 
 // The way through the questionnaire: a station card, then its questions.
 export function flowFor(cls) {

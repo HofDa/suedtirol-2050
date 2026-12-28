@@ -1,12 +1,7 @@
-// Places registry. South Tyrol: ALL 116 curated 2050 flagship demos (100% of South Tyrol —
+// South Tyrol places registry: ALL 116 curated 2050 flagship demos (100% of South Tyrol —
 // every single municipality across all 8 districts & all 8 Ladin valleys, plus 5 Italian worlds),
 // linked 1-to-1 with data/gemeinden.json and layered live site + terrain caching.
-// North Tyrol: all 244 municipalities with their maps, and Innsbruck as a 2050 world.
 
-
-import {REGIONS, regionOf, regionAt} from './region.js';
-
-// districts of both lands (r = land); the capital is a district of its own
 export const DISTRICTS = {
   bozen: {de: 'Bozen', it: 'Bolzano', en: 'Bolzano'},
   burggrafenamt: {de: 'Burggrafenamt', it: 'Burgraviato', en: 'Burggrafenamt'},
@@ -16,18 +11,7 @@ export const DISTRICTS = {
   salten_schlern: {de: 'Salten-Schlern', it: 'Salto-Sciliar', en: 'Salten-Schlern'},
   ueberetsch_unterland: {de: 'Überetsch-Unterland', it: 'Oltradige-Bassa Atesina', en: 'Überetsch-Unterland'},
   wipptal: {de: 'Wipptal', it: 'Alta Valle Isarco', en: 'Wipptal'},
-  innsbruck: {de: 'Innsbruck', it: 'Innsbruck', en: 'Innsbruck', r: 'tirol'},
-  innsbruck_land: {de: 'Innsbruck-Land', it: 'Innsbruck-Land', en: 'Innsbruck-Land', r: 'tirol'},
-  imst: {de: 'Imst', it: 'Imst', en: 'Imst', r: 'tirol'},
-  kitzbuehel: {de: 'Kitzbühel', it: 'Kitzbühel', en: 'Kitzbühel', r: 'tirol'},
-  kufstein: {de: 'Kufstein', it: 'Kufstein', en: 'Kufstein', r: 'tirol'},
-  landeck: {de: 'Landeck', it: 'Landeck', en: 'Landeck', r: 'tirol'},
-  reutte: {de: 'Reutte', it: 'Reutte', en: 'Reutte', r: 'tirol'},
-  schwaz: {de: 'Schwaz', it: 'Schwaz', en: 'Schwaz', r: 'tirol'},
 };
-export const districtsOf = region => Object.entries(DISTRICTS).filter(([, v]) => (v.r || 'suedtirol') === region);
-/** the map of a North Tyrol municipality that comes with this website */
-export const tyrolMap = id => `demo/tirol/${id}.json`;
 
 export const DEMOS = {
   bozen: {
@@ -41,132 +25,6 @@ export const DEMOS = {
     name: {de: 'Brixen', it: 'Bressanone', en: 'Brixen / Bressanone'},
     tagline: {de: 'Stadt am freien Fluss · 46 Ideen', it: 'Città sul fiume libero · 46 idee', en: 'Town on a free river · 46 ideas'},
     worldUrl: 'demo/welt.json', siteUrl: 'demo/site.json', E: 702925, N: 5176182, g: 'eisacktal',
-  },
-  innsbruck: {
-    id: 'innsbruck', icon: '🌉', aliases: ['innsbruck', 'ibk'],
-    name: {de: 'Innsbruck', it: 'Innsbruck', en: 'Innsbruck'},
-    tagline: {de: 'Kühle Stadt am freien Inn · 25 Ideen', it: 'Città fresca sull’Inn libero · 25 idee', en: 'Cool city on a free river Inn · 25 ideas'},
-    worldUrl: 'demo/innsbruck-welt.json', siteUrl: 'demo/tirol/innsbruck.json', E: 681005, N: 5237438, g: 'innsbruck',
-  },
-  kufstein: {
-    id: 'kufstein', icon: '🏰', aliases: ['kufstein'],
-    name: {de: 'Kufstein', it: 'Kufstein', en: 'Kufstein'},
-    tagline: {de: 'Klingende Stadt am Fluss · 14 Ideen', it: 'Città sonora sul fiume · 14 idee', en: 'Town of music on the river · 14 ideas'},
-    worldUrl: 'demo/kufstein-welt.json', siteUrl: 'demo/tirol/kufstein.json', E: 738297, N: 5274821, g: 'kufstein',
-  },
-  kitzbuehel: {
-    id: 'kitzbuehel', icon: '⛷️', aliases: ['kitzbuehel'],
-    name: {de: 'Kitzbühel', it: 'Kitzbühel', en: 'Kitzbühel'},
-    tagline: {de: 'Eine Stadt zum Wohnen · 14 Ideen', it: 'Una città dove abitare · 14 idee', en: 'A town to live in · 14 ideas'},
-    worldUrl: 'demo/kitzbuehel-welt.json', siteUrl: 'demo/tirol/kitzbuehel.json', E: 755646, N: 5260344, g: 'kitzbuehel',
-  },
-  schwaz: {
-    id: 'schwaz', icon: '⛏️', aliases: ['schwaz'],
-    name: {de: 'Schwaz', it: 'Schwaz', en: 'Schwaz'},
-    tagline: {de: 'Vom Silber zur Sonne · 14 Ideen', it: 'Dall’argento al sole · 14 idee', en: 'From silver to sun · 14 ideas'},
-    worldUrl: 'demo/schwaz-welt.json', siteUrl: 'demo/tirol/schwaz.json', E: 704574, N: 5247056, g: 'schwaz',
-  },
-  woergl: {
-    id: 'woergl', icon: '⏳', aliases: ['woergl'],
-    name: {de: 'Wörgl', it: 'Wörgl', en: 'Wörgl'},
-    tagline: {de: 'Stadt des Zeitgeldes · 14 Ideen', it: 'La città della moneta-tempo · 14 idee', en: 'The town of time money · 14 ideas'},
-    worldUrl: 'demo/woergl-welt.json', siteUrl: 'demo/tirol/woergl.json', E: 730789, N: 5263866, g: 'kufstein',
-  },
-  hall_in_tirol: {
-    id: 'hall_in_tirol', icon: '🪙', aliases: ['hall_in_tirol'],
-    name: {de: 'Hall in Tirol', it: 'Hall in Tirol', en: 'Hall in Tirol'},
-    tagline: {de: 'Kühle Gassen, altes Salz · 15 Ideen', it: 'Vicoli freschi, sale antico · 15 idee', en: 'Cool lanes, ancient salt · 15 ideas'},
-    worldUrl: 'demo/hall_in_tirol-welt.json', siteUrl: 'demo/tirol/hall_in_tirol.json', E: 689628, N: 5239515, g: 'innsbruck_land',
-  },
-  telfs: {
-    id: 'telfs', icon: '🎭', aliases: ['telfs'],
-    name: {de: 'Telfs', it: 'Telfs', en: 'Telfs'},
-    tagline: {de: 'Viele Sprachen, ein Tisch · 14 Ideen', it: 'Tante lingue, una tavola · 14 idee', en: 'Many languages, one table · 14 ideas'},
-    worldUrl: 'demo/telfs-welt.json', siteUrl: 'demo/tirol/telfs.json', E: 656588, N: 5241101, g: 'innsbruck_land',
-  },
-  imst: {
-    id: 'imst', icon: '⛲', aliases: ['imst'],
-    name: {de: 'Imst', it: 'Imst', en: 'Imst'},
-    tagline: {de: 'Stadt der Brunnen · 14 Ideen', it: 'La città delle fontane · 14 idee', en: 'Town of fountains · 14 ideas'},
-    worldUrl: 'demo/imst-welt.json', siteUrl: 'demo/tirol/imst.json', E: 631747, N: 5233099, g: 'imst',
-  },
-  landeck: {
-    id: 'landeck', icon: '🌊', aliases: ['landeck'],
-    name: {de: 'Landeck', it: 'Landeck', en: 'Landeck'},
-    tagline: {de: 'Wo sich zwei Flüsse treffen · 14 Ideen', it: 'Dove due fiumi si incontrano · 14 idee', en: 'Where two rivers meet · 14 ideas'},
-    worldUrl: 'demo/landeck-welt.json', siteUrl: 'demo/tirol/landeck.json', E: 619076, N: 5222187, g: 'landeck',
-  },
-  reutte: {
-    id: 'reutte', icon: '🎨', aliases: ['reutte'],
-    name: {de: 'Reutte', it: 'Reutte', en: 'Reutte'},
-    tagline: {de: 'Bunte Häuser am wilden Lech · 14 Ideen', it: 'Case dipinte sul Lech selvaggio · 14 idee', en: 'Painted houses by the wild Lech · 14 ideas'},
-    worldUrl: 'demo/reutte-welt.json', siteUrl: 'demo/tirol/reutte.json', E: 629473, N: 5260951, g: 'reutte',
-  },
-  mayrhofen: {
-    id: 'mayrhofen', icon: '🚂', aliases: ['mayrhofen'],
-    name: {de: 'Mayrhofen', it: 'Mayrhofen', en: 'Mayrhofen'},
-    tagline: {de: 'Leise Bahn, wache Täler · 14 Ideen', it: 'Treno silenzioso, valli vive · 14 idee', en: 'Quiet train, lively valleys · 14 ideas'},
-    worldUrl: 'demo/mayrhofen-welt.json', siteUrl: 'demo/tirol/mayrhofen.json', E: 717065, N: 5227716, g: 'schwaz',
-  },
-  soelden: {
-    id: 'soelden', icon: '🧊', aliases: ['soelden'],
-    name: {de: 'Sölden', it: 'Sölden', en: 'Sölden'},
-    tagline: {de: 'Dorf unter dem Gletscher · 14 Ideen', it: 'Il paese sotto il ghiacciaio · 14 idee', en: 'Village below the glacier · 14 ideas'},
-    worldUrl: 'demo/soelden-welt.json', siteUrl: 'demo/tirol/soelden.json', E: 652698, N: 5203412, g: 'imst',
-  },
-  st_johann_in_tirol: {
-    id: 'st_johann_in_tirol', icon: '🥨', aliases: ['st_johann_in_tirol'],
-    name: {de: 'St. Johann in Tirol', it: 'St. Johann in Tirol', en: 'St. Johann in Tirol'},
-    tagline: {de: 'Ein Dorf zwischen den Achen · 14 Ideen', it: 'Un paese tra i torrenti · 14 idee', en: 'A village between the rivers · 14 ideas'},
-    worldUrl: 'demo/st_johann_in_tirol-welt.json', siteUrl: 'demo/tirol/st_johann_in_tirol.json', E: 758102, N: 5268920, g: 'kitzbuehel',
-  },
-  seefeld_in_tirol: {
-    id: 'seefeld_in_tirol', icon: '🌲', aliases: ['seefeld_in_tirol'],
-    name: {de: 'Seefeld in Tirol', it: 'Seefeld in Tirol', en: 'Seefeld in Tirol'},
-    tagline: {de: 'Hochebene der Ruhe · 15 Ideen', it: 'L’altopiano della quiete · 15 idee', en: 'Plateau of quiet · 15 ideas'},
-    worldUrl: 'demo/seefeld_in_tirol-welt.json', siteUrl: 'demo/tirol/seefeld_in_tirol.json', E: 665220, N: 5244036, g: 'innsbruck_land',
-  },
-  wattens: {
-    id: 'wattens', icon: '💎', aliases: ['wattens'],
-    name: {de: 'Wattens', it: 'Wattens', en: 'Wattens'},
-    tagline: {de: 'Werkstatt aus Glas und Papier · 14 Ideen', it: 'Officina di vetro e carta · 14 idee', en: 'Workshop of glass and paper · 14 ideas'},
-    worldUrl: 'demo/wattens-welt.json', siteUrl: 'demo/tirol/wattens.json', E: 695875, N: 5241045, g: 'innsbruck_land',
-  },
-  steinach_am_brenner: {
-    id: 'steinach_am_brenner', icon: '🛤️', aliases: ['steinach_am_brenner'],
-    name: {de: 'Steinach am Brenner', it: 'Steinach am Brenner', en: 'Steinach am Brenner'},
-    tagline: {de: 'Das leise Wipptal · 14 Ideen', it: 'La Wipptal silenziosa · 14 idee', en: 'The quiet Wipp Valley · 14 ideas'},
-    worldUrl: 'demo/steinach_am_brenner-welt.json', siteUrl: 'demo/tirol/steinach_am_brenner.json', E: 687201, N: 5218201, g: 'innsbruck_land',
-  },
-  eben_am_achensee: {
-    id: 'eben_am_achensee', icon: '⛵', aliases: ['eben_am_achensee'],
-    name: {de: 'Eben am Achensee', it: 'Eben am Achensee', en: 'Eben am Achensee'},
-    tagline: {de: 'Notburgas gedeckter Tisch · 14 Ideen', it: 'La tavola di Notburga · 14 idee', en: 'Notburga’s table · 14 ideas'},
-    worldUrl: 'demo/eben_am_achensee-welt.json', siteUrl: 'demo/tirol/eben_am_achensee.json', E: 708176, N: 5255004, g: 'schwaz',
-  },
-  alpbach: {
-    id: 'alpbach', icon: '🪵', aliases: ['alpbach'],
-    name: {de: 'Alpbach', it: 'Alpbach', en: 'Alpbach'},
-    tagline: {de: 'Dorf der guten Gespräche · 14 Ideen', it: 'Il paese dei buoni discorsi · 14 idee', en: 'Village of good talks · 14 ideas'},
-    worldUrl: 'demo/alpbach-welt.json', siteUrl: 'demo/tirol/alpbach.json', E: 722099, N: 5253686, g: 'kufstein',
-  },
-  ehrwald: {
-    id: 'ehrwald', icon: '🏔️', aliases: ['ehrwald'],
-    name: {de: 'Ehrwald', it: 'Ehrwald', en: 'Ehrwald'},
-    tagline: {de: 'Unter der Zugspitze · 15 Ideen', it: 'Sotto la Zugspitze · 15 idee', en: 'Below the Zugspitze · 15 ideas'},
-    worldUrl: 'demo/ehrwald-welt.json', siteUrl: 'demo/tirol/ehrwald.json', E: 644916, N: 5251255, g: 'reutte',
-  },
-  st_anton_am_arlberg: {
-    id: 'st_anton_am_arlberg', icon: '🎿', aliases: ['st_anton_am_arlberg'],
-    name: {de: 'St. Anton am Arlberg', it: 'St. Anton am Arlberg', en: 'St. Anton am Arlberg'},
-    tagline: {de: 'Neue Spuren am Arlberg · 15 Ideen', it: 'Nuove tracce all’Arlberg · 15 idee', en: 'New tracks on the Arlberg · 15 ideas'},
-    worldUrl: 'demo/st_anton_am_arlberg-welt.json', siteUrl: 'demo/tirol/st_anton_am_arlberg.json', E: 596044, N: 5220266, g: 'landeck',
-  },
-  ischgl: {
-    id: 'ischgl', icon: '🎶', aliases: ['ischgl'],
-    name: {de: 'Ischgl', it: 'Ischgl', en: 'Ischgl'},
-    tagline: {de: 'Lautes Fest, leises Tal · 14 Ideen', it: 'Festa rumorosa, valle quieta · 14 idee', en: 'Loud party, quiet valley · 14 ideas'},
-    worldUrl: 'demo/ischgl-welt.json', siteUrl: 'demo/tirol/ischgl.json', E: 598150, N: 5207309, g: 'landeck',
   },
   meran: {
     id: 'meran', icon: '🌴', aliases: ['meran', 'merano'],
@@ -964,18 +822,14 @@ export function demoFor(key) {
   return list.find(d => d.id === k) || list.find(d => d.aliases.includes(k)) || null;
 }
 
-const muniPromise = {};
-/** The municipalities of a land, each with its `region` and, if there is one, its example world. */
-export function loadGemeinden(region = 'suedtirol') {
-  if (!muniPromise[region]) {
-    muniPromise[region] = fetch(REGIONS[region].towns).then(r => r.json()).then(list => {
+let muniPromise = null;
+export function loadGemeinden() {
+  if (!muniPromise) {
+    muniPromise = fetch('data/gemeinden.json').then(r => r.json()).then(list => {
       for (const m of list) {
-        m.region = region;
         let best = null, bd = 960;
         for (const x of Object.values(DEMOS)) {
-          if ((DISTRICTS[x.g].r || 'suedtirol') !== region) continue;
           if (x.id === m.id || x.aliases.includes(m.id)) { best = x; break; }
-          if (region === 'tirol') continue; // the ids are the same there, and Breitenwang is not Reutte
           const d = Math.hypot(x.E - m.E, x.N - m.N);
           if (d < bd) { bd = d; best = x; }
         }
@@ -983,11 +837,9 @@ export function loadGemeinden(region = 'suedtirol') {
       }
       return list;
     });
-    muniPromise[region].catch(() => { delete muniPromise[region]; });
   }
-  return muniPromise[region];
+  return muniPromise;
 }
-export const loadAllGemeinden = () => Promise.all(Object.keys(REGIONS).map(r => loadGemeinden(r).catch(() => []))).then(l => l.flat());
 
 export function townLabel(m, lang = 'de') {
   if (!m) return '';
@@ -1004,7 +856,7 @@ export function compassDir(dx, dz) {
 }
 
 export async function nearbyTowns(E, N, count = 6) {
-  const list = await loadAllGemeinden();
+  const list = await loadGemeinden().catch(() => []);
   return list
     .map(m => ({m, d: Math.hypot(m.E - E, m.N - N), dx: m.E - E, dz: N - m.N}))
     .filter(x => x.d > 2200)
@@ -1012,18 +864,18 @@ export async function nearbyTowns(E, N, count = 6) {
     .slice(0, count);
 }
 
-// Build a clean live-exploration bundle for any coordinate in the two lands (Today real 3D mode)
+// Build a clean live-exploration bundle for any coordinate in South Tyrol (Today real 3D mode)
 export function exploreBundle({name, school = '', E, N, lang = 'de'}) {
-  const land = regionAt(E, N), label = name || land.name[lang] || land.name.de, credit = (land.credit[lang] || land.credit.de).split(' – ')[0];
+  const label = name || {de: 'Südtirol', it: 'Alto Adige', en: 'South Tyrol'}[lang] || 'Südtirol';
   const sub = {
-    de: `Echter Ort heute (OpenStreetMap & ${credit}) – bereit für eure Ideen für 2050`,
-    it: `Luogo reale oggi (OpenStreetMap e ${credit}) – pronto per le vostre idee 2050`,
-    en: `Real place today (OpenStreetMap & ${credit}) – ready for your 2050 ideas`,
+    de: 'Echter Ort heute (OpenStreetMap & Land Südtirol) – bereit für eure Ideen für 2050',
+    it: 'Luogo reale oggi (OpenStreetMap e Provincia di Bolzano) – pronto per le vostre idee 2050',
+    en: 'Real place today (OpenStreetMap & South Tyrol) – ready for your 2050 ideas',
   }[lang];
   return {
     lang,
     exploreOnly: true,
-    place: {name: label, school, region: land.prompt, E: Math.round(E), N: Math.round(N), realMap: true},
+    place: {name: label, school, region: 'South Tyrol (Alps)', E: Math.round(E), N: Math.round(N), realMap: true},
     plan: {
       title: label, tagline: sub, summary: sub,
       setting: {terrain: 'valley', river: true, lake: false, size: 'town', season: 'summer', weather: 'sunny'},
@@ -1034,7 +886,7 @@ export function exploreBundle({name, school = '', E, N, lang = 'de'}) {
   };
 }
 
-// Tiny IndexedDB cache for live-fetched sites & WCS terrain grids (50 m grid cell)
+// Tiny IndexedDB cache for live-fetched South Tyrol sites & WCS terrain grids (50 m grid cell)
 const DB_NAME = 'zk-sites-v1', STORE_NAME = 'sites', TERRAIN_STORE = 'terrain';
 const siteKey = (E, N) => `${Math.round(E / 50)},${Math.round(N / 50)}`;
 
@@ -1128,19 +980,15 @@ export async function putCachedTerrain(E, N, lite, terrain) {
 // that (E, N) is its middle. No outside service is asked; null if the nearest
 // one is further than `reach` metres.
 export async function shippedSite(E, N, {reach = 1300, schoolName = null} = {}) {
-  const maps = Object.values(DEMOS);
-  if (regionOf(E, N) === 'tirol') maps.push(...(await loadGemeinden('tirol').catch(() => [])).map(m => ({E: m.E, N: m.N, siteUrl: tyrolMap(m.id)})));
-  const [d, far] = maps.map(d => [d, Math.hypot(d.E - E, d.N - N)]).sort((a, b) => a[1] - b[1])[0];
+  const [d, far] = Object.values(DEMOS).map(d => [d, Math.hypot(d.E - E, d.N - N)]).sort((a, b) => a[1] - b[1])[0];
   if (far > reach) return null;
   const [{moveSite}, r] = await Promise.all([import('./geo.js'), fetch(d.siteUrl)]);
   return r.ok ? moveSite(await r.json(), E, N, schoolName) : null;
 }
 
-// Layered live site fetch for any spot in the two lands:
-// 0. Exactly the middle of a shipped map -> 1. Browser IndexedDB cache -> 2. Classroom server /api/site cache -> 3. Direct Overpass + WCS
+// Layered live site fetch for any of the 116 South Tyrol municipalities:
+// 1. Browser IndexedDB cache -> 2. Classroom server /api/site cache -> 3. Direct Overpass + WCS
 export async function loadLiveSite(E, N, {schoolName = null, onStep} = {}) {
-  const shipped = await shippedSite(E, N, {reach: 1, schoolName}).catch(() => null);
-  if (shipped) return shipped;
   const localHit = await getCachedSite(E, N);
   if (localHit) return localHit;
   const {unpackSite, fetchSite} = await import('./geo.js');

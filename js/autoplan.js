@@ -1,4 +1,4 @@
-// Deterministic 2050 Vision Synthesizer for ANY place in South and North Tyrol.
+// Deterministic 2050 Vision Synthesizer for ANY of South Tyrol's 116 municipalities.
 // Reads the real OpenStreetMap + 2.5 m LiDAR catalog(site) of any town or village and
 // produces a schema-valid 2050 plan anchored directly onto its real squares, streets,
 // car parks, rivers, schools, vineyards, orchards, forests and landmarks (DE / IT / EN).
@@ -99,7 +99,7 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
       kind: 'housing', direction: 's', size: 'large',
       features: ['solar_roofs', 'green_roofs', 'wooden_buildings', 'bike_lanes'],
       description: L(lang,
-        'Bezahlbare Häuser aus heimischem Holz, begrünte Dächer und geteilter Sonnenstrom aus der Nachbarschaft.',
+        'Bezahlbare Häuser aus Südtiroler Holz, begrünte Dächer und geteilter Sonnenstrom aus der Nachbarschaft.',
         'Case accessibili in legno locale, tetti verdi ed energia solare condivisa tra vicini.',
         'Affordable homes built from local timber, green roofs and shared neighbourhood solar power.'),
       anchor: qAlt?.id || aWork?.id || null,
@@ -311,7 +311,7 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
   addP({
     district: 'd4', type: 'multigenerational_house', count: size === 'village' ? 1 : 2, theme: 'housing',
     name: L(lang, 'Holzhäuser für Jung & Alt', 'Case in legno per giovani e anziani', 'Timber multigenerational homes'),
-    description: L(lang, 'Nachhaltige Wohnungen aus heimischem Holz mit fairen Mieten, begrünten Balkonen und geteiltem Garten.',
+    description: L(lang, 'Nachhaltige Wohnungen aus Südtiroler Holz mit fairen Mieten, begrünten Balkonen und geteiltem Garten.',
       'Abitazioni sostenibili in legno locale con affitti equi, balconi verdi e giardino condiviso.',
       'Sustainable local-timber homes with fair rents, green balconies and a shared garden.'),
     why: L(lang, 'Damit junge Familien in ihrem Heimatort bleiben können.', 'Perché le giovani famiglie possano restare nel proprio paese.', 'So young families can afford to stay in their home town.'),
@@ -499,9 +499,9 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
     title: L(lang, `${name} 2050 – Automatische Vorschau`, `${name} 2050 – Anteprima automatica`, `${name} 2050 – Instant preview`),
     tagline: L(lang, 'Aus echten Ortsdaten erzeugt – baut eigene Ideen dazu oder startet ein Klassenprojekt!', 'Generata dai dati reali del comune – aggiungi le tue idee o avvia un progetto di classe!', 'Built live from real town data – place your own ideas or start a class project!'),
     summary: L(lang,
-      `Diese automatische 2050-Vorschau für ${name} nutzt echte Gebäude, Straßen, Plätze${wRiver ? `, ${riverName}` : ''} und Höhen. Nutze „+ Idee bauen“, um direkt eigene Visionen in 3D zu platzieren, oder starte oben links ein vollständiges Klassenprojekt mit echten Schüler:innen-Antworten!`,
-      `Questa anteprima automatica 2050 per ${name} usa edifici, strade, piazze e rilievi reali. Usa “+ Costruisci idea” per aggiungere le tue visioni in 3D oppure avvia un progetto di classe!`,
-      `This instant 2050 preview of ${name} uses real buildings, streets, squares and terrain. Use “+ Place idea” to add your own 3D ideas right now, or launch a full classroom project!`),
+      `Diese automatische 2050-Vorschau für ${name} nutzt echte Gebäude, Straßen, Plätze${wRiver ? `, ${riverName}` : ''} und Höhen vom Land Südtirol. Nutze „+ Idee bauen“, um direkt eigene Visionen in 3D zu platzieren, oder starte oben links ein vollständiges Klassenprojekt mit echten Schüler:innen-Antworten!`,
+      `Questa anteprima automatica 2050 per ${name} usa edifici, strade, piazze e rilievi reali dell’Alto Adige. Usa “+ Costruisci idea” per aggiungere le tue visioni in 3D oppure avvia un progetto di classe!`,
+      `This instant 2050 preview of ${name} uses real buildings, streets, squares and South Tyrol terrain. Use “+ Place idea” to add your own 3D ideas right now, or launch a full classroom project!`),
     setting: {terrain: place.terrain || 'valley', river: Boolean(wRiver), lake: false, size, season: 'summer', weather: 'sunny'},
     streets: {car_level: size === 'village' ? 'none' : 'few', car_free_center: true, tram: useTram, cable_car: hasCable, bike_paths: true, e_buses: true},
     districts,
