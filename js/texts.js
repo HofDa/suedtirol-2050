@@ -283,7 +283,6 @@ const UI = {
   wToday: {de: 'Heute', it: 'Oggi', en: 'Today'},
   w2050: {de: '2050', it: '2050', en: '2050'},
   wTodayHint: {de: 'So sieht es heute aus (Luftbild {y}). Schalte auf 2050, um eure Ideen zu sehen.', it: 'Così è oggi (ortofoto {y}). Passa al 2050 per vedere le vostre idee.', en: 'This is what it looks like today (aerial photo {y}). Switch to 2050 to see your ideas.'},
-  wSchool: {de: 'Unsere Schule', it: 'La nostra scuola', en: 'Our school'},
   wRealPlace: {de: 'echter Ort', it: 'luogo reale', en: 'real place'},
   wBuilding: {de: 'Gebäude', it: 'Edificio', en: 'Building'},
   wLoadingMap: {de: 'Gelände und Luftbild werden geladen …', it: 'Caricamento di terreno e ortofoto …', en: 'Loading terrain and aerial photo …'},

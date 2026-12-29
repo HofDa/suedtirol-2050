@@ -3,6 +3,7 @@
 import {drawSite} from './minimap.js';
 import {catalog, whatIsAt} from './geo.js';
 import {t, lang} from './texts.js';
+import {kindOf, walkStart} from './aufgaben.js';
 
 const LABEL = { // catalogue labels (English) in German and Italian
   'car park': ['Parkplatz', 'parcheggio'], park: ['Park', 'parco'], 'sports field': ['Sportplatz', 'campo sportivo'], playground: ['Spielplatz', 'parco giochi'], square: ['Platz', 'piazza'], meadow: ['Wiese', 'prato'],
@@ -30,7 +31,10 @@ export class PinMap {
     this.names = [];
     for (const o of this.cat) if (o.name && (o.kind === 'landmark' || o.kind === 'quarter' || o.kind === 'street' || o.kind === 'water' || o.area === 'square' || o.area === 'park')) this.names.push({n: o.name.length > 26 ? o.name.slice(0, 25) + '…' : o.name, x: o.x, z: o.z, k: o.kind, s: o.spot !== undefined, w: {quarter: 0, landmark: 1, area: 2, street: 3, water: 2}[o.kind]});
     this.names.sort((a, b) => a.w - b.w);
-    if (site.spots?.length) import('./aufgaben.js').then(({kindOf}) => { this.icons = site.spots.map(s => ({x: s.x, z: s.z, e: kindOf(s).e, c: kindOf(s).c})); this.draw(); }).catch(() => {});
+    this.icons = (site.spots || []).map(s => {
+      const {e, c} = kindOf(s);
+      return {x: s.x, z: s.z, e, c};
+    });
     this.listen();
     this.ro = new ResizeObserver(() => this.draw()); this.ro.observe(canvas);
   }
@@ -93,11 +97,12 @@ export class PinMap {
       if (x - tw < 0 || x + tw > W || y < th || y > H - th || boxes.some(b => Math.abs(b.x - x) < b.w + tw && Math.abs(b.y - y) < b.h + th)) return;
       boxes.push({x, y, w: tw, h: th}); g.lineWidth = 3.5 * r; g.strokeStyle = 'rgba(255,255,255,.92)'; g.strokeText(n, x, y); g.fillStyle = color; g.fillText(n, x, y);
     };
-    g.font = `${20 * r}px system-ui, sans-serif`; g.fillText('🏫', X(0), Z(0)); boxes.push({x: X(0), y: Z(0), w: 12 * r, h: 12 * r});
-    label(t('kPinSchool'), X(0), Z(0) + 19 * r, 12 * r, '#1d3b30', 800);
+    const start = walkStart(this.site);
+    g.font = `${20 * r}px system-ui, sans-serif`; g.fillText(start.icon, X(0), Z(0)); boxes.push({x: X(0), y: Z(0), w: 12 * r, h: 12 * r});
+    label(start.label, X(0), Z(0) + 23 * r, 12 * r, '#1d3b30', 800);
     // protected trees and historic places, the best first
-    for (const o of this.icons || []) { const x = X(o.x), y = Z(o.z), s = 11 * r; if (x < s || x > W - s || y < s || y > H - s || boxes.some(b => Math.abs(b.x - x) < b.w + s && Math.abs(b.y - y) < b.h + s)) continue; boxes.push({x, y, w: s, h: s}); g.beginPath(); g.arc(x, y, s, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2 * r; g.strokeStyle = o.c; g.stroke(); g.font = `${12.5 * r}px system-ui, sans-serif`; g.fillStyle = '#1d3b30'; g.fillText(o.e, x, y + r); }
-    for (const o of this.names) if (o.k !== 'street' || v.span < 700) label(o.n, X(o.x), Z(o.z) + (o.s && this.icons ? 20 * r : 0), (o.k === 'quarter' ? 14 : 11.5) * r, o.k === 'water' ? '#1f6d95' : o.k === 'street' ? '#6b5a48' : '#1d3b30', o.k === 'quarter' ? 800 : 650);
+    for (const o of this.icons) { const x = X(o.x), y = Z(o.z), s = 11 * r; if (x < s || x > W - s || y < s || y > H - s || boxes.some(b => Math.abs(b.x - x) < b.w + s && Math.abs(b.y - y) < b.h + s)) continue; boxes.push({x, y, w: s, h: s}); g.beginPath(); g.arc(x, y, s, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2 * r; g.strokeStyle = o.c; g.stroke(); g.font = `${12.5 * r}px system-ui, sans-serif`; g.fillStyle = '#1d3b30'; g.fillText(o.e, x, y + r); }
+    for (const o of this.names) if (o.k !== 'street' || v.span < 700) label(o.n, X(o.x), Z(o.z) + (o.s ? 20 * r : 0), (o.k === 'quarter' ? 14 : 11.5) * r, o.k === 'water' ? '#1f6d95' : o.k === 'street' ? '#6b5a48' : '#1d3b30', o.k === 'quarter' ? 800 : 650);
     for (const p of this.pins) {
       const x = X(p.x), y = Z(p.z), s = (p.on ? 19 : 15) * r; if (x < -s || x > W + s || y < -s || y > H + 3 * s) continue;
       g.beginPath(); g.moveTo(x, y); g.lineTo(x - s * .55, y - s * 1.15); g.lineTo(x + s * .55, y - s * 1.15); g.closePath(); g.fillStyle = p.c || '#e8725f'; g.fill();

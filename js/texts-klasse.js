@@ -59,7 +59,6 @@ addTexts({
   kPinNear: {de: 'nahe {b}', it: 'vicino a {b}', en: 'near {b}'},
   kPinRemove: {de: 'Punkt löschen', it: 'Cancella il punto', en: 'Remove marker'},
   kPinClose: {de: 'Fertig', it: 'Fatto', en: 'Done'},
-  kPinSchool: {de: 'Schule', it: 'Scuola', en: 'School'},
   kZoomIn: {de: 'Näher', it: 'Avvicina', en: 'Zoom in'},
   kZoomOut: {de: 'Weiter weg', it: 'Allontana', en: 'Zoom out'},
   kMapFail: {de: 'Die Karte lässt sich gerade nicht laden.', it: 'Al momento la mappa non si carica.', en: 'The map cannot be loaded right now.'},

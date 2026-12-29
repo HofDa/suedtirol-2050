@@ -7,7 +7,8 @@ import {findTowns, focusedSpot, placeLinks, sheetLink, startsToday} from '../js/
 import {catalog, checkSite, nameSpots, unpackSite} from '../js/geo.js';
 import {attachSpots} from '../js/entdecken.js';
 import {walkFor} from '../js/runde.js';
-import {decisionSheet, walkSheet} from '../js/arbeitsblatt.js';
+import {decisionSheet, walkMap, walkSheet} from '../js/arbeitsblatt.js';
+import {walkStart, x} from '../js/aufgaben.js';
 import {checkPlan, giveVoices, THEMES} from '../js/plan.js';
 import {flowFor, cleanEntry, usableAnswers} from '../js/questions.js';
 import {synthesizeFromAnswers} from '../js/sofortplan.js';
@@ -57,6 +58,8 @@ test('all 116 municipalities have one distinct map, an example and a walk with r
     assert.deepEqual(checkPlan(world.plan).errors, [], m.id);
     const marks = site.spots;
     assert.ok(marks?.length && marks.every(q => q.l === 's' || q.l === 'o'), m.id);
+    const origin = walkStart(site);
+    assert.equal(origin.icon, site.school?.n?.trim() ? '🏫' : '🚩', m.id);
     const route = walkFor(site);
     assert.ok(route?.stops.length >= 3 && route.stops.every(i => marks[i]?.n), m.id);
     assert.equal(new Set(route.stops).size, route.stops.length);
@@ -74,6 +77,19 @@ test('all 116 municipalities have one distinct map, an example and a walk with r
     stopCount += route.stops.length;
   }
   t.diagnostic(`${places} discoveries including ${trees} tree entries, ${stopCount} stops`);
+});
+
+test('fieldwork identifies the map start independently of the example class', async () => {
+  for (const [id, label, icon] of [['tirol', 'Start', '🚩'], ['aldein', 'Schule', '🏫']]) {
+    const site = await siteAt(id), origin = walkStart(site);
+    assert.equal(origin.label, label);
+    assert.equal(origin.icon, icon);
+    assert.ok(walkMap(site, walkFor(site)).includes('>' + label + '</text>'));
+    const distance = x(origin.distance, {m: 380});
+    assert.ok(distance.includes('380 m Luftlinie') && distance.includes(label));
+  }
+  assert.equal(walkStart({school: {n: ' '}}).label, 'Start');
+  assert.equal(walkStart({school: {n: '  Schulhaus  '}}).name, 'Schulhaus');
 });
 
 test('multilingual search and explicit map centres, including the South Tyrolean town of Tirol', () => {

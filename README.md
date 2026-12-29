@@ -8,6 +8,8 @@ School classes investigate a real place, imagine how it could respond to a chang
 
 Start with a municipality, such as [Aldein](https://hofda.github.io/suedtirol-2050/welt.html?ort=aldein), [Brixen](https://hofda.github.io/suedtirol-2050/welt.html?ort=brixen) or [Meran](https://hofda.github.io/suedtirol-2050/welt.html?ort=meran). The map opens in **Today** and stays there. Find a protected tree, a historical building or another familiar place. Each stop offers tasks in two subjects and a question about the future. Compare what you see on the map with what you observe on the ground.
 
+Look for the starting flag. A school symbol appears instead when the map has a named school at the start. In the teacher view, choose the actual meeting point before sharing the questionnaire. Distances on the landmark cards are measured in a straight line. The walk length follows the suggested route.
+
 The walking worksheet uses the same numbered stops as the viewer. **Teachers should check the suggested route in person before a class outing.** Review traffic, access, slopes, works and private property. For an indoor lesson, use the map or the [sketch activity](https://hofda.github.io/suedtirol-2050/unterricht.html?blatt=runde). Each group can work on just one stop.
 
 ## 2. Shape 2050

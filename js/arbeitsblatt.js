@@ -3,7 +3,7 @@
 // they saw into something for 2050. Vector map, so it prints sharp.
 import {officialPage} from './entdecken.js';
 import {walkFor} from './runde.js';
-import {kindOf, spotName, speciesName, dating, tasksFor, LIVED_IN, X, x} from './aufgaben.js';
+import {walkStart, kindOf, spotName, speciesName, dating, tasksFor, LIVED_IN, X, x} from './aufgaben.js';
 import {pick, lang, t} from './texts.js';
 
 const T = (de, it, en) => ({de, it, en});
@@ -28,7 +28,6 @@ export const RUNDE = {
   rules: T('Bleibt zusammen und auf dem Gehweg. Betretet keine privaten Grundstücke, und reißt an alten Bäumen nichts ab. Fragt, bevor ihr jemanden fotografiert oder befragt, und schreibt keine Namen auf.', 'Restate insieme e sul marciapiede. Non entrate nelle proprietà private e non strappate niente dai vecchi alberi. Chiedete prima di fotografare o intervistare qualcuno e non scrivete nomi.', 'Stay together and on the pavement. Do not enter private property, and do not tear anything off old trees. Ask before you photograph or interview anyone, and do not write down names.'),
   others: T('Noch mehr Orte zum Entdecken:', 'Altri luoghi da scoprire:', 'More places to discover:'),
   missing: T('Was fehlt auf dieser Karte? Sucht unterwegs einen Ort, der euch wichtig ist, und zeichnet ihn ein.', 'Che cosa manca su questa mappa? Durante il giro cercate un luogo importante per voi e disegnatelo.', 'What is missing on this map? On the way, find a place that matters to you and draw it in.'),
-  start: T('Start', 'Partenza', 'Start'), school: T('Schule', 'Scuola', 'School'),
   back: T('Zurück in der Klasse: Welcher Ort hat euch überrascht? Welcher braucht am dringendsten Hilfe, damit es ihn 2050 noch gibt? Macht daraus eine Strategie (nächstes Blatt).', 'Di nuovo in classe: quale luogo vi ha sorpreso? Quale ha più bisogno di aiuto per esserci ancora nel 2050? Fatene una strategia (scheda successiva).', 'Back in class: which place surprised you? Which one needs help most urgently so that it still exists in 2050? Turn that into a strategy (next sheet).'),
 };
 
@@ -87,7 +86,7 @@ export function walkMap(site, route) {
     if (pts.some(([px, pz]) => px < x0 || px > x1 || pz < z0 || pz > z1 || taken.some(q => Math.hypot(q[0] - px, q[1] - pz) < q[2] + 9 * u))) continue; for (const q of pts) taken.push([q[0], q[1], 9 * u]);
     const a = o.a > 90 ? o.a - 180 : o.a < -90 ? o.a + 180 : o.a; s += text(n, o.mx, o.mz - 9 * u, 15, `text-anchor="middle" fill="#4a4036" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="${n1(4 * u)}" transform="rotate(${n1(a)} ${n1(o.mx - x0)} ${n1(o.mz - z0)})"`);
   }
-  s += `<circle cx="${n1(-x0)}" cy="${n1(-z0)}" r="${n1(13 * u)}" fill="#1d3b30" stroke="#fff" stroke-width="${n1(3 * u)}"/>` + text(pick(site.school?.n ? RUNDE.school : RUNDE.start), 0, 32 * u, 18, `text-anchor="middle" fill="#1d3b30" font-weight="800" paint-order="stroke" stroke="#fff" stroke-width="${n1(5 * u)}"`) + `<path fill="#fff" d="M${n1(-x0 - 4 * u)} ${n1(-z0 - 6 * u)}l${n1(10 * u)} ${n1(6 * u)}l${n1(-10 * u)} ${n1(6 * u)}z"/>`;
+  s += `<circle cx="${n1(-x0)}" cy="${n1(-z0)}" r="${n1(13 * u)}" fill="#1d3b30" stroke="#fff" stroke-width="${n1(3 * u)}"/>` + text(walkStart(site).label, 0, 32 * u, 18, `text-anchor="middle" fill="#1d3b30" font-weight="800" paint-order="stroke" stroke="#fff" stroke-width="${n1(5 * u)}"`) + `<path fill="#fff" d="M${n1(-x0 - 4 * u)} ${n1(-z0 - 6 * u)}l${n1(10 * u)} ${n1(6 * u)}l${n1(-10 * u)} ${n1(6 * u)}z"/>`;
   route.stops.forEach((i, n) => { const q = site.spots[i]; s += `<circle cx="${n1(q.x - x0)}" cy="${n1(q.z - z0)}" r="${n1(17 * u)}" fill="#e8590c" stroke="#fff" stroke-width="${n1(3.5 * u)}"/>` + text(n + 1, q.x, q.z + 7.5 * u, 22, 'text-anchor="middle" fill="#fff" font-weight="800"'); });
   // north and a scale to measure with
   const bar = [50, 100, 200, 250, 500].filter(m => m < W * .3).at(-1) || 50, bx = 26 * u, by0 = H - 24 * u;

@@ -7,6 +7,15 @@ import {pick, lang} from './texts.js';
 
 const T = (de, it, en) => ({de, it, en});
 
+// The example class in a 2050 plan does not locate a school on today's map.
+// All fieldwork views take the origin from the same site as the walk.
+const START = T('Start', 'Partenza', 'Start'), SCHOOL = T('Schule', 'Scuola', 'School');
+export function walkStart(site) {
+  const name = typeof site?.school?.n === 'string' ? site.school.n.trim() : '';
+  return name ? {name, icon: '🏫', label: pick(SCHOOL), distance: 'away'}
+    : {name: '', icon: '🚩', label: pick(START), distance: 'awayStart'};
+}
+
 // ---------- kinds of places ----------
 const GREEN = '#3f8f3a', BLUE = '#2f86c5', OLD = '#a8643a', TECH = '#66788a', STONE = '#8a7a5c';
 export const KINDS = {
@@ -187,8 +196,8 @@ export const X = {
   walk: T('Runde', 'Giro', 'Walk'), walkTitle: T('Unsere Runde durch {o}', 'Il nostro giro per {o}', 'Our walk through {o}'),
   walkInfo: T('{n} Stationen, {k} km, ungefähr {m} Minuten mit Aufgaben', '{n} tappe, {k} km, circa {m} minuti con i compiti', '{n} stops, {k} km, about {m} minutes with the tasks'),
   walkCheck: T('Der Weg kommt vom Computer. Geht ihn als Lehrperson vorher ab: Verkehr, Steigung, private Wege.', 'Il percorso è calcolato dal computer. L’insegnante lo percorra prima: traffico, pendenza, strade private.', 'The route comes from the computer. Teachers, please walk it first: traffic, slopes, private paths.'),
-  walkNone: T('Die Orte liegen hier zu weit auseinander für eine Runde von der Schule aus. Sucht euch ein oder zwei davon aus.', 'Qui i luoghi sono troppo lontani tra loro per un giro a piedi dalla scuola. Scegliete uno o due di essi.', 'The places here are too far apart for a round walk from the school. Pick one or two of them.'),
-  more: T('Mehr Aufgaben', 'Altri compiti', 'More tasks'), start: T('Runde ansehen', 'Guarda il giro', 'See the walk'), end: T('Runde beenden', 'Termina il giro', 'End the walk'), sheet: T('Arbeitsblatt', 'Scheda', 'Worksheet'), stop: T('Station {i} von {n}', 'Tappa {i} di {n}', 'Stop {i} of {n}'), away: T('{m} m von der Schule', '{m} m dalla scuola', '{m} m from the school'), awayC: T('{m} m vom Zentrum', '{m} m dal centro', '{m} m from the centre'), up: T('{h} m bergauf', '{h} m in salita', '{h} m uphill'),
+  walkNone: T('Von hier aus konnte keine Runde berechnet werden. Sucht euch ein oder zwei Orte aus.', 'Da qui non è stato possibile calcolare un giro. Scegliete uno o due luoghi.', 'We could not find a circular walk from here. Pick one or two places to explore.'),
+  more: T('Mehr Aufgaben', 'Altri compiti', 'More tasks'), start: T('Runde ansehen', 'Guarda il giro', 'See the walk'), end: T('Runde beenden', 'Termina il giro', 'End the walk'), sheet: T('Arbeitsblatt', 'Scheda', 'Worksheet'), stop: T('Station {i} von {n}', 'Tappa {i} di {n}', 'Stop {i} of {n}'), away: T('{m} m Luftlinie von der Schule', '{m} m in linea d’aria dalla scuola', '{m} m in a straight line from the school'), awayStart: T('{m} m Luftlinie vom Start', '{m} m in linea d’aria dalla partenza', '{m} m in a straight line from the start'), up: T('{h} m bergauf', '{h} m in salita', '{h} m uphill'),
   here: T('Wir waren hier', 'Ci siamo stati', 'We were here'), wasHere: T('✅ Wir waren hier', '✅ Ci siamo stati', '✅ We were here'), tasks: T('Aufgaben', 'Compiti', 'Tasks'), ask: T('Und 2050?', 'E nel 2050?', 'And in 2050?'),
   page: T('Amtliche Seite', 'Pagina ufficiale', 'Official page'), lived: T('Bitte nur von außen ansehen, hier wohnen oder arbeiten Menschen.', 'Guardate solo da fuori: qui vivono o lavorano persone.', 'Please look from the outside only, people live or work here.'),
   from: {s: T('Quelle: Autonome Provinz Bozen – Südtirol', 'Fonte: Provincia autonoma di Bolzano – Alto Adige', 'Source: Autonomous Province of Bolzano – South Tyrol'), o: T('Quelle: OpenStreetMap', 'Fonte: OpenStreetMap', 'Source: OpenStreetMap')},

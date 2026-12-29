@@ -8,7 +8,7 @@ import {encodeCustom, decodeCustom, mergeIdeas, localStrategy, MAX_IDEAS} from '
 import {openWorkshop, countIdeas, TOPICS} from './werkstatt.js';
 import {checkPlan, giveVoices} from './plan.js';
 import {attachSpots, officialSpots} from './entdecken.js';
-import {exampleStrategies, x} from './aufgaben.js';
+import {exampleStrategies, walkStart, x} from './aufgaben.js';
 import {terrainRequests, decodeTerrain} from './height-grid.js';
 import {orthoUrl, inProvince, ORTHO_YEAR, unpackSite, SITE_HALF} from './geo.js';
 import {DEMOS, demoFor, exploreBundle, loadLiveSite, nearbyTowns, townLabel, compassDir, getCachedTerrain, putCachedTerrain} from './orte.js';
@@ -69,7 +69,7 @@ const isDemo = !isLiveSpot && !params.get('k') && !params.has('lokal') && !param
 const lite = params.has('lite') || (touch && Math.min(screen.width, screen.height) < 820) || (navigator.deviceMemory && navigator.deviceMemory < 4);
 
 applyTexts();
-langSwitch($('langs'), () => { applyTexts(); heute?.relabel(); paintEra(); if (!$('panel').hidden) paintPanel(); paintThemes(); paintFound(); paintImpact(); paintTitles(); makeHorizon(); if (buildMode) paintBuilder(); if (card) card.refresh(); hint(); });
+langSwitch($('langs'), () => { applyTexts(); heute?.relabel(); relabelStart(); paintEra(); if (!$('panel').hidden) paintPanel(); paintThemes(); paintFound(); paintImpact(); paintTitles(); makeHorizon(); if (buildMode) paintBuilder(); if (card) card.refresh(); hint(); });
 
 // ---------- load ----------
 async function loadBundle() {
@@ -586,17 +586,33 @@ function addMarker(cls, icon, label, color, onclick, extra) {
 function addPlaceMarker(pl) {
   return addMarker((pl.p.wild ? 'wild' : '') + (found.has(pl.p.id) ? ' seen' : ''), pl.icon, pl.p.name, THEME_COLOR[pl.p.theme] || '#2f7d55', () => openPlace(pl), {pl, pos: new THREE.Vector3(pl.copies[0].x, pl.top + 4, pl.copies[0].z)});
 }
+function startLabel({label, name}) { return name ? label + ' · ' + name : label; }
+function relabelStart() {
+  const m = markers.find(m => m.origin);
+  if (!m) return;
+  const label = startLabel(walkStart(site));
+  m.label = m.el.querySelector('.lb').textContent = label;
+  m.labelLen = label.length;
+  m.el.setAttribute('aria-label', label);
+}
 function makeMarkers() {
-  // the school gets its own marker, unless one of the ideas already sits on it (or we're in general town explore mode without a chosen school)
   const s = world.school;
-  if (s && (!exploreOnly || bundle.place?.school) && !world.places.some(q => q.copies.some(c => c.upgrade && Math.hypot(c.x - s.x, c.z - s.z) < 30))) addMarker('school', '🏫', t('wSchool') + (s.name ? ': ' + s.name : ''), null, openSchool, {school: true, pl: {copies: [{x: s.x, z: s.z}], p: {}}, pos: new THREE.Vector3(s.x, world.H(s.x, s.z) + 22, s.z)});
+  if (s) {
+    // An overlapping 2050 proposal only replaces the flag in the future view.
+    const start = walkStart(site);
+    const overlap = world.places.some(q => q.copies.some(c => c.upgrade && Math.hypot(c.x - s.x, c.z - s.z) < 30));
+    addMarker('origin', start.icon, startLabel(start), null, openStart, {
+      origin: true, today: overlap, pl: {copies: [{x: s.x, z: s.z}], p: {}},
+      pos: new THREE.Vector3(s.x, world.H(s.x, s.z) + 22, s.z),
+    });
+  }
   for (const pl of world.places) addPlaceMarker(pl);
 }
 
 // what there is to discover today, with the walk past it
 async function startToday() {
   const {Today} = await import('./heute.js');
-  heute = new Today({world, site, place: bundle.place, exploreOnly, quiet}, {addMarker, toast, speak: text => speak(text, lang), setEra, painted: syncHeaderRight, overview: () => { if (rig.mode !== 'orbit') setMode('orbit'); overview(); }, confetti: () => confetti(true),
+  heute = new Today({world, site, quiet}, {addMarker, toast, speak: text => speak(text, lang), setEra, painted: syncHeaderRight, overview: () => { if (rig.mode !== 'orbit') setMode('orbit'); overview(); }, confetti: () => confetti(true),
     showCard: (html, extra, about) => { card = about; showCard(html, extra); }, closeCard,
     fly: pl => { if (rig.mode === 'orbit') focusPlace(pl); else if (rig.mode === 'walk') rig.set('walk', {place: pl}); }, look: () => rig.mode === 'orbit' ? controls.target : camera.position,
     workshop: startWorkshop, sheetHref: () => activityLinks().walk});
@@ -879,24 +895,24 @@ function placeMarkers() {
   for (const m of markers) {
     const c0 = m.pl.copies[0]; v3.copy(m.pos); if (c0.group && !c0.upgrade) v3.y = m.pl.top + 4 + (c0.group.position.y - world.H(c0.x, c0.z));
     const dist = camera.position.distanceTo(v3); v3.project(camera);
-    const selected = card?.place === m.pl || (card?.school && m.school);
-    const vis = !intro && (pinsOn || selected) && mode !== 'x' && v3.z < 1 && Math.abs(v3.x) < 1.08 && Math.abs(v3.y) < 1.08 && dist < world.R * 7 && !(mode !== 'orbit' && dist > (mode === 'walk' ? 420 : 900)) && (m.school || (m.today ? !reached(c0.x, c0.z) : reached(c0.x, c0.z))) && !(mode === 'walk' && dist < 9);
+    const selected = card?.place === m.pl || (card?.origin && m.origin);
+    const vis = !intro && (pinsOn || selected) && mode !== 'x' && v3.z < 1 && Math.abs(v3.x) < 1.08 && Math.abs(v3.y) < 1.08 && dist < world.R * 7 && !(mode !== 'orbit' && dist > (mode === 'walk' ? 420 : 900)) && ((m.origin && !m.today) || (m.today ? !reached(c0.x, c0.z) : reached(c0.x, c0.z))) && !(mode === 'walk' && dist < 9);
     if (!vis) { if (m.shown !== false) { m.el.style.display = 'none'; m.shown = false; } continue; }
     if (m.shown !== true) { m.el.style.display = ''; m.shown = true; m.el.classList.add('pop'); }
-    const sx = (v3.x * .5 + .5) * W, sy = (-v3.y * .5 + .5) * Hh, dimmed = Boolean(theme && !m.school && m.pl.p.theme !== theme);
-    visible.push({m, sx, sy, dist, selected, dimmed, prio: (selected ? 1e9 : 0) + (hoverMk === m ? 5e8 : 0) + (m.school ? 1e8 : 0) + (dimmed ? -1e6 : 0) - dist});
+    const sx = (v3.x * .5 + .5) * W, sy = (-v3.y * .5 + .5) * Hh, dimmed = Boolean(theme && !m.origin && m.pl.p.theme !== theme);
+    visible.push({m, sx, sy, dist, selected, dimmed, prio: (selected ? 1e9 : 0) + (hoverMk === m ? 5e8 : 0) + (m.origin ? 1e8 : 0) + (dimmed ? -1e6 : 0) - dist});
   }
   visible.sort((a, b) => b.prio - a.prio);
   const labelBoxes = [], pinPts = [], focused = document.activeElement;
   for (const {m, sx, sy, dist, selected, dimmed} of visible) {
-    const hovered = hoverMk === m, crowded = !selected && !hovered && !m.school && !dimmed && pinPts.some(p => Math.hypot(p.x - sx, p.y - sy) < 30);
+    const hovered = hoverMk === m, crowded = !selected && !hovered && !m.origin && !dimmed && pinPts.some(p => Math.hypot(p.x - sx, p.y - sy) < 30);
     if (!crowded && !dimmed) pinPts.push({x: sx, y: sy});
     const s = Math.max(.56, Math.min(1.12, 360 / dist + .44)) * (crowded ? .78 : 1) * (mode === 'walk' ? .85 : 1);
     const tr = `translate3d(${(sx - 20).toFixed(1)}px, ${(sy - 52).toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
     if (m.tr !== tr) { m.tr = tr; m.el.style.transform = tr; }
     const zi = hovered ? 20000 : selected ? 19000 : 10000 - ((dist * .05) | 0); if (m.zi !== zi) { m.zi = zi; m.el.style.zIndex = zi; }
     let showLabel = selected || hovered || m.el === focused;
-    if (showLabel || (!crowded && !dimmed && (dist < (mode === 'walk' ? 95 : 300) || (m.school && dist < 950) || (m.today && dist < 1100)))) {
+    if (showLabel || (!crowded && !dimmed && (dist < (mode === 'walk' ? 95 : 300) || (m.origin && dist < 950) || (m.today && dist < 1100)))) {
       // Keep the pin anchored to the landmark. Only shift the text, including
       // the space it occupies when zoomed and the phone controls on the right.
       const top = sy - 84 * s - 5, bottom = sy - 52 * s;
@@ -1049,10 +1065,10 @@ function realName(pl) {
   const o = pl.feature || (pl.p.anchor && world.catalog.find(c => c.id === pl.p.anchor));
   return o ? o.name || pick({de: {area: 'Fläche', street: 'Straße', landmark: 'Gebäude', water: 'Gewässer', quarter: 'Ortsteil'}[o.kind], it: o.label, en: o.label}) : '';
 }
-function openSchool() {
-  const s = world.school, y = world.H(s.x, s.z);
-  card = {school: true, refresh: openSchool};
-  showCard(`<button class="round x" aria-label="${esc(t('wClose'))}">✕</button><div class="ch"><div class="big">🏫</div><div><h2>${esc(t('wSchool'))}</h2>${s.name ? `<p class="muted" style="margin:2px 0 0">${esc(s.name)}</p>` : ''}</div></div>`);
+function openStart() {
+  const s = world.school, y = world.H(s.x, s.z), start = walkStart(site);
+  card = {origin: true, refresh: openStart};
+  showCard(`<button class="round x" aria-label="${esc(t('wClose'))}">✕</button><div class="ch"><div class="big">${start.icon}</div><div><h2>${esc(start.label)}</h2>${start.name ? `<p class="muted" style="margin:2px 0 0">${esc(start.name)}</p>` : ''}</div></div>`);
   if (rig.mode === 'orbit') rig.flyTo(new THREE.Vector3(s.x + 110, y + 85, s.z + 140), new THREE.Vector3(s.x, y + 5, s.z));
 }
 function openBuilding(b) {

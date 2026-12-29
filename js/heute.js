@@ -5,7 +5,7 @@
 import * as THREE from '../vendor/three.js';
 import {officialPage} from './entdecken.js';
 import {walkFor} from './runde.js';
-import {kindOf, spotName, speciesName, dating, tasksFor, LIVED_IN, X, x} from './aufgaben.js';
+import {walkStart, kindOf, spotName, speciesName, dating, tasksFor, LIVED_IN, X, x} from './aufgaben.js';
 import {t, pick, lang} from './texts.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -42,9 +42,9 @@ function band(line, ground, {color, width = 1, dash = 0, closed = false, behind 
 
 export class Today {
   // ui: what welt.js lends: {addMarker, showCard, closeCard, toast, speak, fly, look, rig, setEra, confetti, workshop, sheetHref}
-  constructor({world, site, place, exploreOnly, quiet}, ui) {
-    Object.assign(this, {world, site, place, exploreOnly, quiet, ui}); this.spots = site.spots || []; this.walk = null; this.at = null; this.route = null; this.routeReady = false;
-    this.key = `zk-da:${Math.round(site.E)},${Math.round(site.N)}`; this.fromSchool = Boolean(place?.school || site.school?.n);
+  constructor({world, site, quiet}, ui) {
+    Object.assign(this, {world, site, quiet, ui}); this.spots = site.spots || []; this.walk = null; this.at = null; this.route = null; this.routeReady = false;
+    this.key = `zk-da:${Math.round(site.E)},${Math.round(site.N)}`;
     try { this.seen = new Set(JSON.parse(localStorage.getItem(this.key) || '[]')); } catch { this.seen = new Set(); }
     this.group = new THREE.Group(); this.group.visible = false; world.root.add(this.group);
     const ground = (px, pz) => Math.max(world.H(px, pz), world.deckAt?.(px, pz) ?? -1e9); this.ground = ground;
@@ -104,7 +104,7 @@ export class Today {
     this.at = i; const n = this.route?.stops.length, d = Math.round(Math.hypot(s.x, s.z) / 10) * 10, li = q => `<li><b>${esc(pick(q[0]))}</b> ${esc(pick(q[1]))}</li>`;
     this.ui.showCard(`<button class="round x" aria-label="${esc(t('wClose'))}">✕</button>
       ${this.walk ? `<p class="step">🥾 ${esc(x('stop', {i: stop + 1, n}))}</p>` : ''}
-      <div class="ch"><div class="big" style="background:${k.c}22">${k.e}</div><div><h2>${esc(name)}</h2><div class="tags"><span class="tag" style="background:${k.c}2b">${esc(pick(k.name))}</span>${sp && !name.toLowerCase().includes(sp.toLowerCase().split(' ')[0]) ? `<span class="tag">${esc(sp)}</span>` : ''}${dating(s).map(q => `<span class="tag">${esc(q)}</span>`).join('')}${d >= 30 ? `<span class="tag real">📍 ${esc(x(this.fromSchool ? 'away' : 'awayC', {m: d}))}</span>` : ''}</div></div></div>
+      <div class="ch"><div class="big" style="background:${k.c}22">${k.e}</div><div><h2>${esc(name)}</h2><div class="tags"><span class="tag" style="background:${k.c}2b">${esc(pick(k.name))}</span>${sp && !name.toLowerCase().includes(sp.toLowerCase().split(' ')[0]) ? `<span class="tag">${esc(sp)}</span>` : ''}${dating(s).map(q => `<span class="tag">${esc(q)}</span>`).join('')}${d >= 30 ? `<span class="tag real">📍 ${esc(x(walkStart(this.site).distance, {m: d}))}</span>` : ''}</div></div></div>
       ${stop === 0 ? `<p class="src route-warning">${esc(x('walkCheck'))}</p>` : ''}
       <ul class="todo">${two.map(li).join('')}</ul>${more.length ? `<details class="todo-more"><summary>${esc(x('more'))}</summary><ul class="todo">${more.map(li).join('')}</ul></details>` : ''}
       <p class="ask"><b>${esc(x('ask'))}</b> ${esc(pick(ask))}</p>
