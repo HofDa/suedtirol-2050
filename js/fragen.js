@@ -3,7 +3,8 @@
 import {t, pick, lang, setLang, applyTexts, langSwitch, ANIMALS} from './texts.js';
 import './texts-klasse.js';
 import {flowFor, minutesFor, factsFor, wording, isYoung} from './questions.js';
-import {DEMOS} from './orte.js';
+import {loadGemeinden} from './orte.js';
+import {townPicker, placeLinks} from './ortswahl.js';
 
 let pupil = null, server = null, download = null;
 const loadStore = async () => {
@@ -45,11 +46,33 @@ function start() {
   render = start;
   view.replaceChildren(document.getElementById('tpl-start').content.cloneNode(true));
   applyTexts();
-  const strip = view.querySelector('#valleyStrip');
-  if (strip) strip.innerHTML = Object.values(DEMOS).map(d => `<a class="v-chip" href="welt.html?ort=${d.id}" title="${esc(pick(d.name))}">${d.icon} ${esc(pick(d.short || d.name))}</a>`).join('');
+  document.body.classList.add('landing');
+  document.querySelector('.start-nav').hidden = false;
+  document.title = t('appName');
+  const field = view.querySelector('#findName'), results = view.querySelector('#foundTowns');
+  let towns = [];
+  const refresh = townPicker(field, results, () => towns, m => {
+    location.href = `welt.html?ort=${encodeURIComponent(m.demo || m.id)}&heute=1`;
+  }, {browse: true, submit: view.querySelector('#find')});
+  loadGemeinden().then(list => { towns = list; refresh(); }).catch(() => {
+    field.disabled = true; field.placeholder = t('noTown');
+    field.form.onsubmit = e => { e.preventDefault(); location.href = 'suedtirol.html'; };
+  });
+  const scene = view.querySelector('.village');
+  scene.querySelector('.time-switch').setAttribute('aria-label', t('homeCompare'));
+  scene.querySelector('.time-switch').onclick = e => {
+    const button = e.target.closest('[data-year]'); if (!button) return;
+    const future = button.dataset.year === 'future';
+    scene.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === button));
+    scene.querySelector('img').src = 'img/dorf.svg' + (future ? '#morgen' : '');
+    const bubble = scene.querySelector('.speech');
+    bubble.textContent = t(bubble.dataset.t = future ? 'homePropose' : 'homeObserve');
+  };
+  const shared = view.querySelector('#classWorlds');
   fetch('welten/index.json').then(r => r.ok ? r.json() : []).then(list => {
-    if (!list.length || !strip?.isConnected) return;
-    strip.closest('.card').insertAdjacentHTML('beforebegin', `<div class="card" id="classWorlds" style="margin-top:16px"><p class="muted" style="margin:0 0 8px;font-weight:700">🏫 ${esc(t('wClassWorlds'))}</p><div class="valley-strip">${list.map(w => `<a class="v-chip" href="welt.html?klasse=${esc(w.id)}">${esc(w.name)}</a>`).join('')}</div></div>`);
+    if (!list.length || !shared.isConnected) return;
+    shared.querySelector('.valley-strip').innerHTML = list.map(w => `<a class="v-chip" href="welt.html?klasse=${encodeURIComponent(w.id)}">${esc(w.name)}</a>`).join('');
+    shared.hidden = false;
   }).catch(() => {});
   const form = view.querySelector('#join');
   if (!onServer) { website(form); return; }
@@ -63,7 +86,7 @@ function start() {
 // Without a server there are no codes to type in: a class comes with its link or QR code.
 function website(form) {
   const msg = view.querySelector('#joinMsg'), here = (() => { try { return JSON.parse(localStorage.getItem('zk-class')); } catch { return null; } })();
-  form.innerHTML = `<button class="btn big">📷 ${esc(t('wScan'))}</button>`; form.before(Object.assign(document.createElement('p'), {textContent: t('wJoin')}));
+  form.innerHTML = `<button class="btn big">📷 ${esc(t('wScan'))}</button>`; view.querySelector('#joinHelp').textContent = t('wJoin');
   msg.innerHTML = here ? `${esc(t('wHere'))} <a href="./?lokal=1">${esc(here.place?.name || t('tOpenQuestionnaire'))}</a>` : '';
   view.insertAdjacentHTML('beforeend', `<p class="muted small foot">🔒 ${esc(t('wFoot'))} · <a href="https://github.com/HofDa/suedtirol-2050">GitHub</a></p>`);
   form.onsubmit = e => { e.preventDefault(); scanShared(); };
@@ -82,6 +105,8 @@ async function begin(code, link = null) {
   await loadStore();
   if (code) { const h = await server(); if (!h.ok) throw new Error('offline'); }
   cls = await pupil.classFor(code, link);
+  document.body.classList.remove('landing');
+  document.querySelector('.start-nav').hidden = true;
   flow = flowFor(cls); site = null;
   document.body.classList.toggle('young', isYoung(cls));
   const draft = probe ? null : pupil.draft.get();
@@ -163,28 +188,86 @@ function station(step) {
   view.innerHTML = `${way(step)}
     <section class="card station">
       <div class="qe" aria-hidden="true">${ch.e}</div>
-      <p class="muted">${esc(t('kStation', {n: step.no, total: flow.stations}))}</p>
+      <p class="muted">${esc(t(ch.id === 'today' ? 'kPhaseOne' : 'kPhaseTwo'))} · ${esc(t('kStation', {n: step.no, total: flow.stations}))}</p>
       <h1 tabindex="-1">${esc(pick(ch.name))}</h1>
       <p class="lead">${esc(pick(ch.intro))}</p>
       ${facts.length ? `<h2>💡 ${esc(t('kKnow'))}</h2><ul class="facts">${facts.map(f => `<li>${esc(pick(young && f.kid || f.text))}
         <small>${esc(t('kSource'))}: <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.src)}</a></small></li>`).join('')}</ul>` : ''}
       ${ch.id === 'climate' ? `<p class="note">💛 ${esc(t('kFeel'))}</p>` : ''}
+      ${ch.id === 'today' && cls.place?.realMap ? '<div id="spots" hidden></div>' : ''}
     </section>
     <div class="nav"><button class="btn ghost" id="back">← ${esc(t('back'))}</button><span class="grow"></span><button class="btn big" id="next">${esc(t('kGo'))} →</button></div>`;
+  discover(view.querySelector('#spots'));
   view.querySelector('#back').onclick = () => go(i ? flow[i - 1].key : 'intro');
   view.querySelector('#next').onclick = () => go(flow[i + 1].key);
   heading();
+}
+
+// The choice belongs to the draft. Only pins explicitly attached to a
+// written answer cross over to the teacher, never a browsing history.
+const samePoint = (a, b) => a && b && a.x === b.x && a.z === b.z;
+async function discover(box) {
+  if (!box) return;
+  try {
+    const [{kindOf, spotName, tasksFor}, s] = await Promise.all([import('./aufgaben.js'), site ||= pupil.site(cls)]);
+    if (!box.isConnected || !s?.spots?.length) return;
+    const links = placeLinks({...cls.place, E: s.E, N: s.N});
+    const options = s.spots.map((q, i) => {
+      const d = Math.round(Math.hypot(q.x, q.z) / 10) * 10;
+      return `<option value="${i}" ${samePoint(q, state.focus) ? 'selected' : ''}>${kindOf(q).e} ${esc(spotName(q))} · ${d} m</option>`;
+    });
+    box.innerHTML = `<label for="focusSpot">${esc(t('kDiscover'))}</label>
+      <select id="focusSpot"><option value="">${esc(t('kFreeSpot'))}</option>${options.join('')}</select>
+      <div class="field-task" aria-live="polite"></div>
+      <div class="row"><a class="btn sec small" id="seePoint" target="_blank" rel="noopener">${esc(t('kDiscoverAll'))} ↗</a>
+      <a class="btn ghost small" href="${esc(links.walk)}" target="_blank" rel="noopener">${esc(t('stWalk'))} ↗</a></div>`;
+    const select = box.querySelector('select');
+    const paint = () => {
+      const i = select.value === '' ? -1 : Number(select.value), q = s.spots[i];
+      const task = box.querySelector('.field-task');
+      task.innerHTML = q ? tasksFor(s.spots, i).two.map(([subject, prompt]) =>
+        `<p><b>${esc(pick(subject))}</b> ${esc(pick(prompt))}</p>`).join('') : `<p>${esc(t('kFocusHelp'))}</p>`;
+      box.querySelector('#seePoint').href = links.today + (q ? '&blick=' + Math.round(q.x) + ',' + Math.round(q.z) : '');
+    };
+    select.onchange = () => {
+      const q = s.spots[select.value];
+      state.focus = q ? {x: q.x, z: q.z, n: spotName(q)} : null;
+      save(); paint();
+    };
+    paint(); box.hidden = false;
+  } catch (e) { site = null; console.warn(e); }
+}
+
+// Re-read observations without copying them into another answer. A pupil can
+// choose the fieldwork point, reuse a manual pin, move it or leave it out.
+function fieldNotes(q, canPin) {
+  if (!['love', 'bother', 'strategy'].includes(q.id)) return {html: '', points: []};
+  const notes = q.id === 'strategy' ? ['love', 'bother'].filter(id =>
+    written(id) && flow.some(step => step.q?.id === id)) : [];
+  const points = [];
+  if (canPin) for (const point of [state.focus, ...notes.map(id => state.spots[id])]) {
+    if (point && !points.some(p => samePoint(p, point))) points.push(point);
+  }
+  if (!notes.length && !points.length) return {html: '', points};
+  const html = `<aside class="field-notes">
+    ${notes.length ? `<b>${esc(t('kYourNotes'))}</b>` : ''}
+    ${notes.map(id => `<p>${id === 'love' ? '💚' : '🤔'} <q>${esc(written(id))}</q>${points.length > 1 && state.spots[id]?.n ? ` · ${esc(state.spots[id].n)}` : ''}</p>`).join('')}
+    ${points.map((p, i) => `<button type="button" class="btn small sec" data-use="${i}">📍 ${esc(p.n || t('kPinSpot'))} · <span></span></button>`).join('')}
+  </aside>`;
+  return {html, points};
 }
 
 let stopMic = () => {};
 function ask(step) {
   const raw = step.q, q = wording(raw, isYoung(cls)), i = flow.indexOf(step), qs = flow.filter(s => s.q), nr = qs.indexOf(step) + 1;
   const sparks = pick(q.sparks), canPin = raw.pin && cls.place?.realMap, canSpeak = cls.dictation && SpeechRec && isSecureContext;
+  const notes = fieldNotes(q, canPin);
   view.innerHTML = `${way(step)}
     <p class="muted">${esc(t('question', {n: nr, total: qs.length}))} · ${esc(state.nick)}</p>
     <div class="qe" aria-hidden="true">${q.e}</div>
     <h1 class="qtext" id="qtext" tabindex="-1">${esc(pick(q.q))}</h1>
     ${q.help ? `<p class="muted" id="qhelp">${esc(pick(q.help))}</p>` : ''}
+    ${notes.html}
     <textarea class="answer" id="answer" aria-labelledby="qtext" ${q.help ? 'aria-describedby="qhelp"' : ''} placeholder="${esc(t('writeHere'))}" maxlength="2000">${esc(state.answers[q.id] || '')}</textarea>
     <div class="row tools">
       ${canPin ? `<button type="button" class="mic" id="pin">📍 <span>${esc(t('kPin'))}</span></button>` : ''}
@@ -201,6 +284,11 @@ function ask(step) {
   const ta = view.querySelector('#answer'), next = view.querySelector('#next');
   const paint = () => {
     const has = ta.value.trim(), s = state.spots[q.id];
+    view.querySelectorAll('[data-use]').forEach(button => {
+      const on = Boolean(samePoint(notes.points[button.dataset.use], s));
+      button.setAttribute('aria-pressed', on);
+      button.querySelector('span').textContent = t(on ? 'kPinRemove' : 'kUseSpot');
+    });
     next.textContent = `${t(has ? 'next' : 'skip')} →`; next.classList.toggle('sec', !has);
     view.querySelector('#pinned').innerHTML = s ? `${esc(t('kPinHere', {n: s.n || t('kPinSpot')}))}${has ? '' : ` <b>${esc(t('kPinWrite'))}</b>`}` : '';
   };
@@ -209,6 +297,12 @@ function ask(step) {
   ta.addEventListener('input', keep);
   if (matchMedia('(pointer: fine)').matches) ta.focus({preventScroll: true}); else heading();
 
+  view.querySelectorAll('[data-use]').forEach(button => button.onclick = () => {
+    const point = notes.points[button.dataset.use];
+    if (samePoint(state.spots[q.id], point)) delete state.spots[q.id];
+    else state.spots[q.id] = {...point};
+    save(); paint();
+  });
   view.querySelector('#pin')?.addEventListener('click', () => pointAt(raw, paint));
   const mic = view.querySelector('#mic');
   stopMic = () => { if (rec) { try { rec.stop(); } catch {} rec = null; } if (mic?.isConnected) { mic.classList.remove('on'); mic.querySelector('span').textContent = t('speak'); } };
@@ -344,11 +438,11 @@ const saveMine = entry => download(`antwort-${entry.nick.split(' ').slice(1).joi
 function thanks(sent, entry) {
   if (!probe) pupil.draft.clear(); // the next pupil on this tablet starts clean
   render = () => thanks(sent, entry);
-  const key = probe ? 'kProbeEnd' : sent.local ? 'sentLocal' : 'sent';
+  const key = probe ? 'kProbeEnd' : sent.link ? 'kHanded' : sent.local ? 'sentLocal' : 'sent';
   view.innerHTML = `${probeNote()}<div class="thanks card">
     <div class="e" aria-hidden="true">🎉</div>
     <h1 tabindex="-1">${esc(t(key, {name: entry.nick}))}</h1>
-    <p id="ready" role="status">${sent.link ? `${esc(t('kWorldLater'))}<br><a href="welt.html?klasse=${esc(cls.id)}">${esc(new URL(`welt.html?klasse=${cls.id}`, location.href).href.replace(/^https?:\/\//, ''))}</a>` : ''}</p>
+    <p id="ready" role="status">${sent.link ? esc(t('kWorldLater')) : ''}</p>
     <div class="row center">
       <button class="btn ghost" id="change">${esc(t('kChange'))}</button>
       ${sent.local && !probe ? `<button class="btn sec" id="file">${esc(t('tDownloadMine'))}</button>` : ''}

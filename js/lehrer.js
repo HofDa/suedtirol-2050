@@ -1,3 +1,4 @@
+import {sourcesHtml} from './quellen.js';
 // Teacher page: set up the class, collect answers, generate the world.
 import {t, pick, lang, applyTexts, langSwitch} from './texts.js';
 import './texts-klasse.js';
@@ -6,9 +7,10 @@ import {KONTAKT} from './kontakt.js';
 import {buildManualPrompt} from './prompt.js';
 import {checkPlan} from './plan.js';
 import {teacher, server, download} from './store.js';
-import {loadDem, drawMap, describe, nearestTown} from './terrain.js';
-import {fetchSite, fetchSchools, orthoUrl, inProvince, catalog} from './geo.js';
-import {loadGemeinden, townLabel, DISTRICTS, shippedSite} from './orte.js';
+import {loadDem, drawMap, describe, nearestTown, inStudyArea} from './terrain.js';
+import {fetchSite, fetchSchools, orthoUrl, inProvince, catalog, nameSpots} from './geo.js';
+import {townPicker, placeLinks} from './ortswahl.js';
+import {DEMOS, loadGemeinden, townLabel, shippedSite} from './orte.js';
 import {synthesizeFromAnswers} from './sofortplan.js';
 import {qrSvg} from './qr.js';
 import {packClass, findShared} from './teilen.js';
@@ -16,13 +18,16 @@ import {packClass, findShared} from './teilen.js';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 let health, cls = null, answers = [], marker = null, map = null, dem = null, munis = [];
-let selfBuild = false; // website: the class sends its answers in; building it yourself is folded away
+const requested = new URLSearchParams(location.search);
+let requestedPlace = null;
 let worldLang = lang, qset = 'short', qpick = [];
 let answerView = 'pupil', pinMap = null, pinned = null;
 let exact = null, site = null, schoolList = [], photoBox = null, autoPoll = 0, poll = null; // exact = {E, N} of the school
 
-langSwitch($('langs'), () => { applyTexts(); paintStatus(); paint(); paintWhere(); paintSite(); paintQuestions(); paintClasses(); });
+langSwitch($('langs'), () => { applyTexts(); paintStatus(); paint(); paintWhere(); paintSite(); paintQuestions(); paintClasses(); paintSources(); });
 applyTexts();
+function paintSources() { $('sources').innerHTML = sourcesHtml(lang); }
+paintSources();
 
 function seg(el, get, set) {
   const sync = () => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === get()));
@@ -59,35 +64,28 @@ $('age').addEventListener('change', paintQuestions);
 
 $('outside').addEventListener('change', () => { $('terrainBox').hidden = !$('outside').checked; showExact(false); paintWhere(); });
 
-// ---------- All-116 South Tyrol municipality autocomplete ----------
-loadGemeinden().then(list => { munis = list; }).catch(() => {});
-$('place').addEventListener('input', () => {
-  const q = $('place').value.trim().toLowerCase(), box = $('muniAc');
-  if (!q || !munis.length) { box.hidden = true; return; }
-  const hits = munis.filter(m => `${m.de} ${m.it} ${m.lld || ''}`.toLowerCase().includes(q)).slice(0, 6);
-  if (!hits.length) { box.hidden = true; return; }
-  box.innerHTML = hits.map(m => `<button type="button" data-id="${m.id}"><b>${esc(townLabel(m, lang))}</b><span>${esc(pick(DISTRICTS[m.g]))} · ${m.el} m</span></button>`).join('');
-  box.hidden = false;
-});
-$('muniAc').addEventListener('click', e => {
-  const b = e.target.closest('button[data-id]'); if (!b) return;
-  const m = munis.find(x => x.id === b.dataset.id); if (!m) return;
-  $('muniAc').hidden = true;
+// ---------- municipality autocomplete ----------
+const refreshPicker = townPicker($('place'), $('muniAc'), () => munis, m => {
   $('place').value = townLabel(m, lang);
+  $('school').value = '';
   $('outside').checked = false; $('terrainBox').hidden = true; $('realMap').checked = true;
-  exact = {E: m.E, N: m.N};
-  if (dem) { marker = {col: (m.E - dem.west) / dem.step, row: (dem.north - m.N) / dem.step}; map?.draw(marker); }
+  const {E, N} = DEMOS[m.demo] || m;
+  exact = {E, N}; $('boundary').hidden = true;
+  if (dem) { marker = {col: (E - dem.west) / dem.step, row: (dem.north - N) / dem.step}; map?.draw(marker); }
   showExact(true); paintWhere();
 });
-document.addEventListener('click', e => { if (!e.target.closest('.muni-pick')) $('muniAc').hidden = true; });
+loadGemeinden().then(list => { munis = list; refreshPicker(); }).catch(() => {});
 
 async function initMap() {
   try {
     dem = await loadDem({withInside: true});
     map = drawMap($('map'), dem);
+    if (exact) marker = {col: (exact.E - dem.west) / dem.step, row: (dem.north - exact.N) / dem.step};
     map.draw(marker);
     $('map').addEventListener('click', e => {
-      marker = map.toGrid(e);
+      const point = map.toGrid(e);
+      if (!allowedPoint(dem.west + point.col * dem.step, dem.north - point.row * dem.step)) return;
+      marker = point;
       map.draw(marker);
       $('outside').checked = false; $('terrainBox').hidden = true;
       const town = nearestTown(dem, marker.col, marker.row);
@@ -101,17 +99,30 @@ async function initMap() {
 
 // ---------- the exact spot: aerial photo and schools nearby ----------
 const PHOTO_HALF = 900;
+function allowedPoint(E, N) {
+  const ok = inProvince(E, N) && (!dem?.inside || inStudyArea(dem, E, N));
+  $('boundary').hidden = ok;
+  return ok;
+}
+function showPhoto(ok) {
+  $('photoOffline').hidden = ok;
+  $('photoHint').hidden = !ok;
+  document.querySelector('.photobox').hidden = !ok;
+}
+$('photo').onerror = () => showPhoto(false);
+$('photo').onload = () => showPhoto(true);
 function showExact(newArea) {
   const ok = exact && inProvince(exact.E, exact.N) && !$('outside').checked;
   $('exact').hidden = !ok;
   if (!ok) return;
   if (newArea || !photoBox) {
     photoBox = {E0: exact.E - PHOTO_HALF, N0: exact.N - PHOTO_HALF, E1: exact.E + PHOTO_HALF, N1: exact.N + PHOTO_HALF};
+    showPhoto(true);
     $('photo').src = orthoUrl(photoBox, 900);
     schoolList = [];
     paintSchools();
     const box = photoBox;
-    fetchSchools(exact.E, exact.N, PHOTO_HALF).then(list => { if (box === photoBox) { schoolList = list; paintSchools(); } }).catch(() => {});
+    fetchSchools(exact.E, exact.N, PHOTO_HALF).then(list => { if (box === photoBox) { schoolList = list.filter(s => !dem || inStudyArea(dem, s.E, s.N)); paintSchools(); } }).catch(() => {});
   }
   paintPin();
 }
@@ -127,7 +138,9 @@ function paintSchools() {
 }
 function pickSchool(i) {
   const s = schoolList[i]; if (!s) return;
+  if (!allowedPoint(s.E, s.N)) return;
   exact = {E: s.E, N: s.N};
+  if (dem) { marker = {col: (s.E - dem.west) / dem.step, row: (dem.north - s.N) / dem.step}; map?.draw(marker); }
   if (!$('school').value || schoolList.some(x => x.name === $('school').value)) $('school').value = s.name;
   paintPin(); paintSchools(); paintWhere();
 }
@@ -136,7 +149,9 @@ $('schoolPins').addEventListener('click', e => { const b = e.target.closest('but
 document.querySelector('.photobox').addEventListener('click', e => {
   if (e.target.closest('.sp')) return;
   const r = $('photo').getBoundingClientRect(), f = (e.clientX - r.left) / r.width, g = (e.clientY - r.top) / r.height;
-  exact = {E: photoBox.E0 + f * (photoBox.E1 - photoBox.E0), N: photoBox.N1 - g * (photoBox.N1 - photoBox.N0)};
+  const E = photoBox.E0 + f * (photoBox.E1 - photoBox.E0), N = photoBox.N1 - g * (photoBox.N1 - photoBox.N0);
+  if (!allowedPoint(E, N)) return;
+  exact = {E, N};
   if (dem) { marker = {col: (exact.E - dem.west) / dem.step, row: (dem.north - exact.N) / dem.step}; map?.draw(marker); }
   paintPin(); paintSchools(); paintWhere();
 });
@@ -147,6 +162,8 @@ async function ensureSite() {
   const want = exact && $('realMap').checked && !$('exact').hidden;
   if (!want) { if (site) { site = null; await teacher.forgetSite(); } $('siteMsg').textContent = ''; return; }
   if (siteFits()) { paintSite(); return; }
+  // Old pins are relative to the old centre. Never load the old class map for a new town.
+  if (site) { site = null; await teacher.forgetSite(); }
   $('siteMsg').innerHTML = `<span class="spinner"></span> ${esc(t('tSiteLoading'))}`;
   const {E, N} = exact, schoolName = $('school').value.trim() || null;
   let shipped = false;
@@ -169,6 +186,7 @@ function paintSite() {
 }
 
 function paintWhere() {
+  paintGuide();
   if ($('outside').checked || !marker || !dem) { $('where').textContent = ''; return; }
   const d = describe(dem, marker.col, marker.row);
   const names = {valley: {de: 'Tal', it: 'valle', en: 'valley'}, slope: {de: 'Hang', it: 'pendio', en: 'slope'}, basin: {de: 'Talkessel', it: 'conca', en: 'basin'}, plateau: {de: 'Hochebene', it: 'altopiano', en: 'plateau'}};
@@ -184,6 +202,7 @@ function settings() {
     if (exact) Object.assign(place, {E: Math.round(exact.E * 10) / 10, N: Math.round(exact.N * 10) / 10, realMap: $('realMap').checked && !$('exact').hidden});
   } else {
     place.terrain = $('terrain').value; place.region = '';
+    if (exact && !$('outside').checked && !$('exact').hidden) Object.assign(place, exact, {realMap: $('realMap').checked, region: 'South Tyrol (Alps)'});
   }
   return {place, lang: worldLang, ...questionSettings()};
 }
@@ -206,26 +225,34 @@ function fill(c) {
 $('setupForm').addEventListener('submit', async e => {
   e.preventDefault();
   const s = settings(), isNew = !cls;
+  if (cls && answers.some(a => Object.keys(a.spots || {}).length) && cls.place.realMap &&
+      (!s.place.realMap || Math.hypot(s.place.E - cls.place.E, s.place.N - cls.place.N) > 2)) {
+    $('setupMsg').textContent = t('tPinnedClass');
+    return;
+  }
   $('saveSetup').disabled = true; $('setupMsg').textContent = '';
   try {
     if (cls) { await teacher.update(s); cls = {...cls, ...s}; }
     else { cls = await teacher.create(s); answers = []; }
     teacher.name(className(cls));
+    requestedPlace = null;
+    if (requested.has('E')) history.replaceState(null, '', location.pathname);
     $('setupMsg').innerHTML = isNew ? '' : `<span class="ok">✓ ${esc(t(cls.code === 'LOCAL' ? 'tLinkNew' : 'tSavedSet'))}</span>`;
     // the code can be handed out while the map is still loading
     if (isNew) $('setup').open = false;
     paint(); paintClasses();
     $(isNew ? 'invite' : 'setupMsg').scrollIntoView({behavior: 'smooth', block: isNew ? 'start' : 'center'});
     await ensureSite();
-    paintAnswers();
+    paint();
   } catch (err) {
     $('setupMsg').innerHTML = `<span class="err">${esc(t('tSaveFail', {e: err.message}))}</span>`;
   } finally { $('saveSetup').disabled = false; }
 });
-$('newClass').onclick = () => {
+$('newClass').onclick = () => newProject();
+function newProject(url = 'lehrer.html') {
   if (!confirm(t(cls?.code === 'LOCAL' ? 'tNewLocalSure' : 'tNewClassSure'))) return;
-  teacher.forget(); location.href = 'lehrer.html';
-};
+  teacher.forget(); location.href = url;
+}
 $('deleteClass').onclick = async () => {
   if (!confirm(t('tDeleteClassSure', {n: className(cls)}))) return;
   try { await teacher.remove(); location.href = 'lehrer.html'; } catch (e) { $('setupMsg').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
@@ -239,6 +266,63 @@ function paintClasses() {
   el.innerHTML = `<span class="muted">${esc(t('tMine'))}:</span>` + all.map(c => `<button type="button" data-code="${esc(c.code)}" aria-pressed="${c.code === cls?.code}">${esc(c.name || c.code)} <small>${esc(c.code)}</small></button>`).join('');
 }
 $('classes').addEventListener('click', e => { const b = e.target.closest('button[data-code]'); if (b && b.dataset.code !== cls?.code && teacher.open(b.dataset.code)) location.href = 'lehrer.html'; });
+
+// The same two phases as on the public map. Before saving, use the location
+// currently selected in the form. After saving, always use the class map.
+function paintGuide() {
+  const box = $('guide'), p = cls?.place || settings().place;
+  const links = p.realMap && Number.isFinite(p.E) && Number.isFinite(p.N) ? placeLinks(p) : null;
+  const q = cls ? cls.code === 'LOCAL' ? 'lokal=1' : 'k=' + encodeURIComponent(cls.code) : '';
+  const sheet = id => 'unterricht.html?' + (q ? q + '&' : '') + 'blatt=' + id;
+  const action = (id, url, key) => `<a id="${id}" href="${esc(url)}" target="_blank" rel="noopener">${esc(t(key))} ↗</a>`;
+  box.innerHTML = `<section><h2>${esc(t('kPhaseOne'))}</h2><p>${esc(t('tFieldwork'))}</p>
+    <div>${links ? action('guideToday', links.today, 'stToday3D') + action('guideWalk', cls ? sheet('runde') : links.walk, 'tWalkSheet') : action('guideAtlas', 'suedtirol.html', 'wBackMap')}
+    ${action('guidePlan', sheet('plan'), 'tLesson')}</div></section>
+    <section><h2>${esc(t('kPhaseTwo'))}</h2><p>${esc(t('tDeliberate'))}</p>
+    <div>${action('guideStrategy', !cls && links ? links.strategy : sheet('strategie'), 'tGroupSheet')}
+    ${action('guideDecision', sheet('beschluss'), 'tRecord')}</div></section>`;
+  const different = cls && !$('answersCard').hidden && requestedPlace && (!links || Math.hypot(p.E - requestedPlace.E, p.N - requestedPlace.N) > 2);
+  const notice = $('switchPlace');
+  notice.hidden = !different;
+  if (!different) return;
+  notice.innerHTML = `<p>${esc(t('tExisting', {n: className(cls), m: requestedPlace.name || t('stSpot')}))}</p>
+    <div class="row"><button type="button" class="btn sec small" id="keepCopy">${esc(t('tSaveClass'))}</button>
+    <button type="button" class="btn small" id="startThere">${esc(t('tNewAt', {n: requestedPlace.name || t('stSpot')}))}</button></div>`;
+  $('keepCopy').onclick = () => $('exportAnswers').click();
+  $('startThere').onclick = () => newProject(placeLinks(requestedPlace).project);
+}
+$('realMap').onchange = paintGuide;
+
+// A projection view for a class discussion. Only moderated answers are used.
+// Original, separate observations and proposals stay in the teacher's file.
+function showCouncil(box, usable, withMap) {
+  const clean = nameSpots(usable, withMap ? site : null);
+  const prompts = [['care', '🫶'], ['decide', '🗳️'], ['dilemma', '⚖️'], ['ai', '🤖'], ['data', '🔐']];
+  const quote = value => personal(value) ? `<mark>${esc(t('tCheck'))}</mark>` : `<q>${esc(value)}</q>`;
+  const pin = point => {
+    if (!point || !withMap) return '';
+    const name = point.at?.name || point.at?.near;
+    const i = site.spots?.findIndex(s => Math.round(s.x) === point.x && Math.round(s.z) === point.z) ?? -1;
+    if (i < 0) return name ? `<small>📍 ${esc(name)}</small>` : '';
+    const label = (lang === 'it' && site.spots[i].it) || site.spots[i].n;
+    const href = placeLinks(cls.place).today + '&blick=' + point.x + ',' + point.z;
+    return `<a href="${esc(href)}" target="_blank" rel="noopener">📍 ${esc(label)} ↗</a>`;
+  };
+  const sections = clean.filter(a => a.answers.strategy || a.answers.love || a.answers.bother);
+  box.innerHTML = `<p class="note">${esc(t('tProjectHelp'))}</p>
+    <div class="proposals">${sections.map((a, i) => `<article class="ans">
+      <header><span>${esc(t('tContribution', {n: i + 1}))}</span>${a.demo ? `<small>${esc(t('tExampleTag'))}</small>` : ''}</header>
+      ${[['love', '💚', 'tKeep'], ['bother', '🔎', 'wsObserved'], ['strategy', '💬', 'tPropose']].map(([key, icon, label]) =>
+        a.answers[key] ? `<p><b>${icon} ${esc(t(label))}</b> ${pin(a.spots[key])}<br>${quote(a.answers[key])}</p>` : '').join('')}
+    </article>`).join('')}</div>
+    ${prompts.map(([id, icon]) => {
+      const voices = clean.filter(a => a.answers[id]);
+      const q = QUESTIONS.find(q => q.id === id);
+      return voices.length ? `<article class="ans"><header>${icon} ${esc(pick(wording(q, isYoung(cls)).q))}</header>
+        ${voices.map(a => `<p>${a.demo ? `<small>${esc(t('tExampleTag'))}</small> · ` : ''}${quote(a.answers[id])}</p>`).join('')}</article>` : '';
+    }).join('')}
+    <p>${esc(t('tDebate'))}</p><p><a class="btn" href="${esc($('guideDecision').getAttribute('href'))}" target="_blank" rel="noopener">${esc(t('tRecord'))} ↗</a></p>`;
+}
 
 // ---------- inviting ----------
 // Opened on the machine that runs the server, "localhost" means nothing to a
@@ -290,7 +374,8 @@ function paint() {
   $('newClass').hidden = $('deleteClass').hidden = !cls;
   $('reopen').hidden = Boolean(cls);
   for (const id of ['invite', 'answersCard']) $(id).hidden = !cls;
-  $('send').hidden = cls?.code !== 'LOCAL'; $('generate').hidden = !cls || (cls.code === 'LOCAL' && !selfBuild);
+  $('send').hidden = cls?.code !== 'LOCAL'; $('generate').hidden = !cls;
+  paintGuide();
   if (!cls) return;
   const isLocal = cls.code === 'LOCAL';
   paintInvite();
@@ -300,14 +385,12 @@ function paint() {
   $('genNote').innerHTML = !health.ok || isLocal ? '' : health.mock ? `<span class="muted">${esc(t('tMock'))}</span>` : !health.claude ? `<span class="err">${esc(t('tServerNoKey'))}</span>` : '';
   $('collect').hidden = $('shareWorld').hidden = !isLocal; $('refresh').hidden = isLocal;
   $('exportAnswers').textContent = t(isLocal ? 'tSaveClass' : 'tExportAnswers');
-  $('genTitle').textContent = t(isLocal ? 'tSelfBuild' : 'tGenerate'); $('selfBuild').setAttribute('aria-expanded', !$('generate').hidden);
   $('sendFile').disabled = !$('pubOk').checked || !usableAnswers(answers).some(a => !a.demo);
   $('futureLink').href = $('futureLink').textContent = new URL(`welt.html?klasse=${cls.id}`, location.href).href;
   $('genHelp').textContent = t(isLocal ? 'tGenerateWeb' : 'tGenerateHelp'); $('manualTitle').textContent = t(isLocal ? 'tManualWeb' : 'tManual'); $('privacy').textContent = t(isLocal ? 'tPrivacyWeb' : 'tPrivacy');
   $('genBtn').hidden = !canClaude;
   $('genBtn').disabled = !usable || Boolean(poll);
   $('instantBtn').disabled = !usable;
-  $('instantBtn').classList.toggle('sec', canClaude);
   $('noAnswers').hidden = usable > 0;
   $('openWorld').href = teacher.worldUrl();
   $('done').hidden = !cls.hasWorld;
@@ -329,6 +412,7 @@ function paintAnswers() {
   $('answerView').hidden = !answers.length; $('answerView').querySelector('[data-v="map"]').hidden = !withMap; syncView();
   $('answersMap').hidden = answerView !== 'map' || !answers.length;
   if (!answers.length) { box.innerHTML = `<p class="muted">${esc(t('tNoAnswers'))}</p>`; return; }
+  if (answerView === 'council') { showCouncil(box, usable, withMap); return; }
   if (answerView === 'map') { box.innerHTML = ''; paintMap(usable); return; }
   const young = isYoung(cls), qs = answeredQuestions(cls, answers), off = (a, q) => a.off?.includes(q.id);
   const eye = (a, q) => `<button type="button" class="eye" data-id="${esc(a.id)}" data-q="${q.id}" data-off="${off(a, q) ? 0 : 1}" title="${esc(t(off(a, q) ? 'tShow' : 'tHide'))}" aria-label="${esc(t(off(a, q) ? 'tShow' : 'tHide'))}">${off(a, q) ? '🙈' : '👁️'}</button>`;
@@ -382,7 +466,6 @@ async function refresh() {
 $('refresh').onclick = refresh;
 // ---------- the website: sending the class in ----------
 $('pubOk').onchange = paint;
-$('selfBuild').onclick = () => { selfBuild = !selfBuild; paint(); if (!$('generate').hidden) $('generate').scrollIntoView({behavior: 'smooth'}); };
 $('sendFile').onclick = () => {
   const data = forTeam(cls, settings(), answers, {title: $('pubName').value.trim(), list: $('pubList').checked}), name = `klasse-${fileName()}-${cls.id}.json`;
   download(name, data);
@@ -390,7 +473,7 @@ $('sendFile').onclick = () => {
   $('sendMsg').innerHTML = `<p class="note"><b>✓ ${esc(t('tSendSaved', {f: name, n: data.answers.length}))}</b><br>${mail ? `${esc(t('tSendTo'))} <a href="mailto:${esc(mail)}?subject=${subject}">${esc(mail)}</a>` : esc(t('tSendBack'))}<br>${esc(t('tSendThen'))}</p>`;
 };
 const fileName = () => (cls.place?.name || 'ort').toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-');
-$('exportAnswers').onclick = async () => download(cls.code === 'LOCAL' ? `klasse-${fileName()}.json` : `antworten-${cls.code}.json`, await teacher.everything(settings(), answers));
+$('exportAnswers').onclick = async () => download(cls.code === 'LOCAL' ? `klasse-${fileName()}.json` : `antworten-${cls.code}.json`, await teacher.everything({place: cls.place, lang: cls.lang, questions: cls.questions, pick: cls.pick, own: cls.own, dictation: cls.dictation, age: cls.age}, await teacher.answers()));
 $('classFile').addEventListener('change', async e => {
   try { await teacher.restore(JSON.parse(await e.target.files[0].text())); location.href = 'lehrer.html'; } catch (err) { console.warn(err); $('reopenMsg').textContent = t('tOpenClassNo'); e.target.value = ''; }
 });
@@ -449,7 +532,7 @@ async function buildInstantWorld() {
     await teacher.savePlan(bundle);
     cls.hasWorld = true;
     paint();
-    $('genMsg').innerHTML = `<span class="ok">✨ ${esc(t('tInstantDone', {n: bundle.plan.places.length}))}</span>`;
+    $('genMsg').innerHTML = `<span class="ok">✨ ${esc(t('tInstantDone', {n: bundle.plan.strategies.length}))}</span>`;
     $('done').scrollIntoView({behavior: 'smooth'});
   } catch (e) {
     $('genMsg').innerHTML = `<span class="err">${esc(e.message)}</span>`;
@@ -501,18 +584,21 @@ const paintStatus = () => { $('status').innerHTML = health?.ok ? `<span class="o
   paintStatus();
   const mapReady = initMap();
   cls = await teacher.load();
+  if (requested.has('E') && requested.has('N')) {
+    await mapReady;
+    const E = Number(requested.get('E')), N = Number(requested.get('N'));
+    if (allowedPoint(E, N)) requestedPlace = {E, N, name: (requested.get('name') || '').slice(0, 80), school: (requested.get('school') || '').slice(0, 120)};
+  }
   if (cls) {
-    if (cls.code === 'LOCAL') selfBuild = cls.hasWorld = Boolean(localStorage.getItem('zk-world'));
+    if (cls.code === 'LOCAL') cls.hasWorld = Boolean(localStorage.getItem('zk-world'));
     fill(cls); $('setup').open = false; teacher.name(className(cls));
     site = cls.place?.realMap ? await teacher.loadSite() : null; paintSite();
     await refresh();
   } else {
-    const q = new URLSearchParams(location.search);
-    const qE = q.has('E') ? Number(q.get('E')) : NaN, qN = q.has('N') ? Number(q.get('N')) : NaN;
-    if (Number.isFinite(qE) && Number.isFinite(qN) && inProvince(qE, qN)) {
-      await mapReady;
-      if (q.get('name')) $('place').value = q.get('name');
-      if (q.get('school')) $('school').value = q.get('school');
+    if (requestedPlace) {
+      const {E: qE, N: qN, name, school} = requestedPlace;
+      $('place').value = name;
+      $('school').value = school;
       exact = {E: qE, N: qN};
       if (dem) { marker = {col: (qE - dem.west) / dem.step, row: (dem.north - qN) / dem.step}; map?.draw(marker); }
       $('outside').checked = false; $('terrainBox').hidden = true; $('realMap').checked = true;

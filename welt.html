@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Unser Ort 2050 · Welt</title>
-<meta name="description" content="Eine begehbare 3D-Welt: der echte Ort heute und im Jahr 2050.">
+<meta name="description" content="Entdeckt euren Ort auf einer Runde durch die 3D-Karte. Zeigt mit Figuren und Sprechblasen, was ihr bis 2050 verändern wollt.">
 <meta property="og:title" content="Unser Ort 2050 · Welt">
-<meta property="og:description" content="Eine begehbare 3D-Welt: der echte Ort heute und im Jahr 2050.">
+<meta property="og:description" content="Entdeckt euren Ort auf einer Runde durch die 3D-Karte. Zeigt mit Figuren und Sprechblasen, was ihr bis 2050 verändern wollt.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hofda.github.io/suedtirol-2050/welt.html">
 <meta property="og:image" content="https://hofda.github.io/suedtirol-2050/img/vorschau.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
+<link rel="icon" href="img/zeichen.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/welt.css">
 <link rel="preconnect" href="https://geoservices9.civis.bz.it" crossorigin>
@@ -38,6 +38,10 @@
 <link rel="modulepreload" href="js/play.js">
 <link rel="modulepreload" href="js/minimap.js">
 <link rel="modulepreload" href="js/wutil.js">
+<link rel="modulepreload" href="js/entdecken.js">
+<link rel="modulepreload" href="js/entdecken-kacheln.js">
+<link rel="modulepreload" href="js/aufgaben.js">
+<link rel="modulepreload" href="js/heute.js">
 </head>
 <body class="world">
 <canvas id="c" tabindex="0" aria-label="3D-Welt"></canvas>
@@ -47,18 +51,19 @@
 <div id="flash"></div>
 
 <header id="head">
-  <a class="brand home" href="./" title="Start"><b>2050</b></a>
+  <a class="brand home" href="./" data-t="home" data-t-attr="aria-label"><img src="img/zeichen.svg" alt="" width="34" height="34"></a>
   <div class="titlebox"><h1 id="title"></h1><p id="tagline"></p></div>
 </header>
 <div id="quest">
   <button type="button" class="pill" id="foundBtn"></button>
   <button type="button" class="pill" id="themeBtn" aria-expanded="false" aria-controls="themes"></button>
-  <button type="button" class="pill impact-pill" id="impactBtn" aria-expanded="false" aria-controls="impactPop">🌡️ <b id="impactVal">-2.0 °C</b></button>
+  <button type="button" class="pill impact-pill" id="impactBtn" aria-expanded="false" aria-controls="impactPop">🧭 <b id="impactVal" data-t="wImpact"></b></button>
   <button type="button" class="pill build-pill" id="buildBtn" aria-pressed="false">➕ <span data-t="wBuild"></span></button>
-  <a class="pill cta" id="planBtn" href="lehrer.html" hidden>✨ <span data-t="wPlanHere"></span></a>
+  <a class="pill cta" id="planBtn" href="lehrer.html" hidden><span data-t="stPlan2050"></span></a>
   <nav id="themes" aria-label="Themen" hidden></nav>
-  <aside id="impactPop" hidden aria-label="Klima-Check"></aside>
+  <aside id="impactPop" hidden aria-labelledby="impactVal"></aside>
 </div>
+<div id="heute"></div>
 <div id="side">
   <button type="button" class="round" id="infoBtn" aria-controls="panel" aria-expanded="false" data-t="wInfo" data-t-attr="title">ℹ️</button>
   <a class="round" id="stBtn" href="suedtirol.html" data-t="wAllSouthTyrol" data-t-attr="title">🏔️</a>
@@ -82,14 +87,14 @@
 
 <div id="scrubber" hidden>
   <span>🛰️ <b data-t="wToday"></b></span>
-  <input type="range" id="waveSlider" min="0" max="100" step="1" value="50" aria-label="Heute / 2050 Vergleich">
+  <input type="range" id="waveSlider" min="0" max="100" step="1" value="50" data-t="wCompare" data-t-attr="aria-label">
   <span>✨ <b data-t="w2050"></b></span>
 </div>
 
 <div id="toolbar">
   <div class="seg" id="era" hidden>
     <button type="button" data-e="today" aria-pressed="false">🛰️ <span data-t="wToday"></span></button>
-    <button type="button" data-e="compare" aria-pressed="false" title="Heute / 2050 Vergleich">↔️</button>
+    <button type="button" data-e="compare" aria-pressed="false" data-t="wCompare" data-t-attr="title">↔️</button>
     <button type="button" data-e="future" aria-pressed="true">✨ <span data-t="w2050"></span></button>
   </div>
   <div class="seg" id="modes">

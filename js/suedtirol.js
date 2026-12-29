@@ -1,48 +1,24 @@
-// Interactive 3D South Tyrol Atlas: orbit all 168 × 108 km of South Tyrol in real WebGL 3D,
-// filter all 116 municipalities in German, Italian and Ladin, jump into all 116 curated 2050 worlds
-// (100% of South Tyrol across all 8 districts), or click any spot for a live 3D view or class project.
+import {sourcesHtml} from './quellen.js';
+// The map and the list select the same town. Walk, project and example keep its centre.
+import {findTowns, placeLinks} from './ortswahl.js';
+import {officialSpots, chooseSpots} from './entdecken.js';
+import {spotName, kindOf} from './aufgaben.js';
 import {t, pick, lang, applyTexts, langSwitch} from './texts.js';
-import {loadDem, drawMap, describe, nearestTown} from './terrain.js';
+import {loadDem, drawMap, describe, nearestTown, inStudyArea} from './terrain.js';
 import {fetchSchools, orthoUrl, inProvince} from './geo.js';
-import {DEMOS, DISTRICTS, loadGemeinden, townLabel} from './orte.js';
+import {DEMOS, DISTRICTS, loadGemeinden, townLabel, shippedSite} from './orte.js';
 import {createSouthTyrol3D} from './suedtirol-3d.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
 let dem = null, map3d = null, map2d = null, marker = null, exact = null, photoBox = null, schoolList = [];
-let munis = [], district = '', demoDistrict = '', pickedName = '', pickedSchool = '', pickedDemo = null, pickedMuni = null;
+let munis = [], district = '', pickedName = '', pickedSchool = '', pickedDemo = null, pickedMuni = null;
 
-langSwitch($('langs'), () => { applyTexts(); paintDemoDistricts(); paintDemos(); paintDistricts(); paintTowns(); paintPicked(); map3d?.refreshLabels(); });
+langSwitch($('langs'), () => { applyTexts(); paintDistricts(); paintTowns(); paintPicked(); map3d?.refreshLabels(); paintSources(); });
 applyTexts();
-
-function paintDemoDistricts() {
-  const el = $('demoDistricts'); if (!el) return;
-  const all = Object.values(DEMOS);
-  el.innerHTML = `<button type="button" data-g="" aria-pressed="${!demoDistrict}">${esc(t('wAll'))} (${all.length})</button>` +
-    Object.entries(DISTRICTS).map(([k, v]) => {
-      const n = all.filter(d => d.g === k).length;
-      return `<button type="button" data-g="${k}" aria-pressed="${demoDistrict === k}">${esc(pick(v))} <small>${n}</small></button>`;
-    }).join('');
-}
-$('demoDistricts')?.addEventListener('click', e => {
-  const b = e.target.closest('button[data-g]'); if (!b) return;
-  demoDistrict = b.dataset.g;
-  paintDemoDistricts(); paintDemos();
-});
-
-function paintDemos() {
-  const list = Object.values(DEMOS).filter(d => !demoDistrict || d.g === demoDistrict);
-  $('demos').innerHTML = list.map(d => `
-    <a class="demo-card" href="welt.html?ort=${d.id}">
-      <span class="ic">${d.icon}</span>
-      <div>
-        <b>${esc(pick(d.name))} 2050</b>
-        <span>${esc(pick(d.tagline))}</span>
-      </div>
-      <em class="arrow">→</em>
-    </a>`).join('');
-}
+function paintSources() { $('sources').innerHTML = sourcesHtml(lang); }
+paintSources();
 
 function paintDistricts() {
   $('districts').innerHTML = `<button type="button" data-g="" aria-pressed="${!district}">${esc(t('wAll'))} (${munis.length || 116})</button>` +
@@ -55,33 +31,27 @@ $('districts').addEventListener('click', e => {
   const b = e.target.closest('button[data-g]'); if (!b) return;
   district = b.dataset.g;
   paintDistricts(); paintTowns();
+  $('districts').querySelector('[data-g="' + district + '"]').focus({preventScroll:true});
 });
 
-function filteredMunis() {
-  const q = ($('filter').value || '').trim().toLowerCase();
-  return munis.filter(m => {
-    if (district && m.g !== district) return false;
-    if (!q) return true;
-    const dg = DISTRICTS[m.g] || {};
-    return `${m.de} ${m.it} ${m.lld || ''} ${dg.de || ''} ${dg.it || ''}`.toLowerCase().includes(q);
-  });
-}
-
 function paintTowns() {
-  const list = filteredMunis();
+  const list = findTowns(munis, $('filter').value, district);
   $('muniCount').textContent = list.length;
   map3d?.setFilter((district || $('filter').value.trim()) ? new Set(list.map(m => m.id)) : null);
   $('towns').innerHTML = list.map(m => {
-    const active = exact && Math.hypot(m.E - exact.E, m.N - exact.N) < 400;
+    const active = pickedMuni === m;
     const lbl = townLabel(m, lang);
     const sub = m.lld && !lbl.includes(m.lld) ? `${m.it} · ${m.lld}` : (lang === 'de' && m.it !== m.de ? m.it : lang === 'it' && m.de !== m.it ? m.de : pick(DISTRICTS[m.g]));
-    return `<button type="button" class="muni ${m.demo ? 'has-demo' : ''}" data-id="${m.id}" aria-pressed="${active}">
-      <b>${m.demo ? '✨ ' : ''}${esc(lbl)}</b>
+    return `<button type="button" class="muni" data-id="${m.id}" aria-pressed="${active}">
+      <b>${esc(lbl)}</b>
       <span>${esc(sub || '')} · ${m.el} m</span>
     </button>`;
-  }).join('');
+  }).join('') || `<p class="muted">${esc(t('noTown'))}</p>`;
 }
 
+$('filter').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.isComposing) $('towns').querySelector('button')?.click();
+});
 $('filter').addEventListener('input', paintTowns);
 $('towns').addEventListener('click', e => {
   const b = e.target.closest('button[data-id]'); if (!b) return;
@@ -93,14 +63,17 @@ $('layers').addEventListener('click', e => {
   const b = e.target.closest('button[data-layer]'); if (!b) return;
   $('layers').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   map3d?.setLayer(b.dataset.layer);
+  $('layerNote').textContent = t($('layerNote').dataset.t = {photo: 'stPhotoNote', climate: 'stHeightNote', solar: 'stSolarNote'}[b.dataset.layer]);
 });
 $('flightBtn').onclick = () => {
   const on = map3d?.toggleFlight(() => $('flightBtn').setAttribute('aria-pressed', 'false'));
   $('flightBtn').setAttribute('aria-pressed', String(Boolean(on)));
 };
 
-function selectPoint(E, N, muni = null, {fly = false, scroll = false, deferPhoto = false} = {}) {
-  if (!inProvince(E, N)) return;
+function selectPoint(E, N, muni = null, {fly = false, scroll = true} = {}) {
+  if (muni?.demo) ({E, N} = DEMOS[muni.demo]);
+  if (!inProvince(E, N) || dem && !inStudyArea(dem, E, N)) { $('where').textContent = t('insideSouth'); return; }
+  pickedDemo = muni?.demo || null;
   exact = {E, N};
   if (!muni && munis.length) {
     let best = null, bd = 2600;
@@ -108,7 +81,6 @@ function selectPoint(E, N, muni = null, {fly = false, scroll = false, deferPhoto
     muni = best;
   }
   pickedMuni = muni;
-  pickedDemo = muni?.demo || Object.values(DEMOS).find(d => Math.hypot(d.E - E, d.N - N) < 960)?.id || null;
   if (dem) {
     marker = {col: (E - dem.west) / dem.step, row: (dem.north - N) / dem.step};
     map2d?.draw(marker);
@@ -120,27 +92,31 @@ function selectPoint(E, N, muni = null, {fly = false, scroll = false, deferPhoto
     pickedName = nt && nt.km < 3 ? nt.name : t('stSpot');
   } else pickedName = t('stSpot');
   pickedSchool = '';
-  if (deferPhoto) {
-    $('picked').hidden = false;
-    const snap = exact;
-    setTimeout(() => { if (exact === snap) showPhoto(true); }, 350);
-  } else showPhoto(true);
-  paintTowns();
-  paintPicked();
-  if (scroll) $('picked').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  $('picked').hidden = false;
+  photoBox = null; schoolList = [];
+  if ($('adjust').open) showPhoto();
+  paintTowns(); paintPicked();
+  if (scroll) {
+    $('pickTitle').focus({preventScroll: true});
+    $('picked').scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  }
 }
 
+$('adjust').ontoggle = () => { if ($('adjust').open && !photoBox) showPhoto(); };
+$('photo').onerror = () => { $('photoFail').hidden = false; $('photo').hidden = true; };
+$('photo').onload = () => { $('photoFail').hidden = true; $('photo').hidden = false; };
+
 const PHOTO_HALF = 900;
-function showPhoto(newArea) {
+function showPhoto() {
   if (!exact) return;
   $('picked').hidden = false;
-  if (newArea || !photoBox) {
+  if (!photoBox) {
     photoBox = {E0: exact.E - PHOTO_HALF, N0: exact.N - PHOTO_HALF, E1: exact.E + PHOTO_HALF, N1: exact.N + PHOTO_HALF};
     $('photo').src = orthoUrl(photoBox, 720);
     schoolList = [];
     paintSchools();
     const box = photoBox;
-    fetchSchools(exact.E, exact.N, PHOTO_HALF).then(list => { if (box === photoBox) { schoolList = list; paintSchools(); } }).catch(() => {});
+    fetchSchools(exact.E, exact.N, PHOTO_HALF).then(list => { if (box === photoBox) { schoolList = list.filter(s => !dem || inStudyArea(dem, s.E, s.N)); paintSchools(); } }).catch(() => {});
   }
   paintPin();
 }
@@ -155,7 +131,7 @@ function paintPin() {
 function paintSchools() {
   if (!photoBox) return;
   const at = s => `left:${(s.E - photoBox.E0) / (photoBox.E1 - photoBox.E0) * 100}%;top:${(photoBox.N1 - s.N) / (photoBox.N1 - photoBox.N0) * 100}%`;
-  $('schoolPins').innerHTML = schoolList.map((s, i) => `<button type="button" class="sp" data-i="${i}" style="${at(s)}" title="${esc(s.name)}"></button>`).join('');
+  $('schoolPins').innerHTML = schoolList.map((s, i) => `<button type="button" class="sp" data-i="${i}" style="${at(s)}" title="${esc(s.name)}" aria-label="${esc(s.name)}"></button>`).join('');
   $('schools').innerHTML = schoolList.length
     ? `<span class="muted small">${esc(t('tSchoolsNear'))}:</span>` + schoolList.slice(0, 8).map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${Math.hypot(s.E - exact.E, s.N - exact.N) < 8}">${s.kind === 'kindergarten' ? '🧸' : '🏫'} ${esc(s.name)}</button>`).join('')
     : '';
@@ -171,9 +147,11 @@ function pickSchool(i) {
 $('schools').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) pickSchool(+b.dataset.i); });
 $('schoolPins').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { e.stopPropagation(); pickSchool(+b.dataset.i); } });
 document.querySelector('.photobox').addEventListener('click', e => {
-  if (e.target.closest('.sp') || !photoBox) return;
+  if (e.target.closest('.sp') || !photoBox || $('photo').hidden || !$('photo').naturalWidth) return;
   const r = $('photo').getBoundingClientRect(), f = (e.clientX - r.left) / r.width, g = (e.clientY - r.top) / r.height;
-  exact = {E: photoBox.E0 + f * (photoBox.E1 - photoBox.E0), N: photoBox.N1 - g * (photoBox.N1 - photoBox.N0)};
+  const E = photoBox.E0 + f * (photoBox.E1 - photoBox.E0), N = photoBox.N1 - g * (photoBox.N1 - photoBox.N0);
+  if (dem && !inStudyArea(dem, E, N)) { $('pickMeta').textContent = t('insideSouth'); return; }
+  exact = {E, N};
   pickedSchool = '';
   if (dem) { marker = {col: (exact.E - dem.west) / dem.step, row: (dem.north - exact.N) / dem.step}; map2d?.draw(marker); map3d?.setMarker(exact.E, exact.N, false); }
   paintPin(); paintSchools(); paintPicked();
@@ -190,34 +168,39 @@ function paintPicked() {
     const distName = pickedMuni?.g ? ` · ${pick(DISTRICTS[pickedMuni.g])}` : '';
     const popStr = pickedMuni?.pop ? ` · ${pickedMuni.pop.toLocaleString(lang)} Einw.` : '';
     const meta = `📍 ≈ ${d.elevation} m · ${pick(names[d.terrain])}${distName}${lang === 'de' ? popStr : ''}`;
-    $('where').textContent = `${titleBase} · ${meta} · ${t('st3dHint')}`;
+    $('where').textContent = `${titleBase} · ${meta} · ${t(map2d ? 'stMap2d' : 'st3dHint')}`;
     $('pickMeta').textContent = `${meta} · UTM ${E}, ${N}`;
   }
-  const q = new URLSearchParams({E: String(E), N: String(N), name: titleBase});
-  if (pickedSchool) q.set('school', pickedSchool);
-  const qAuto = new URLSearchParams(q); qAuto.set('auto', '1');
-  $('goExplore').href = `welt.html?${q}`;
-  $('goAuto').href = `welt.html?${qAuto}`;
-  $('goPlan').href = `lehrer.html?${q}`;
-  const demoBtn = $('goDemo'), autoBtn = $('goAuto');
-  if (pickedDemo && DEMOS[pickedDemo]) {
-    demoBtn.hidden = false;
-    autoBtn.hidden = true;
-    demoBtn.href = `welt.html?ort=${pickedDemo}`;
-    demoBtn.querySelector('span').textContent = `${pick(DEMOS[pickedDemo].name)} 2050`;
-  } else {
-    demoBtn.hidden = true;
-    autoBtn.hidden = false;
-  }
+  const urls = placeLinks({E, N, name: titleBase, school: pickedSchool}, pickedDemo);
+  $('goExplore').href = urls.today;
+  $('goWalk').href = urls.walk;
+  $('goPlan').href = urls.project;
+  $('goDemo').href = urls.example;
+  showLandmarks(exact);
 }
 
-paintDemoDistricts();
-paintDemos();
+// Sample the same data as the walk. No school or imagery requests until the
+// teacher opens the fine adjustment. A late reply cannot replace another town.
+async function showLandmarks(point) {
+  const box = $('landmarks');
+  box.hidden = true;
+  try {
+    const {E, N} = point, saved = await shippedSite(E, N, {reach: 1});
+    const spots = saved?.spots || chooseSpots(await officialSpots(E, N), {});
+    if (point !== exact || !spots.length) return;
+    box.innerHTML = `<b>${esc(t('stStops'))}</b><ul>${spots.slice(0, 3).map(s =>
+      `<li><span aria-hidden="true">${kindOf(s).e}</span> ${esc(spotName(s))}</li>`).join('')}</ul>`;
+    box.hidden = false;
+  } catch { /* the location and the links still work */ }
+}
 
 (async () => {
-  const [d, list] = await Promise.all([loadDem({withInside: true}), loadGemeinden()]);
-  dem = d; munis = list;
-  paintDistricts();
+  const relief = loadDem({withInside: true}).catch(() => null);
+  munis = await loadGemeinden();
+  paintDistricts(); paintTowns();
+  dem = await relief;
+  if (!dem) { document.querySelector('.st-stage-card').hidden = true; return; }
+  const cv = $('map2d');
   try {
     map3d = createSouthTyrol3D({
       container: $('map3d'),
@@ -230,9 +213,12 @@ paintDemos();
     map3d.refreshLabels();
   } catch {
     // Graceful 2D hillshade fallback if WebGL2 is unavailable
-    const cv = $('map2d');
+    $('map3d').replaceChildren(cv);
     cv.hidden = false;
-    $('resetCam').hidden = true;
+    document.querySelector('.st3d-bar').hidden = true;
+    $('layerNote').hidden = true;
+    $('map3d').classList.add('flat');
+    $('where').textContent = t($('where').dataset.t = 'stMap2d');
     map2d = drawMap(cv, dem);
     map2d.draw(marker);
     cv.addEventListener('click', e => {
@@ -240,8 +226,9 @@ paintDemos();
       selectPoint(dem.west + g.col * dem.step, dem.north - g.row * dem.step);
     });
   }
-  // Pre-select Bolzano so actions are ready immediately; defer off-screen Bozen photo & school lookup until relief is painted
-  const bz = munis.find(m => m.demo === 'bozen') || munis[0];
-  if (bz) selectPoint(bz.E, bz.N, bz, {fly: false, deferPhoto: true});
-  else paintTowns();
+  paintTowns();
+  if (exact) {
+    marker = {col: (exact.E - dem.west) / dem.step, row: (dem.north - exact.N) / dem.step};
+    map2d?.draw(marker); map3d?.setMarker(exact.E, exact.N, false); paintPicked();
+  }
 })();

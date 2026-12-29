@@ -30,20 +30,30 @@ function decodeInside(buf, n) {
   return u8;
 }
 
-let cache = null, insideCache = null;
+// The boundary can be checked on its own. Direct links to a school need
+// only the 55 KiB mask, even when the 3D terrain comes from the live service.
+let gridPromise, areaPromise, demPromise;
+const grid = () => gridPromise ??= fetch('data/grid.json').then(r => r.json());
+export function loadStudyArea() {
+  return areaPromise ??= Promise.all([
+    grid(), fetch('data/inside.bin').then(r => {
+      if (!r.ok) throw Error('Missing study area');
+      return r.arrayBuffer();
+    }),
+  ]).then(([meta, buf]) => ({...meta, inside: decodeInside(buf, meta.width * meta.height)}));
+}
 export async function loadDem({withInside = false} = {}) {
-  if (!cache) {
-    cache = Promise.all([
-      fetch('data/grid.json').then(r => r.json()),
-      fetch('data/dem.bin').then(r => r.arrayBuffer()),
-    ]).then(([meta, buf]) => ({...meta, h: decodeDem(buf, meta.width, meta.height), inside: null}));
-  }
-  const d = await cache;
-  if (withInside && !d.inside) {
-    insideCache ||= fetch('data/inside.bin').then(r => r.arrayBuffer()).then(b => decodeInside(b, d.width * d.height));
-    d.inside = await insideCache;
-  }
-  return d;
+  demPromise ??= Promise.all([
+    grid(), fetch('data/dem.bin').then(r => r.arrayBuffer()),
+  ]).then(([meta, buf]) => ({...meta, h: decodeDem(buf, meta.width, meta.height)}));
+  const [dem, area] = await Promise.all([demPromise, withInside ? loadStudyArea() : null]);
+  return {...dem, inside: area?.inside ?? null};
+}
+
+// Use the provincial mask for clicks on the relief, including border valleys.
+export function inStudyArea(d, E, N) {
+  const c = Math.round((E - d.west) / d.step), r = Math.round((d.north - N) / d.step);
+  return c >= 0 && c < d.width && r >= 0 && r < d.height && Boolean(d.inside?.[r * d.width + c]);
 }
 
 // bilinear height at fractional grid position (col east, row south)

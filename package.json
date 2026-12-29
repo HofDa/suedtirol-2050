@@ -2,11 +2,11 @@
   "name": "suedtirol-2050",
   "private": true,
   "type": "module",
-  "description": "Schüler:innen beschreiben ihren Ort im Jahr 2050, Claude baut daraus eine begehbare 3D-Welt.",
+  "description": "Schulklassen erkunden Südtirol und gestalten ihren Ort für 2050 mit Karten, Arbeitsblättern und einem 3D-Modell.",
   "scripts": {
     "start": "node server.mjs",
     "mock": "node server.mjs --mock",
-    "build": "sh tools/build-site.sh",
+    "build": "node tools/build-site.mjs",
     "test": "node --test tools/*.test.mjs"
   },
   "dependencies": {

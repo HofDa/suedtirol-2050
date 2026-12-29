@@ -1,3 +1,4 @@
+import {attachSpots} from '../js/entdecken.js';
 // From a class file to a world on the website. For the project team.
 //   node tools/klasse.mjs neu <klasse-….json>   read the file, get the map, write the request for Claude
 //   node tools/klasse.mjs online <id>           check eingang/<id>/plan.json and put the world into welten/
@@ -37,7 +38,7 @@ async function neu(file) {
   const real = p.realMap !== false && Number.isFinite(p.E) && Number.isFinite(p.N) && inProvince(p.E, p.N);
   const cls = {id, title: str(j.title, 60), list: j.list === true, agreed: j.agreed === true, lang: ['de', 'it', 'en'].includes(s.lang) ? s.lang : 'de', age: str(s.age, 20), questions: s.questions, pick: s.pick, own: (s.own || []).map(q => str(q, 240)).filter(Boolean).slice(0, 3),
     place: {name: str(p.name, 80), region: str(p.region, 80), terrain: str(p.terrain, 20) || null, terrainHint: str(p.terrainHint, 300), ...Object.fromEntries(['E', 'N', 'col', 'row', 'elevation'].filter(k => Number.isFinite(p[k])).map(k => [k, p[k]])), realMap: real}};
-  const site = real ? await mapFor(p) : null;
+  const site = real ? await attachSpots(await mapFor(p)) : null;
   if (site) write(path.join(IN(id), 'karte.json'), packSite(site));
   write(path.join(IN(id), 'klasse.json'), {...cls, answers});
   write(path.join(IN(id), 'auftrag.md'), buildManualPrompt(cls, answers, site));
@@ -54,10 +55,10 @@ function online(id) {
   const cls = read(f('klasse.json')), site = fs.existsSync(f('karte.json')) ? read(f('karte.json')) : null, {plan, errors, warnings} = checkPlan(fs.readFileSync(f('plan.json'), 'utf8'));
   if (!plan) stop('Der Plan passt nicht:\n  ' + errors.join('\n  '));
   const bad = [], nicks = new Set(cls.answers.map(a => a.nick)), ids = new Set(site ? catalog(unpackSite(site)).map(o => o.id) : []);
-  const from = [...plan.places, ...plan.changes, ...plan.agreements, ...plan.first_steps];
+  const from = [...plan.places, ...plan.changes, ...plan.agreements, ...plan.first_steps, ...plan.strategies];
   for (const x of from) for (const n of x.contributors || []) if (!nicks.has(n)) bad.push(`„${x.name || x.title}“ nennt ${n}, das Kind gibt es nicht`);
   for (const v of plan.voices) if (!nicks.has(v.from)) bad.push(`Botschaft von ${v.from}, das Kind gibt es nicht`);
-  for (const [what, a] of [...plan.places.map(x => [x.name, x.anchor]), ...plan.districts.map(x => [x.name, x.anchor]), ...plan.changes.map(x => [x.title, x.feature])]) if (a && !ids.has(a)) bad.push(`„${what}“ steht bei ${a}, das gibt es auf der Karte nicht`);
+  for (const [what, a] of [...plan.places.map(x => [x.name, x.anchor]), ...plan.districts.map(x => [x.name, x.anchor]), ...plan.changes.map(x => [x.title, x.feature]), ...plan.strategies.map(x => [x.title, x.anchor])]) if (a && !ids.has(a)) bad.push(`„${what}“ steht bei ${a}, das gibt es auf der Karte nicht`);
   (function look(o, at) { if (typeof o === 'string') { if (personal(o)) bad.push(`Kontaktdaten in ${at}: ${o.slice(0, 100)}`); } else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) look(v, at ? `${at}.${k}` : k); })(plan, '');
   if (bad.length) stop('Bitte im Plan ändern:\n  ' + bad.join('\n  '));
   const told = new Set([...from.flatMap(x => x.contributors || []), ...plan.voices.map(v => v.from)]), missing = [...nicks].filter(n => !told.has(n));
@@ -66,7 +67,7 @@ function online(id) {
   if (site) write(path.join(OUT, `${id}-karte.json`), site);
   const rest = index().filter(w => w.id !== id); if (cls.list) rest.push({id, name: cls.title ? `${cls.place.name}: ${cls.title}` : cls.place.name});
   write(INDEX, JSON.stringify(rest.sort((a, b) => a.name.localeCompare(b.name)), null, 1) + '\n');
-  console.log(`✓ ${again ? 'Neu gebaut' : 'Fertig'}: „${plan.title}“, ${plan.places.length} Ideen, ${plan.changes.length} Veränderungen, ${cls.list ? 'auf der Startseite genannt' : 'nur über den Link zu finden'}`);
+  console.log(`✓ ${again ? 'Neu gebaut' : 'Fertig'}: „${plan.title}“, ${plan.places.length} Ideen, ${plan.changes.length} Veränderungen, ${plan.strategies.length} Strategien, ${cls.list ? 'auf der Startseite genannt' : 'nur über den Link zu finden'}`);
   for (const w of warnings) console.log('  ' + w);
   if (missing.length) console.log(`  ⚠ Ohne eigene Idee in der Welt: ${missing.join(', ')}`);
   if (!cls.agreed) console.log('  ⚠ Das Einverständnis der Schule fehlt noch.');

@@ -1,10 +1,11 @@
+import {attachSpots} from './js/entdecken.js';
 // Small classroom server: serves the pages, stores classes and answers as JSON
 // files in klassen/, and asks Claude to turn a class's answers into a world plan.
 //
 //   npm install
 //   ant auth login        # or set ANTHROPIC_API_KEY
 //   node server.mjs       # http://localhost:8790, also reachable from tablets in the same network
-//   node server.mjs --mock   # no Claude: "generate" returns the example world
+//   node server.mjs --mock   # no Claude, generate a model from the class answers locally
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import {existsSync} from 'node:fs';
@@ -40,7 +41,7 @@ const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const newCode = () => Array.from(crypto.randomBytes(5), b => CODE_CHARS[b % CODE_CHARS.length]).join('');
 const fileOf = code => path.join(STORE, `${code}.json`);
 const siteOf = code => path.join(STORE, `${code}.site.json`);
-async function readSite(code) { try { return unpackSite(JSON.parse(await fs.readFile(siteOf(code), 'utf8'))); } catch { return null; } }
+async function readSite(code) { try { return await attachSpots(unpackSite(JSON.parse(await fs.readFile(siteOf(code), 'utf8')))); } catch { return null; } }
 const validCode = code => /^[A-Z0-9]{4,8}$/.test(code);
 
 async function readClass(code) {
@@ -455,5 +456,5 @@ const srv = http.createServer(async (req, res) => {
 srv.listen(PORT, () => {
   const lan = lanUrls();
   console.log(`Unser Ort 2050 läuft auf http://localhost:${PORT}${lan.length ? '  (im Netz: ' + lan.join(', ') + ')' : ''}`);
-  console.log(MOCK ? 'Testmodus: "Welt erzeugen" liefert die Beispielwelt.' : hasCredentials ? `Claude-Modell: ${MODEL}` : 'Kein Claude-Zugang gefunden: ant auth login oder ANTHROPIC_API_KEY setzen, sonst geht nur der Weg über claude.ai.');
+  console.log(MOCK ? 'Testmodus mit lokalem Klassenmodell ohne KI.' : hasCredentials ? `Claude-Modell: ${MODEL}` : 'Kein Claude-Zugang gefunden: ant auth login oder ANTHROPIC_API_KEY setzen, sonst geht nur der Weg über claude.ai.');
 });

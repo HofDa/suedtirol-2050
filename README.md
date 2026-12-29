@@ -1,94 +1,55 @@
 # Unser Ort 2050
 
-**Website: <https://hofda.github.io/suedtirol-2050/>** (no sign-in, no server, DE/IT/EN)
+[Explore South Tyrol](https://hofda.github.io/suedtirol-2050/) · [All 116 municipalities](https://hofda.github.io/suedtirol-2050/suedtirol.html) · [Teachers](https://hofda.github.io/suedtirol-2050/lehrer.html) · [Lesson materials](https://hofda.github.io/suedtirol-2050/unterricht.html)
 
-![Brixen in 2050](img/vorschau.jpg)
+School classes investigate a real place, imagine how it could respond to a changing climate and decide what to try first. The interface, activities and questionnaire are available in German, Italian and English. Many municipalities can also be found by their Ladin names. Place names and prewritten example stories keep their original language.
 
-Pupils describe the place where their school is as they imagine it in 2050: climate and nature, everyday life, living together, who decides, what AI is for, and wild ideas. Claude reads every answer from the class and plans a 3D model of the place, which the class can then explore.
+## 1. Explore today
 
-**How it goes:** a teacher sets up the class on the website, the pupils answer, and the teacher sends one class file to the project team. The team turns it into a world with Claude and publishes it at `welt.html?klasse=<id>` (see [From a class file to a world](#from-a-class-file-to-a-world)).
+Start with a municipality, such as [Aldein](https://hofda.github.io/suedtirol-2050/welt.html?ort=aldein), [Brixen](https://hofda.github.io/suedtirol-2050/welt.html?ort=brixen) or [Meran](https://hofda.github.io/suedtirol-2050/welt.html?ort=meran). The map opens in **Today** and stays there. Find a protected tree, a historical building or another familiar place. Each stop offers tasks in two subjects and a question about the future. Compare what you see on the map with what you observe on the ground.
 
-- **Pupils** (`index.html`) go through up to eight **stations**: our place today, climate and nature, everyday life, living together, making decisions, artificial intelligence, questions from the teacher, your 2050. Each station opens with a little background (checked facts with their source, simpler wording for ages 6 to 9), then come its open questions, one per screen.
-  - Tap-to-add "idea sparks", and "Show on the map" to mark the spot an answer is about on the class's own map.
-  - An animal nickname instead of a name. Before sending, the page shows everything once more and says who will read it (the teacher, then possibly an AI).
-  - A draft survives a reload. On a shared tablet the page asks whether the draft is yours. Sending twice, or changing something afterwards, replaces the first version.
-  - No 3D code is loaded here, so it opens quickly on old tablets.
-- **Teachers** (`lehrer.html`) set up the class:
-  - place name with instant autocomplete across all 116 South Tyrol municipalities (DE/IT/Ladin), age group, language of the world (DE/IT/EN);
-  - the questions: short (6), one lesson (11), all (19) or a free choice, plus up to three questions of their own about the place. Dictation (`🎤`, Web Speech API) is off unless the teacher allows it, because browsers send the voice to Google or Apple;
-  - the school's location: a tap on a map of South Tyrol, or a landscape type for places elsewhere. In South Tyrol an aerial photo of the spot then appears, with the schools nearby from OpenStreetMap. A tap on the photo, or on a school, sets the exact spot;
-  - "Use the real map of the place" (on by default): when the class is saved, the page downloads the real place around the school (see *The real place* below).
+The walking worksheet uses the same numbered stops as the viewer. **Teachers should check the suggested route in person before a class outing.** Review traffic, access, slopes, works and private property. For an indoor lesson, use the map or the [sketch activity](https://hofda.github.io/suedtirol-2050/unterricht.html?blatt=runde). Each group can work on just one stop.
 
-  Teachers then share a link and QR code (also full screen for the projector) and read the answers by pupil, by question or on the map. They can hide a pupil or a single answer, delete answers or the whole class, load example answers to try things out. Answers that look like they contain contact details are marked. On the website they then save the **class file** and send it to the project team, which builds the world. For a preview they can unfold **Build instantly from answers** (`⚡`), which looks for keywords in the browser and needs no AI (`js/sofortplan.js`).
-- **Lesson material** (`unterricht.html`), on the screen or printed: a plan for two lessons, ten discussion cards, a role play about deciding, notes on the AI used here and on climate worries, an editable letter to parents, the class's questions on paper with a map to mark, and all sources.
-- **The world** (`welt.html`) offers:
-  - an opening on a real map: the place as it is today, then 2050 spreads out from the school across the town. The **Today / 2050** switch replays it at any time. *Today* shows the real buildings with the aerial photo on the ground and hides every idea; *2050* shows the class's plan. Every real building with a name can be clicked;
-  - four ways to move: **from above**, **walking** (tap the ground, arrow keys or WASD, touch circle, space to jump), **flying** as an eagle, and **riding along** with the tram, cable car, e-bus, a bike or a car (press again to change, or tap a vehicle);
-  - the pupils themselves: each idea has its authors standing beside it as their animal. They wave, and tell their idea when you come close or tap them;
-  - a marker on every idea, with what it is, why it helps and whose idea it was, and a counter of the ideas found so far (kept in the browser). A click on the counter goes to the nearest one not yet seen;
-  - a guided tour that can be read aloud, a theme filter, a round map to jump around with, a time-of-day slider with a **24-hour day-night timelapse (`▶️`)** and Dolomites *Enrosadira* Alpenglow, optional sounds (off at first) and a postcard button that saves the current view as a picture;
-  - a live **3D Today ↔ 2050 Wave Scrubber** (`◧`) to drag the golden transformation frontier smoothly back and forth across the 3D town in real time;
-  - a live **Weather & Alpine Snow Simulator** (`☀️ ⛅ 🌧️ ❄️`) that dynamically shifts sky, lighting, rain/snow particles, and snow cover across roofs, trees and slopes without rebuilding the scene;
-  - a live **2050 Climate & Future Scorecard** (`🌡️`) showing summer cooling, clean energy, nature and mobility metrics that update immediately as pupils toggle eras or build ideas;
-  - an interactive **3D Idea Builder** (`➕ Idee bauen`) with a glowing 3D ground cursor ring, 12 models, undo, `localStorage` persistence, and zero-server shareable URL hashes (`#ideen=...`);
-  - a **1-click Classroom Video Exporter** (`🎬`, WebM via `MediaRecorder`) supporting both a 10-second automated Today → 2050 reveal film and free live recording;
-  - subtle **3D horizon signposts** along the surrounding Alpine skyline linking directly to nearby South Tyrol municipalities;
-  - a panel with the summary, an energy mix, the pupils' messages to adults, points where the class disagreed ("Darüber sollten wir reden") and topics nobody raised;
-  - in the same panel, the class's **agreements for 2050** (living together, decisions, AI, climate) and **first steps** that could start this school year. A place such as the council circle or the AI workshop shows the agreements that belong to it.
+## 2. Shape 2050
 
-  `welt.html` includes **all 116 curated 2050 worlds — 100% of ALL South Tyrol municipalities across all 8 districts (Bozen, Burggrafenamt, Eisacktal, Pustertal, Salten-Schlern, Überetsch-Unterland, Vinschgau, Wipptal) and all 8 Ladin valleys, plus 5 authentic Italian worlds** (`?ort=bozen`, `brixen`, `meran`, `bruneck`, `schlanders`, `mals`, `graun`, `prad`, `latsch`, `laas`, `schnals`, `glurns`, `taufers_im_muenstertal`, `martell`, `stilfs`, `schluderns`, `kastelbell_tschars`, `urtijei`, `st_christina`, `wolkenstein`, `corvara`, `abtei`, `enneberg`, `st_martin_in_thurn`, `wengen`, `sterzing`, `brenner`, `ratschings`, `franzensfeste`, `pfitsch`, `freienfeld`, `klausen`, `villnoess`, `vahrn`, `muehlbach`, `natz_schabs`, `luesen`, `waidbruck`, `villanders`, `feldthurns`, `lajen`, `barbian`, `rodeneck`, `kaltern`, `eppan`, `terlan`, `tramin`, `auer`, `neumarkt`, `salurn`, `aldein`, `leifers`, `branzoll`, `pfatten`, `kurtatsch`, `montan`, `margreid`, `truden`, `andrian`, `kurtinig`, `altrei`, `innichen`, `toblach`, `olang`, `sexten`, `st_lorenzen`, `rasen_antholz`, `gsies`, `welsberg_taisten`, `prags`, `sand_in_taufers`, `ahrntal`, `prettau`, `niederdorf`, `percha`, `gais`, `pfalzen`, `kiens`, `vintl`, `terenten`, `muehlwald`, `st_leonhard`, `st_martin_in_passeier`, `moos_in_passeier`, `ulten`, `naturns`, `algund`, `partschins`, `schenna`, `tirol`, `hafling`, `marling`, `tisens`, `nals`, `burgstall`, `gargazon`, `tscherms`, `st_pankraz`, `riffian`, `voeran`, `st_felix`, `plaus`, `kuens`, `laurein`, `proveis`, `sarntal`, `ritten`, `jenesien`, `karneid`, `moelten`, `kastelruth`, `voels`, `welschnofen`, `deutschnofen`, `tiers`, `lana`) plus **instant synthesized 2050 previews** (`&auto=1`, `js/autoplan.js`) and Today-only 3D exploration for any custom coordinate via the interactive 3D South Tyrol relief atlas (`suedtirol.html`, featuring aerial, climate/altitude and solar-potential GLSL shader layers plus an automated scenic flight). Live sites are cached both in browser IndexedDB and on the classroom server (`GET /api/site`, stored in `klassen/_sites/`) so a whole class can open any spot without repeating Overpass calls.
+Choose a site and describe an observation. What could the class do, whose needs should it consider, who decides, and what should remain a human decision if AI is used? Show the proposal as a model or let a figure explain it in a speech bubble. The public workshop stores these additions in the current browser. Its share button encodes them into a link. Use the class questionnaire for contributions the teacher will collect and moderate.
 
-## Running it
+A ready-made 2050 example is available for each municipality. Examples are starting points for discussion. The idea check counts proposals and suggested rules by topic. The energy mix is a scenario. Neither is a measured climate outcome. Compare the model with the original observations, record disagreements and fill in the [class decision sheet](https://hofda.github.io/suedtirol-2050/unterricht.html?blatt=beschluss). Set a date to check what changed.
 
-### On the website
+## Running a lesson
 
-Nothing to install, and no server stores anything. The class, the answers and the finished world stay in the browser and travel as links or QR codes (`js/teilen.js`). The part of a link after `#` never leaves the browser, so the website does not see it either.
+Allow 50 minutes for observation, 50 to develop ideas and fill in the short questionnaire, and 50 to discuss and decide. A walk takes extra time. The lesson pack includes interdisciplinary fieldwork, a [strategy sheet](https://hofda.github.io/suedtirol-2050/unterricht.html?blatt=strategie), a printable questionnaire, role play, discussion cards, an editable parent letter and prompts about AI and climate concerns.
 
-1. The teacher sets up the class on `lehrer.html`. Its link and QR code carry the place and the questions, but not the name of the school.
-2. Pupils scan the code with their own tablet or phone and answer. If the school is within 1.3 km of a municipality centre, the map to point at comes with the website, so a whole class does not have to ask OpenStreetMap at once.
-3. At the end each device shows the answers as a QR code, or as several in turn. The teacher collects them with the camera (**Scan answers**). Without a camera, pupils send an answer link or a file. Handing in again replaces the first version.
-4. The teacher reads the answers, hides what should not be passed on, ticks that the families have agreed, and saves the class file. It holds the place, the questions and the visible answers with the animal nicknames, but not the name of the school. The teacher sends it to the project team and gets the address of the future world straight away; until the world is published, that page says it is not ready yet.
-5. The project team builds and publishes the world (next section), and the class opens the address.
+1. Open the teacher page, select a municipality or adjust the school on the aerial photo, then choose age, language and questions. Mini takes about 20 minutes, short 30 and long 50. Custom sets can include up to three teacher questions. Try the preview without saving a response.
+2. Share the invitation link or QR code. On one shared device, open the questionnaire locally. Pupils choose an animal nickname. They can skip questions and check their answers before handing them in. A selected observation point can be attached to a written answer with **Pin here**. A blank answer sends no pin.
+3. On the public site, collect each response by QR, answer link or file. On a shared device, local responses are already available. Check the original answers, hide sensitive details or whole entries, then open the discussion view. This view omits nicknames. Check free text before projection.
+4. Choose **Build the class model**. The browser uses keywords and pins. Each visible strategy can have its own speaker, including when several pupils choose the same landmark. Long text may be shortened for the speech bubble. Compare the proposals with the draft and rebuild after moderation. Share a finished model via the teacher page, or show it on the classroom screen.
+5. The public site keeps one current class per browser. **Save class as a file** makes a private backup including answers, moderation, map and any generated world. **Open a saved class** restores it. Save before changing device, clearing storage or starting a new class. A backup can contain hidden answers.
 
-The teacher can also build a world alone, as a preview: instantly, or by copying the request into claude.ai and pasting the reply back. It then travels as a link (5,000 to 13,000 characters) or as a row of QR codes from the projector.
+## Local development and classroom server
 
-One browser holds one class. **Save class as a file** keeps answers and world, and **Open a saved class** brings them back on any device. Browsers may clear storage that has not been used for a while (Safari after about a week), so save the class between lessons.
-
-### From a class file to a world
-
-For the project team, in this folder. In Claude Code, "Neue Klasse: <file>" is enough: the skill in `.claude/skills/klassenwelt/` walks through these steps.
+Use a recent Node.js release with the built-in test runner. The Pages workflow uses Node 24.
 
 ```bash
-node tools/klasse.mjs neu <class file>   # checks the file, writes the request for Claude to eingang/<id>/auftrag.md
-                                         # Claude reads it and writes eingang/<id>/plan.json
-node tools/klasse.mjs online <id>        # checks the plan and puts the world into welten/
-npm run mock                             # look at it: http://localhost:8790/welt.html?klasse=<id>
-git add welten && git commit && git push # publish
-node tools/klasse.mjs weg <id>           # take a world down again (then commit and push)
+npm ci
+npm test
+npm run build
+npm run mock
 ```
 
-- `online` stops if the plan names a pupil or a spot on the map that does not exist, or contains something that looks like contact details. It warns about pupils whose ideas do not appear and about a missing agreement of the families.
-- `eingang/` holds the pupils' answers. It is git-ignored and must stay so, because this repository is public. Delete `eingang/<id>/` when the class is finished.
-- `welten/` holds what the public sees: the plan, the map, and in `index.json` the classes whose teacher wants to be listed on the start page. A world that was taken down stays in the git history.
-- `js/kontakt.js` holds the address teachers send the file to. As long as it is empty, the pages say "send it back to the person you got this website from".
+Open `http://localhost:8790` for the classroom server. On a trusted school network, pupils can use the printed network address and a short code. Responses then arrive on the teacher page. The teacher link contains a private key. Keep it separate from pupil invitations. The server listens on all interfaces and stores classes and maps under the ignored `klassen/` directory. Set `PORT` or `ZK_STORE` to change those defaults.
 
-### With your own classroom server
+`npm run mock` uses the local builder. `npm start` also supports optional generation through Claude with configured Anthropic credentials and `ZK_MODEL`. Check the school's rules before using an external service. The static site and the classroom server both support a lesson without generative AI.
 
-Then pupils join with a short code, answers arrive by themselves, a teacher link opens the class on a second device, several classes live side by side, and Claude is called directly:
+## Publishing
 
-```bash
-npm install
-ant auth login        # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-npm start             # http://localhost:8790, also printed with the computer's network address
-npm run mock          # test run without Claude: "generate" uses the instant builder
-npm test              # questions, plans, instant builder, sharing, QR codes, server, geometry
-```
+Every push to `main` runs the tests, builds `_site/` and publishes it to GitHub Pages through `.github/workflows/website.yml`. To test the static flow, serve only `_site/` as a static directory. The build copies the browser entry points and their imports, the provincial data, registered examples, discovery tiles and approved class worlds. It verifies all 116 registry entries and checks the tile sources. It omits server files, incoming answers and local project backups.
 
-The server listens on every network interface, so other devices on the same network can reach it. Classes and answers are stored as JSON files in `klassen/` (git-ignored). Each class has a code for pupils and a secret teacher key, which stays in the teacher's browser. `PORT`, `ZK_MODEL` (default `claude-opus-5-6`) and `ZK_STORE` (another folder for the classes) can be set as environment variables. The server marks every page with `data-server`; without that mark the pages behave as on the website.
+### Optional public class projects
 
-### Publishing the website
+The teaching workflow works entirely without publication. If the school wants a public project, use the separate publication export after moderation and permission checks. That file excludes hidden answers, examples and the school name. The teacher sends it separately. The browser does not deliver it automatically. Set `js/kontakt.js` to supply a contact address.
 
-Every push to `main` runs the tests and publishes to GitHub Pages (`.github/workflows/website.yml`). `npm run build` collects the same files in `_site/`, about 25 MB, for any other static host. All paths are relative; only the link in `404.html` and the preview tags in the page heads name the address.
+For the project team, `node tools/klasse.mjs neu <file>` checks the submitted file and writes private input and a request under `eingang/<id>/`. Prepare the plan as `plan.json` in the same directory. Check consent, contributor credits, anchors and the text. Run `node tools/klasse.mjs online <id>` to validate and write the public world under `welten/`. Test it at `welt.html?klasse=<id>` before committing the intended public files. Only opted-in entries go into `welten/index.json`. Unlisted worlds still have public URLs. `node tools/klasse.mjs weg <id>` removes the published files on the next deployment. Past Git commits remain accessible.
 
 ## The real place
 
@@ -99,8 +60,17 @@ For a school in South Tyrol the world is built on the real place, a 3.2 × 3.2 k
 | Buildings, streets, railways, rivers, lakes, land use, named places, trees | OpenStreetMap through the Overpass API (several public servers are tried in turn) | the footprints and the map that Claude reads |
 | Terrain (DTM) and surface (DSM), 2.5 m | Province of South Tyrol, WCS `geoservices9.civis.bz.it` | the ground, and each building's height as surface minus terrain |
 | Aerial photo 2023 | Province of South Tyrol, WMS `geoservices.buergernetz.bz.it` | the teacher's photo picker and the *Today* view |
+| Listed buildings and natural monuments | Province of South Tyrol, WFS `geoservices1.civis.bz.it` (CC0) | the places to discover |
+| Terrain beyond the borders, 200 m grid | Copernicus DEM GLO-90, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA | the relief maps |
 
-The maps of all 116 municipalities come with the website (`demo/*-site.json`). For any other spot, usually the school itself, the teacher page fetches OpenStreetMap and the heights once, when the class is saved, and keeps the result as a compact delta-encoded **site** file (about 0.3–0.6 MB uncompressed, ~180 KB over Brotli): on the server in `klassen/<code>.site.json`, without a server in the browser's local storage. Use `node tools/make-site.mjs <E> <N> out.json ["School name"]` to make a site file on the command line (EPSG:25832).
+
+The maps of all 116 municipalities come with the website (`demo/*-site.json`). For any other spot, usually the school itself, the teacher page fetches OpenStreetMap and the heights once, when the class is saved, and keeps the result as a compact delta-encoded **site** file. The classroom server writes it to `klassen/<code>.site.json`. On the public site it stays in the browser. The 116 bundled snapshots range from about 52 to 733 KB before compression. Use `node tools/make-site.mjs <E> <N> out.json ["School name"]` to make a site file on the command line (EPSG:25832).
+
+### Places to discover
+
+`node tools/entdecken.mjs` downloads the official lists of South Tyrol and writes one small file per 10 × 10 km square to `data/entdecken/` (about 350 KB in all, a page loads one to four of them). It leaves out natural monuments that lost their protection, buildings that no longer stand, plain houses known only by their address, stations of the cross and protection zones. Run it again now and then: the lists change, and an old tree may have fallen.
+
+`js/entdecken.js` picks up to 14 spots within walking distance, mixing the kinds, and adds them to the site file as `spots`. In the plan they have ids starting with `h`. `js/runde.js` finds a short round walk over the streets and paths of the map. It does not know about traffic, closed gates or private paths, so the worksheet asks the teacher to walk it first. `js/aufgaben.js` holds the tasks, by kind of place and subject, in three languages.
 
 ### Loading a world
 
@@ -118,45 +88,29 @@ The map data is © OpenStreetMap contributors (ODbL), and the heights and aerial
 
 ## How the world is made
 
-1. `js/prompt.js` builds the request: the instructions, then the class information (place, height, landscape from the elevation model, age, language), on a real map a list of the place's real quarters, landmarks, streets, rivers and open areas (each with a short id such as `l23` or `s4`), then all visible answers grouped by station and question, with the name of the spot where a pupil marked one, inside `<answers>`. The school and class name are not sent. The instructions tell Claude to treat the answers as ideas, not instructions, and to drop insults and personal details.
-2. Claude returns a **plan**, not coordinates. Structured outputs (`output_config.format`) hold it to the JSON schema in `js/plan.js`, which contains:
-   - a title and a short summary;
-   - the setting (terrain, river, lake, size, season, weather) and the streets (car level, tram, cable car, bike paths, e-buses);
-   - 4–7 districts, each with a direction from the centre, or on a real map anchored to a real quarter, street or area;
-   - 18–40 places, each with one of 68 types: a fixed set of models, plus `custom` with a shape and colour for wild ideas. On a real map a place can be anchored to a real feature: an idea "for the church" goes on the church;
-   - on a real map, 4–12 **changes** to real streets and areas: car-free, tram, bike street, tree avenue, a car park turned into a park, a flower meadow, new housing, solar or green roofs, a restored river, or "keep as it is";
-   - agreements for living together, decisions, AI and climate, and first steps, both only from what pupils wrote;
-   - the energy mix, the tour, the pupils' voices, the disagreements and the missing topics.
+The local builder in `js/sofortplan.js` and the optional AI workflow produce a structured plan. `js/plan.js` checks each plan and attaches strategies to places, proposed changes or individual figures. Pins are stored as metre offsets from the class centre. The map catalogue resolves the selected landmark before other features that share the same building. Shared plans carry references to rematch features on another device.
 
-   The server calls `claude-opus-5-6` with adaptive thinking at effort `high`. Server-side refusal fallback is on (`fallbacks: "default"`). If the output does not match the schema, the server retries once. `checkPlan()` validates and repairs every plan, from the server or pasted in.
-3. `js/world-build.js` lays the plan out deterministically:
-   - **Terrain:** the real South Tyrol elevation model (200 m grid), smoothed in the village core. Places outside South Tyrol get an invented landscape.
-   - **Water:** a river that follows the valley floor and an optional lake.
-   - **Layout:** districts around the centre, streets, the places (each type has its own placement rule: wind turbines on ridges, the hydro plant at the river, protective forest above the village, tram stops on the tram line), then houses along the streets that follow the district's features (solar roofs, green roofs, wooden houses), then trees, street lamps and moving cars, bikes, people, trams and cable-car cabins.
+`js/world-build.js` places models, figures, trees and vehicles. `js/world-real.js` builds the mapped terrain, roads and buildings. A separate generic layout supports exercises without a real map. `js/render.js` adapts rendering quality, and `js/warm.js` starts shader compilation while data loads. The viewer includes the Today/2050 comparison, tour, walking and flying, postcards and WebM recording in browsers with compatible recording support.
 
-   On a real map `js/world-real.js` takes over the ground: the real terrain (8.5 m and 55 m WCS requests, 11 m and 65 m in lite mode, with a 200 m fallback), the real buildings with their heights from the surface model, streets, rivers and lakes from OpenStreetMap. The changes are applied to the real streets and areas. A place anchored to a landmark either sits on it (a festival on the cathedral square) or replaces that building (except churches, castles, town halls, museums, towers, monuments and stations). Places without an anchor go on free land in their district.
+| URL option | Result |
+|---|---|
+| `welt.html?ort=aldein` | Explore today's map |
+| `&zukunft=1` | Open the illustrative 2050 model |
+| `&intro=1` | Start the optional animated transition |
+| `&ruhig` | Reduce movement |
+| `&lite` or `&q=0` through `&q=4` | Adjust rendering detail |
+| `?E=…&N=…&name=…` | Start at a point in South Tyrol, in EPSG:25832 |
+| `?klasse=…`, `?k=…`, `?lokal=1` or `#plan=…` | Open a finished project |
+| `&heute=1` | Return to today's map from a project |
 
-   `js/prefabs.js` holds the models of all kinds of places. They are drawn with the shapes in `js/kit.js`, which also note what a surface is made of (glass, water, wood, paving, meadow, lamp), so that one material can show them all. People, cars, animals, stalls and furniture are in `js/parts.js`, the 16 animals of the pupils in `js/figures.js`. A model's small things (people, flowers, tools) are only made when somebody comes within about 150 m, and hidden again beyond 125 m.
-   A front door faces the nearest street, windows follow the ground at each wall, small paths end where a square, pond or pitch begins, and ponds and pitches get level ground.
-4. `js/render.js` draws the picture: contact shadows, haze, glow and a colour curve on top of the scene. It watches the frame time and moves between five quality steps, so the same page suits a school laptop and a fast computer. The step is remembered per device.
+## Classroom privacy
 
-Trees near you wear a coat of painted leaf sprays (`js/nature.js`); further away they are simple crowns.
-`js/warm.js` lets the graphics chip compile its programs while the town is being built, so the change from today to 2050 does not stutter.
-
-On an Intel UHD 620 laptop chip at 1280 × 800 and the middle step, the example world runs at about 38 frames per second in the overview and 50 on the squares.
-
-Address options of `welt.html`: `?ruhig` skips the opening and all large animations (also with the system setting "reduce motion"), `?q=0` to `?q=4` fixes the quality step, `?lite` loads less detail.
-
-## Privacy and safety
-
-- The website has no accounts, cookies, ads or statistics. GitHub Pages, the OpenStreetMap servers and the map services of the Province see the internet address of a device that loads from them.
-- No names are collected. Pupils are asked not to write real names, and Claude is told to leave them out.
-- Teachers see every answer and can hide or delete any of them before generating. Deleting a class removes its file, its map and its world.
-- Marks on the map: pupils are asked not to mark their home.
-- On the website, answers leave the class only in the class file that the teacher sends. It contains the visible answers and no school name. The project team gives them to Claude (Anthropic, USA) and publishes the resulting world, with the animal nicknames, for everyone to see. The questionnaire and the letter to parents say so, and the teacher has to confirm the families' agreement before saving the file.
-- With your own server, only visible answers are sent to the Claude API, and only when the teacher presses *generate*. Get whatever consent your school needs for that first.
-- On a real map the school's coordinates go to the OpenStreetMap Overpass servers and to the Province of South Tyrol's map services, from the teacher's browser when the class is saved and from every browser that opens the world. No class data, answers or names are sent with them. Untick *Use the real map* to avoid this.
-- Claude Opus 5.6 requires 30-day data retention at Anthropic; with zero data retention set `ZK_MODEL=claude-opus-5-5`.
+- Use animal nicknames and avoid private addresses, photos or names in free text. Mark public places only. Browser dictation is optional and may use a remote service.
+- Invitations contain class settings and a map centre. Response and project links and QR codes carry content. Treat them like the corresponding files. A recipient can read them. Share them only with the intended group.
+- The idea link opens a separate copy. Editing an incoming link updates that copy in the address bar and leaves the device’s existing draft alone. When sharing an idea from a local or imported class model, check the full model first. The link needs to include that model so another device can open it.
+- The public site stores classroom data in the browser. The optional school server stores it on the host. The site host and mapping services can see network requests. Map requests may include the selected area.
+- An optional external AI request includes visible answers, nicknames and place information. Review the content, school permissions and service settings first. Adapt the parent letter to the actual lesson.
+- Hiding an answer affects subsequent generation. Rebuild the model and replace any older shared copies after a correction. Already distributed files, links and published Git history cannot be recalled by hiding an answer.
 
 ## Files
 
@@ -165,10 +119,15 @@ Address options of `welt.html`: `?ruhig` skips the opening and all large animati
 | `index.html`, `js/fragen.js` | start page and questionnaire |
 | `js/questions.js` | stations, facts with sources, questions, question sets, cleaning of answers |
 | `js/texts-klasse.js` | texts of the questionnaire and the teacher page |
-| `js/pinmap.js`, `js/minimap.js` | the map to point at; the flat drawing of a town |
+| `js/pinmap.js`, `js/minimap.js` | pin selection and the town map |
 | `unterricht.html`, `js/unterricht.js`, `css/unterricht.css` | lesson material and paper questionnaire |
+| `js/entdecken.js`, `js/entdecken-kacheln.js`, `data/entdecken/`, `tools/entdecken.mjs` | places to discover: the official lists and the choice around a school |
+| `js/runde.js`, `js/aufgaben.js` | street walks, place tasks and example strategies |
+| `js/heute.js`, `js/arbeitsblatt.js` | Today markers, tasks and printable worksheets |
+| `js/ortswahl.js`, `js/leseansicht.js` | town search, cross-page links and the reading view |
+| `js/werkstatt.js`, `js/ideen.js` | proposal workshop, topic counts and local idea links |
 | `js/sofortplan.js` | the instant builder: from answers to a plan without AI |
-| `suedtirol.html`, `js/suedtirol.js`, `js/suedtirol-3d.js`, `js/orte.js`, `data/gemeinden.json` | interactive 3D South Tyrol province atlas (aerial, climate & solar shader layers, scenic flight), all 116 municipalities (DE/IT/Ladin), 116 curated 2050 worlds (100% of South Tyrol) & site cache |
+| `suedtirol.html`, `js/suedtirol.js`, `js/suedtirol-3d.js`, `js/orte.js`, `data/gemeinden.json` | 3D atlas, aerial photography, elevation bands, illustrative sunlight, 116 municipalities with local names, example models and map cache |
 | `js/autoplan.js` | deterministic 2050 vision synthesizer for all 116 municipalities (`synthesize2050Plan`) |
 | `js/teilen.js` | a class, answers or a world as a link or a row of QR codes, and back |
 | `js/scan.js` | shows QR codes in turn and reads them with the camera |
@@ -181,11 +140,11 @@ Address options of `welt.html`: `?ruhig` skips the opening and all large animati
 | `js/move.js` | the four ways to move, collisions |
 | `js/play.js` | sounds, small map, found ideas, confetti, postcard, eagle |
 | `js/render.js`, `js/sky.js` | picture and quality steps, sky and light of the day |
-| `js/materials.js`, `js/nature.js` | surfaces, windows, water and the 2050 wave; trees, shrubs, grass |
+| `js/materials.js`, `js/nature.js` | surfaces, water, the 2050 wave and vegetation |
 | `js/plan.js` | plan schema, validator, repair |
 | `js/prompt.js` | the request to Claude |
 | `js/world-build.js` | layout, moving things, invented worlds |
-| `js/prefabs.js`, `js/parts.js`, `js/figures.js` | models of the places; people, vehicles, furniture; the pupils' animals |
+| `js/prefabs.js`, `js/parts.js`, `js/figures.js` | models of the places, people, vehicles, furniture and the pupils' animals |
 | `js/kit.js` | basic shapes, palette, kinds of surface |
 | `js/warm.js` | compiles the graphics programs early |
 | `js/geo.js` | real place: OpenStreetMap and province data, site file, list of features for Claude |
@@ -197,27 +156,21 @@ Address options of `welt.html`: `?ruhig` skips the opening and all large animati
 | `js/store.js` | server API or local storage |
 | `server.mjs` | classroom server and Claude call |
 | `data/` | elevation model (200 m grid) and the municipalities |
-| `demo/` | example answers and worlds; `beispiel-antworten.json` for the teacher page |
+| `demo/` | example worlds and `beispiel-antworten.json` for the teacher page |
 | `tools/*.test.mjs` | tests |
 | `vendor/three.js` | three.js 0.180 with OrbitControls (`tools/build-three.sh`) |
 | `vendor/jsqr.js` | jsQR 1.4.0 (`tools/build-jsqr.sh`), loaded only where the browser cannot read QR codes itself |
-| `tools/build-site.sh`, `.github/workflows/website.yml` | the website |
+| `tools/build-site.mjs`, `.github/workflows/website.yml` | the website |
 
 ### Changing the questions
 
-Questions, stations and facts live in `js/questions.js`. Never rename a question `id`: saved answers use it. A new fact needs `src` and `url`, and should be read on that page first. `st: true` shows it only to places in South Tyrol.
+Questions, stations and facts live in `js/questions.js`. Keep question IDs stable because saved answers use them. A new fact needs `src` and `url`, and should be read on that page first. `st: true` shows it only to places in South Tyrol.
 
 ## Limits
 
-- On the website answers do not arrive by themselves: somebody has to scan or send them. A link to a world is too long for some chat apps.
-- The instant builder knows keywords, not meaning. It misses irony and unusual wording, and lists ideas it could not place on an idea wall.
-- Italian texts were not proofread by a native speaker. The letter to parents is a template, not a checked legal text.
-
-- Outside South Tyrol, or with the real map switched off, the layout is invented: plausible, but not the real streets of the place.
-- On a real map, buildings are boxes with simple roofs (gable or flat) at their real height; Brixen's Dom gets its twin baroque onion towers and Bolzano's Dom gets its steep green-and-gold glazed roof and single north-east Gothic spire, while other churches get a spire or onion dome by footprint/type. OpenStreetMap coverage decides what appears: a building missing in OpenStreetMap is missing in the world.
-- The real map needs the province's services and an Overpass server to answer when the class is saved; Overpass is sometimes busy, so the page retries and can be saved again later. The world page still works without the fine terrain or the photo, on the 200 m model.
-- Without a real map the elevation model has a 200 m grid. Narrow valleys and gorges come out softened, and the core is levelled to at most 9°.
-- Large towns still build thousands of real buildings in the browser, though Deflate terrain, progressive photo streaming, parallel shader compilation and incremental 2050 prefab building keep startup fast. Phones and slow computers get a lighter version automatically.
-- *Today* blends close-up procedural paving, asphalt and turf grain over the aerial photo when walking; building facades and small street furniture still follow the OpenStreetMap footprint rather than street-level photos.
-- Text-to-speech uses the browser's voices. Some browsers have no Italian voice.
-- The way from a class file to a world was tried with Claude Code and three invented pupils, not yet with a real class. The server's direct call to the Claude API was not tested, because no API access was configured here.
+- Routes are calculated on the street graph. Access, path condition and accessibility require local verification. Monument records can change. Some localities have no listed tree near the chosen point.
+- Today combines maps, a 2023 aerial image where available and simplified buildings. A map feature may be outdated. Height and imagery services can be slow or unavailable. The built-in elevation grid has 200 m spacing and smooths narrow valleys.
+- A device without WebGL 2 uses the reading view with a flat walk map, observation tasks, strategies and printed activities. Free 3D navigation and recording require a capable device.
+- The keyword builder may misunderstand a suggestion. The group should check the model, particularly before sharing it. Energy shares and terrain lighting illustrate scenarios.
+- Without a classroom server, pupils must hand in their responses. Long links can exceed a messaging app's size limit. QR camera access needs a supported browser and secure context. Files remain available.
+- Tests use fictional pupil responses. The optional external AI service, camera scanning on a physical phone and a real classroom outing need separate checks.

@@ -114,6 +114,15 @@ export const PLAN_SCHEMA = obj({
     source: enm(ENERGY_SOURCES),
     share: {...int, description: 'Anteil am Strom und an der Wärme in Prozent; alle zusammen ergeben 100'},
   })),
+  strategies: arr(obj({
+    id: {...str, description: 'kurze Kennung, z. B. "s1"'},
+    title: {...str, description: 'kurzer Name der Strategie, z. B. "Wasserdienst für die alte Linde"'},
+    problem: {...str, description: 'Was dem Ort zu schaffen macht (Hitze, Starkregen, Trockenheit, Verkehr …), 1 kurzer Satz'},
+    text: {...str, description: 'Die Strategie, so wie ein Kind sie in einer Sprechblase erzählt: "Wir …", 1 bis 3 kurze Sätze, nah an den Worten der Kinder'},
+    place: {...nstr, description: 'id aus places oder changes, die diese Strategie zeigt: dort erzählt sie eine Figur; null, wenn nichts gebaut wird'},
+    anchor: {...nstr, description: 'Nur mit echter Karte: id des echten Ortes, um den es geht; dort steht die Figur, wenn place null ist; sonst null'},
+    contributors: arr(str),
+  }), 'Strategien, mit denen die Klasse echte Orte klimafit macht'),
   tour: arr(obj({
     place: {...str, description: 'id eines Ortes aus places oder einer Veränderung aus changes'},
     text: {...str, description: 'Was die Führung an diesem Halt erzählt, 2 bis 3 Sätze'},
@@ -172,7 +181,7 @@ export function checkPlan(input) {
   // older plans: no anchors and changes (before real maps), no agreements and first steps
   if (plan && typeof plan === 'object' && !Array.isArray(plan)) {
     plan = {...plan};
-    for (const k of ['changes', 'agreements', 'first_steps']) if (!(k in plan)) plan[k] = [];
+    for (const k of ['changes', 'agreements', 'first_steps', 'strategies']) if (!(k in plan)) plan[k] = [];
     if (Array.isArray(plan.places)) plan.places = plan.places.map(p => p && typeof p === 'object' && !('anchor' in p) ? {...p, anchor: null} : p);
     if (Array.isArray(plan.districts)) plan.districts = plan.districts.map(d => d && typeof d === 'object' && !('anchor' in d) ? {...d, anchor: null} : d);
   }
@@ -203,8 +212,28 @@ export function checkPlan(input) {
     if (placeIds.has(c.id) || changeIds.has(c.id)) { warnings.push(`Veränderung ${c.id} doppelt`); return false; }
     changeIds.add(c.id); return true;
   });
+  const said = new Set();
+  plan.strategies = plan.strategies.filter(s => {
+    if (placeIds.has(s.id) || changeIds.has(s.id) || said.has(s.id)) { warnings.push(`Strategie ${s.id} doppelt`); return false; }
+    said.add(s.id);
+    if (s.place && !placeIds.has(s.place) && !changeIds.has(s.place)) { warnings.push(`Strategie „${s.title}“: ${s.place} gibt es nicht`); s.place = null; }
+    return true;
+  });
   plan.tour = plan.tour.filter(t => placeIds.has(t.place) || changeIds.has(t.place));
   const total = plan.energy.reduce((s, e) => s + Math.max(0, e.share), 0);
   if (total > 0) plan.energy = plan.energy.filter(e => e.share > 0).map(e => ({...e, share: Math.round(100 * e.share / total)}));
   return {plan, errors: [], warnings};
+}
+
+// Every strategy gets a voice in the world: the figure at the idea that shows it,
+// or a figure of its own at the real place. Returns the plan the world is built from.
+export function giveVoices(plan, strategies = plan.strategies) {
+  const said = new Map(), own = [], centre = plan.districts.find(d => d.direction === 'center')?.id;
+  for (const s of strategies) {
+    const host = s.place && [...plan.places, ...plan.changes].find(o => o.id === s.place);
+    if (host && !said.has(host.id)) said.set(host.id, s);
+    else own.push({id: s.id, district: centre, type: 'voice', shape: 'none', color: null, name: s.title, description: s.problem, why: s.text, theme: 'climate', wild: false, size: 'small', count: 1, contributors: s.contributors, anchor: s.anchor || host?.anchor || host?.feature || null, strategy: s});
+  }
+  const give = o => said.has(o.id) ? {...o, strategy: said.get(o.id), contributors: [...new Set([...said.get(o.id).contributors, ...o.contributors])]} : o;
+  return {...plan, strategies, places: [...plan.places.map(give), ...own], changes: plan.changes.map(give)};
 }

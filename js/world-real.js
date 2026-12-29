@@ -4,6 +4,7 @@
 // streets as they are) and "2050" (the children's ideas). Used by world-build.js.
 import * as THREE from '../vendor/three.js';
 import {catalog, inRings, ringArea, ringCentroid, bboxOf, heightAt, unpackSite} from './geo.js';
+import {CONIFERS} from './entdecken.js';
 import {sampleSmooth} from './terrain.js';
 import {C, alpineHouse, Kit} from './prefabs.js';
 import {windowGeometry} from './kit.js';
@@ -36,7 +37,7 @@ const BUILT_K = new Set(['center', 'housing', 'mixed', 'school', 'work', 'leisur
 const FLAT_T = new Set(['park', 'forest', 'protection_forest', 'orchard', 'vineyard', 'meadow', 'flower_strip', 'solar_field', 'agri_pv', 'water_retention', 'rain_garden', 'shade_trees', 'river_restoration', 'bike_park', 'mudflow_barrier', 'community_garden', 'sports_field', 'playground', 'plaza', 'pond', 'swimming_pond', 'skate_park', 'council_circle']);
 const STEEP_OK = new Set(['protection_forest', 'mudflow_barrier', 'forest', 'vineyard', 'meadow', 'wind_turbine', 'cable_car', 'custom', 'tree_house']);
 // a real building can simply "become" these: no new model, the marker sits on it
-const UPGRADE = new Set(['landmark', 'school', 'kindergarten', 'library', 'train_station', 'health_center', 'community_center', 'youth_center', 'stage', 'market', 'cafe', 'repair_cafe', 'makerspace', 'coworking', 'multigenerational_house', 'neighbour_help', 'digital_lab']);
+const UPGRADE = new Set(['landmark', 'voice', 'school', 'kindergarten', 'library', 'train_station', 'health_center', 'community_center', 'youth_center', 'stage', 'market', 'cafe', 'repair_cafe', 'makerspace', 'coworking', 'multigenerational_house', 'neighbour_help', 'digital_lab']);
 const NEAR_ROAD = new Set(['bus_stop', 'bike_station', 'car_sharing', 'cargo_bike_hub', 'cafe', 'repair_cafe', 'market', 'tram_stop', 'idea_wall']);
 export const CHANGE_ICON = {car_free: '🚶', tram: '🚋', bike_street: '🚲', tree_avenue: '🌳', depave_park: '🌱', flower_meadow: '🌼', new_housing: '🏡', solar_roofs: '☀️', green_roofs: '🌿', river_restore: '🏞️', keep: '💚'};
 const WALLS = ['#faf4e8', '#f6e3b8', '#f3d3ae', '#f0cf9a', '#f7efdf', '#efdfc6', '#f0c9ae', '#e6ead9', '#f8e9c8', '#ecd3a8', '#dfe8df', '#f3dbd0', '#fbf7ee', '#f5dca6'];
@@ -555,7 +556,7 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
     const ok = (x, z, f = foot) => slopeAt(x, z) < maxSlope && free(x, z, f, {road: p.type === 'wildlife_bridge' || onStreet, minor: true, water: overWater});
     if (a && copy === 0 && a.kind === 'landmark') {
       const b = a.b != null ? bld[a.b] : null;
-      if (UPGRADE.has(p.type)) return {x: b ? b.cx : a.x, z: b ? b.cz : a.z, upgrade: true, top: b ? b.top : H(a.x, a.z) + 6, foot: b ? Math.sqrt(b.area) * .7 : 15};
+      if (UPGRADE.has(p.type)) return {x: b ? b.cx : a.x, z: b ? b.cz : a.z, upgrade: true, top: b ? b.top : H(a.x, a.z) + 6, foot: b ? Math.sqrt(b.area) * .7 : p.type === 'voice' ? 3 : 15, tree: a.label === 'protected tree'};
       if (b && !flat && !['church', 'castle', 'townhall', 'museum', 'tower', 'city_gate', 'monument', 'ruins', 'station'].includes(a.poi)) return {x: b.cx, z: b.cz, ry: faceRoad(b.cx, b.cz), replace: [b.i]};
     }
     if (p.type === 'wind_turbine') {
@@ -926,10 +927,18 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
     const trees = out.trees, tr = rng(seed + 99), maxT = lite ? 14000 : 32000;
     for (let i = 0; i < site.trees.length; i += 2) trees.push({x: site.trees[i], z: site.trees[i + 1], kind: 'leaf', s: .9 + tr() * .4});
     const occTreeMask = OCC.building | OCC.road | OCC.water | OCC.rail;
+    // the protected trees stand out: large, with room around them (a list may put one a few steps off, onto a roof)
+    const grand = [];
+    for (const s of site.spots || []) if (s.k === 'tree') {
+      let at = null; for (let r = 0; r <= 14 && !at; r += 2) for (let a = 0; a < 6.28 && !at; a += r ? .7 : 7) { const x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r, c = cellOf(x, z); if (c >= 0 && !(occ[c] & (OCC.building | OCC.water | OCC.rail))) at = {x, z}; }
+      if (at) grand.push({...at, kind: CONIFERS.has(s.sp) ? 'pine' : 'big', s: 1.75, grand: true});
+    }
+    const roomy = (x, z) => !grand.some(g => Math.abs(g.x - x) < 9 && Math.abs(g.z - z) < 9);
+    if (grand.length) { const keep = trees.filter(q => roomy(q.x, q.z)); trees.length = 0; for (const q of keep) trees.push(q); trees.push(...grand); }
     const stepF = lite ? 13 : 9.5;
     for (let z = -RH + stepF / 2; z < RH && trees.length < maxT; z += stepF) for (let x = -RH + stepF / 2; x < RH && trees.length < maxT; x += stepF) {
       const px = x + (tr() - .5) * stepF * .8, pz = z + (tr() - .5) * stepF * .8, c = cellOf(px, pz);
-      if (c < 0 || (occ[c] & occTreeMask)) continue;
+      if (c < 0 || (occ[c] & occTreeMask) || (grand.length && !roomy(px, pz))) continue;
       const k = land[c];
       if (k === L.forest) trees.push({x: px, z: pz, kind: H(px, pz) + e0 > 1100 || tr() < .45 ? 'pine' : 'leaf', s: 1.1 + tr() * .7});
       else if ((k === L.park || k === L.cemetery || k === L.garden) && tr() < .24) trees.push({x: px, z: pz, kind: tr() < .3 ? 'big' : 'leaf', s: .8 + tr() * .5});
@@ -960,7 +969,7 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
       const keptTrees = [];
       for (let i = 0; i < trees.length; i++) {
         const t = trees[i], x = t.x, z = t.z; let blocked = false;
-        for (let j = 0; j < tn; j++) { const dx = tx[j] - x; if (dx > tr1[j] || dx < -tr1[j]) continue; const dz = tz[j] - z; if (dz > tr1[j] || dz < -tr1[j]) continue; if (dx * dx + dz * dz < tr2[j]) { blocked = true; break; } }
+        if (!t.grand) for (let j = 0; j < tn; j++) { const dx = tx[j] - x; if (dx > tr1[j] || dx < -tr1[j]) continue; const dz = tz[j] - z; if (dz > tr1[j] || dz < -tr1[j]) continue; if (dx * dx + dz * dz < tr2[j]) { blocked = true; break; } }
         if (!blocked) keptTrees.push(t);
       }
       out.trees = keptTrees;

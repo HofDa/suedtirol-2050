@@ -1,10 +1,11 @@
 // Interactive 3D WebGL Relief Atlas of all of South Tyrol (168 × 108 km).
 // Renders the full 200 m DEM, provincial border, live 2023 Province of South Tyrol
-// aerial orthophoto drape, live Climate & Solar Potential GLSL shaders, automated
-// scenic flight, all 116 curated 2050 flagship beacons (100% of South Tyrol),
+// aerial orthophoto, elevation bands and a sun-angle illustration, automated
+// scenic flight, all 116 municipalities,
 // and 13 Dolomite/Alpine peaks with click-anywhere raycasting and smooth fly-to.
 import * as THREE from '../vendor/three.js';
 import {OrbitControls} from '../vendor/three.js';
+import {inStudyArea} from './terrain.js';
 import {WMS, ORTHO_LAYER, inProvince} from './geo.js';
 
 const EXAG = 2.25; // vertical exaggeration in km-scale world units (1 unit = 1 km)
@@ -20,7 +21,6 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
   const banner = document.createElement('div');
   banner.className = 'st3d-banner';
   banner.hidden = true;
-  container.replaceChildren(canvas, overlay, hud, banner);
 
   const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true, powerPreference: 'high-performance'});
   renderer.debug.checkShaderErrors = false;
@@ -28,6 +28,8 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   if (!renderer.capabilities.isWebGL2) { renderer.dispose(); throw new Error('no webgl2'); }
 
+  container.replaceChildren(canvas, overlay, hud, banner);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#dcecf4');
 
@@ -59,7 +61,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
   controls.maxPolarAngle = Math.PI * .45;
   controls.minPolarAngle = .15;
   controls.minDistance = 16;
-  controls.maxDistance = 185;
+  controls.maxDistance = 320;
   controls.target.set(0, 2.2, 2);
   controls.update();
 
@@ -199,10 +201,11 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
         float contour = 1.0 - smoothstep(0.0, 18.0, abs(mod(elev, 250.0) - 125.0) - 107.0);
         return col * (1.0 - contour * 0.14);
       }
-      vec3 solarRamp(vec3 wn, float elev) {
-        // Real south-facing Alpine insolation index (south is +Z in world space)
+      vec3 solarRamp(vec3 wn) {
+        // Fixed southern light with the vertical exaggeration removed.
         vec3 southSun = normalize(vec3(0.08, 0.68, 0.73));
-        float ins = clamp(dot(wn, southSun) * 1.12 - 0.12 + smoothstep(400., 2600., elev) * 0.14, 0.0, 1.0);
+        vec3 actual = normalize(wn * vec3(1., ${EXAG.toFixed(2)}, 1.));
+        float ins = max(0., dot(actual, southSun));
         vec3 low = vec3(0.16, 0.27, 0.54);
         vec3 mid = vec3(0.18, 0.64, 0.62);
         vec3 warm = vec3(0.96, 0.76, 0.22);
@@ -223,7 +226,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
         } else if (uMode < 1.5) {
           base = climateRamp(elev);
         } else {
-          base = solarRamp(normalize(vWNor), elev);
+          base = solarRamp(normalize(vWNor));
         }
         // Bright crisp Alpine daylight hillshade + sky ambient
         vec3 n = normalize(vNor);
@@ -288,7 +291,10 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
   const townDotsGeo = new THREE.SphereGeometry(.42, 10, 8);
   const townDotsMat = new THREE.MeshBasicMaterial({color: '#ffffff'});
   const townMesh = new THREE.InstancedMesh(townDotsGeo, townDotsMat, Math.max(1, towns.length));
-  const townPos = towns.map(tw => toWorld(tw.E, tw.N));
+  const townPos = towns.map(tw => {
+    const centre = demos[tw.demo] || tw;
+    return toWorld(centre.E, centre.N);
+  });
   const cDemo = new THREE.Color('#ffcf5c'), cTown = new THREE.Color('#ffffff');
   towns.forEach((tw, i) => {
     const p = townPos[i];
@@ -313,7 +319,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
   selGroup.visible = false;
   scene.add(selGroup);
 
-  // --- Floating HTML Labels (Flagship 2050 Towns + 13 Alpine Peaks) ---
+  // --- Floating HTML Labels (Towns + 13 Alpine Peaks) ---
   const labels = [];
   const makeLabel = (cls, html, pos3, onclick, extra = {}) => {
     const el = document.createElement(onclick ? 'button' : 'span');
@@ -334,7 +340,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     stemMesh.setMatrixAt(i, m4.makeTranslation(p.x, p.y + 1.25, p.z));
     return {
       d,
-      item: makeLabel('st3d-pin demo', `<i>✨</i><span>${d.name.de}</span>`, new THREE.Vector3(p.x, p.y + 2.8, p.z), () => {
+      item: makeLabel('st3d-pin demo', `<span>${d.name.de}</span>`, new THREE.Vector3(p.x, p.y + 2.8, p.z), () => {
         flyTo(d.E, d.N, 36);
         onPick(d.E, d.N, {demo: d.id, de: d.name.de, it: d.name.it, en: d.name.en});
       }, {demoId: d.id}),
@@ -351,7 +357,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     makeLabel('st3d-peak', `▲ ${l.name}`, new THREE.Vector3(p.x, p.y + 1.3, p.z), null);
   }
 
-  let activeFilter = null;
+  let activeFilter = null, selected = null, measure = true;
   const demoToTownId = new Map();
   for (const tw of towns) if (tw.demo) demoToTownId.set(tw.demo, tw.id);
   function refreshLabels() {
@@ -361,7 +367,8 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
       const short = (d.short?.[l] || (l === 'it' ? d.name.it : d.name.de)).replace(/\s*\([^)]*\)/, '');
       item.el.querySelector('span').textContent = short;
       item.el.title = full;
-      item.hw = Math.max(38, Math.min(80, short.length * 4.1 + 18));
+      item.el.setAttribute('aria-label', full);
+      measure = true;
     }
     labelsDirty = true; dirty = true;
   }
@@ -386,7 +393,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     if (!tourStops) return;
     if (tourIdx >= tourStops.length) {
       stopTour();
-      flight = {p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(6, 76, 86), t1: new THREE.Vector3(0, 2.2, 2), start: performance.now(), ms: 1200};
+      flight = {p0: camera.position.clone(), t0: controls.target.clone(), p1: home.clone(), t1: centre.clone(), start: performance.now(), ms: 1200};
       return;
     }
     const s = tourStops[tourIdx++];
@@ -420,6 +427,8 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
   function setMarker(E, N, shouldFly = false) {
     if (!inProvince(E, N)) { selGroup.visible = false; return; }
     const p = toWorld(E, N);
+    selected = demoItems.find(({d}) => Math.hypot(d.E - E, d.N - N) < 1)?.item || null;
+    labelsDirty = true;
     selGroup.position.set(p.x, p.y, p.z);
     selGroup.visible = true;
     if (shouldFly) flyTo(E, N, 44);
@@ -454,7 +463,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     const hits = ray.intersectObject(terrain, false);
     if (!hits.length) { hud.hidden = true; return; }
     const pt = hits[0].point, {E, N} = toUtmFromWorld(pt.x, pt.z);
-    if (!inProvince(E, N)) { hud.hidden = true; return; }
+    if (!inStudyArea(dem, E, N)) { hud.hidden = true; return; }
     const elev = Math.round(pt.y * 1000 / EXAG);
     let near = null, nd = 5500;
     for (const tw of towns) { const d = Math.hypot(tw.E - E, tw.N - N); if (d < nd) { nd = d; near = tw; } }
@@ -472,25 +481,44 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     const dotHits = ray.intersectObject(townMesh, false);
     if (dotHits.length && dotHits[0].instanceId != null) {
       const tw = towns[dotHits[0].instanceId];
-      if (tw) { flyTo(tw.E, tw.N, 38); onPick(tw.E, tw.N, tw); return; }
+      if (tw) {
+        const {E, N} = demos[tw.demo] || tw;
+        flyTo(E, N, 38); onPick(E, N, tw); return;
+      }
     }
     // 2) Otherwise raycast anywhere on the 3D South Tyrol relief mesh
     const hits = ray.intersectObject(terrain, false);
     if (hits.length) {
       const pt = hits[0].point;
       const {E, N} = toUtmFromWorld(pt.x, pt.z);
-      if (inProvince(E, N)) { setMarker(E, N, false); onPick(E, N, null); }
+      onPick(E, N, null);
     }
   });
 
   // --- Resize & Animation Loop ---
   const v3 = new THREE.Vector3();
+  // Fit all 116 centres, allowing for perspective and the viewport shape.
+  // Resize the initial view without interfering with a teacher's chosen zoom.
+  const centre = controls.target.clone(), home = camera.position.clone();
+  const back = home.clone().sub(centre).normalize();
+  const right = new THREE.Vector3().crossVectors(camera.up, back).normalize();
+  const up = new THREE.Vector3().crossVectors(back, right);
   let cw = 800, ch = 480;
   function resize() {
     const r = container.getBoundingClientRect();
     cw = Math.max(200, Math.round(r.width));
     ch = Math.max(200, Math.round(r.height));
     camera.aspect = cw / ch;
+    const initial = !flight && camera.position.distanceTo(home) < .1 && centre.distanceTo(controls.target) < .1;
+    const tan = Math.tan(camera.fov * Math.PI / 360);
+    let distance = 90;
+    for (const {item} of demoItems) {
+      const v = v3.copy(item.pos).sub(centre);
+      distance = Math.max(distance, v.dot(back) + Math.max(Math.abs(v.dot(right)) / (camera.aspect * .91), Math.abs(v.dot(up)) / .83) / tan);
+    }
+    home.copy(centre).addScaledVector(back, distance);
+    if (initial) camera.position.copy(home);
+    measure = true;
     camera.updateProjectionMatrix();
     renderer.setSize(cw, ch, false);
     labelsDirty = true;
@@ -505,33 +533,32 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
 
   function projectLabels() {
     const camDist = camera.position.distanceTo(controls.target);
+    // Measure only on resize or language change, in a single layout pass.
+    if (measure) {
+      for (const lb of labels) lb.el.style.display = '';
+      for (const lb of labels) {
+        lb.hw = lb.el.offsetWidth / 2;
+        lb.h = lb.el.offsetHeight;
+        lb.shown = true;
+      }
+      measure = false;
+    }
     const taken = [];
-    const hitTaken = (sx, sy, hw, hh) => taken.find(q => Math.abs(q.x - sx) < q.hw + hw + 6 && Math.abs(q.y - sy) < hh);
-    // Project flagship 2050 town pins first (cleanly spacing or culling extras at wide zoom), then peaks
-    for (const lb of labels) {
-      if (lb.isDemo && activeFilter) {
-        const tid = demoToTownId.get(lb.demoId);
-        if (tid && !activeFilter.has(tid)) { if (lb.shown !== false) { lb.el.style.display = 'none'; lb.shown = false; } continue; }
-      }
+    // Keep each label at the actual point. Cull collisions with higher-priority
+    // towns instead of shifting a label to a neighbouring valley.
+    for (const lb of selected ? [selected, ...labels] : labels) {
+      if (lb === selected && taken[0]?.lb === selected) continue;
+      const hidden = activeFilter && !activeFilter.has(demoToTownId.get(lb.demoId));
       v3.copy(lb.pos).project(camera);
-      const vis = v3.z < 1 && Math.abs(v3.x) < 1.04 && Math.abs(v3.y) < 1.04 && (lb.isDemo || camDist < 128);
-      if (!vis) { if (lb.shown !== false) { lb.el.style.display = 'none'; lb.shown = false; } continue; }
-      let sx = (v3.x * .5 + .5) * cw, sy = (-v3.y * .5 + .5) * ch;
-      if (!lb.isDemo) {
-        if (hitTaken(sx, sy, 36, 26)) { if (lb.shown !== false) { lb.el.style.display = 'none'; lb.shown = false; } continue; }
-      } else {
-        const hh = 26;
-        let placed = !hitTaken(sx, sy, lb.hw, hh);
-        if (!placed) {
-          for (const dy of [-25, 25, -48, 48]) {
-            if (sy + dy > 26 && sy + dy < ch - 26 && !hitTaken(sx, sy + dy, lb.hw, hh)) { sy += dy; placed = true; break; }
-          }
-        }
-        if (!placed && camDist > 68 && !activeFilter) { if (lb.shown !== false) { lb.el.style.display = 'none'; lb.shown = false; } continue; }
-        taken.push({x: sx, y: sy, hw: lb.hw});
-      }
-      if (lb.shown !== true) { lb.el.style.display = ''; lb.shown = true; }
-      const tr = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
+      const x = (v3.x * .5 + .5) * cw, y = (-v3.y * .5 + .5) * ch;
+      const visible = !hidden && v3.z > -1 && v3.z < 1 && (lb.isDemo || camDist < 95)
+        && x > lb.hw + 4 && x < cw - lb.hw - 4 && y > lb.h + 6 && y < ch - 4
+        && !taken.some(q => Math.abs(q.x - x) < q.lb.hw + lb.hw + 8
+          && y - lb.h < q.y + 7 && q.y - q.lb.h < y + 7);
+      if (lb.shown !== visible) { lb.el.style.display = visible ? '' : 'none'; lb.shown = visible; }
+      if (!visible) continue;
+      taken.push({lb, x, y});
+      const tr = `translate(${(x - lb.hw).toFixed(1)}px, ${(y - lb.h).toFixed(1)}px)`;
       if (lb.tr !== tr) { lb.tr = tr; lb.el.style.transform = tr; }
     }
   }
@@ -541,7 +568,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     raf = requestAnimationFrame(frame);
     if (!running || document.hidden) return;
     if (flight) {
-      const k = Math.min(1, (now - flight.start) / flight.ms);
+      const k = reduce && !tourStops ? 1 : Math.min(1, (now - flight.start) / flight.ms);
       const e = k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
       camera.position.lerpVectors(flight.p0, flight.p1, e);
       controls.target.lerpVectors(flight.t0, flight.t1, e);
@@ -553,7 +580,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
       dirty = true; labelsDirty = true;
     }
     controls.update();
-    if (selGroup.visible && (dirty || now - lastPulse >= 50)) {
+    if (!reduce && selGroup.visible && (dirty || now - lastPulse >= 80)) {
       lastPulse = now;
       const s = 1 + Math.sin(now * .0045) * .22;
       selRing.scale.set(s, s, 1);
@@ -580,7 +607,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     stopFlight: stopTour,
     reset() {
       if (tourStops) stopTour();
-      flight = {p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(6, 76, 86), t1: new THREE.Vector3(0, 2.2, 2), start: performance.now(), ms: 850};
+      flight = {p0: camera.position.clone(), t0: controls.target.clone(), p1: home.clone(), t1: centre.clone(), start: performance.now(), ms: 850};
     },
     dispose() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls.dispose(); renderer.dispose(); },
   };

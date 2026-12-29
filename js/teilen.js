@@ -53,7 +53,7 @@ export async function readAnswers(text) {
 // ---------- the finished world ----------
 // A plan names real places by their number in the class's map ("s4"). Another
 // device may load a slightly different map, so the link says what each number meant.
-const anchorsOf = plan => new Set([...plan.places.map(p => p.anchor), ...plan.districts.map(d => d.anchor), ...plan.changes.map(c => c.feature)].filter(Boolean));
+const anchorsOf = plan => new Set([...plan.places.map(p => p.anchor), ...plan.districts.map(d => d.anchor), ...plan.changes.map(c => c.feature), ...(plan.strategies || []).map(s => s.anchor)].filter(Boolean));
 export function packWorld(bundle, cat = []) {
   const ids = anchorsOf(bundle.plan), p = bundle.place || {};
   return pack({w: 1, l: bundle.lang, g: bundle.generatedAt, n: bundle.answerCount, plan: bundle.plan,
@@ -76,7 +76,8 @@ export function translatePlan(plan, refs, cat) {
   }
   const at = id => same.get(id) || null;
   const changes = plan.changes.filter(c => at(c.feature)).map(c => ({...c, feature: at(c.feature)})), gone = new Set(plan.changes.map(c => c.id).filter(id => !changes.some(c => c.id === id)));
-  return {...plan, changes, places: plan.places.map(p => ({...p, anchor: at(p.anchor)})), districts: plan.districts.map(d => ({...d, anchor: at(d.anchor)})), tour: plan.tour.filter(s => !gone.has(s.place))};
+  return {...plan, changes, places: plan.places.map(p => ({...p, anchor: at(p.anchor)})), districts: plan.districts.map(d => ({...d, anchor: at(d.anchor)})), tour: plan.tour.filter(s => !gone.has(s.place)),
+    strategies: (plan.strategies || []).map(s => ({...s, anchor: at(s.anchor), place: gone.has(s.place) ? null : s.place}))};
 }
 
 // ---------- links and QR codes ----------

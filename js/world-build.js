@@ -4,6 +4,7 @@
 // place from open data (world-real.js). Shared here: placing the children's
 // ideas, cable car, lamps, trees and everything that moves. No coordinates
 // come from the plan; layout is derived deterministically from its ids.
+import {MAX_IDEAS} from './ideen.js';
 import * as THREE from '../vendor/three.js';
 import {Kit, BUILD, FOOT, ICON, C, alpineHouse, flatBuilding, bike, car, human, animalKid, kidArm} from './prefabs.js';
 import {KIND, windowGeometry} from './kit.js';
@@ -106,7 +107,7 @@ function traceRiver(base, axis, R) {
 
 // ---------- the build ----------
 export function buildWorld(plan, place, dem, {site = null, terrain = null, lite = false, deferFuture = false} = {}) {
-  const seed = hash(plan.title + plan.places.map(p => p.id).join());
+  const seed = hash(plan.title + plan.places.filter(p => p.type !== 'voice').map(p => p.id).join());
   const rand = rng(seed);
   const season = plan.setting.season;
   const root = new THREE.Group(); U.uWhite.value = season === 'winter' ? 1 : 0;
@@ -151,7 +152,7 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
       futureRoot.add(group);
       if (at.upgrade) { // a real building that becomes this place: no new model
         taken.push({x: at.x, z: at.z, r: at.foot || foot * .5});
-        copies.push({x: at.x, z: at.z, group, upgrade: true});
+        copies.push({x: at.x, z: at.z, group, upgrade: true, tree: at.tree});
         top = Math.max(top, at.top);
         continue;
       }
@@ -323,7 +324,7 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
     const ch = c.ch, y = H(c.x, c.z);
     const d = districts.find(dd => Math.hypot(c.x - dd.x, c.z - dd.z) < dd.r) || centerD;
     const group = new THREE.Group(); group.position.set(c.x, y, c.z); futureRoot.add(group);
-    placesOut.push({p: {id: ch.id, name: ch.title, description: ch.text, why: '', theme: ch.theme, wild: false, count: 1, contributors: ch.contributors, type: 'change', change: ch.change, size: 'medium'},
+    placesOut.push({p: {id: ch.id, name: ch.title, description: ch.text, why: '', theme: ch.theme, wild: false, count: 1, contributors: ch.contributors, type: 'change', change: ch.change, size: 'medium', ...(ch.strategy ? {strategy: ch.strategy} : {})},
       d, copies: [{x: c.x, z: c.z, group, upgrade: true}], foot: c.o.kind === 'area' ? Math.min(120, Math.sqrt(c.o.m2) * .6) : 40, icon: CHANGE_ICON[ch.change] || '✨', top: y + 10, change: true, feature: c.o});
   }
 
@@ -491,6 +492,7 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
   }
 
   // ---------- the pupils stand beside their ideas ----------
+  const speakers = p => p.strategy?.who ? [p.strategy.who] : (p.contributors || []).slice(0, 3); // an example strategy brings its own figure
   const kids = [], kidGeos = new Map();
   const getKidGeo = (emoji, shirt) => {
     const key = emoji + '|' + shirt;
@@ -506,28 +508,29 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
   const kidMat = F(matMain);
   const SHIRT = [C.red, C.blue, C.yellow, C.green, C.purple, C.orange, '#2f9c95', C.pink];
   const blocked = (x, z) => (G.solidAt?.(x, z) || G.solidAt?.(x + 1.2, z) || G.solidAt?.(x - 1.2, z) || G.solidAt?.(x, z + 1.2) || G.solidAt?.(x, z - 1.2)) || wet(x, z, 1) || G.onTrack?.(x, z) || solids.some(o => Math.hypot(o.x - x, o.z - z) < o.r + .8) || kids.some(q => Math.hypot(q.x - x, q.z - z) < 1.7) || trees.some(q => !(q.dy > 4) && Math.abs(q.x - x) < 1.4 && Math.abs(q.z - z) < 1.4);
+  function addSpeakers(pl) {
+    const c = pl.copies[0], front = c.ry ?? Math.atan2(centerD.x - c.x, centerD.z - c.z);
+    speakers(pl.p).forEach((name, i) => {
+      const emoji = String(name).split(' ')[0], r0 = c.tree ? 11 : c.upgrade ? 2 : /^(swimming_pond|water_retention)$/.test(pl.p.type) ? pl.foot : pl.foot > 24 && SOFT.has(pl.p.type) ? 5 : Math.max(4, pl.foot * .72);
+      let at = null;
+      for (let r = r0; r < r0 + 45 && !at; r += 2) for (const da of [.35, -.35, .8, -.8, 1.3, -1.3, 2, -2, 2.7]) {
+        const a = front + (da + i * .5) * Math.min(1.4, 9 / r + .25), x = c.x + Math.sin(a) * r, z = c.z + Math.cos(a) * r;
+        if (!blocked(x, z) && slopeAt(x, z) < 24) { at = {x, z, ry: a}; break; }
+      }
+      if (!at) return;
+      const id = hash(name), shirt = SHIRT[id % SHIRT.length], g = new THREE.Group();
+      g.visible = false;
+      g.scale.setScalar(1.12);
+      const y = Math.max(H(at.x, at.z) + .04, G.deckAt?.(at.x, at.z) ?? -1e9); g.position.set(at.x, y, at.z); g.rotation.y = at.ry;
+      futureRoot.add(g); kids.push({g, shirt, name, emoji, pl, n: i, x: at.x, z: at.z, y, ry: at.ry, ph: (id % 100) / 16});
+    });
+  }
   futureTasks.push(() => {
-    for (const pl of placesOut) {
-      const c = pl.copies[0], front = c.ry ?? Math.atan2(centerD.x - c.x, centerD.z - c.z);
-      (pl.p.contributors || []).slice(0, 3).forEach((name, i) => {
-        const emoji = String(name).split(' ')[0], r0 = c.upgrade ? 2 : /^(swimming_pond|water_retention)$/.test(pl.p.type) ? pl.foot : pl.foot > 24 && SOFT.has(pl.p.type) ? 5 : Math.max(4, pl.foot * .72);
-        let at = null;
-        for (let r = r0; r < r0 + 45 && !at; r += 2) for (const da of [.35, -.35, .8, -.8, 1.3, -1.3, 2, -2, 2.7]) {
-          const a = front + (da + i * .5) * Math.min(1.4, 9 / r + .25), x = c.x + Math.sin(a) * r, z = c.z + Math.cos(a) * r;
-          if (!blocked(x, z) && slopeAt(x, z) < 24) { at = {x, z, ry: a}; break; }
-        }
-        if (!at) return;
-        const id = hash(name), shirt = SHIRT[id % SHIRT.length], g = new THREE.Group();
-        g.visible = false;
-        g.scale.setScalar(1.12);
-        const y = Math.max(H(at.x, at.z) + .04, G.deckAt?.(at.x, at.z) ?? -1e9); g.position.set(at.x, y, at.z); g.rotation.y = at.ry;
-        futureRoot.add(g); kids.push({g, shirt, name, emoji, pl, x: at.x, z: at.z, y, ry: at.ry, ph: (id % 100) / 16});
-      });
-    }
+    for (const pl of placesOut) if (!pl.customUser) addSpeakers(pl);
   });
 
   // soft contact shadows under everything that moves (the sun's shadow map is only redrawn when needed)
-  const maxKids = placesOut.reduce((s, pl) => s + Math.min(3, (pl.p.contributors || []).length), 0);
+  const maxKids = MAX_IDEAS + placesOut.reduce((s, pl) => s + speakers(pl.p).length, 0);
   const blobs = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 14).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7,
     vertexShader: 'varying vec2 vP; void main(){ vP = position.xz; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }',
     fragmentShader: 'varying vec2 vP; void main(){ gl_FragColor = vec4(.03, .05, .08, .5 * smoothstep(1., .35, length(vP))); }'}), movers.length + maxKids);
@@ -667,7 +670,7 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
       id: item.id, district: centerD.id, type: item.type || 'park', shape: item.shape || 'none', color: item.color || null,
       name: item.name || 'Meine Idee', description: item.description || '', why: item.why || '',
       theme: item.theme || 'community', wild: Boolean(item.wild), size: item.size || 'medium', count: 1,
-      contributors: item.contributors || ['✨ Du'], customUser: true,
+      contributors: item.contributors || ['✨ Du'], strategy: item.strategy || null, customUser: true,
     };
     const x = item.x, z = item.z, baseY = H(x, z), ry = Math.atan2(centerD.x - x, centerD.z - z);
     const s = SIZE_K[p.size] || 1, foot = (FOOT[p.type] || 14) * s;
@@ -676,7 +679,8 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
     futureRoot.add(group);
     const cos = Math.cos(ry), sin = Math.sin(ry);
     const kit = new Kit((lx, lz) => H(x + lx * cos + lz * sin, z - lx * sin + lz * cos) - baseY);
-    (BUILD[p.type] || BUILD.custom)(kit, rng(hash(p.id)), s, p, {solar: true, green: true, wood: true});
+    // A speech at an existing landmark adds only a figure, preserving the site.
+    if (p.type !== 'voice') (BUILD[p.type] || BUILD.custom)(kit, rng(hash(p.id)), s, p, {solar: true, green: true, wood: true});
     const mesh = toMesh(kit, F(matMain)); if (mesh) { mesh.userData.place = p; group.add(mesh); }
     const win = toWindows(kit, F(matWin)); if (win) group.add(win);
     if (kit.trees.length) {
@@ -699,6 +703,14 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
     if (kit.bob) { const bb = {group, base: group.position.y, amp: kit.bob, ph: rand() * 6}; bobbers.push(bb); group.userData.bob = bb; }
     const top = Math.max(baseY + 8, Number.isFinite(kit.maxY) ? baseY + kit.maxY : baseY + 8);
     const pl = {p, d: centerD, copies: [{x, z, group, ry}], foot, icon: ICON[p.type] || '✨', top, customUser: true};
+    if (p.strategy) {
+      if (p.type === 'voice') {
+        pl.copies[0].upgrade = true;
+        const b = G.solidAt?.(x, z);
+        if (b?.top) pl.top = Math.max(pl.top, b.top + 4);
+      }
+      addSpeakers(pl);
+    }
     placesOut.push(pl);
     stale = true;
     return pl;
@@ -708,6 +720,17 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
     const idx = placesOut.findIndex(q => q.p.id === id && q.customUser);
     if (idx < 0) return false;
     const pl = placesOut.splice(idx, 1)[0];
+    const at = kids.findIndex(k => k.pl === pl);
+    if (at >= 0) {
+      kids[at].g.removeFromParent();
+      kids.splice(at, 1);
+      // Ray picking and the shadow instances are indexed by the figure list.
+      for (let j = at; j <= kids.length; j++) {
+        if (kids[j]?.m) kids[j].m.userData.kid = j;
+        blobs.setMatrixAt(movers.length + j, none);
+      }
+      blobs.instanceMatrix.needsUpdate = true;
+    }
     const grp = pl.copies[0]?.group;
     if (grp) {
       grp.removeFromParent();

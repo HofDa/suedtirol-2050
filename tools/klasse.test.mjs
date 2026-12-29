@@ -11,6 +11,7 @@ import {PLAN_SCHEMA, checkPlan} from '../js/plan.js';
 import {buildUserMessage} from '../js/prompt.js';
 import {synthesizeFromAnswers} from '../js/sofortplan.js';
 import {unpackSite, catalog, nameSpots, whatIsAt} from '../js/geo.js';
+import {TILES} from '../js/entdecken-kacheln.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = async f => JSON.parse(await readFile(path.join(ROOT, f), 'utf8'));
@@ -28,7 +29,7 @@ test('every question, station and fact is complete in three languages', () => {
 });
 
 test('saved answers depend on these ids: they may grow, never change', () => {
-  const known = ['love', 'bother', 'climate', 'nature', 'energy', 'move', 'home', 'food', 'work', 'together', 'care', 'decide', 'dilemma', 'ai', 'data', 'morning', 'wild', 'start', 'message'];
+  const known = ['love', 'bother', 'climate', 'strategy', 'nature', 'energy', 'move', 'home', 'food', 'work', 'together', 'care', 'decide', 'dilemma', 'ai', 'data', 'morning', 'wild', 'start', 'message'];
   known.forEach(id => assert.ok(ids(QUESTIONS).includes(id), id)); assert.deepEqual(OWN_IDS, ['owna', 'ownb', 'ownc']);
 });
 
@@ -75,7 +76,7 @@ test('the instant builder turns the examples into a fair world in each language'
     const {plan} = synthesizeFromAnswers(sets[l], site, {name: 'Brixen', realMap: true, E: site.E, N: site.N}, l);
     const {errors, warnings} = checkPlan(plan); assert.deepEqual([errors, warnings], [[], []], l);
     for (const topic of ['together', 'decisions', 'ai']) assert.ok(plan.agreements.some(a => a.topic === topic), `${l}: ${topic}`);
-    const nicks = new Set(sets[l].map(a => a.nick)), named = [...plan.places, ...plan.agreements].flatMap(p => p.contributors);
+    const nicks = new Set(sets[l].map(a => a.nick)), named = [...plan.places, ...plan.agreements, ...plan.strategies].flatMap(p => p.contributors);
     assert.ok(named.every(n => nicks.has(n)), l + ': only pupils who are there'); assert.equal(new Set(named).size, nicks.size, l + ': everyone is in it');
   }
 });
@@ -100,6 +101,7 @@ test('the classroom server, from setting up to deleting', async t => {
   const page = p => fetch(`http://127.0.0.1:${PORT}/${p}`).then(r => r.status);
   await mkdir(path.join(ROOT, 'eingang'), {recursive: true}); const secret = await mkdtemp(path.join(ROOT, 'eingang', 'test-')); await writeFile(path.join(secret, 'klasse.json'), '{}');
   t.after(async () => { await rm(secret, {recursive: true, force: true}); await rmdir(path.join(ROOT, 'eingang')).catch(() => {}); }); // the folder stays if classes are in it
+  assert.equal(await page(`data/entdecken/${[...TILES][0]}.json`), 200, 'the places of today');
   assert.deepEqual([await page('welten/index.json'), await page(`eingang/${path.basename(secret)}/klasse.json`), await page(`./eingang%2F${path.basename(secret)}%2Fklasse.json`)], [200, 404, 404], 'answers sent in are not served');
   const {code, key} = await call('POST', 'classes', {place: {name: 'Klausen'}, lang: 'de', questions: 'custom', pick: ['love', 'nix'], own: ['a', 'b', 'c', 'd'], dictation: 'yes'});
   const c = await call('GET', 'classes/' + code); assert.deepEqual([c.pick, c.own, c.dictation, c.key], [['love'], ['a', 'b', 'c'], false, undefined]);

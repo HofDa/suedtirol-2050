@@ -4,15 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unser Ort 2050 · Seite nicht gefunden</title>
-<style>body{font:18px/1.5 system-ui,sans-serif;background:#f3f8f3;color:#1d3b30;display:grid;place-items:center;min-height:90vh;margin:0;padding:20px;text-align:center}a{color:#2f7d55;font-weight:700}</style>
+<meta name="robots" content="noindex">
+<base href="/suedtirol-2050/">
+<link rel="icon" href="img/zeichen.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #faf8f0; color: #173c32; font: 1.1rem/1.5 system-ui, sans-serif; }
+  main { max-width: 32rem; padding: 2rem; }
+  a { color: #00664d; font-weight: 700; text-underline-offset: .2em; }
+  #home { display: inline-flex; gap: .6rem; align-items: center; text-decoration: none; }
+  h1 { font-size: clamp(1.75rem, 5vw, 2.6rem); line-height: 1.12; margin-block: 1.25rem 1rem; }
+  p { margin: .5rem 0; }
+  .map { display: inline-block; margin-top: 1rem; background: #00664d; color: white; padding: .8rem 1.2rem; border-radius: .75rem; text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+</style>
 </head>
 <body>
 <main>
-  <p style="font-size:4rem;margin:0" aria-hidden="true">🧭</p>
-  <h1>Diese Seite gibt es nicht</h1>
-  <p lang="it">Questa pagina non esiste.</p>
-  <p lang="en">This page does not exist.</p>
-  <p><a id="home" href="/suedtirol-2050/">Unser Ort 2050</a></p>
+  <a id="home" href="./"><img src="img/zeichen.svg" width="40" height="40" alt="">Unser Ort 2050</a>
+  <h1>Diese Seite ist nicht verfügbar.</h1>
+  <p>Wählt eure Gemeinde auf der Südtirolkarte.</p>
+  <p lang="it">La pagina non è disponibile. Scegliete il vostro comune sulla mappa dell’Alto Adige.</p>
+  <p lang="en">This page is unavailable. Find your town on the South Tyrol map.</p>
+  <a class="map" href="suedtirol.html">Südtirol · <span lang="it">Alto Adige</span> <span aria-hidden="true">→</span></a>
 </main>
 </body>
 </html>

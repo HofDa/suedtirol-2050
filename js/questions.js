@@ -16,7 +16,7 @@ const S = (de, it, en) => ({de: de.split(' | ').filter(Boolean), it: it.split(' 
 export const CHAPTERS = [
   {id: 'today', e: '📍',
     name: T('Unser Ort heute', 'Il nostro paese oggi', 'Our place today'),
-    intro: T('Du kennst deinen Ort am besten. Was soll bleiben, was nervt?', 'Il tuo paese lo conosci meglio di tutti. Che cosa deve restare, che cosa non va?', 'You know your place best. What should stay, what gets on your nerves?'),
+    intro: T('Betrachte einen Baum, ein altes Gebäude oder einen Treffpunkt. Was siehst und hörst du? Wer kommt hier gut zurecht, wer weniger?', 'Osserva un albero, un edificio storico o un luogo di ritrovo. Che cosa vedi e senti? Chi si trova bene qui e chi fa più fatica?', 'Look at a tree, a historic building or a meeting place. What can you see and hear? Who feels welcome here? Who might find it difficult to get around?'),
     facts: []},
   {id: 'climate', e: '🌡️',
     name: T('Klima und Natur', 'Clima e natura', 'Climate and nature'),
@@ -89,18 +89,24 @@ export const CHAPTERS = [
 export const QUESTIONS = [
   // --- today ---
   {id: 'love', ch: 'today', e: '💚', short: true, pin: true,
-    q: T('Was magst du heute an deinem Ort am liebsten?', 'Che cosa ti piace di più del tuo paese oggi?', 'What do you like most about your place today?'),
-    help: T('Das soll es 2050 auf jeden Fall noch geben.', 'Questo deve esserci ancora nel 2050.', 'This should definitely still be there in 2050.'),
+    q: T('Was hast du hier entdeckt, das es auch 2050 noch geben soll?', 'Che cosa hai scoperto qui che vorresti trovare anche nel 2050?', 'What did you notice here that you want to keep for 2050?'),
+    help: T('Beschreibe eine Kleinigkeit, die dir wichtig ist. Wem hilft sie?', 'Descrivi un piccolo dettaglio che ti sta a cuore. A chi è utile?', 'Describe a detail that matters to you. Who benefits from it?'),
     sparks: S('die Berge | der Dorfplatz | meine Freunde | der Bach | das Schwimmbad | die Ruhe', 'le montagne | la piazza | i miei amici | il torrente | la piscina | la tranquillità', 'the mountains | the village square | my friends | the stream | the pool | the quiet')},
   {id: 'bother', ch: 'today', e: '🤔', short: true, pin: true,
     q: T('Was stört dich heute, oder was fehlt dir?', 'Che cosa ti dà fastidio oggi o che cosa ti manca?', 'What bothers you today, or what is missing?'),
-    help: T('Ehrlich sein ist hier genau richtig.', 'Qui puoi essere sincero/a.', 'Being honest is exactly right here.'),
+    help: T('Denk an eine bestimmte Stelle. Was ist dort zum Beispiel bei Hitze oder Regen schwierig? Für wen?', 'Pensa a un punto preciso. Che cosa diventa difficile quando fa caldo o piove? Per chi?', 'Think of a specific spot. What gets difficult there in the heat or rain? For whom?'),
     sparks: S('zu viel Verkehr | kein Treffpunkt für Jugendliche | der Bus fährt selten | zu heiß im Sommer | Wohnungen sind teuer | niemand fragt uns', 'troppo traffico | nessun ritrovo per giovani | pochi autobus | troppo caldo d’estate | case troppo care | nessuno ci chiede niente', 'too much traffic | nowhere for teens to meet | buses are rare | too hot in summer | homes cost too much | nobody asks us')},
   // --- climate and nature ---
-  {id: 'climate', ch: 'climate', e: '🌦️', short: true, pin: true,
+  {id: 'climate', ch: 'climate', e: '🌦️', pin: true,
     q: T('Heiße Sommer, Starkregen, weniger Schnee: Wie schützt sich euer Ort 2050, und wie bleibt es dort angenehm?', 'Estati calde, piogge forti, meno neve: come si protegge il paese nel 2050 e come resta piacevole viverci?', 'Hot summers, heavy rain, less snow: how does your place protect itself in 2050 and stay pleasant?'),
     kid: {q: T('Im Sommer ist es sehr heiß, und manchmal regnet es ganz stark. Was hilft den Menschen in deinem Ort?', 'D’estate fa molto caldo e a volte piove fortissimo. Che cosa aiuta le persone del tuo paese?', 'In summer it is very hot, and sometimes it rains really hard. What helps the people in your place?')},
     sparks: S('viele Schattenbäume | Wasser auf den Plätzen | Schutzwald | Flächen, die Regen schlucken | grüne Dächer | ein kühler Raum für alle', 'tanti alberi d’ombra | acqua nelle piazze | bosco di protezione | superfici che assorbono la pioggia | tetti verdi | una stanza fresca per tutti', 'lots of shade trees | water on the squares | protective forest | ground that soaks up rain | green roofs | a cool room for everyone')},
+  {id: 'strategy', ch: 'climate', e: '💬', short: true, pin: true,
+    q: T('Wie machen wir diesen Ort bis 2050 klimafit?', 'Come prepariamo questo luogo ai cambiamenti del clima entro il 2050?', 'How could we prepare this place for a changing climate by 2050?'),
+    help: T('Was würdet ihr zuerst tun, mit wem und für wen? Schreibt ein bis zwei Sätze für die Sprechblase eurer Figur. Beginnt mit „Wir …“', 'Che cosa fareste per prima cosa, con chi e per chi? Scrivete una o due frasi per il fumetto del vostro personaggio. Iniziate con «Noi …»', 'What would you do first, with whom and for whom? Write one or two sentences for your character’s speech bubble. Start with “We …”'),
+    kid: {q: T('Was können wir hier tun, wenn es heiß ist oder stark regnet?', 'Che cosa possiamo fare qui quando fa caldo o piove forte?', 'What can we do here when it is hot or rains hard?'),
+      help: T('Wem hilft das? Sag es mit „Wir …“', 'A chi serve? Dillo con «Noi …»', 'Who will it help? Start with “We …”')},
+    sparks: S('es ist zu heiß: Bäume und Trinkwasser | bei Starkregen läuft alles über: Asphalt aufreißen | der alte Baum hat Durst: Gießdienst | zu viele Autos: Schulweg ohne Autos | allein bei Hitze: Nachbarn besuchen', 'fa troppo caldo: alberi e acqua da bere | con le piogge forti si allaga tutto: togliere l’asfalto | il vecchio albero ha sete: turni per annaffiare | troppe auto: strada scolastica senza auto | soli con il caldo: visitare i vicini', 'it is too hot: trees and drinking water | heavy rain floods everything: tear up asphalt | the old tree is thirsty: watering duty | too many cars: a way to school without cars | alone in the heat: visit the neighbours')},
   {id: 'nature', ch: 'climate', e: '🦋', pin: true,
     q: T('Wo haben Tiere und Pflanzen Platz?', 'Dove trovano spazio animali e piante?', 'Where is there room for animals and plants?'),
     sparks: S('Blumenwiesen | der Bach darf wild sein | Brücke für Tiere | Bienenstöcke | mehr Wald', 'prati fioriti | il torrente torna selvaggio | ponte per animali | arnie | più bosco', 'flower meadows | the stream can run wild | a bridge for animals | beehives | more forest')},
@@ -177,7 +183,7 @@ const ownQuestions = cls => (cls?.own || []).map((text, i) => ({id: OWN_IDS[i], 
 const order = list => { const at = q => CHAPTERS.findIndex(c => c.id === q.ch); return list.map((q, i) => [q, i]).sort((a, b) => at(a[0]) - at(b[0]) || a[1] - b[1]).map(x => x[0]); };
 
 // The questions this class is asked, in order.
-const MINI = ['love', 'climate', 'care', 'decide', 'ai', 'wild'];
+const MINI = ['love', 'strategy', 'care', 'decide', 'ai', 'wild'];
 export const SETS = {mini: QUESTIONS.filter(q => MINI.includes(q.id)), short: QUESTIONS.filter(q => q.short), long: QUESTIONS};
 export function questionsFor(cls) {
   const picked = cls?.questions === 'custom' ? QUESTIONS.filter(q => (cls.pick || []).includes(q.id)) : SETS[cls?.questions] || SETS.short;

@@ -216,6 +216,12 @@ export const BUILD = {
     for (let i = 0; i < 17; i++) { const row = i % 4, a = Math.PI / 2 + ((i * .618) % 1 - .5) * 1.7, R = 10.1 + row * 1.9, x = Math.cos(a) * R, z = Math.sin(a) * R; person(k, x, z, pal[i % 7], {sit: true, ry: Math.atan2(-x, -z - 5), y: .7 + row * .42 - .42 + (y - k.ground(x, z)), arms: i % 5 === 0 ? 'up' : 'down'}); }
     for (const q of [-1, 1]) { k.tree(q * 14.5, -5, 'leaf', 1.1); lamp(k, q * 9.6, 2); } person(k, -2, 2.4, C.pink, {kid: true, arms: 'up', ry: 3.1}); person(k, 1.8, 3, C.orange, {kid: true, arms: 'up', ry: 2.8});
   },
+  // where a strategy is told but nothing is built: a small wooden stage with a speech bubble on a post
+  voice(k) {
+    const y = k.ground(0, 0); k.cyl(2.3, 2.45, .34, C.woodLight, 0, y, 0, 20); k.cyl(2.45, 2.55, .16, C.wood2, 0, y - .04, 0, 20);
+    k.pipe(.07, .08, 3.1, C.wood2, -1.35, y + .3, -1.1, 7); k.loaf(2.1, 1.25, .16, .3, '#ffffff', -1.35, y + 2.7, -1.0); k.plate([[-.3, 0], [.28, 0], [.34, -.5]], .1, '#ffffff', -1.0, y + 2.74, -.98);
+    for (let i = 0; i < 3; i++) k.ball(.13, C.green, -1.85 + i * .5, y + 3.32, -.88, 1, 10);
+  },
   landmark(k, r, s, p) {
     const y = k.ground(0, 0), name = (p?.name || '').toLowerCase();
     if (/burg|schloss|castel|castle|turm|tower|torre|ruin/.test(name)) {
@@ -847,7 +853,7 @@ export const FOOT = {
   water_retention: 30, rain_garden: 12, shade_trees: 20, cooling_fountain: 9, mudflow_barrier: 30,
   playground: 12, sports_field: 32, swimming_pond: 28, skate_park: 14, climbing_wall: 9, bike_park: 28,
   workshop: 12, coworking: 12, factory: 26, custom: 18,
-  council_circle: 13, idea_wall: 9, neighbour_help: 13, digital_lab: 13, data_center: 17,
+  council_circle: 13, idea_wall: 9, neighbour_help: 13, digital_lab: 13, data_center: 17, voice: 4,
 };
 
 export const ICON = {
@@ -861,5 +867,5 @@ export const ICON = {
   water_retention: '🌧️', rain_garden: '🌿', shade_trees: '🌳', cooling_fountain: '💦', mudflow_barrier: '⛰️',
   playground: '🛝', sports_field: '⚽', swimming_pond: '🏊', skate_park: '🛹', climbing_wall: '🧗', bike_park: '🚵',
   workshop: '🪚', coworking: '💻', factory: '🏭', custom: '✨',
-  council_circle: '🗳️', idea_wall: '💡', neighbour_help: '🫶', digital_lab: '🤖', data_center: '🖥️',
+  council_circle: '🗳️', idea_wall: '💡', neighbour_help: '🫶', digital_lab: '🤖', data_center: '🖥️', voice: '💬',
 };

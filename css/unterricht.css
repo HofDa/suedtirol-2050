@@ -28,9 +28,29 @@
 .paper .mapsheet { margin-top: 26px; break-before: page; }
 .paper .pinmap canvas { height: auto; aspect-ratio: 1; }
 .srcs a { overflow-wrap: anywhere; }
+.walkmap { display: block; width: 100%; height: auto; border: 1.5px solid #9fb3a8; border-radius: 12px; margin: 10px 0; }
+.teacher { background: #fff7df; border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; }
+.small-print { font-size: .86rem; color: var(--soft); margin: 6px 0; }
+.walk .stop { break-inside: avoid; margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); }
+.walk .stop h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.walk .stop h3 i { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 4px; border-radius: 50%; background: #e8590c; color: #fff; font-style: normal; font-size: .95rem; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.walk .stop h3 small { font-weight: 600; font-size: .82rem; color: var(--soft); }
+.walk .stop p { margin: 8px 0 0; }
+.walk .subj { color: var(--green); }
+.walk .ask b { color: #b8402e; }
+.walk .back { background: #eef6f0; border-radius: 12px; padding: 10px 14px; }
+.walk .legend { columns: 2; column-gap: 28px; margin: 4px 0 12px; }
+.walk .legend li { break-inside: avoid; font-weight: 700; }
+.walk .legend li::marker { color: #e8590c; }
+.walk .legend small { font-weight: 500; color: var(--soft); }
+.show { break-inside: avoid; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.show p { margin: 0 0 8px; }
+.show .draw { border: 1.5px solid #9fb3a8; border-radius: 12px; aspect-ratio: 1.2; }
+.show svg { width: 100%; height: auto; }
+@media (max-width: 620px) { .show { grid-template-columns: 1fr; } .paper .top-line { flex-wrap: wrap; } }
 @media print {
   @page { size: A4; margin: 15mm; }
-  html, body { background: #fff; }
+  :root, body { background: #fff; }
   body { font-size: 11pt; min-height: 0; }
   .wrap { max-width: none; padding: 0; }
   .top, .toc, .noprint, .zoom, .lead { display: none !important; }
@@ -41,6 +61,13 @@
   .letter { border: 0; padding: 0; }
   .cards { grid-template-columns: 1fr 1fr; }
   .paper .line { height: 9mm; }
+  :is(.walk, #strategie) .line { height: 7.5mm; }
+  #strategie .q { margin-top: 3mm; }
+  #strategie h3 { margin-top: 5mm; }
+  .show .draw { aspect-ratio: auto; height: 56mm; }
+  .show svg { height: 60mm; }
+  .walk .stop { margin-top: 5mm; padding-top: 3mm; }
+  .walkmap { print-color-adjust: exact; -webkit-print-color-adjust: exact; max-height: 150mm; width: auto; max-width: 100%; margin: 3mm auto; }
   a { color: inherit; }
 }
 .sheet h2, .sheet h3, .paper .st { break-after: avoid; }
@@ -48,5 +75,29 @@
   .sheet td { padding: 5px 10px 5px 0; }
   .sheet h3 { margin: 13px 0 4px; }
   .sheet li { margin: 3px 0; }
-  #plan { font-size: 10.5pt; }
+  #plan { font-size: 10.5pt; line-height: 1.3; }
+  #plan h3 { margin-top: 9px; font-size: 12pt; }
+  #plan td { padding-block: 4px; }
+  #plan ul, #plan p { margin-block: 5px; }
+}
+.field-sketch { border: 1.5px solid var(--line); min-height: 12cm; border-radius: 12px; }
+.decision-answer { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 4.5em; border: 1.5px solid var(--line); border-radius: 9px; margin-top: 6px; padding: 6px 9px; }
+.decision-answer:focus { outline: 2px solid var(--green); }
+.sheet { overflow-wrap: anywhere; }
+@media screen and (max-width: 620px) {
+  .sheet { padding: 16px; }
+  .sheet > header { flex-wrap: wrap; }
+  .walk .legend { columns: 1; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .sheet td:first-child { width: 52px; }
+  #set { display: flex; flex-wrap: wrap; }
+  .sheet table { table-layout: fixed; }
+}
+@media print {
+  .decision-answer { min-height: 19mm; margin: 0; border: none; line-height: 7mm; border-radius: 0; padding: 0; background: repeating-linear-gradient(transparent, transparent 6.7mm, #a5b3ab 6.7mm, #a5b3ab 7mm); print-color-adjust: exact; }
+  .decision-answer:empty { min-height: 21mm; }
+  #beschluss .q { margin-top: 2.5mm; }
+  .teacher { padding: 0; font-size: 9pt; margin: 0; }
+  .sheet tr { break-inside: avoid; }
+  .field-sketch { border-color: #444; }
 }

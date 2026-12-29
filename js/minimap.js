@@ -64,7 +64,7 @@ export class MiniMap {
     const cv = this.cv;
     if (!this.size) { const w = cv.clientWidth; if (!w) return; this.size = Math.round(w * Math.min(2, devicePixelRatio)); }
     const s = this.size;
-    const sig = `${Math.round(x)}|${Math.round(z)}|${(yaw * 30) | 0}|${Math.round(span)}|${dots.length}|${s}`;
+    const sig = `${Math.round(x)}|${Math.round(z)}|${(yaw * 30) | 0}|${Math.round(span)}|${dots.length}|${dots.reduce((n, d) => n + (d.on ? 1 : 0), 0)}|${s}`;
     if (sig === this._last) return;
     this._last = sig;
     if (cv.width !== s) cv.width = cv.height = s;

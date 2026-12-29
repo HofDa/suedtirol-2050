@@ -561,10 +561,24 @@ export function moveSite(raw, E, N, school = null) {
   return {...site, E, N, buildings, trees, roads: lines(site.roads), rails: lines(site.rails), waterways: lines(site.waterways), aerialways: lines(site.aerialways),
     water: areas(site.water), areas: areas(site.areas), quarters: spots(site.quarters),
     pois: spots(site.pois).map(({b, ...p}) => index.has(b) ? {...p, b: index.get(b)} : p),
+    ...(site.spots ? {spots: spots(site.spots)} : {}),
     school: school || Math.hypot(dx, dz) >= 1 ? {n: school, x: 0, z: 0} : site.school};
 }
 
 // Deterministic list of the features Claude may refer to. Same site → same ids.
+const NATURAL = new Set(['tree', 'grove', 'water', 'wet', 'rock', 'viewpoint', 'fountain', 'bridge']);
+const SPOT_LABEL = {tree: 'protected tree', grove: 'protected nature', water: 'protected water', wet: 'protected wetland', rock: 'protected rock', church: 'church', chapel: 'chapel', monastery: 'monastery', castle: 'castle', fort: 'historic gate, tower or wall', manor: 'historic manor house', house: 'historic house', inn: 'historic inn', public: 'historic public building', garden: 'historic garden',
+  sight: 'sight', farm: 'historic farm', mill: 'old mill, workshop or factory', wayside: 'wayside shrine', memorial: 'memorial', fountain: 'fountain', bridge: 'historic bridge', station: 'station', museum: 'museum', viewpoint: 'viewpoint'};
+// the building at a point, or the closest one a few steps away (the lists and the map differ a little)
+export function buildingAt(site, x, z, reach = 9) {
+  let best = null, bd = reach;
+  site.buildings.forEach((b, i) => {
+    const p = b.p; if (Math.abs(p[0] - x) > 90 || Math.abs(p[1] - z) > 90) return;
+    if (inRings([p], x, z)) { best = i; bd = -1; return; }
+    if (bd > 0) for (let j = 0, n = p.length; j < n; j += 2) { const ax = p[j], az = p[j + 1], dx = p[(j + 2) % n] - ax, dz = p[(j + 3) % n] - az, f = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(ax + dx * f - x, az + dz * f - z); if (d < bd) { bd = d; best = i; } }
+  });
+  return best;
+}
 export function catalog(rawSite) {
   const site = unpackSite(rawSite);
   if (!site) return [];
@@ -602,6 +616,8 @@ export function catalog(rawSite) {
     .filter(o => o.a.m2 > (o.a.k === 'playground' || o.a.k === 'square' ? 150 : o.a.k === 'parking' ? 700 : 2500) || o.a.n)
     .sort((p, q) => q.score - p.score).slice(0, 36);
   areas.forEach(({a, i, c}, j) => out.push({id: 'a' + (j + 1), kind: 'area', label: AREA_LABEL[a.k] || a.k, area: a.k, name: a.n || null, x: Math.round(c.x), z: Math.round(c.z), ai: i, m2: a.m2}));
+  // what there is to discover today (entdecken.js), with numbers of its own so that all others stay as they were
+  (site.spots || []).forEach((s, i) => { if (Math.max(Math.abs(s.x), Math.abs(s.z)) <= site.half) out.push({id: 'h' + (i + 1), kind: 'landmark', label: SPOT_LABEL[s.k] || 'sight', poi: 'monument', spot: i, name: s.n, x: s.x, z: s.z, b: NATURAL.has(s.k) ? null : buildingAt(site, s.x, s.z), r: 40}); });
   // a "next to" hint for unnamed things: nearest named street
   const named = out.filter(o => o.kind === 'street');
   for (const o of out) if (!o.name && named.length) {
@@ -619,6 +635,10 @@ export function catalog(rawSite) {
 export function whatIsAt(rawSite, cat, x, z) {
   const site = unpackSite(rawSite);
   if (!site) return null;
+  // A selected discovery can share a building with a more general OSM entry.
+  // Pupil marks are rounded to the closest metre when stored.
+  const selected = cat.find(o => o.spot !== undefined && Math.round(o.x) === Math.round(x) && Math.round(o.z) === Math.round(z));
+  if (selected) return selected;
   let best = null, bd = Infinity;
   const offer = (o, d, reach, weight = 1) => { if (d <= reach && d * weight < bd) { bd = d * weight; best = o; } };
   const toLine = p => { let m = Infinity; for (let i = 2; i < p.length; i += 2) { const ax = p[i - 2], az = p[i - 1], dx = p[i] - ax, dz = p[i + 1] - az, l = dx * dx + dz * dz || 1, f = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l)); m = Math.min(m, Math.hypot(ax + dx * f - x, az + dz * f - z)); } return m; };
@@ -654,8 +674,8 @@ export function describeSite(rawSite) {
   lines.push(`Today: ${site.buildings.length} buildings, ${Math.round(site.roads.filter(r => ROAD_RANK[r.c] >= 2).reduce((s, r) => s + lineLength(r.p), 0) / 1000)} km of streets, ${Math.round(count('parking') / 1000) / 10} ha of car parks, ${Math.round(count('orchard') / 10000)} ha orchards, ${Math.round(count('vineyard') / 10000)} ha vineyards, ${Math.round(count('forest') / 10000)} ha forest.`);
   if (site.school?.n) lines.push(`The school: "${site.school.n}".`);
   if (cat.centre.name) lines.push(`Town or village centre: "${cat.centre.name}", ${where(cat.centre)}.`);
-  for (const [kind, title] of [['quarter', 'Parts of the place'], ['landmark', 'Landmarks'], ['street', 'Streets'], ['water', 'Rivers and streams'], ['area', 'Open spaces and land']]) {
-    const list = cat.filter(o => o.kind === kind);
+  for (const [kind, title] of [['quarter', 'Parts of the place'], ['landmark', 'Landmarks'], ['spot', 'Protected nature and historic places (the class may have visited them on a walk)'], ['street', 'Streets'], ['water', 'Rivers and streams'], ['area', 'Open spaces and land']]) {
+    const list = cat.filter(o => ('spot' in o ? 'spot' : o.kind) === kind);
     if (list.length) { lines.push(''); lines.push(`${title}:`); lines.push(...list.map(line)); }
   }
   return lines.join('\n');
@@ -673,6 +693,7 @@ export function checkSite(raw) {
   if (!s.buildings.every(b => nums(b.p))) return 'Karte: Gebäude kaputt';
   if (!s.roads.every(r => nums(r.p) && typeof r.c === 'string')) return 'Karte: Straßen kaputt';
   if (!s.areas.every(a => Array.isArray(a.rings) && a.rings.every(nums))) return 'Karte: Flächen kaputt';
+  if (s.spots !== undefined && !(Array.isArray(s.spots) && s.spots.length <= 40 && s.spots.every(o => o && ['s', 'o'].includes(o.l) && nums([o.x, o.z]) && [o.k, o.n, o.it ?? '', o.sp ?? '', o.d ?? '', o.l ?? ''].every(v => typeof v === 'string' && v.length <= 80) && [o.y ?? 0, o.u ?? 0].every(Number.isFinite)))) return 'Karte: besondere Orte kaputt';
   for (const k of lists) for (const o of s[k]) if (o && typeof o === 'object' && 'n' in o && (typeof o.n !== 'string' || o.n.length > 80)) return 'Karte: Name zu lang';
   return null;
 }

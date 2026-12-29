@@ -1,7 +1,10 @@
-// South Tyrol places registry: ALL 116 curated 2050 flagship demos (100% of South Tyrol —
-// every single municipality across all 8 districts & all 8 Ladin valleys, plus 5 Italian worlds),
-// linked 1-to-1 with data/gemeinden.json and layered live site + terrain caching.
+// South Tyrol place registry. These 116 map centres and example worlds
+// correspond to the municipalities in data/gemeinden.json.
 
+// The finder needs only the town index. Keep the map decoder out of its startup path.
+const attachSpots = async site => (await import('./entdecken.js')).attachSpots(site);
+
+// The capital is a district of its own.
 export const DISTRICTS = {
   bozen: {de: 'Bozen', it: 'Bolzano', en: 'Bolzano'},
   burggrafenamt: {de: 'Burggrafenamt', it: 'Burgraviato', en: 'Burggrafenamt'},
@@ -45,7 +48,7 @@ export const DEMOS = {
     worldUrl: 'demo/schlanders-welt.json', siteUrl: 'demo/schlanders-site.json', E: 635687, N: 5165515, g: 'vinschgau',
   },
   urtijei: {
-    id: 'urtijei', icon: '⛰️', aliases: ['urtijei', 'urtijëi', 'ortisei', 'st_ulrich', 'st-ulrich', 'st. ulrich'],
+    id: 'urtijei', icon: '⛰️', aliases: ['st_ulrich_in_groeden', 'urtijei', 'urtijëi', 'ortisei', 'st_ulrich', 'st-ulrich', 'st. ulrich'],
     name: {de: 'St. Ulrich (Urtijëi)', it: 'Ortisei (Urtijëi)', en: 'Ortisei / Urtijëi'},
     tagline: {de: 'Grünes Dolomitendorf in Gröden · 17 Ideen', it: 'Paese verde nelle Dolomiti · 17 idee', en: 'Green Dolomite village in Val Gardena · 17 ideas'},
     worldUrl: 'demo/urtijei-welt.json', siteUrl: 'demo/urtijei-site.json', E: 704602, N: 5161685, g: 'salten_schlern',
@@ -57,7 +60,7 @@ export const DEMOS = {
     worldUrl: 'demo/sterzing-welt.json', siteUrl: 'demo/sterzing-site.json', E: 684936, N: 5196861, g: 'wipptal',
   },
   kaltern: {
-    id: 'kaltern', icon: '🍷', aliases: ['kaltern', 'caldaro', 'kaltern an der weinstraße', 'caldaro sulla strada del vino'],
+    id: 'kaltern', icon: '🍷', aliases: ['kaltern_an_der_weinstrasse', 'kaltern', 'caldaro', 'kaltern an der weinstraße', 'caldaro sulla strada del vino'],
     name: {de: 'Kaltern', it: 'Caldaro', en: 'Kaltern / Caldaro'},
     tagline: {de: 'Kühles Weindorf im Überetsch · 18 Ideen', it: 'Borgo fresco nell’Oltradige · 18 idee', en: 'Cool wine village in Überetsch · 18 ideas'},
     worldUrl: 'demo/kaltern-welt.json', siteUrl: 'demo/kaltern-site.json', E: 672681, N: 5142441, g: 'ueberetsch_unterland',
@@ -108,7 +111,7 @@ export const DEMOS = {
     worldUrl: 'demo/sand_in_taufers-welt.json', siteUrl: 'demo/sand_in_taufers-site.json', E: 725001, N: 5200429, g: 'pustertal',
   },
   st_leonhard: {
-    id: 'st_leonhard', icon: '🏞️', aliases: ['st. leonhard', 'st_leonhard', 'san leonardo', 'passeier', 'passeiertal'],
+    id: 'st_leonhard', icon: '🏞️', aliases: ['st_leonhard_in_passeier', 'st. leonhard', 'st_leonhard', 'san leonardo', 'passeier', 'passeiertal'],
     name: {de: 'St. Leonhard i. P.', it: 'San Leonardo in Passiria', en: 'St. Leonhard (Passeier)'},
     short: {de: 'St. Leonhard', it: 'S. Leonardo', en: 'St. Leonhard'},
     tagline: {de: 'Stilles Bergtal an der Passer · 16 Ideen', it: 'Valle tranquilla sul Passirio · 16 idee', en: 'Quiet Alpine valley on the Passer · 16 ideas'},
@@ -142,7 +145,7 @@ export const DEMOS = {
     worldUrl: 'demo/graun-welt.json', siteUrl: 'demo/graun-site.json', E: 617606, N: 5185055, g: 'vinschgau',
   },
   eppan: {
-    id: 'eppan', icon: '🍇', aliases: ['eppan', 'appiano', 'st. michael', 'eppan an der weinstraße', 'appiano sulla strada del vino'],
+    id: 'eppan', icon: '🍇', aliases: ['eppan_an_der_weinstrasse', 'eppan', 'appiano', 'st. michael', 'eppan an der weinstraße', 'appiano sulla strada del vino'],
     name: {de: 'Eppan (Weinstraße)', it: 'Appiano', en: 'Eppan / Appiano'},
     short: {de: 'Eppan', it: 'Appiano', en: 'Eppan'},
     tagline: {de: 'Kühle Burgen- & Gartenstadt im Überetsch · 17 Ideen', it: 'Città fresca dei castelli nell’Oltradige · 17 idee', en: 'Cool castle & garden town in Überetsch · 17 ideas'},
@@ -163,7 +166,7 @@ export const DEMOS = {
     worldUrl: 'demo/kastelruth-welt.json', siteUrl: 'demo/kastelruth-site.json', E: 696162, N: 5160325, g: 'salten_schlern',
   },
   salurn: {
-    id: 'salurn', icon: '🌿', aliases: ['salurn', 'salorno', 'salurn an der weinstraße', 'salorno sulla strada del vino'],
+    id: 'salurn', icon: '🌿', aliases: ['salurn_an_der_weinstrasse', 'salurn', 'salorno', 'salurn an der weinstraße', 'salorno sulla strada del vino'],
     name: {de: 'Salurn / Salorno', it: 'Salorno', en: 'Salorno / Salurn'},
     short: {de: 'Salurn', it: 'Salorno', en: 'Salorno'},
     tagline: {de: 'Grünes, zweisprachiges Südtor an der Etsch (IT) · 17 Ideen', it: 'Porta verde e bilingue sull’Adige · 17 idee', en: 'Green bilingual southern gateway on the Adige (IT) · 17 ideas'},
@@ -177,7 +180,7 @@ export const DEMOS = {
     worldUrl: 'demo/ulten-welt.json', siteUrl: 'demo/ulten-site.json', E: 653648, N: 5156953, g: 'burggrafenamt',
   },
   prad: {
-    id: 'prad', icon: '🦅', aliases: ['prad', 'prato', 'prad am stilfserjoch', 'prato allo stelvio', 'stilfserjoch', 'ortler'],
+    id: 'prad', icon: '🦅', aliases: ['prad_am_stilfserjoch', 'prad', 'prato', 'prad am stilfserjoch', 'prato allo stelvio', 'stilfserjoch', 'ortler'],
     name: {de: 'Prad am Stilfserjoch', it: 'Prato allo Stelvio', en: 'Prad (Stelvio Park)'},
     short: {de: 'Prad', it: 'Prato', en: 'Prad'},
     tagline: {de: 'Nationalpark- & Wasserdorf am Ortler · 16 Ideen', it: 'Paese Parco Nazionale ai piedi dell’Ortles · 16 idee', en: 'National park & river village by Ortler · 16 ideas'},
@@ -289,7 +292,7 @@ export const DEMOS = {
     worldUrl: 'demo/auer-welt.json', siteUrl: 'demo/auer-site.json', E: 676872, N: 5135125, g: 'ueberetsch_unterland',
   },
   voels: {
-    id: 'voels', icon: '⛰️', aliases: ['völs', 'voels', 'völs am schlern', 'fiè', 'fiè allo sciliar', 'völser weiher'],
+    id: 'voels', icon: '⛰️', aliases: ['voels_am_schlern', 'völs', 'voels', 'völs am schlern', 'fiè', 'fiè allo sciliar', 'völser weiher'],
     name: {de: 'Völs am Schlern', it: 'Fiè allo Sciliar', en: 'Völs / Fiè (Schlern)'},
     short: {de: 'Völs', it: 'Fiè', en: 'Völs'},
     tagline: {de: 'Stilles Naturpark- & Weiherdorf unterm Schlern · 15 Ideen', it: 'Paese tranquillo sotto lo Sciliar · 15 idee', en: 'Quiet lake & nature park village by Schlern · 15 ideas'},
@@ -310,7 +313,7 @@ export const DEMOS = {
     worldUrl: 'demo/toblach-welt.json', siteUrl: 'demo/toblach-site.json', E: 746227, N: 5180820, g: 'pustertal',
   },
   tramin: {
-    id: 'tramin', icon: '🍇', aliases: ['tramin', 'termeno', 'tramin an der weinstraße', 'termeno sulla strada del vino'],
+    id: 'tramin', icon: '🍇', aliases: ['tramin_an_der_weinstrasse', 'tramin', 'termeno', 'tramin an der weinstraße', 'termeno sulla strada del vino'],
     name: {de: 'Tramin', it: 'Termeno', en: 'Tramin / Termeno'},
     short: {de: 'Tramin', it: 'Termeno', en: 'Tramin'},
     tagline: {de: 'Kühles Gewürztraminer- & Gartendorf · 15 Ideen', it: 'Borgo fresco del Gewürztraminer · 15 idee', en: 'Cool Gewürztraminer & garden village · 15 ideas'},
@@ -827,13 +830,8 @@ export function loadGemeinden() {
   if (!muniPromise) {
     muniPromise = fetch('data/gemeinden.json').then(r => r.json()).then(list => {
       for (const m of list) {
-        let best = null, bd = 960;
-        for (const x of Object.values(DEMOS)) {
-          if (x.id === m.id || x.aliases.includes(m.id)) { best = x; break; }
-          const d = Math.hypot(x.E - m.E, x.N - m.N);
-          if (d < bd) { bd = d; best = x; }
-        }
-        if (best) m.demo = best.id;
+        const town = demoFor(m.id);
+        if (town) m.demo = town.id;
       }
       return list;
     });
@@ -983,12 +981,17 @@ export async function shippedSite(E, N, {reach = 1300, schoolName = null} = {}) 
   const [d, far] = Object.values(DEMOS).map(d => [d, Math.hypot(d.E - E, d.N - N)]).sort((a, b) => a[1] - b[1])[0];
   if (far > reach) return null;
   const [{moveSite}, r] = await Promise.all([import('./geo.js'), fetch(d.siteUrl)]);
-  return r.ok ? moveSite(await r.json(), E, N, schoolName) : null;
+  return r.ok ? attachSpots(moveSite(await r.json(), E, N, schoolName)) : null;
 }
 
-// Layered live site fetch for any of the 116 South Tyrol municipalities:
-// 1. Browser IndexedDB cache -> 2. Classroom server /api/site cache -> 3. Direct Overpass + WCS
-export async function loadLiveSite(E, N, {schoolName = null, onStep} = {}) {
+// Layered live site fetch for any spot in South Tyrol:
+// 0. Exactly the middle of a shipped map -> 1. Browser IndexedDB cache -> 2. Classroom server /api/site cache -> 3. Direct Overpass + WCS
+export const loadLiveSite = async (E, N, opts) => attachSpots(await liveSite(E, N, opts));
+async function liveSite(E, N, {schoolName = null, onStep} = {}) {
+  const shipped = await shippedSite(E, N, {reach: 1, schoolName}).catch(() => null);
+  if (shipped) return shipped;
+  const {loadStudyArea, inStudyArea} = await import('./terrain.js');
+  if (!inStudyArea(await loadStudyArea(), E, N)) return null;
   const localHit = await getCachedSite(E, N);
   if (localHit) return localHit;
   const {unpackSite, fetchSite} = await import('./geo.js');

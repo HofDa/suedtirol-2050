@@ -14,7 +14,6 @@ a { color: var(--green); }
 .wrap { max-width: 760px; margin: 0 auto; padding: 20px 18px 60px; }
 .top { display: flex; align-items: center; gap: 12px; justify-content: space-between; margin-bottom: 10px; }
 .brand { font-weight: 800; font-size: 1.05rem; text-decoration: none; color: var(--ink); display: flex; gap: 8px; align-items: center; }
-.brand b { background: var(--sun); border-radius: 8px; padding: 1px 7px; }
 .langs { display: flex; gap: 4px; }
 .langs button { border: 1.5px solid var(--line); background: var(--card); border-radius: 10px; padding: 4px 9px; font-size: .85rem; font-weight: 700; }
 .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -41,14 +40,18 @@ input.t, select.t, textarea.t { width: 100%; border: 2px solid var(--line); bord
 input.t:focus, textarea.t:focus, select.t:focus { outline: none; border-color: var(--green); }
 .code { font-family: ui-monospace, monospace; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; font-size: 1.3rem; text-align: center; }
 
-/* start page */
-.roles { display: grid; gap: 14px; }
-.role { display: flex; gap: 16px; align-items: center; text-align: left; border: 0; background: var(--card); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); text-decoration: none; color: inherit; width: 100%; }
-.role .ic { font-size: 2.2rem; width: 58px; height: 58px; display: grid; place-items: center; background: var(--green2); border-radius: 16px; flex: none; }
-.role b { font-size: 1.15rem; display: block; }
-.role span { color: var(--soft); }
-.hero { position: relative; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, #bfe5f4 0%, #e9f6ef 70%); margin: 6px 0 22px; height: 170px; }
-.hero svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Shared controls */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+:focus-visible { outline: 3px solid #156e99; outline-offset: 3px; }
+.btn:hover { filter: brightness(.95); }
+.muni-ac button[aria-selected="true"] { background: var(--green2); }
+.muni-ac button b { text-align: left; }
+.muni-ac button span { text-align: right; }
+.muni-ac p { padding: 0 14px; }
+.muni-pick .muni-ac { max-height: min(335px, 42vh); overflow-y: auto; overscroll-behavior: contain; }
+.top { flex-wrap: wrap; }
+.brand { letter-spacing: -.035em; }
+@media (max-width: 430px) { .brand { font-size: .96rem; } .langs button { padding: 6px 7px; } .brand img { width: 32px; height: 32px; } }
 
 /* questionnaire */
 .qe { font-size: 3rem; line-height: 1; }
@@ -72,6 +75,8 @@ textarea.answer:focus { outline: none; border-color: var(--green); }
 .review button { margin-left: 6px; }
 .thanks { text-align: center; padding: 30px 16px; }
 .thanks .e { font-size: 4rem; }
+ul.spots { list-style: none; padding: 0; display: grid; gap: 7px; }
+ul.spots small { color: var(--soft); }
 .row.center { justify-content: center; margin-top: 18px; }
 #view h1:focus { outline: none; }
 .note { background: #fff8e3; border-radius: 14px; padding: 11px 15px; font-size: .95rem; margin: 0 0 14px; }
@@ -184,31 +189,24 @@ details summary { cursor: pointer; font-weight: 700; }
 .st3d-cv:active { cursor: grabbing; }
 .st3d-box #map2d { width: 100%; height: 100%; object-fit: contain; cursor: crosshair; }
 .st3d-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.st3d-pin { position: absolute; left: 0; top: 0; z-index: 4; transform-origin: 50% 100%; margin: -30px 0 0 -50px; min-width: 100px; pointer-events: auto; border: 2px solid var(--green); background: rgba(255,255,255,.94); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-size: .8rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; box-shadow: 0 4px 14px rgba(15,35,28,.24); transition: transform .05s linear, background .15s; }
-.st3d-pin i { font-style: normal; }
+.st3d-pin { position: absolute; left: 0; top: 0; z-index: 4; transform-origin: 50% 100%; margin: 0; min-width: 56px; width: max-content; max-width: 180px; pointer-events: auto; border: 2px solid var(--green); background: rgba(255,255,255,.94); color: var(--ink); border-radius: 999px; padding: 3px 10px; font-size: .8rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; box-shadow: 0 4px 14px rgba(15,35,28,.24); transition: background .15s; }
+.st3d-pin span { overflow: hidden; text-overflow: ellipsis; }
 .st3d-pin:hover { background: var(--ink); color: #fff; border-color: var(--sun); z-index: 10; }
-.st3d-peak { position: absolute; left: 0; top: 0; z-index: 1; margin: -12px 0 0 -46px; width: 92px; text-align: center; font-size: .7rem; font-weight: 700; color: rgba(24,48,40,.88); text-shadow: 0 1px 4px rgba(255,255,255,.95), 0 0 8px rgba(255,255,255,.95); white-space: nowrap; pointer-events: none; }
+.st3d-peak { position: absolute; left: 0; top: 0; z-index: 1; margin: 0; width: max-content; text-align: center; font-size: .7rem; font-weight: 700; color: rgba(24,48,40,.88); text-shadow: 0 1px 4px rgba(255,255,255,.95), 0 0 8px rgba(255,255,255,.95); white-space: nowrap; pointer-events: none; }
 .st3d-hud { position: absolute; right: 10px; bottom: 10px; z-index: 6; background: rgba(29,59,48,.86); color: #fff; padding: 4px 11px; border-radius: 999px; font-size: .8rem; font-weight: 700; pointer-events: none; box-shadow: 0 3px 12px rgba(0,0,0,.22); }
 .st3d-banner { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 6; background: rgba(255,255,255,.94); color: var(--ink); border: 2px solid var(--green); padding: 6px 16px; border-radius: 999px; font-size: .92rem; font-weight: 800; pointer-events: none; box-shadow: 0 6px 22px rgba(15,35,28,.24); white-space: nowrap; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
 .st3d-layers button { padding: 6px 11px; font-size: .85rem; }
 #flightBtn[aria-pressed="true"] { background: var(--coral); }
 .st3d-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
-.demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.demo-card { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--bg); border: 2px solid var(--line); text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
-.demo-card:hover { border-color: var(--green); transform: translateY(-1px); }
-.demo-card .ic { font-size: 1.9rem; width: 48px; height: 48px; border-radius: 13px; background: var(--card); display: grid; place-items: center; flex: none; }
-.demo-card b { display: block; font-size: 1.05rem; }
-.demo-card span { color: var(--soft); font-size: .86rem; display: block; }
-.demo-card .arrow { margin-left: auto; font-style: normal; font-weight: 800; color: var(--green); font-size: 1.2rem; }
 .muni-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 8px; max-height: 360px; overflow: auto; padding: 2px; }
 .muni { border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 11px; text-align: left; transition: border-color .15s, background .15s; }
 .muni:hover { border-color: var(--green); background: #f8fcf9; }
-.muni.has-demo { border-color: #9cc9ae; background: #f5fbf7; }
 .muni[aria-pressed="true"] { border-color: var(--green); background: var(--green2); }
 .muni b { display: block; font-size: .92rem; line-height: 1.25; }
 .muni span { display: block; color: var(--soft); font-size: .78rem; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pick-grid { display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 16px; align-items: start; }
 .pick-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick-acts small { display: block; font-weight: 600; font-size: .8em; opacity: .8; }
 /* 12-valley quick launch strip, teacher municipality autocomplete & classroom QR */
 .valley-strip { display: flex; flex-wrap: wrap; gap: 6px; }
 .v-chip { text-decoration: none; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: .86rem; font-weight: 700; transition: border-color .15s, background .15s; }
@@ -254,3 +252,67 @@ details summary { cursor: pointer; font-weight: 700; }
 .check { flex-wrap: nowrap; align-items: flex-start; margin: 10px 0; }
 .check input { margin-top: 5px; flex: none; }
 #ready a, #futureLink { overflow-wrap: anywhere; }
+
+/* The atlas and the town list always select the same starting point. */
+.atlas { background: #f9f8f0; }
+.atlas .wrap { max-width: 1220px; }
+.atlas-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(296px, 30%); gap: 16px; }
+.atlas .st3d-box.flat { aspect-ratio: 840 / 540; height: auto; }
+.directory { display: flex; flex-direction: column; min-width: 0; gap: 10px; }
+.directory h2, .directory p, .picked-place h2 { margin: 0; }
+.atlas summary { cursor: pointer; color: var(--green); font-weight: 720; }
+.atlas details[open] summary { margin-bottom: 12px; }
+.directory .muni-list { flex: 1 1 0; grid-template-columns: 1fr; min-height: 180px; max-height: 530px; grid-auto-rows: max-content; }
+.directory .muni { min-width: 0; }
+.atlas .st3d-bar { gap: 6px; }
+.atlas .st3d-bar button { padding: 8px; }
+.atlas .st3d-bar .st3d-layers { min-width: 0; flex-wrap: wrap; }
+.atlas .st3d-layers button { flex: 1 1 auto; }
+.pick-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 32%); gap: 16px; }
+#pickMeta { margin: 4px 0 16px; }
+.pick-acts { align-content: start; }
+.pick-acts .btn { flex: 1 0 100%; justify-content: center; font-size: .99rem; text-align: center; }
+#pickTitle:focus { outline: none; }
+#landmarks ul { margin: 8px 0; list-style: none; padding: 0; line-height: 1.65; }
+#adjust { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+@media (max-width: 840px) {
+  .atlas-grid, .pick-summary { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .directory { grid-row: 1; }
+  .directory .muni-list { grid-template-columns: repeat(auto-fill, minmax(145px,1fr)); max-height: 190px; }
+  .directory .muni { overflow-wrap: anywhere; }
+  .pick-acts { margin-top: 12px; }
+}
+
+/* A chosen fieldwork stop and the pupil's observations. */
+#spots, .field-notes { margin: 16px 0; padding: 14px; border-radius: 15px; background: #e8f4eb; overflow-wrap: anywhere; }
+#spots label { margin-top: 0; }
+#spots select { display: block; width: 100%; max-width: 100%; margin-top: 8px; text-overflow: ellipsis; }
+#spots .row { margin-top: 14px; }
+.field-task p, .field-notes p { margin: 8px 0; }
+.field-notes q { white-space: pre-wrap; }
+.field-notes p { max-height: 7em; overflow-y: auto; }
+.field-notes button { margin: 4px 5px 4px 0; white-space: normal; max-width: 100%; flex-wrap: wrap; }
+.field-notes button[aria-pressed=true] { color: white; background: var(--green); }
+
+/* Teacher workspace */
+.teacher-guide, .proposals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.teacher-guide section { background: #dcefe1; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; }
+.teacher-guide section + section { background: #fff0c8; }
+.teacher-guide h2 { font-size: 1.2rem; }
+.teacher-guide p { margin: 4px 0 15px; }
+.teacher-guide section > div { display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 5px; margin-top: auto; }
+.teacher-guide a { color: #15583b; font-size: .92rem; font-weight: 720; text-underline-offset: 3px; }
+.steps #status { font-size: .9rem; }
+.steps #send[open] summary { margin-bottom: 12px; }
+#answerView { flex-wrap: wrap; }
+#answerView button { flex: 1 1 auto; }
+#answers:has(.proposals) .ans { background: #f7fbf6; }
+.proposals .ans p { margin-top: 10px; white-space: pre-wrap; }
+.proposals .ans a { display: inline-block; font-size: .87rem; }
+.steps .ans, #switchPlace { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 630px) {
+  .teacher-guide, .proposals { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .teacher-guide section { padding: 14px; }
+  .teacher-guide p { margin: 2px 0 9px; font-size: .94rem; }
+  .steps .card { padding: 15px; }
+}

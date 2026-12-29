@@ -206,6 +206,17 @@ const clauses = text => String(text).replace(IDIOM, ' ').split(/[.!?;,:\n]+|(?<!
 const against = (clause, rx) => { const at = clause.search(rx), before = BEFORE.exec(clause); return (before && before.index <= at) || ANYWHERE.test(clause); };
 
 const clip = (s, max = 140) => { const c = String(s || '').replace(/\s+/g, ' ').trim(); return c.length > max ? c.slice(0, max - 1).trimEnd() + '…' : c; };
+// what a strategy is up against
+const TROUBLE = [
+  [W('allein / einsam / nachbarn / alte leute / alte menschen / ältere / kranke / anzian / vicini / soli$ / sola$ / malat / alone / lonely / neighbour / old people / elderly'), ['Nicht alle kommen mit Hitze oder Unwetter allein zurecht.', 'Non tutti se la cavano da soli con il caldo o i temporali.', 'Not everyone copes with heat or storms on their own.']],
+  [W('trocken / dürre / durst / gieß / wassermangel / siccità / sete$ / annaffi / secc / drought / thirst / dry$ / watering'), ['Es regnet manchmal lange nicht.', 'A volte non piove per molto tempo.', 'Sometimes it does not rain for a long time.']],
+  [W('~regen / überschwemm / hochwasser / muren$ / unwetter / überlauf / läuft über / pioggi / alluvion / allag / temporal / flood / storm / rain$ / rainwater'), ['Bei Starkregen kommt viel Wasser auf einmal.', 'Con le piogge forti arriva molta acqua in una volta.', 'Heavy rain brings a lot of water at once.']],
+  [W('heiß / hitze / schatten / kühl / abkühl / asphalt / caldo / ombra / fresc / afa$ / asfalto / hot$ / hotter / heat / shade / cool$'), ['Im Sommer wird es hier sehr heiß.', 'D’estate qui fa molto caldo.', 'It gets very hot here in summer.']],
+  [W('auto / autos / verkehr / abgas / parkpl / lärm / traffico / macchin / parchegg / rumore / cars?$ / traffic / fumes / noise'), ['Hier fahren viele Autos.', 'Qui passano molte auto.', 'A lot of cars drive here.']],
+  [W('tiere / bienen / insekt / vögel / schmetterling / blumen / wiese / animali / api$ / insett / uccelli / farfall / fiori / prat / animals / bees / insects / birds / butterfl / flowers / meadow'), ['Tiere und Pflanzen haben hier wenig Platz.', 'Animali e piante hanno poco spazio qui.', 'Animals and plants have little room here.']],
+  [W('strom / heiz / energie / öl$ / gas$ / elettric / riscald / energia / petrolio / power / heating / energy / oil$'), ['Strom und Heizen brauchen viel Energie.', 'Elettricità e riscaldamento consumano molta energia.', 'Power and heating use a lot of energy.']],
+  [/^/, ['Hier soll sich etwas ändern.', 'Qui qualcosa deve cambiare.', 'Something should change here.']],
+];
 const NOT_FOR_PLACES = new Set(['love', 'wild', 'dilemma', 'ai', 'data', 'decide']); // only rules that name them look in there
 
 export function synthesizeFromAnswers(rawAnswers = [], site = null, place = {}, lang = 'de') {
@@ -248,7 +259,8 @@ export function synthesizeFromAnswers(rawAnswers = [], site = null, place = {}, 
   const meant = (kid, q, clause) => names.find(([n]) => clause.toLowerCase().includes(n))?.[1].id || kid.spots[q]?.at?.id || null;
   // "den Dom" is enough for the cathedral
   const PLAIN = new Set(['der', 'die', 'das', 'und', 'von', 'zum', 'san', 'sankt', 'dei', 'del', 'della', 'the', 'kirche', 'schule', 'platz', 'haus', 'chiesa', 'scuola', 'piazza', 'church', 'school']);
-  const lovedMark = text => { const words = new Set(text.toLowerCase().match(/\p{L}{3,}/gu) || []); return cat.find(o => o.kind === 'landmark' && o.name && (o.name.toLowerCase().match(/\p{L}{3,}/gu) || []).some(w => !PLAIN.has(w) && words.has(w)))?.id || null; };
+  const here = new Set(name.toLowerCase().match(/\p{L}{3,}/gu) || []);
+  const lovedMark = text => { const words = new Set(text.toLowerCase().match(/\p{L}{3,}/gu) || []); const hit = (o, n) => (o.name.toLowerCase().match(/\p{L}{3,}/gu) || []).some(w => w.length >= n && !PLAIN.has(w) && !(n > 3 && here.has(w)) && words.has(w)), marks = cat.filter(o => o.kind === 'landmark' && o.name); return (marks.find(o => !('spot' in o) && hit(o, 3)) || marks.find(o => 'spot' in o && hit(o, 5)))?.id || null; };
   const pro = new Map(RULES.map(r => [r.type, []])), con = new Map(RULES.map(r => [r.type, []]));
   const cars = {less: [], keep: []}, greenRoofs = [];
   const note = (list, kid, q, clause) => { if (!list.some(h => h.kid === kid)) list.push({kid, q, clause, at: meant(kid, q, clause)}); };
@@ -314,6 +326,20 @@ export function synthesizeFromAnswers(rawAnswers = [], site = null, place = {}, 
     const m = WILD_SHAPES.find(s => s.rx.test(txt)) || WILD_SHAPES[i % WILD_SHAPES.length];
     addP({district: ['d2', 'd3', 'd1', 'd4'][i % 4], type: 'custom', shape: m.shape, color: m.color, wild: true, theme: 'fantasy', name: title, description: txt, why: l(`Erfindung von ${kid.nick}`, `Invenzione di ${kid.nick}`, `Invented by ${kid.nick}`), contributors: credit([kid]), anchor: kid.spots.wild?.at?.id || null});
   });
+
+  // ---------- strategies: told by a figure at the idea that shows them, or at the real place ----------
+  const strategies = [];
+  for (const kid of kids) {
+    const text = (kid.a.strategy || '').trim(); if (!text) continue;
+    const at = kid.spots.strategy?.at?.id || meant(kid, 'strategy', text) || null, fits = p => p.contributors.includes(kid.nick) && RULES.find(r => r.type === p.type)?.rx.test(text);
+    const host = places.find(p => fits(p) && (!at || p.anchor === at) && !strategies.some(s => s.place === p.id)) || null;
+    const mark = kid.spots.strategy, observed = kid.spots.bother;
+    const same = mark && observed && ((mark.at?.id && mark.at.id === observed.at?.id)
+      || Math.hypot(mark.x - observed.x, mark.z - observed.z) <= 3);
+    const problem = same && kid.a.bother ? clip(kid.a.bother, 200) : l3(TROUBLE.find(([rx]) => rx.test(text))[1]);
+    strategies.push({id: `s${strategies.length + 1}`, title: clip(text.split(/[.!?\n]/)[0], 60), problem, text: clip(text, 260), place: host?.id || null, anchor: at, contributors: [kid.nick]});
+    kid.credits++;
+  }
 
   // nobody is left out: ideas that fit no model hang on the idea wall
   const left = kids.filter(k => !k.credits).map(kid => ({kid, text: Object.entries(kid.a).filter(([q]) => q !== 'message').map(([, v]) => v).sort((a, b) => b.length - a.length)[0]})).filter(o => o.text);
@@ -411,7 +437,7 @@ export function synthesizeFromAnswers(rawAnswers = [], site = null, place = {}, 
     summary: l(`Diese Welt ist aus euren Antworten entstanden. Bei jeder Idee steht, von wem sie kommt. Ein Programm hat nach Stichwörtern gesucht, deshalb kann es euch auch einmal falsch verstanden haben. Was fehlt, könnt ihr mit „Idee bauen“ selbst dazustellen.`, `Questo mondo è nato dalle vostre risposte. Accanto a ogni idea c’è scritto di chi è. Un programma ha cercato parole chiave, quindi può anche avervi capito male. Quello che manca potete aggiungerlo con “Costruisci idea”.`, `This world grew out of your answers. Every idea says whose it is. A program looked for keywords, so it may have misunderstood you here and there. Add whatever is missing with “Build idea”.`),
     setting: {terrain: place.terrain || 'valley', river: Boolean(wRiver || !site), lake: place.terrain === 'lake', size, season: 'summer', weather: 'sunny'},
     streets: {car_level: carFree ? 'few' : 'some', car_free_center: carFree, tram: wants('tram_stop'), cable_car: wants('cable_car') || Boolean((site?.aerialways || []).some(a => ['gondola', 'cable_car', 'chair_lift'].includes(a.k))), bike_paths: true, e_buses: true},
-    districts, places, changes: kept, energy, tour, voices: voices.slice(0, 8), tensions, agreements, first_steps, missing,
+    districts, places, changes: kept, strategies, energy, tour, voices: voices.slice(0, 8), tensions, agreements, first_steps, missing,
   });
   return {lang, place: {...place, name}, generatedAt: new Date().toISOString(), answerCount: kids.length, plan: checked.plan, ...(checked.plan ? {} : {errors: checked.errors})};
 }

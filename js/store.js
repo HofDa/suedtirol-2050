@@ -2,7 +2,8 @@
 // comes from one, otherwise in this browser's localStorage (one class per
 // device; teilen.js carries it to the other devices).
 
-import {packSite, unpackSite} from './geo.js';
+import {packSite, unpackSite, checkSite} from './geo.js';
+import {attachSpots} from './entdecken.js';
 import {cleanEntry, freeNick} from './questions.js';
 import {readClass, readAnswers, packAnswers, packWorld} from './teilen.js';
 
@@ -120,11 +121,31 @@ export const teacher = {
     return {nick: local.get('zk-answers', []).find(x => x.cid === a.cid)?.nick || a.nick, again: before, n: Object.keys(a.answers).length};
   },
   // the whole class with its world, as a file and back
-  async everything(settings, answers) { const s = teacher.saved(); return {kind: 'zukunft-klasse', id: local.get('zk-class')?.id, settings, answers, ...(s?.code === 'LOCAL' && local.get('zk-world') ? {world: local.get('zk-world')} : {})}; },
+  async everything(settings, answers) {
+    const s = teacher.saved();
+    const world = s?.code === 'LOCAL' && local.get('zk-world');
+    const site = s?.code === 'LOCAL' && settings.place?.realMap && local.get('zk-site');
+    return {kind: 'zukunft-klasse', id: s?.code === 'LOCAL' ? local.get('zk-class')?.id : undefined,
+      settings, answers, ...(site ? {site} : {}), ...(world ? {world} : {})};
+  },
   async restore(file) {
-    if (file?.kind !== 'zukunft-klasse' || !file.settings?.place) throw new Error('not a class');
+    if (file?.kind !== 'zukunft-klasse' || !file.settings?.place || !Array.isArray(file.answers)) throw new Error('not a class');
+    // Keep the exact map under the pins, including for a school outside a
+    // town centre. Older exports contain just the coordinates.
+    const {E, N, realMap} = file.settings.place;
+    let site = null;
+    if (realMap && Number.isFinite(E) && Number.isFinite(N)) {
+      if (file.site) {
+        if (checkSite(file.site) || Math.hypot(file.site.E - E, file.site.N - N) > 2) throw new Error('wrong map');
+        site = unpackSite(file.site);
+      } else {
+        const {shippedSite} = await import('./orte.js');
+        site = await shippedSite(E, N).catch(() => null);
+      }
+    }
     await teacher.create({...file.settings, id: file.id});
-    await teacher.importAnswers(file.answers || []);
+    await teacher.importAnswers(file.answers);
+    if (site) await teacher.saveSite(site);
     if (file.world?.plan) await teacher.savePlan(file.world);
   },
   async worldLink(site, base = location.href) {
@@ -159,7 +180,7 @@ export const teacher = {
   },
   // the real map around the school (see geo.js)
   async saveSite(site) {
-    const packed = packSite(site);
+    const packed = packSite(await attachSpots(site));
     const s = teacher.saved();
     if (s?.code && s.code !== 'LOCAL') return call(`classes/${s.code}/site`, {method: 'PUT', body: packed, key: s.key});
     try { localStorage.setItem('zk-site', JSON.stringify(packed)); } catch { throw new Error('Speicher voll'); }
@@ -167,8 +188,7 @@ export const teacher = {
   async loadSite() {
     const s = teacher.saved();
     if (!s) return null;
-    if (s.code === 'LOCAL') return unpackSite(local.get('zk-site'));
-    try { return unpackSite(await call(`classes/${s.code}/site`)); } catch { return null; }
+    try { return await attachSpots(unpackSite(s.code === 'LOCAL' ? local.get('zk-site') : await call(`classes/${s.code}/site`))); } catch { return null; }
   },
   async forgetSite() {
     const s = teacher.saved();
@@ -209,7 +229,7 @@ export const pupil = {
       const {shippedSite, loadLiveSite} = await import('./orte.js');
       return await shippedSite(cls.place.E, cls.place.N).catch(() => null) || loadLiveSite(cls.place.E, cls.place.N);
     }
-    return unpackSite(cls.code && cls.code !== 'LOCAL' ? await call(`classes/${cls.code}/site`) : local.get('zk-site'));
+    return attachSpots(unpackSite(cls.code && cls.code !== 'LOCAL' ? await call(`classes/${cls.code}/site`) : local.get('zk-site')));
   },
   // is there a world built after `since`?
   async hasWorld(cls, since = '') {
@@ -232,7 +252,8 @@ export async function loadWorld(params) {
 }
 
 // the real map for a world: inside the bundle, next to the class, or the demo's
-export async function loadSite(params, bundle, onStep) {
+export const loadSite = async (params, bundle, onStep) => attachSpots(await mapOf(params, bundle, onStep));
+async function mapOf(params, bundle, onStep) {
   if (bundle?.site) return unpackSite(bundle.site);
   if (!Number.isFinite(bundle?.place?.E) || bundle.place.realMap === false) return null;
   try {
