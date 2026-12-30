@@ -39,11 +39,12 @@
       <input class="t" id="school" maxlength="120" data-t="tSchoolEx" data-t-attr="placeholder">
       <div class="row" style="margin-top:6px">
         <div><label class="f" for="age" data-t="tAge"></label>
-          <select class="t" id="age"><option>6-9</option><option>10-12</option><option selected>13-15</option><option>16-19</option></select></div>
+          <select class="t" id="age"></select></div>
         <div><label class="f" data-t="tLang"></label><div class="seg" id="worldLang"><button type="button" data-v="de">Deutsch</button><button type="button" data-v="it">Italiano</button><button type="button" data-v="en">English</button></div></div>
       </div>
       <label class="f" data-t="tQuestions"></label>
-      <div class="seg" id="qset"><button type="button" data-v="mini" data-t="tMini"></button><button type="button" data-v="short" data-t="tShort"></button><button type="button" data-v="long" data-t="tLong"></button><button type="button" data-v="custom" data-t="tCustom"></button></div>
+      <div class="seg" id="qset"><button type="button" data-v="mini" data-t="tMini"></button><button type="button" data-v="short" data-t="tShort"></button><button type="button" data-v="long" data-t="tLong"></button><button type="button" data-v="groups" data-t="tGroups"></button><button type="button" data-v="custom" data-t="tCustom"></button></div>
+      <p class="note" id="groupHelp" data-t="tGroupHelp" hidden></p>
       <p class="muted" id="qcount" style="margin:6px 0"></p>
       <details id="qbox"><summary data-t="tQShow"></summary><div class="qlist" id="qlist"></div></details>
       <div id="own">

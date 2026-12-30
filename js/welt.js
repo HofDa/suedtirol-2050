@@ -546,7 +546,7 @@ function applyTime(h) {
   sun.color.copy(L.sun); sun.intensity = L.sunAmt; sun.userData.dir = L.light;
   hemi.color.copy(L.hemiSky); hemi.groundColor.copy(L.hemiGround); hemi.intensity = L.hemiAmt;
   fill.color.copy(L.fill); fill.intensity = L.fillAmt; fill.position.set(-L.light.x, .35, -L.light.z).multiplyScalar(100);
-  K.hazeCol.copy(L.haze); K.sunCol.copy(L.sunCol); K.sunDir.copy(L.dir); K.exposure = L.exposure; K.night = L.night; K.bloom = .5 + L.night * .45 + L.gold * .15; K.haze = {rain: 2.4, snow: 2.1, cloudy: 1.5}[curWeather] || 1;
+  K.hazeCol.copy(L.haze); K.sunCol.copy(L.sunCol); K.sunDir.copy(L.dir); K.exposure = L.exposure; K.night = L.night; K.bloom = .11 + L.night * .56 + L.gold * .12; K.haze = {rain: 2.4, snow: 2.1, cloudy: 1.5}[curWeather] || 1;
   world.setLight({dir: L.light, sky: L.sky, sunCol: L.sun, sunAmt: L.sunAmt * .26, day: L.day, night: L.night, amb: L.hemiSky.clone().multiplyScalar(L.hemiAmt * .3)});
   const x = h % 24, hh = Math.floor(x), mm = Math.floor((x - hh) * 60 / 15) * 15;
   $('clock').textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; $('timeBtn').textContent = L.night > .6 ? '🌙' : L.gold > .5 ? (x < 12 ? '🌅' : '🌇') : '☀️';
@@ -1276,7 +1276,7 @@ function stepShadows(now) {
   shadowDirty = false; sh.at = now; sh.c.copy(a.c); sh.span = span;
   const c = sun.shadow.camera, D = sun.userData.dir, texel = span * 2 / sun.shadow.mapSize.x;
   if (c.right !== span) { c.left = -span; c.right = span; c.top = span; c.bottom = -span; c.near = 10; c.far = 5200; c.updateProjectionMatrix(); }
-  sun.shadow.normalBias = Math.min(1.4, .12 + texel * 1.1); sun.shadow.radius = 1.6;
+  sun.shadow.normalBias = Math.min(1.4, .12 + texel * 1.1); sun.shadow.radius = 2.35;
   X.set(-D.z, 0, D.x).normalize(); Y.crossVectors(D, X); foc.copy(a.c); // whole pixels, so edges do not crawl
   const x = Math.round(foc.dot(X) / texel) * texel, y = Math.round(foc.dot(Y) / texel) * texel, z = foc.dot(D);
   foc.copy(X).multiplyScalar(x).addScaledVector(Y, y).addScaledVector(D, z);

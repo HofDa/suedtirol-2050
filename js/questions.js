@@ -8,6 +8,8 @@
 //
 // Question ids end up in saved answers: never rename one.
 
+import {GROUPS, GROUP_QUESTIONS, levelFor} from './gruppen.js';
+
 const T = (de, it, en) => ({de, it, en});
 const S = (de, it, en) => ({de: de.split(' | ').filter(Boolean), it: it.split(' | ').filter(Boolean), en: en.split(' | ').filter(Boolean)});
 
@@ -76,6 +78,7 @@ export const CHAPTERS = [
         kid: T('Für KI gibt es Regeln. In der Schule darf sie nicht an deinem Gesicht ablesen, wie du dich fühlst.', 'Per l’IA ci sono regole. A scuola non può leggere sul tuo viso come ti senti.', 'There are rules for AI. At school it may not read your feelings from your face.'),
         src: 'EU-KI-Verordnung, Artikel 5', url: 'https://ai-act-service-desk.ec.europa.eu/de/ai-act/article-5'},
     ]},
+  ...GROUPS,
   {id: 'own', e: '❓',
     name: T('Frage aus eurer Klasse', 'Domanda della vostra classe', 'Question from your class'),
     intro: T('Diese Frage hat eure Lehrperson für euren Ort dazugeschrieben.', 'Questa domanda l’ha aggiunta il vostro insegnante per il vostro paese.', 'Your teacher added this question for your place.'),
@@ -176,7 +179,7 @@ export const QUESTIONS = [
 ];
 
 export const OWN_IDS = ['owna', 'ownb', 'ownc'];
-const byId = new Map(QUESTIONS.map(q => [q.id, q]));
+const byId = new Map([...QUESTIONS, ...GROUP_QUESTIONS].map(q => [q.id, q]));
 const ownQuestions = cls => (cls?.own || []).map((text, i) => ({id: OWN_IDS[i], ch: 'own', e: '❓', pin: true, own: true, q: {de: text, it: text, en: text}, sparks: {de: [], it: [], en: []}})).filter(q => q.id && q.q.de.trim());
 
 // the teacher's own questions come just before the last station
@@ -186,6 +189,12 @@ const order = list => { const at = q => CHAPTERS.findIndex(c => c.id === q.ch); 
 const MINI = ['love', 'strategy', 'care', 'decide', 'ai', 'wild'];
 export const SETS = {mini: QUESTIONS.filter(q => MINI.includes(q.id)), short: QUESTIONS.filter(q => q.short), long: QUESTIONS};
 export function questionsFor(cls) {
+  if (cls?.questions === 'groups') {
+    // Teacher overviews see every team. Each pupil works on one team only.
+    const level = levelFor(cls.age);
+    const chosen = GROUP_QUESTIONS.filter(q => q.age === level && (!cls.group || cls.group === q.ch));
+    return [...chosen, ...ownQuestions(cls)];
+  }
   const picked = cls?.questions === 'custom' ? QUESTIONS.filter(q => (cls.pick || []).includes(q.id)) : SETS[cls?.questions] || SETS.short;
   return order([...(picked.length || cls?.own?.length ? picked : SETS.short), ...ownQuestions(cls)]);
 }
@@ -198,7 +207,7 @@ export function answeredQuestions(cls, answers) {
 }
 
 // wording for the age group: {q, help, sparks}
-export const isYoung = cls => cls?.age === '6-9';
+export const isYoung = cls => levelFor(cls?.age) === '6-10';
 export const wording = (q, young) => young && q.kid ? {...q, ...q.kid} : q;
 
 export const inSouthTyrol = cls => Boolean(cls?.place && (Number.isFinite(cls.place.E) || Number.isFinite(cls.place.col) || /south tyrol/i.test(cls.place.region || '')));
@@ -225,7 +234,7 @@ export const usableAnswers = list => (list || []).filter(a => !a.hidden).map(a =
 
 // One pupil's answers as they may be stored: known questions only, limited size,
 // marks inside the map square.
-const KNOWN = new Set([...QUESTIONS.map(q => q.id), ...OWN_IDS]);
+const KNOWN = new Set([...byId.keys(), ...OWN_IDS]);
 export function cleanEntry(raw, half = 1600) {
   const answers = {}, spots = {};
   for (const [k, v] of Object.entries(raw?.answers || {})) if (KNOWN.has(k) && typeof v === 'string' && v.trim()) answers[k] = v.replace(/[\u0000-\u0008\u000b-\u001f]/g, '').slice(0, 2000);

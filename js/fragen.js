@@ -2,7 +2,8 @@
 // background, then its questions, then a last look before sending.
 import {t, pick, lang, setLang, applyTexts, langSwitch, ANIMALS} from './texts.js';
 import './texts-klasse.js';
-import {flowFor, minutesFor, factsFor, wording, isYoung} from './questions.js';
+import {GROUPS} from './gruppen.js';
+import {flowFor, questionsFor, minutesFor, factsFor, wording, isYoung} from './questions.js';
 import {loadGemeinden} from './orte.js';
 import {townPicker, placeLinks} from './ortswahl.js';
 
@@ -107,7 +108,7 @@ async function begin(code, link = null) {
   cls = await pupil.classFor(code, link);
   document.body.classList.remove('landing');
   document.querySelector('.start-nav').hidden = true;
-  flow = flowFor(cls); site = null;
+  site = null;
   document.body.classList.toggle('young', isYoung(cls));
   const draft = probe ? null : pupil.draft.get();
   const mine = draft && draft.at && draft.code === classCode() ? draft : null;
@@ -131,6 +132,9 @@ function resume() {
 
 function show() {
   render = show; clearTimeout(later);
+  const grouped = cls.questions === 'groups';
+  if (grouped && !GROUPS.some(g => g.id === state.group)) return intro();
+  flow = flowFor(grouped ? {...cls, group: state.group} : cls);
   const step = flow.find(s => s.key === state.at);
   if (state.at === 'review') review();
   else if (!step || state.animal === null) intro();
@@ -138,6 +142,7 @@ function show() {
   else ask(step);
 }
 
+const privacyNote = () => esc(t(cls.questions === 'groups' ? 'kGroupPrivacy' : onServer ? 'kPrivacy' : 'kPrivacyWeb'));
 const probeNote = () => probe ? `<p class="pill probe">${esc(t('kProbe'))}</p>` : '';
 
 // The way through the stations. Any station can be opened, so a class can also
@@ -153,24 +158,36 @@ view.addEventListener('click', e => { const b = e.target.closest('.way button');
 const heading = () => view.querySelector('h1')?.focus({preventScroll: true});
 
 function intro() {
+  const grouped = cls.questions === 'groups';
   const n = flow.filter(s => s.q).length;
+  const ready = () => state.animal !== null && (!grouped || GROUPS.some(g => g.id === state.group));
   view.innerHTML = `${probeNote()}
     ${cls.place?.name ? `<p class="pill">📍 ${esc(cls.place.name)}</p>` : ''}
     <h1 tabindex="-1">${esc(t('kIntroTitle'))}</h1>
-    <p class="lead">${esc(t('kIntro', {s: flow.stations, q: n, m: minutesFor(cls)}))}</p>
+    <p class="lead">${esc(grouped ? t('kGroupLead') : t('kIntro', {s: flow.stations, q: n, m: minutesFor(cls)}))}</p>
     ${cls.hasWorld ? `<p><a class="btn sec" href="${worldLink()}">🏡 ${esc(t('kSeeWorld'))}</a></p>` : ''}
+    ${grouped ? `<fieldset class="team-picker"><legend>${esc(t('kGroupPick'))}</legend>
+      ${GROUPS.map(g => {
+        const c = {...cls, group: g.id};
+        return `<label><input type="radio" name="group" value="${g.id}" ${state.group === g.id ? 'checked' : ''}>
+          <span>${g.e} ${esc(pick(g.name))}<small>${esc(t('kGroupCount', {q: questionsFor(c).length, m: minutesFor(c)}))}</small></span></label>`;
+      }).join('')}</fieldset>` : ''}
     <div class="card">
       <h2>${esc(t('pickAnimal'))}</h2>
       <p class="muted" style="margin:0">${esc(t('pickAnimalHelp'))}</p>
       <div class="animals">${ANIMALS.map((a, i) => `<button type="button" class="animal" data-i="${i}" aria-pressed="${state.animal === i}"><span class="e">${a.e}</span>${esc(pick(a))}</button>`).join('')}</div>
     </div>
-    <p class="note">🔒 ${esc(t(onServer ? 'kPrivacy' : 'kPrivacyWeb'))}</p>
-    <div class="nav"><span class="grow"></span><button class="btn big" id="go" ${state.animal === null ? 'disabled' : ''}>${esc(t('join'))} →</button></div>`;
+    <p class="note">🔒 ${privacyNote()}</p>
+    <div class="nav"><span class="grow"></span><button class="btn big" id="go" ${ready() ? '' : 'disabled'}>${esc(t('join'))} →</button></div>`;
+  view.querySelector('.team-picker')?.addEventListener('change', e => {
+    state.group = e.target.value;
+    view.querySelector('#go').disabled = !ready();
+  });
   view.querySelector('.animals').addEventListener('click', e => {
     const b = e.target.closest('.animal'); if (!b) return;
     state.animal = +b.dataset.i;
     view.querySelectorAll('.animal').forEach(x => x.setAttribute('aria-pressed', x === b));
-    view.querySelector('#go').disabled = false;
+    view.querySelector('#go').disabled = !ready();
   });
   view.querySelector('#go').onclick = () => {
     // one language for the whole class, so every list and every world says the same name
@@ -179,7 +196,7 @@ function intro() {
     let n = cls.link ? 10 + Math.floor(Math.random() * 90) : 1 + Math.floor(Math.random() * 9), nick;
     do nick = `${base} ${n++}`; while (taken.has(nick));
     state.nick = state.nick?.startsWith(base) ? state.nick : nick;
-    go(flow[0].key);
+    go(grouped ? 'c:' + state.group : flow[0].key);
   };
 }
 
@@ -188,13 +205,13 @@ function station(step) {
   view.innerHTML = `${way(step)}
     <section class="card station">
       <div class="qe" aria-hidden="true">${ch.e}</div>
-      <p class="muted">${esc(t(ch.id === 'today' ? 'kPhaseOne' : 'kPhaseTwo'))} · ${esc(t('kStation', {n: step.no, total: flow.stations}))}</p>
+      <p class="muted">${esc(t(ch.group ? 'tGroups' : ch.id === 'today' ? 'kPhaseOne' : 'kPhaseTwo'))} · ${esc(t('kStation', {n: step.no, total: flow.stations}))}</p>
       <h1 tabindex="-1">${esc(pick(ch.name))}</h1>
       <p class="lead">${esc(pick(ch.intro))}</p>
       ${facts.length ? `<h2>💡 ${esc(t('kKnow'))}</h2><ul class="facts">${facts.map(f => `<li>${esc(pick(young && f.kid || f.text))}
         <small>${esc(t('kSource'))}: <a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.src)}</a></small></li>`).join('')}</ul>` : ''}
       ${ch.id === 'climate' ? `<p class="note">💛 ${esc(t('kFeel'))}</p>` : ''}
-      ${ch.id === 'today' && cls.place?.realMap ? '<div id="spots" hidden></div>' : ''}
+      ${(ch.id === 'today' || ch.group) && cls.place?.realMap ? '<div id="spots" hidden></div>' : ''}
     </section>
     <div class="nav"><button class="btn ghost" id="back">← ${esc(t('back'))}</button><span class="grow"></span><button class="btn big" id="next">${esc(t('kGo'))} →</button></div>`;
   discover(view.querySelector('#spots'));
@@ -241,7 +258,7 @@ async function discover(box) {
 // Re-read observations without copying them into another answer. A pupil can
 // choose the fieldwork point, reuse a manual pin, move it or leave it out.
 function fieldNotes(q, canPin) {
-  if (!['love', 'bother', 'strategy'].includes(q.id)) return {html: '', points: []};
+  if (!q.age && !['love', 'bother', 'strategy'].includes(q.id)) return {html: '', points: []};
   const notes = q.id === 'strategy' ? ['love', 'bother'].filter(id =>
     written(id) && flow.some(step => step.q?.id === id)) : [];
   const points = [];
@@ -379,7 +396,7 @@ function review() {
       return `<dt>${esc(pick(wording(q, young).q))} <button type="button" class="btn ghost small" data-key="${key}">${esc(t('editAnswer'))}</button></dt>
         <dd class="${a ? '' : 'empty'}">${esc(a || t(p ? 'kPinWrite' : 'reviewEmpty'))}${p ? `<span class="pinned">📍 ${esc(p.n || t('kPinSpot'))}</span>` : ''}</dd>`;
     }).join('')}</dl>`).join('')}</div>
-    <p class="note">🔒 ${esc(t(onServer ? 'kPrivacy' : 'kPrivacyWeb'))}</p>
+    <p class="note">🔒 ${privacyNote()}</p>
     <p id="msg" role="status"></p>
     <div class="nav"><button class="btn ghost" id="back">← ${esc(t('back'))}</button><span class="grow"></span><button class="btn big" id="send">${esc(t(cls.link && !probe ? 'kHandIn' : 'send'))} ✓</button></div>`;
   view.querySelector('.review').addEventListener('click', e => {

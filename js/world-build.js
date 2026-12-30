@@ -336,18 +336,26 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
   const nightOnly = [];
   {
     const poleKit = new Kit(() => 0);
-    poleKit.pipe(.055, .085, 4.0, '#464b52', 0, 0, 0, 6); poleKit.cyl(.13, .16, .5, '#383d42', 0, 0, 0, 6);
-    poleKit.tube([[0, 3.95, 0], [.05, 4.24, 0], [.3, 4.36, 0], [.58, 4.32, 0]], .045, '#464b52', 6, 5); poleKit.lathe([[.07, .12], [.24, .02], [.25, -.03]].reverse(), '#383d42', .58, 4.24, 0, 8);
+    const iron = '#284846', brass = '#bd9253';
+    poleKit.lathe([[.17, -.22], [.17, .14], [.135, .18], [.105, .68], [.073, .74], [.049, 4.12]], iron, 0, 0, 0, 6);
+    poleKit.lathe([[.11, .65], [.11, .72], [.07, .76]], brass, 0, 0, 0, 6);
+    poleKit.tube([[0, 4.08, 0], [.24, 4.4, 0], [.68, 4.46, 0], [.9, 4.29, 0]], .048, iron, 6, 5);
+    poleKit.tube([[0, 3.73, 0], [.34, 3.95, 0], [.47, 4.43, 0]], .027, iron, 3, 4);
+    poleKit.lathe([[.31, 4.14], [.19, 4.23], [.055, 4.26], [.055, 4.33]], iron, .9, 0, 0, 8);
+    poleKit.lathe([[.3, 4.1], [.32, 4.14]], brass, .9, 0, 0, 8);
     const pg = poleKit.geometry();
-    const poleMat = new THREE.MeshLambertMaterial({color: '#464b52'}), bulbGeo = new THREE.SphereGeometry(.17, 6, 4), poolGeo = new THREE.CircleGeometry(1, 14).rotateX(-Math.PI / 2);
+    const poleMat = new THREE.MeshLambertMaterial({vertexColors: true});
+    const bulbGeo = new THREE.SphereGeometry(.22, 8, 4).scale(1, .83, 1), poolGeo = new THREE.CircleGeometry(1, 14).rotateX(-Math.PI / 2);
     const by = new Map(), m4 = new THREE.Matrix4(), nq = new THREE.Quaternion(), nn = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), lp = new THREE.Vector3(), ls = new THREE.Vector3(9, 1, 9);
     for (const l of G.lamps) { const k = Math.floor(l.x / 650) + '|' + Math.floor(l.z / 650); if (!by.has(k)) by.set(k, []); by.get(k).push(l); }
     for (const list of by.values()) {
       const pole = new THREE.InstancedMesh(pg, poleMat, list.length), bulb = new THREE.InstancedMesh(bulbGeo, lampMat, list.length), pool = new THREE.InstancedMesh(poolGeo, poolMat, list.length);
       list.forEach((l, i) => {
-        pole.setMatrixAt(i, m4.makeTranslation(l.x, l.y, l.z)); bulb.setMatrixAt(i, m4.makeTranslation(l.x + .58, l.y + 4.12, l.z));
+        const dx = l.dx ?? 1, dz = l.dz ?? 0, x = l.x + .9 * dx, z = l.z + .9 * dz;
+        pole.setMatrixAt(i, m4.makeRotationY(Math.atan2(-dz, dx)).setPosition(l.x, l.y, l.z));
+        bulb.setMatrixAt(i, m4.makeTranslation(x, l.y + 4.055, z));
         nn.set(H(l.x - 4, l.z) - H(l.x + 4, l.z), 8, H(l.x, l.z - 4) - H(l.x, l.z + 4)).normalize(); nq.setFromUnitVectors(up, nn);
-        pool.setMatrixAt(i, m4.compose(lp.set(l.x + .5, H(l.x + .5, l.z) + .5, l.z), nq, ls));
+        pool.setMatrixAt(i, m4.compose(lp.set(x, H(x, z) + .5, z), nq, ls));
       });
       for (const q of [pole, bulb, pool]) { q.computeBoundingSphere(); root.add(q); }
       pole.userData.far = 420; far.push(pole);
@@ -383,7 +391,7 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
   const ensureGrass = () => {
     if (grass || !G.grass || lite) return grass;
     const gData = typeof G.grass === 'function' ? G.grass() : G.grass;
-    grass = makeGrass(gData, 11000);
+    grass = makeGrass(gData, 1700);
     grass.geometry.instanceCount = Math.round(grass.userData.max * grassRatio);
     if (lastLight) { grass.userData.u.uAmb.value.copy(lastLight.amb); grass.userData.u.uSun.value.copy(lastLight.sunCol).multiplyScalar(lastLight.sunAmt); }
     root.add(grass);
@@ -831,11 +839,8 @@ function genericGround({plan, place, dem, seed, rand, root, toMesh, toWindows, m
   const tg = new THREE.BufferGeometry();
   tg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); tg.setAttribute('color', new THREE.BufferAttribute(cols, 3)); tg.setIndex(idx); tg.computeVertexNormals();
   const terrainMat = patch(new THREE.MeshLambertMaterial({vertexColors: true}), 'groundG', {vHead: 'varying float vNy;', vBegin: 'vNy = normal.y;', fHead: 'varying float vNy;', fColor: `
-    vec2 P = vWPos.xz; float d = distance(cameraPosition, vWPos), big = znN(P * .011), mid = znN(P * .061); vec3 c = diffuseColor.rgb;
-    float green = smoothstep(.0, .12, c.g - max(c.r, c.b)); c = mix(c, vec3(dot(c, vec3(.34, .56, .10))), green * .28); c *= mix(vec3(1.), vec3(1.14, 1.02, .82), green * smoothstep(.45, .85, big) * .7); c *= 1. + (big - .5) * .26 + (mid - .5) * .16;
-    if (d < 260.) c *= 1. + (znN(P * 1.1) * .5 + znN(P * 3.7) * .5 - .5) * .4 * (1. - smoothstep(90., 260., d));
-    float cliff = smoothstep(.80, .60, vNy) * smoothstep(60., 300., vWPos.y);
-    c = mix(c, vec3(.46, .42, .37) * (1. + sin(vWPos.y * .11 + big * 7.) * .1 + (mid - .5) * .3), cliff * .9); diffuseColor.rgb = c;`});
+    float cliff = (1. - smoothstep(.63, .82, vNy)) * smoothstep(25., 300., vWPos.y);
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.32, .40, .49), cliff * .76);`});
   const terrain = new THREE.Mesh(tg, terrainMat);
   terrain.receiveShadow = true; terrain.name = 'terrain';
   root.add(terrain);
@@ -945,9 +950,9 @@ function genericGround({plan, place, dem, seed, rand, root, toMesh, toWindows, m
     const all = {v: [], c: [], ii: []};
     const push = r => { const base0 = all.v.length / 3; all.v.push(...r.v); all.c.push(...r.c); all.ii.push(...r.ii.map(i => i + base0)); };
     for (const s of streets) for (const pts of s.parts || [s.pts]) {
-      push(ribbon(pts, s.w, s.carFree ? (winter ? '#e9e4da' : C.paving) : winter ? '#8b9096' : '#767b80'));
+      push(ribbon(pts, s.w, s.carFree ? (winter ? '#e9e4da' : C.paving) : winter ? '#a0adb1' : '#8a9da7'));
       if (!s.carFree && s.kind === 'main') push(ribbon(pts, .25, '#e8e8e0', 0, .05));
-      if (plan.streets.bike_paths && s.kind === 'main') push(ribbon(pts, 2, '#b8786c', s.w / 2 + 1.3, .02));
+      if (plan.streets.bike_paths && s.kind === 'main') push(ribbon(pts, 2, '#d76f56', s.w / 2 + 1.3, .02));
       const d = districts.find(dd => Math.hypot(s.pts[0].x - dd.x, s.pts[0].z - dd.z) < dd.r);
       if (d?.features.includes('water_channels') && s.kind === 'local') push(ribbon(pts, .5, C.water, s.w / 2 + .6, .06));
       if (d?.features.includes('flower_strips')) push(ribbon(pts, 1.4, '#d98bb0', -s.w / 2 - .9, .04));

@@ -797,7 +797,7 @@ const SHAPES = {
     k.bob = 1.4;
   },
   giant_tree(k, r, S, p, c, y) {
-    const H = 34 * S, old = k.kind, cc = c === C.purple ? '#7fae54' : c; k.kind = 4;
+    const H = 34 * S, old = k.kind, cc = c === C.purple ? '#7fbf6c' : '#' + new THREE.Color(c).lerp(new THREE.Color('#74b974'), .5).getHexString(); k.kind = 4;
     const bark = (x, yy, z) => Math.sin(Math.atan2(z, x) * 9 + yy * .12) > .1 ? '#8a6848' : '#735439';
     k.add(new THREE.CylinderGeometry(2.5 * S, 4.6 * S, H, 18, 8, true), bark, Kit.m(0, y + H / 2, 0));
     for (let i = 0; i < 7; i++) { const a = i * .898; k.add(new THREE.CylinderGeometry(.5 * S, 1.9 * S, 11 * S, 7), bark, Kit.m(Math.cos(a) * 5.2 * S, y + 3.2 * S, Math.sin(a) * 5.2 * S, -a, 0, .62)); }
@@ -808,7 +808,7 @@ const SHAPES = {
     k.cyl(9 * S, 8.4 * S, .6, C.wood, 0, y + H * .69, 0, 20); k.cyl(9.3 * S, 9.3 * S, .16, C.wood2, 0, y + H * .69 + 1.15, 0, 20); k.cyl(8.9 * S, 8.9 * S, .1, C.wood, 0, y + H * .69 + 1.22, 0, 20);
     for (let i = 0; i < 20; i++) { const a = i * .314; k.cyl(.07, .07, 1.2, C.wood2, Math.cos(a) * 9.1 * S, y + H * .69 + .5, Math.sin(a) * 9.1 * S, 4); }
     // a crown of many round clouds, lighter towards the top, with lanterns
-    const L = ['#6b9b48', '#7aa953', '#8bb85f', '#9cc56c'];
+    const L = ['#4c9e73', '#5dab74', '#74b974', '#90c874'];
     for (let i = 0; i < 17; i++) { const a = i * 2.4, t = i / 16, rr = (17.5 * Math.sqrt(1 - t * .93)) * S, r2 = (9.6 - t * 2.4) * S; const q = i % 4 === 3 ? cc : L[Math.min(3, t * 4 | 0)], X = Math.cos(a) * rr, Z = Math.sin(a) * rr, Y = y + H + (3 + t * 17) * S; k.lump(r2 * .74, q, X, Y, Z, .8, i, 1); k.tree(X, Z, 'cloud', r2 / 3, q, Y - k.ground(X, Z)); }
     k.lump(11 * S, L[1], 0, y + H + 11 * S, 0, .85, 40, 1);
     for (let i = 0; i < 14; i++) { const a = i * 2.2, rr = (10 + (i % 4) * 4) * S, ly = y + H - (3 + (i % 3) * 2) * S; k.cyl(.04, .04, 5 * S, C.dark, Math.cos(a) * rr, ly, Math.sin(a) * rr, 3); k.kind = 2; k.ball(.75 * S, ['#ffd978', '#ffb1a0', '#a9dcf2'][i % 3], Math.cos(a) * rr, ly, Math.sin(a) * rr, 1.15, 8); k.kind = old; }

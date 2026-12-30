@@ -10,12 +10,30 @@ export const U = {
   uWave: {value: new THREE.Vector4(0, 0, 1e6, 0)},
 };
 
-// the same noise in space instead of in the plane: leaves must not smear along a crown
-export const NOISE3 = `
-float znH3(vec3 p){ p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
-float znN3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); vec2 e = vec2(1.0, 0.0);
-  return mix(mix(mix(znH3(i), znH3(i + e.xyy), f.x), mix(znH3(i + e.yxy), znH3(i + e.xxy), f.x), f.y), mix(mix(znH3(i + e.yyx), znH3(i + e.xyx), f.x), mix(znH3(i + e.yxx), znH3(i + e.xxx), f.x), f.y), f.z); }
-`;
+// Flat colour fields with two soft steps between shade and sun. Work on
+// diffuse light only, so windows, lamps and the time transition stay luminous.
+const PAINT = `
+  float lightRatio = dot(reflectedLight.directDiffuse, vec3(.33)) /
+                     max(.01, dot(diffuseColor.rgb, vec3(.33)));
+  float midTone = smoothstep(.045, .18, lightRatio);
+  float sunTone = smoothstep(.46, .64, lightRatio);
+  vec3 paint = mix(vec3(.59, .69, .79), vec3(.87, .90, .91), midTone);
+  paint = mix(paint, vec3(1.09, 1.045, .96), sunTone);
+  // low sun: the light fields take on its colour, the shade a little of it (1 at noon)
+  vec3 warm = clamp(uSunCol / max(.001, max(uSunCol.r, max(uSunCol.g, uSunCol.b))) / vec3(1., .823, .597), .25, 1.);
+  paint *= mix(vec3(1.), warm, .22 + .40 * midTone + .16 * sunTone);
+  outgoingLight = mix(outgoingLight, diffuseColor.rgb * paint + totalEmissiveRadiance, .74 * uDay);`;
+
+// The same local wave controls geometry and colour at every quality level.
+const ATLAS = `
+float futureAt(vec2 p) {
+  return smoothstep(0., 34., uWave.z - distance(p, uWave.xy));
+}
+vec3 atlasTint(vec3 c, float future) {
+  float grey = dot(c, vec3(.25, .65, .10));
+  return max(vec3(0.), mix(vec3(grey), c, .86 + .24 * future));
+}`;
+
 export const NOISE = `
 float znH(vec2 p){ p = fract(p * vec2(.1031, .1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float znN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -63,7 +81,8 @@ export function patch(m, name, {vHead = '', vBegin = '', fHead = '', fColor = ''
           #endif
           vWPos = (modelMatrix * wq).xyz; }`);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', `#include <common>\n${HEAD}${NOISE}${fHead}`)
+      .replace('#include <common>', `#include <common>\n${HEAD}${NOISE}${ATLAS}${fHead}`)
+      .replace('#include <opaque_fragment>', m.isMeshLambertMaterial ? `${PAINT}\n#include <opaque_fragment>` : '#include <opaque_fragment>')
       .replace('#include <color_fragment>', `#include <color_fragment>\n${fColor}`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${fEmissive}${rim ? RIM : ''}`);
   };
@@ -84,103 +103,65 @@ export function eraMat(m, era, lift = 'scale') {
 }
 
 // ---------- walls, roofs, wood, everything solid ----------
-// One material for every solid thing. The vertex colour also carries what the
-// surface is made of (KIND in kit.js, added to the blue channel): built things
-// get plaster, roof tiles or solar cells by slope and colour; glass mirrors the
-// sky and is lit from inside at night; water moves; wood has boards; paving
-// joints; a meadow its flowers; lamps glow in the dark.
+// The colour tags are shared with Kit and the batched real buildings.
+// Keep architectural features legible at walking distance without tile grain.
 export function mainMaterial() {
   return patch(new THREE.MeshLambertMaterial({vertexColors: true}), 'main', {
     lift: 90,
     vHead: 'varying vec3 vLoc, vNor;', vBegin: 'vLoc = position; vNor = normal;',
-    fHead: `varying vec3 vLoc, vNor;
-      float wv2(vec2 p){ return znN(p * .55 + vec2(0., uTime * .5)) * .55 + znN(p * 1.7 + vec2(uTime * .6, -uTime * .8)) * .45; }`,
+    fHead: 'varying vec3 vLoc, vNor;',
     fColor: `
-      vec3 dpx = dFdx(vLoc), dpy = dFdy(vLoc), fN = normalize(vNor + 1e-6);
-      float px = max(length(dpx), length(dpy)), slope = abs(fN.y);
       vec3 selfGlow = vec3(0.);
-      float sort = floor(diffuseColor.b * .5 + .01); diffuseColor.b -= sort * 2.; // see KIND
-      if (sort < .5) { // built: plaster, tiles, solar cells
-        bool isSolar = diffuseColor.b > diffuseColor.r * 3.2 && diffuseColor.b < .2;
-        if (px < .55) {
-          float near = 1. - smoothstep(.18, .55, px);
-          if (isSolar) {
-            vec2 t = slope > .97 ? vec2(1., 0.) : normalize(vec2(-fN.z, fN.x) + 1e-4); vec2 sc = vec2(dot(vLoc.xz, t), vLoc.y * 1.6 + dot(vLoc.xz, vec2(-t.y, t.x)));
-            vec2 cell = abs(fract(sc / vec2(.95, 1.55)) - .5); if (slope > .97) cell = abs(fract(vLoc.xz / vec2(.95, 1.55)) - .5);
-            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.30, .36, .43), (smoothstep(.465, .485, cell.x) + smoothstep(.475, .49, cell.y)) * .5 * (1. - smoothstep(.02, .10, px)));
-          } else if (slope > .3 && slope < .955) {
-            vec2 t = normalize(vec2(-fN.z, fN.x)); float along = dot(vLoc.xz, t), row = vLoc.y / .29;
-            float r0 = floor(row), f = fract(row), c0 = fract(along / .33 + mod(r0, 2.) * .5);
-            float tone = znH(vec2(floor(along / .33 + mod(r0, 2.) * .5), r0)) - .5;
-            float barrel = sin(c0 * 3.14159) * .10;
-            diffuseColor.rgb *= 1. + near * (tone * .23 + (f - .5) * .22 + barrel - smoothstep(.39, .5, abs(c0 - .5)) * .19 - smoothstep(.86, 1., f) * .14);
-          } else if (slope <= .3) {
-            float stucco = (znN(vec2(dot(vLoc.xz, vec2(.8, .6)), vLoc.y) * 1.9) - .5) * .10 + (znN(vLoc.xz * 7.5 + vLoc.y * 9.) - .5) * .055;
-            // Subtle architectural storey string-course & warm ground-bounce relief
-            float band = smoothstep(.965, .995, fract(vLoc.y / 3.05)) * .065;
-            diffuseColor.rgb *= 1. + near * (stucco - band);
-          }
+      float sort = floor(diffuseColor.b * .5 + .01);
+      diffuseColor.b -= sort * 2.;
+      float future = futureAt(vWPos.xz);
+      float px = max(length(dFdx(vLoc)), length(dFdy(vLoc)));
+      float detail = 1. - smoothstep(.035, .20, px);
+      vec3 face = normalize(vNor + 1e-6);
+      float slope = abs(face.y);
+      vec2 axis = normalize(vec2(-face.z, face.x) + 1e-5);
+      vec2 panel = vec2(dot(vLoc.xz, axis), vLoc.y);
+      vec2 surface = slope > .97 ? vLoc.xz : panel;
+      if (sort < .5) {
+        bool solar = diffuseColor.b > diffuseColor.r * 3.2 && diffuseColor.b < .2;
+        if (solar) {
+          vec2 cell = abs(fract(surface / vec2(1., 1.25)) - .5);
+          float seam = smoothstep(.46, .49, max(cell.x, cell.y));
+          diffuseColor.rgb = mix(vec3(.046, .146, .225), vec3(.48, .74, .78), .62 * seam * detail);
         }
-        float g = znN(vLoc.xz * .21 + vLoc.y * .3) - .5; diffuseColor.rgb *= 1. + g * .09;
-        if (diffuseColor.g > diffuseColor.r * 1.15 && diffuseColor.g > diffuseColor.b * 1.5 && slope > .9) diffuseColor.rgb *= .82 + .36 * (znN(vLoc.xz * .55) * .5 + znN(vLoc.xz * 2.7) * .5);
-        if (isSolar) {
-          vec3 V = normalize(cameraPosition - vWPos), nn = normalize(cross(dFdx(vWPos), dFdy(vWPos))); nn = nn.y < 0. ? -nn : nn; float fr = pow(1. - max(dot(V, nn), 0.), 3.);
-          selfGlow = uSkyCol * (.05 + fr * .5) * (.15 + .85 * uDay) + uSunCol * pow(max(dot(reflect(-V, nn), uSunDir), 0.), 60.) * 1.0 * uDay;
-        }
-      } else if (sort < 2.5) { // plain: as it is; natural: mottled
-        if (sort > 1.5) { float n = znN(vLoc.xz * 1.1 + vLoc.y * 1.7) * .6 + znN(vLoc.zy * 2.9 + vLoc.x * 1.3) * .4; diffuseColor.rgb *= .74 + n * .52; }
-      } else if (sort < 3.5) { // glass: panes that lean a little differently, sky in them, light behind them at night
-        vec3 nn = normalize(cross(dFdx(vWPos), dFdy(vWPos))), V = normalize(cameraPosition - vWPos); if (dot(nn, V) < 0.) nn = -nn;
-        vec2 t = slope > .97 ? vec2(1., 0.) : normalize(vec2(-fN.z, fN.x) + 1e-4), pane = floor(vec2(dot(vLoc.xz, t) / 1.6, vLoc.y / 1.55 + 40.)); float h1 = znH(pane + 3.), h2 = znH(pane + 17.);
-        vec3 nj = normalize(nn + (vec3(h1, h2, h1 * h2) - .4) * .07); vec3 R = reflect(-V, nj); float fr = .16 + .84 * pow(1. - max(dot(V, nj), 0.), 3.);
-        vec3 sky = mix(uSkyCol, uSkyCol * vec3(.45, .66, .95), clamp(R.y * 1.4, 0., 1.)); sky = mix(vec3(.13, .16, .12) * (.2 + uDay), sky, smoothstep(-.12, .16, R.y + (h1 - .5) * .08));
-        float light = smoothstep(.5, .75, diffuseColor.g); // pale glass lets more through
-        selfGlow = sky * fr * (.2 + .8 * uDay) * .85 + uSunCol * pow(max(dot(R, uSunDir), 0.), 220.) * 5. * uDay + mix(vec3(1., .66, .32), vec3(1., .82, .55), h2) * uNight * step(.28, h1) * (.45 + .5 * h2);
-        diffuseColor.rgb *= mix(mix(.30, .42, h1), .74, light) * (1. - fr * .5);
-      } else if (sort < 4.5) { // water in ponds, basins and channels
-        vec2 p = vWPos.xz; if (slope < .55) p = vec2(dot(vWPos.xz, normalize(vec2(-fN.z, fN.x) + 1e-4)) * 2.4, vWPos.y * .22 + uTime * 1.5); // falling water
-        float w0 = wv2(p), k = 1. - smoothstep(.1, .6, px); vec3 n = normalize(vec3((w0 - wv2(p + vec2(.22, 0.))) * 1.1 * k, 1., (w0 - wv2(p + vec2(0., .22))) * 1.1 * k)), V = normalize(cameraPosition - vWPos), R = reflect(-V, n);
-        float fr = .05 + .95 * pow(1. - max(dot(V, n), 0.), 4.); vec3 sky = mix(uSkyCol, uSkyCol * vec3(.42, .62, .95), clamp(R.y * 1.3, 0., 1.));
-        diffuseColor.rgb *= mix(.62, .98, w0) * (1. - fr * .7); selfGlow = sky * fr * (.2 + .8 * uDay) * .85 + uSunCol * pow(max(dot(R, uSunDir), 0.), 150.) * 5. * uDay + vec3(.8, .95, 1.) * smoothstep(.70, .84, w0) * .12 * (.12 + uDay) * k; if (slope < .55) { selfGlow *= .3; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .95, .97), smoothstep(.45, .75, w0) * .8); }
-      } else if (sort < 5.5) { // timber: upright boards on walls, planks on decks
-        vec2 t = normalize(vec2(-fN.z, fN.x) + 1e-4); vec2 b = slope > .7 ? vec2(vLoc.z, vLoc.x) : vec2(dot(vLoc.xz, t), vLoc.y);
-        float bd = floor(b.x / .24), near = 1. - smoothstep(.05, .22, px), gap = smoothstep(.40, .5, abs(fract(b.x / .24) - .5));
-        diffuseColor.rgb *= 1. + (znH(vec2(bd, 7.)) - .5) * .20 * (1. - smoothstep(.15, .6, px)) + near * ((znN(vec2(b.x * 22., b.y * 1.3 + bd * 5.)) - .5) * .20 - gap * .30);
-        diffuseColor.rgb *= 1. + (znN(vLoc.xz * .3 + vLoc.y * .4) - .5) * .14;
-      } else if (sort < 6.5) selfGlow = diffuseColor.rgb * (.10 * uDay + 2.6 * uNight); // lamps and signs
-      else if (sort < 7.5) { // South Tyrolean porphyry & granite paving stones
-        if (slope > .7) {
-          vec2 c = vLoc.xz / vec2(.88, .58); float row = floor(c.y); c.x += mod(row, 2.) * .5;
-          vec2 id = floor(c), f = abs(fract(c) - .5); float near = 1. - smoothstep(.04, .32, px);
-          float h1 = znH(id), h2 = znH(id + 19.7);
-          vec3 tint = mix(vec3(1.04, .98, .95), vec3(.96, 1.0, 1.03), h2);
-          diffuseColor.rgb *= mix(vec3(1.), tint, .45 * (1. - smoothstep(.2, .75, px)));
-          diffuseColor.rgb *= 1. + (h1 - .5) * .18 * (1. - smoothstep(.2, .75, px)) - near * max(smoothstep(.445, .49, f.x), smoothstep(.42, .485, f.y)) * .28;
-        }
-        diffuseColor.rgb *= 1. + (znN(vLoc.xz * .35) - .5) * .12;
-      } else { // meadow: grass with drifts of flowers
-        vec2 P = vLoc.xz; float big = znN(P * .13), fine = znN(P * 1.3) * .5 + znN(P * 4.1) * .5; diffuseColor.rgb *= .74 + .30 * fine + .22 * big;
-        vec2 q = P / .62, id = floor(q); float h = znH(id + 5.), h2 = znH(id + 31.); vec2 c = fract(q) - .5 - (vec2(znH(id + 11.), h2) - .5) * .5; float drift = znN(P * .22 + 9.);
-        vec3 fc = h2 < .3 ? vec3(.93, .90, .82) : drift < .42 ? vec3(.90, .55, .08) : drift < .62 ? vec3(.74, .16, .36) : vec3(.40, .22, .66);
-        float dotA = (1. - smoothstep(.13, .20, length(c))) * step(.52, h), far = smoothstep(.12, .5, px); diffuseColor.rgb = mix(diffuseColor.rgb, fc, slope > .5 ? mix(dotA, .16, far) : 0.);
+      } else if (sort > 2.5 && sort < 3.5) {
+        float on = step(1. - .68 * uNight, znH(floor(surface / 1.7)));
+        diffuseColor.rgb = mix(vec3(.09, .23, .29), vec3(.29, .57, .63), diffuseColor.g);
+        selfGlow = vec3(1., .63, .28) * on * uNight;
+      } else if (sort > 3.5 && sort < 4.5) {
+        diffuseColor.rgb = vec3(.085, .54, .58);
+      } else if (sort > 4.5 && sort < 5.5) {
+        float plank = abs(fract(surface.x / .36) - .5);
+        diffuseColor.rgb *= 1. - smoothstep(.435, .495, plank) * .17 * detail;
+      } else if (sort > 5.5 && sort < 6.5) {
+        selfGlow = diffuseColor.rgb * (.10 * uDay + 2.6 * uNight);
+      } else if (sort > 8.5) {
+        vec2 block = panel / vec2(.94, .46);
+        block.x += mod(floor(block.y), 2.) * .5;
+        vec2 seam = abs(fract(block) - .5);
+        diffuseColor.rgb *= .93 - .17 * smoothstep(.445, .49, max(seam.x, seam.y)) * detail;
       }
-      if (uWhite > 0. && (sort < .5 || (sort > 1.5 && sort < 2.5) || sort > 7.5)) { // snow lies on whatever faces up
-        float hold = smoothstep(.30, .62, fN.y + (znN(vLoc.xz * .5) - .5) * .5) * (diffuseColor.b > diffuseColor.r * 2.4 ? 0. : .94);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.84, .88, .93) * (.95 + .08 * znN(vLoc.xz * 1.3)), hold); }`,
+      diffuseColor.rgb = atlasTint(diffuseColor.rgb, future);
+      if (uWhite > 0. && (sort < .5 || (sort > 1.5 && sort < 2.5) || sort > 7.5)) {
+        float snow = smoothstep(.28, .52, face.y) * step(diffuseColor.b, diffuseColor.r * 2.4);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.87, .93, .97), snow * uWhite);
+      }`,
     fEmissive: 'totalEmissiveRadiance += selfGlow;',
   });
 }
 
-// ---------- windows ----------
-// A window is one indexed quad (see windowGeometry). Frame, cross bar, glass,
-// shutters and the light inside are drawn by the shader, so 60 000 windows stay cheap.
 export function windowMaterial(shutters = false) {
   return patch(new THREE.MeshLambertMaterial({color: '#ffffff', side: THREE.DoubleSide}), 'window', {
     lift: 90,
     uniforms: {uShut: {value: shutters ? 1 : 0}},
     vHead: 'varying vec2 vQ; flat varying float vSeed;',
     vBegin: `{ int c = gl_VertexID % 4; vQ = vec2(float(c / 2), 1. - float(c % 2));
-      vSeed = fract(sin(float(gl_VertexID / 4) * 12.9898 + dot(floor(position.xz * .2), vec2(4.13, 7.77))) * 43758.5453); }`,
+      vSeed = fract(sin(float(gl_VertexID / 4) * 12.9898 + .73) * 43758.5453); }`,
     fHead: 'varying vec2 vQ; flat varying float vSeed; uniform float uShut;',
     fColor: `
       vec3 glow = vec3(0.);
@@ -189,11 +170,12 @@ export function windowMaterial(shutters = false) {
         if (uShut > .5) {
           float sx = abs(q.x - .5) * 2.;
           if (sx > .54) { // wooden shutters, some green, some brown
-            float hue = fract(vSeed * 7.31 + floor(vWPos.x * .035) * .37 + floor(vWPos.z * .035) * .61);
-            vec3 wood = hue < .45 ? vec3(.045, .115, .062) : hue < .8 ? vec3(.17, .075, .035) : vec3(.10, .13, .16);
-            float slat = smoothstep(.25, .5, abs(fract(q.y * 9.) - .5)) * (1. - far);
-            diffuseColor.rgb = wood * (1. - slat * .35); open = false;
-            if (sx > .97 || sx < .57) diffuseColor.rgb *= .7;
+            float hue = fract(vSeed * 7.31);
+            vec3 wood = hue < .54 ? vec3(.045, .215, .185) : hue < .8 ? vec3(.36, .144, .086) : vec3(.083, .176, .24);
+            diffuseColor.rgb = wood; open = false;
+            float rail = abs(abs(q.y - .5) - .38);
+            if (sx > .97 || sx < .57 || rail < .033) diffuseColor.rgb = wood * .79;
+            if (rail < .014 && sx > .78) diffuseColor.rgb = mix(vec3(.029, .034, .032), diffuseColor.rgb, far);
           }
           q.x = (q.x - .5) / .54 + .5;
         } else {
@@ -201,30 +183,19 @@ export function windowMaterial(shutters = false) {
           if (min(min(q.x, 1. - q.x), min(q.y, 1. - q.y)) < 0.) {
             open = false;
             float isSill = step(q.y, 0.), isTop = step(1., q.y);
-            diffuseColor.rgb = vec3(.77, .73, .65) * (isSill > .5 ? 1.14 - smoothstep(-.06, -.12, q.y) * .25 : isTop > .5 ? 1.05 : .97);
+            diffuseColor.rgb = vec3(.77, .73, .65) * (isSill > .5 ? .89 + smoothstep(-.12, -.06, q.y) * .25 : isTop > .5 ? 1.05 : .97);
           }
         }
         if (open) {
           vec2 e = min(q, 1. - q);
-          float frame = max(1. - smoothstep(.062, .088, e.x), 1. - smoothstep(.048, .07, e.y));
-          float bar = max(1. - smoothstep(.022, .038, abs(q.x - .5)), (1. - smoothstep(.018, .033, abs(q.y - .62))));
-          float w = max(frame, bar) * (1. - far * .75);
-          vec3 V = normalize(cameraPosition - vWPos); float fr = .22 + .78 * pow(1. - abs(V.y) * .58 - .18, 2.);
-          // Subtle interior room depth, linen drapes or half-blinds per window seed
-          float s2 = fract(vSeed * 5.17), s3 = fract(vSeed * 13.7);
-          float blind = s2 > .64 ? step(1. - (.18 + s3 * .28), q.y) : 0.;
-          float drape = s2 < .42 ? (1. - smoothstep(.08, .28 + s3 * .10, e.x)) : 0.;
-          vec3 roomDay = mix(vec3(.028, .038, .048), vec3(.14, .12, .10), smoothstep(.15, .85, 1. - q.y) * .45 + s3 * .25);
-          roomDay = mix(roomDay, vec3(.52, .49, .43), max(blind * .75, drape * .58) * (1. - far));
-          vec3 skyRef = mix(uSkyCol * .42, uSkyCol * .72, clamp(q.y * .7 + .2, 0., 1.));
-          vec3 glass = mix(roomDay, skyRef, clamp(fr * (.32 + .46 * q.y) + (vSeed - .5) * .14, 0., .82) * (.12 + .88 * uDay));
-          // Deep masonry lintel & side-jamb reveal shadow so windows sit recessed inside the wall
-          float reveal = 1. - (.48 * smoothstep(.84, .99, q.y) + .24 * (1. - smoothstep(.0, .14, q.x))) * (1. - far);
+          float frame = 1. - smoothstep(.055, .087, min(e.x, e.y));
+          float bar = 1. - smoothstep(.024, .044, min(abs(q.x - .5), abs(q.y - .62)));
+          float w = max(frame, bar) * (1. - far * .86);
           float on = step(1. - uNight * .64, fract(vSeed * 3.7 + .11));
-          vec3 lamp = mix(vec3(1., .58, .22), s3 > .86 ? vec3(.82, .90, 1.) : vec3(1., .80, .50), fract(vSeed * 11.3));
-          float curtain = (.72 + .28 * smoothstep(.05, .48, abs(q.x - .5))) * (1. - blind * .45);
-          diffuseColor.rgb = mix(glass * reveal, vec3(.83, .80, .73), w);
-          glow = lamp * on * uNight * (1. - w * .88) * curtain * (.75 + .65 * (1. - abs(q.y - .42)));
+          vec3 glass = mix(vec3(.069, .155, .195), vec3(.126, .246, .285), vSeed);
+          glass *= .78 + .22 * smoothstep(.59, .66, q.y);
+          diffuseColor.rgb = mix(glass, vec3(.88, .85, .72), w);
+          glow = vec3(1., .65, .27) * on * uNight * (1. - w * .91);
         }
       }`,
     fEmissive: 'totalEmissiveRadiance += glow;',
@@ -233,28 +204,18 @@ export function windowMaterial(shutters = false) {
 
 // ---------- water ----------
 export function waterMaterial(winter) {
-  return patch(new THREE.MeshLambertMaterial({color: winter ? '#6e9eb3' : '#388e99', transparent: true, opacity: .92, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1}), 'water', {
-    rim: true,
-    fHead: 'float wv(vec2 p){ return znN(p * .17 + vec2(0., uTime * .34)) * .48 + znN(p * .49 + vec2(uTime * .26, -uTime * .58)) * .32 + znN(p * 1.45 + vec2(-uTime * .52, uTime * .64)) * .20; }',
+  return patch(new THREE.MeshLambertMaterial({color: winter ? '#89bcca' : '#50bdbb', polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1}), 'water', {
     fColor: `
-      vec3 wGlow = vec3(0.);
-      { vec2 wp = vWPos.xz; float d = distance(cameraPosition, vWPos), k = 1. - smoothstep(160., 950., d);
-        float w0 = wv(wp), wx = wv(wp + vec2(.42, 0.)), wz = wv(wp + vec2(0., .42));
-        vec3 n = normalize(vec3((w0 - wx) * 1.45 * (k + .14), 1., (w0 - wz) * 1.45 * (k + .14)));
-        vec3 V = normalize(cameraPosition - vWPos), R = reflect(-V, n);
-        float fr = .04 + .96 * pow(1. - max(dot(V, n), 0.), 3.8);
-        // Glacial Alpine river depth variation + sunlit riffle crests
-        vec3 deepCol = diffuseColor.rgb * vec3(.76, .92, .98);
-        vec3 shallowCol = diffuseColor.rgb * vec3(1.14, 1.22, 1.15);
-        diffuseColor.rgb = mix(deepCol, shallowCol, smoothstep(.22, .78, w0) * (.35 + .65 * k));
-        float riffle = smoothstep(.71, .89, w0) * k;
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .95, .96), riffle * .32);
-        vec3 sky = mix(uSkyCol * .95, uSkyCol * vec3(.40, .62, .96), clamp(R.y * 1.35, 0., 1.));
-        wGlow = sky * fr * (.24 + .76 * uDay) * .88 + uSunCol * pow(max(dot(R, uSunDir), 0.), 190.) * 7.5 * uDay
-          + vec3(.88, .97, 1.) * riffle * .14 * (.15 + uDay) + vec3(1., .72, .38) * uNight * smoothstep(.62, .8, w0) * .035;
-        diffuseColor.rgb *= 1. - fr * .68;
-        diffuseColor.a = mix(diffuseColor.a, 1., max(fr, riffle * .4)); }`,
-    fEmissive: 'totalEmissiveRadiance += wGlow;',
+      // Short strokes like a map symbol, sparse enough to leave the water calm.
+      vec2 p = vWPos.xz / vec2(8., 4.);
+      float near = 1. - smoothstep(70., 250., distance(cameraPosition, vWPos));
+      vec2 id = floor(p);
+      float seed = znH(id);
+      vec2 q = fract(p) - .5;
+      q.x += .13 * sin(uTime * .56 + seed * 12.);
+      q.y += seed * .59 - .295;
+      float ripple = 1. - smoothstep(.017, .045, length(vec2(max(0., abs(q.x) - .15), q.y)));
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.76, .97, .94), ripple * near * step(.67, seed) * .66);`,
   });
 }
 
@@ -262,14 +223,24 @@ export function waterMaterial(winter) {
 export function roadMaterial() {
   return patch(new THREE.MeshLambertMaterial({vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2}), 'road', {
     lift: 4,
+    vHead: 'varying vec2 vStrip;',
+    vBegin: `float widthCode = floor(color.b * .5 + .01);
+      vColor.b -= widthCode * 2.;
+      vStrip = vec2(widthCode, abs(widthCode)) * .05;`,
+    fHead: 'varying vec2 vStrip;',
     fColor: `
-      { float d = distance(cameraPosition, vWPos), near = 1. - smoothstep(30., 140., d);
-        diffuseColor.rgb *= 1. + (znN(vWPos.xz * .33) - .5) * .10;
-        if (near > 0.) {
-          float warm = diffuseColor.r - diffuseColor.b; // light warm colours are paved, grey is asphalt
-          if (warm > .08 && diffuseColor.g > .4) { vec2 c = vWPos.xz / vec2(.62, .42); c.x += step(1., mod(c.y, 2.)) * .5; vec2 f = abs(fract(c) - .5);
-            diffuseColor.rgb *= 1. + near * ((znH(floor(c)) - .5) * .16 - max(smoothstep(.42, .49, f.x), smoothstep(.40, .49, f.y)) * .16); }
-          else diffuseColor.rgb *= 1. + near * (znN(vWPos.xz * 7.) - .5) * .14;
-        } }`,
+      {
+        float edge = vStrip.y - abs(vStrip.x);
+        float aa = clamp(fwidth(edge), .012, .18);
+        float fade = 1. - smoothstep(.06, .18, aa);
+        if (vStrip.y > .5) {
+          bool cycle = diffuseColor.r - diffuseColor.g > .18;
+          float width = cycle ? .084 : .19;
+          float kerb = 1. - smoothstep(width - aa, width + aa, edge);
+          vec3 border = cycle ? vec3(.91, .84, .70) : vec3(.52, .54, .50);
+          diffuseColor.rgb = mix(diffuseColor.rgb, border, kerb * fade * .88);
+        }
+        diffuseColor.rgb = atlasTint(diffuseColor.rgb, futureAt(vWPos.xz));
+      }`,
   });
 }

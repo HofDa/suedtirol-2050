@@ -2,6 +2,7 @@
 // finished world each fit into a link: the part after # stays in the browser
 // and is never sent to the website. The same text can be shown as QR codes, one
 // after the other if it is long.
+import {LEVELS, LEGACY_AGES} from './gruppen.js';
 import {QUESTIONS, cleanEntry} from './questions.js';
 
 const LIMIT = 3_000_000; // no link of ours unpacks to more than this
@@ -37,7 +38,7 @@ export async function readClass(text) {
   const r = await unpack(text), E = num(r.E), N = num(r.N), id = str(r.i, 20);
   if (!/^[a-z0-9]{4,20}$/.test(id)) throw new Error('no class');
   return {code: 'LINK', link: text, id, place: {name: str(r.p, 80), ...(E !== null && N !== null ? {E, N, realMap: Boolean(r.m)} : {})},
-    lang: one(r.l, ['de', 'it', 'en'], 'de'), age: one(r.a, ['6-9', '10-12', '13-15', '16-19'], '13-15'), questions: one(r.q, ['mini', 'short', 'long', 'custom'], 'short'),
+    lang: one(r.l, ['de', 'it', 'en'], 'de'), age: one(r.a, [...Object.keys(LEVELS), ...LEGACY_AGES], '10-14'), questions: one(r.q, ['mini', 'short', 'long', 'custom', 'groups'], 'short'),
     pick: QUESTIONS.map(q => q.id).filter(q => Array.isArray(r.k) && r.k.includes(q)), own: (Array.isArray(r.o) ? r.o : []).map(q => str(q, 240)).filter(Boolean).slice(0, 3), dictation: r.d === 1};
 }
 

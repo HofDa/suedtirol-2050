@@ -88,19 +88,20 @@ export class Picture {
             // Sky-tinted outdoor contact occlusion: cool Alpine sky fill in crevices instead of muddy grey
             vec3 skyFill = mix(vec3(.24, .32, .44), clamp(uHazeCol * .65, vec3(.14), vec3(.52)), .45);
             vec3 aoCol = mix(skyFill, vec3(1.), ao);
-            c *= mix(aoCol, vec3(1.), ao * .32);
+            c *= mix(aoCol, vec3(1.), .24 + ao * .22);
           #endif
           vec3 dir = uCam * normalize(P); float dist = length(P), y = uCamY + dir.y * dist;
-          float dens = 0.000112 * uHaze * mix(1.55, .52, clamp(y / 950., 0., 1.));
+          float dens = 0.000142 * uHaze * mix(1.55, .52, clamp(y / 950., 0., 1.));
           float f = 1. - exp(-pow(max(dist - 135., 0.) * dens, 1.16));
           float s = max(dot(dir, uSunDir), 0.);
           c = mix(c, uHazeCol + uSunCol * (pow(s, 5.5) * .32 + pow(s, 36.) * .26), f);
         }
         c += texture2D(tBloom, vUv).rgb * uBloom;
-        vec2 q = vUv - .5; c *= 1. - dot(q, q) * .30;
+        // Keep the map equally bright at the edges of the screen.
         c *= uExp; c = tone(c);
         float l = dot(c, vec3(.2126, .7152, .0722)); c = max(mix(vec3(l), c, uSat), 0.);
-        c = mix(c, c * c * (3. - 2. * c), .17);
+        c = mix(c, c * c * (3. - 2. * c), .08);
+        c += vec3(.016, .024, .031) * (1. - uNight);
         c = mix(c * 12.92, 1.055 * pow(max(c, vec3(1e-5)), vec3(1. / 2.4)) - .055, step(.0031308, c));
         c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255.;
         gl_FragColor = vec4(c, 1.);

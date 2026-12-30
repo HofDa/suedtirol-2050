@@ -23,6 +23,7 @@ A ready-made 2050 example is available for each municipality. Examples are start
 Allow 50 minutes for observation, 50 to develop ideas and fill in the short questionnaire, and 50 to discuss and decide. A walk takes extra time. The lesson pack includes interdisciplinary fieldwork, a [strategy sheet](https://hofda.github.io/suedtirol-2050/unterricht.html?blatt=strategie), a printable questionnaire, role play, discussion cards, an editable parent letter and prompts about AI and climate concerns.
 
 1. Open the teacher page, select a municipality or adjust the school on the aerial photo, then choose age, language and questions. Mini takes about 20 minutes, short 30 and long 50. Custom sets can include up to three teacher questions. Try the preview without saving a response.
+   For **group work**, pick the group set: each team chooses one of the topics and answers six or seven questions written for its school level (ages 6–10, 10–14 or 14–19) in about 15 minutes. The questions can also be printed as worksheets.
 2. Share the invitation link or QR code. On one shared device, open the questionnaire locally. Pupils choose an animal nickname. They can skip questions and check their answers before handing them in. A selected observation point can be attached to a written answer with **Pin here**. A blank answer sends no pin.
 3. On the public site, collect each response by QR, answer link or file. On a shared device, local responses are already available. Check the original answers, hide sensitive details or whole entries, then open the discussion view. This view omits nicknames. Check free text before projection.
 4. Choose **Build the class model**. The browser uses keywords and pins. Each visible strategy can have its own speaker, including when several pupils choose the same landmark. Long text may be shortened for the speech bubble. Compare the proposals with the draft and rebuild after moderation. Share a finished model via the teacher page, or show it on the classroom screen.
@@ -61,12 +62,20 @@ For a school in South Tyrol the world is built on the real place, a 3.2 × 3.2 k
 |---|---|---|
 | Buildings, streets, railways, rivers, lakes, land use, named places, trees | OpenStreetMap through the Overpass API (several public servers are tried in turn) | the footprints and the map that Claude reads |
 | Terrain (DTM) and surface (DSM), 2.5 m | Province of South Tyrol, WCS `geoservices9.civis.bz.it` | the ground, and each building's height as surface minus terrain |
-| Aerial photo 2023 | Province of South Tyrol, WMS `geoservices.buergernetz.bz.it` | the teacher's photo picker and the *Today* view |
+| Aerial photo 2023 | Province of South Tyrol, WMS `geoservices.buergernetz.bz.it` | the teacher's photo picker, the atlas and the broad ground colours of the *Today* view |
 | Listed buildings and natural monuments | Province of South Tyrol, WFS `geoservices1.civis.bz.it` (CC0) | the places to discover |
 | Terrain beyond the borders, 200 m grid | Copernicus DEM GLO-90, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA | the relief maps |
 
 
 The maps of all 116 municipalities come with the website (`demo/*-site.json`). For any other spot, usually the school itself, the teacher page fetches OpenStreetMap and the heights once, when the class is saved, and keeps the result as a compact delta-encoded **site** file. The classroom server writes it to `klassen/<code>.site.json`. On the public site it stays in the browser. The 116 bundled snapshots range from about 52 to 733 KB before compression. Use `node tools/make-site.mjs <E> <N> out.json ["School name"]` to make a site file on the command line (EPSG:25832).
+
+### The look
+
+The world is drawn as an illustration: plain colour areas, two soft steps of light, round tree crowns, even street colours and mountains that fade in layers. *Today* uses natural, muted colours. *2050* is livelier, with visible greenery. Terrain, building footprints, heights and streets come from the data above. Façade colours, windows, roof shapes and trees that are not on the map are invented.
+
+- `PAINT` and `ATLAS` in `js/materials.js` hold the light steps and the colours of the two eras for all materials. Change the style there first.
+- `js/world-real.js` holds the palettes for walls, roofs, ground and streets. The aerial photo only tints large areas such as meadows and fields.
+- `js/streetscape.js` places street lamps and trees. Where the map has more forest than a device can draw, `thinForest` keeps the woods near the start complete and thins the others evenly.
 
 ### Places to discover
 
@@ -120,6 +129,7 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 |---|---|
 | `index.html`, `js/fragen.js` | start page and questionnaire |
 | `js/questions.js` | stations, facts with sources, questions, question sets, cleaning of answers |
+| `js/gruppen.js` | group work: topics and questions for three school levels |
 | `js/texts-klasse.js` | texts of the questionnaire and the teacher page |
 | `js/pinmap.js`, `js/minimap.js` | pin selection and the town map |
 | `unterricht.html`, `js/unterricht.js`, `css/unterricht.css` | lesson material and paper questionnaire |
@@ -150,7 +160,7 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 | `js/kit.js` | basic shapes, palette, kinds of surface |
 | `js/warm.js` | compiles the graphics programs early |
 | `js/geo.js` | real place: OpenStreetMap and province data, site file, list of features for Claude |
-| `js/world-real.js` | the world on the real place |
+| `js/world-real.js`, `js/streetscape.js` | the world on the real place, street lamps and trees |
 | `js/wutil.js` | small shared helpers (noise, random numbers, segment index) |
 | `tools/make-site.mjs` | make a site file on the command line |
 | `js/terrain.js` | elevation model, map, landscape description |
@@ -166,7 +176,7 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 
 ### Changing the questions
 
-Questions, stations and facts live in `js/questions.js`. Keep question IDs stable because saved answers use them. A new fact needs `src` and `url`, and should be read on that page first. `st: true` shows it only to places in South Tyrol.
+Questions, stations and facts live in `js/questions.js`, those for group work in `js/gruppen.js`. Keep question IDs stable because saved answers use them. A new fact needs `src` and `url`, and should be read on that page first. `st: true` shows it only to places in South Tyrol.
 
 ## Limits
 

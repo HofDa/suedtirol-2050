@@ -79,7 +79,7 @@ function cleanSettings(body) {
     },
     age: clean(body.age, 20) || '10-14',
     lang: ['de', 'it', 'en'].includes(body.lang) ? body.lang : 'de',
-    questions: ['mini', 'short', 'long', 'custom'].includes(body.questions) ? body.questions : 'short',
+    questions: ['mini', 'short', 'long', 'custom', 'groups'].includes(body.questions) ? body.questions : 'short',
     pick: QUESTIONS.map(q => q.id).filter(id => Array.isArray(body.pick) && body.pick.includes(id)),
     own: (Array.isArray(body.own) ? body.own : []).map(q => clean(q, 240).trim()).filter(Boolean).slice(0, 3),
     dictation: body.dictation === true,

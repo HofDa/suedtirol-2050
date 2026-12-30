@@ -2,7 +2,8 @@ import {sourcesHtml} from './quellen.js';
 // Teacher page: set up the class, collect answers, generate the world.
 import {t, pick, lang, applyTexts, langSwitch} from './texts.js';
 import './texts-klasse.js';
-import {CHAPTERS, QUESTIONS, SETS, flowFor, minutesFor, answeredQuestions, usableAnswers, wording, isYoung, personal, forTeam} from './questions.js';
+import {GROUPS, LEVELS, LEGACY_AGES} from './gruppen.js';
+import {CHAPTERS, QUESTIONS, questionsFor, SETS, flowFor, minutesFor, answeredQuestions, usableAnswers, wording, isYoung, personal, forTeam} from './questions.js';
 import {KONTAKT} from './kontakt.js';
 import {buildManualPrompt} from './prompt.js';
 import {checkPlan} from './plan.js';
@@ -40,16 +41,43 @@ const syncQ = seg($('qset'), () => qset, v => { if (v === 'custom' && qset !== '
 const syncView = seg($('answerView'), () => answerView, v => { answerView = v; paintAnswers(); });
 
 // ---------- which questions ----------
+function showLevels(age) {
+  const options = Object.entries(LEVELS).map(([id, name]) => new Option(pick(name), id));
+  // Leave the original age visible when opening a previously saved class.
+  if (LEGACY_AGES.includes(age)) options.push(new Option(age, age));
+  $('age').replaceChildren(...options);
+  $('age').value = options.some(o => o.value === age) ? age : '10-14';
+}
+showLevels('10-14');
 const ownInputs = [...document.querySelectorAll('#own input')];
 const questionSettings = () => ({questions: qset, pick: qset === 'custom' ? qpick : [], own: ownInputs.map(i => i.value.trim()).filter(Boolean), dictation: $('dictation').checked, age: $('age').value});
 const chosen = () => new Set(qset === 'custom' ? qpick : (SETS[qset] || SETS.short).map(q => q.id));
 function paintCount() {
   const c = questionSettings(), flow = flowFor(c);
+  if (c.questions === 'groups') {
+    const teams = GROUPS.map(g => ({...c, group: g.id}));
+    const range = a => [...new Set(a)].sort((a, b) => a - b).join('–');
+    $('qcount').textContent = t('tPerGroup') + ' · ' + t('kGroupCount', {q: range(teams.map(s => questionsFor(s).length)), m: range(teams.map(minutesFor))});
+    return;
+  }
   $('qcount').textContent = t('tQCount', {q: flow.filter(s => s.q).length, s: flow.stations, m: minutesFor(c)});
 }
 function paintQuestions() {
-  const on = chosen(), young = isYoung(questionSettings());
-  $('qlist').innerHTML = CHAPTERS.filter(ch => ch.id !== 'own').map(ch => `<fieldset><legend>${ch.e} ${esc(pick(ch.name))}</legend>${QUESTIONS.filter(q => q.ch === ch.id).map(q =>
+  showLevels($('age').value);
+  const c = questionSettings(), grouped = c.questions === 'groups';
+  $('groupHelp').hidden = !grouped;
+  const summary = $('qbox').querySelector('summary');
+  summary.dataset.t = grouped ? 'tGroupPreview' : 'tQShow';
+  summary.textContent = t(summary.dataset.t);
+  if (grouped) {
+    const qs = questionsFor(c);
+    $('qlist').innerHTML = GROUPS.map(g =>
+      `<fieldset><legend>${g.e} ${esc(pick(g.name))}</legend><ol>${qs.filter(q => q.ch === g.id).map(q => `<li>${esc(pick(q.q))}</li>`).join('')}</ol></fieldset>`).join('');
+    paintCount();
+    return;
+  }
+  const on = chosen(), young = isYoung(c);
+  $('qlist').innerHTML = CHAPTERS.filter(ch => !ch.group && ch.id !== 'own').map(ch => `<fieldset><legend>${ch.e} ${esc(pick(ch.name))}</legend>${QUESTIONS.filter(q => q.ch === ch.id).map(q =>
     `<label><input type="checkbox" value="${q.id}" ${on.has(q.id) ? 'checked' : ''}> <span>${esc(pick(wording(q, young).q))}</span></label>`).join('')}</fieldset>`).join('');
   paintCount();
 }
@@ -210,7 +238,7 @@ function settings() {
 function fill(c) {
   $('place').value = c.place?.name || '';
   $('school').value = c.place?.school || '';
-  $('age').value = c.age || '13-15';
+  showLevels(c.age);
   worldLang = c.lang || worldLang; syncLang();
   qset = c.questions || 'short'; qpick = c.pick || []; syncQ();
   ownInputs.forEach((el, i) => { el.value = c.own?.[i] || ''; });
@@ -298,6 +326,10 @@ $('realMap').onchange = paintGuide;
 function showCouncil(box, usable, withMap) {
   const clean = nameSpots(usable, withMap ? site : null);
   const prompts = [['care', '🫶'], ['decide', '🗳️'], ['dilemma', '⚖️'], ['ai', '🤖'], ['data', '🔐']];
+  const discussion = new Map(answeredQuestions(cls, clean).map(q => [q.id, q]));
+  for (const q of discussion.values()) {
+    if (q.age || (cls.questions === 'groups' && q.own)) prompts.push([q.id, q.e]);
+  }
   const quote = value => personal(value) ? `<mark>${esc(t('tCheck'))}</mark>` : `<q>${esc(value)}</q>`;
   const pin = point => {
     if (!point || !withMap) return '';
@@ -317,9 +349,9 @@ function showCouncil(box, usable, withMap) {
     </article>`).join('')}</div>
     ${prompts.map(([id, icon]) => {
       const voices = clean.filter(a => a.answers[id]);
-      const q = QUESTIONS.find(q => q.id === id);
+      const q = discussion.get(id);
       return voices.length ? `<article class="ans"><header>${icon} ${esc(pick(wording(q, isYoung(cls)).q))}</header>
-        ${voices.map(a => `<p>${a.demo ? `<small>${esc(t('tExampleTag'))}</small> · ` : ''}${quote(a.answers[id])}</p>`).join('')}</article>` : '';
+        ${voices.map(a => `<p>${a.demo ? `<small>${esc(t('tExampleTag'))}</small> · ` : ''}${pin(a.spots[id])} ${quote(a.answers[id])}</p>`).join('')}</article>` : '';
     }).join('')}
     <p>${esc(t('tDebate'))}</p><p><a class="btn" href="${esc($('guideDecision').getAttribute('href'))}" target="_blank" rel="noopener">${esc(t('tRecord'))} ↗</a></p>`;
 }
@@ -403,7 +435,7 @@ function paint() {
 }
 
 // ---------- reading the answers ----------
-const PIN_COLOR = {today: '#2f7d55', climate: '#2f7fc4', daily: '#b9791f', together: '#d9604c', decide: '#1f8580', ai: '#4b4fa8', own: '#6d5d4b', vision: '#9c4488'};
+const PIN_COLOR = {g1: '#b9791f', g2: '#2f7d55', g3: '#4b4fa8', g4: '#d9604c', today: '#2f7d55', climate: '#2f7fc4', daily: '#b9791f', together: '#d9604c', decide: '#1f8580', ai: '#4b4fa8', own: '#6d5d4b', vision: '#9c4488'};
 function paintAnswers() {
   const box = $('answers'), usable = usableAnswers(answers), demo = answers.some(a => a.demo), withMap = Boolean(cls.place?.realMap && site);
   if (answerView === 'map' && !withMap) answerView = 'pupil';

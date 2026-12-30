@@ -17,9 +17,8 @@ function makeDummyScene() {
   scene.add(hemi, sun, sun.target, fill, fill.target);
 
   const g = new THREE.BufferGeometry();
-  for (const k of ['position', 'normal', 'color']) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(9), 3));
+  for (const k of ['position', 'normal', 'color', 'aToday']) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(9), 3));
   g.setAttribute('aShade', new THREE.BufferAttribute(new Float32Array(3), 1));
-  g.setAttribute('aCard', new THREE.BufferAttribute(new Float32Array(9), 3));
 
   const put = (mat, {many = 0, shadow = true, cast = false} = {}) => {
     const q = many ? new THREE.InstancedMesh(g, mat, 1) : new THREE.Mesh(g, mat);
@@ -36,14 +35,14 @@ export function warmToday(picture, {winter = false, half = 0, playIntro = false,
   const r = picture.renderer, real = half > 0;
   const {scene, camera, put} = makeDummyScene();
   const main = mainMaterial(), win = windowMaterial(false), road = roadMaterial();
-  const N = natureMaterials(false, winter);
+  const N = natureMaterials();
 
   put(main, {shadow: true, cast: true});
   put(win, {shadow: false});
   put(waterMaterial(winter), {shadow: false});
-  put(N.crowns[1], {many: 2, shadow: true, cast: true});
-  if (!playIntro) put(N.crowns[0], {many: 2, shadow: true, cast: true});
-  put(new THREE.MeshLambertMaterial({color: '#464b52'}), {many: 1, shadow: false});
+  put(N.crown, {many: 2, shadow: true, cast: true});
+  if (!playIntro) put(N.trunk, {many: 1, shadow: true, cast: false});
+  put(new THREE.MeshLambertMaterial({vertexColors: true}), {many: 1, shadow: false});
   put(new THREE.MeshLambertMaterial({color: '#574a40', side: THREE.DoubleSide}), {shadow: false});
   put(new THREE.MeshBasicMaterial({color: '#c9c2a8'}), {many: 1, shadow: false});
   put(new THREE.ShaderMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -7,
@@ -71,15 +70,11 @@ export function warmToday(picture, {winter = false, half = 0, playIntro = false,
   return scene;
 }
 
-// Dispatches close-up foliage & trunk shaders asynchronously AFTER the loading screen is gone
-export function warmFuture(picture, {winter = false} = {}) {
+// Trunks may first appear after the overview gives way to a street view.
+export function warmFuture(picture) {
   const r = picture.renderer;
   const {scene, camera, put} = makeDummyScene();
-  const N = natureMaterials(picture.T.detail >= .7, winter);
-
-  put(N.crowns[0], {many: 2, shadow: true, cast: true});
-  if (N.crowns[2]) put(N.crowns[2], {many: 2, shadow: true, cast: true});
-  put(N.trunk, {many: 1, shadow: true, cast: true});
+  put(natureMaterials().trunk, {many: 1, shadow: true, cast: false});
 
   try {
     r.setRenderTarget(picture.rt);

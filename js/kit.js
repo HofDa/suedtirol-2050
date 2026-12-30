@@ -17,7 +17,7 @@ export const C = {
   red: '#d65a4a', yellow: '#f2c14e', blue: '#4f86c6', orange: '#e98a3c', purple: '#9a6cc2', pink: '#e98aa6',
 };
 // what a surface is made of; travels in the blue channel of the vertex colour
-export const KIND = {built: 0, plain: 2, natural: 4, glass: 6, water: 8, wood: 10, light: 12, paving: 14, meadow: 16};
+export const KIND = {built: 0, plain: 2, natural: 4, glass: 6, water: 8, wood: 10, light: 12, paving: 14, meadow: 16, masonry: 18};
 // these colours bring their surface with them (as long as nothing else is asked for)
 const AUTO = new Map([[C.glass, 6], [C.glassLight, 6], [C.water, 8], [C.wood, 10], [C.wood2, 10], [C.woodLight, 10], [C.paving, 14], [C.paving2, 14], [C.turf, 16]]);
 

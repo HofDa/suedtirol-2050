@@ -16,7 +16,7 @@ const km = m => (m / 1000).toLocaleString(lang, {minimumFractionDigits: 1, maxim
 const VERT = `attribute vec2 aSide; attribute float aLen; uniform float uW; varying float vL; varying float vD;
   void main(){ vec4 w = modelMatrix * vec4(position, 1.); vD = distance(w.xyz, cameraPosition); float k = clamp(vD * .0042, .55, 7.) * uW; w.xz += aSide * k; w.y += clamp(vD * .003, .05, 4.); vL = aLen; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const FRAG = `uniform vec3 uCol; uniform float uA; uniform float uDash; uniform float uTime; varying float vL; varying float vD;
-  void main(){ if (uDash > 0.) { float p = max(uDash, vD * .03); p = uDash * exp2(floor(log2(p / uDash) + .5)); if (fract((vL - uTime * 5.) / p) > .62) discard; } gl_FragColor = vec4(uCol, uA); }`;
+  void main(){ if (uDash > 0.) { float p = max(uDash, vD * .03); p = uDash * exp2(floor(log2(p / uDash) + .5)); if (fract((vL - uTime * 5.) / p) > .62) discard; } gl_FragColor = vec4(uCol, uA < 1. ? uA * smoothstep(90., 260., vD) : uA); }`;
 function band(line, ground, {color, width = 1, dash = 0, closed = false, behind = .3}) {
   const pts = [], n = line.length / 2;
   for (let i = 0; i < n - (closed ? 0 : 1); i++) {

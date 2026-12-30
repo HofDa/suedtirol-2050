@@ -58,16 +58,19 @@ export class SegIndex {
     const c = this.cell, x0 = Math.floor(Math.min(a.x, b.x) / c) - 1, x1 = Math.floor(Math.max(a.x, b.x) / c) + 1, z0 = Math.floor(Math.min(a.z, b.z) / c) - 1, z1 = Math.floor(Math.max(a.z, b.z) / c) + 1;
     for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) { const k = x * 100003 + z; if (!this.map.has(k)) this.map.set(k, []); this.map.get(k).push(s); }
   }
-  nearest(x, z) {
+  // For a verge, compare distances to the actual edges of every nearby
+  // road. The closest centreline can belong to a narrower crossing path.
+  nearest(x, z, fromEdge = false) {
     const k = Math.floor(x / this.cell) * 100003 + Math.floor(z / this.cell), list = this.map.get(k);
     let best = Infinity, seg = null, t = 0;
     if (list) for (const s of list) {
       const dx = s.b.x - s.a.x, dz = s.b.z - s.a.z, L = dx * dx + dz * dz || 1;
       const u = Math.max(0, Math.min(1, ((x - s.a.x) * dx + (z - s.a.z) * dz) / L));
       const ex = s.a.x + dx * u - x, ez = s.a.z + dz * u - z, d = ex * ex + ez * ez;
-      if (d < best) { best = d; seg = s; t = u; }
+      const score = fromEdge ? Math.sqrt(d) - s.data.w * .5 : d;
+      if (score < best) { best = score; seg = s; t = u; }
     }
-    return {d: Math.sqrt(best), seg, t};
+    return {d: fromEdge ? best : Math.sqrt(best), seg, t};
   }
 }
 

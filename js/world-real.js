@@ -4,10 +4,11 @@
 // streets as they are) and "2050" (the children's ideas). Used by world-build.js.
 import * as THREE from '../vendor/three.js';
 import {catalog, inRings, ringArea, ringCentroid, bboxOf, heightAt, unpackSite} from './geo.js';
+import {streetLights, thinForest, treePosition} from './streetscape.js';
 import {CONIFERS} from './entdecken.js';
 import {sampleSmooth} from './terrain.js';
 import {C, alpineHouse, Kit} from './prefabs.js';
-import {windowGeometry} from './kit.js';
+import {KIND, windowGeometry} from './kit.js';
 import {hash, rng, smooth, lerp, noise2, fbm, SegIndex, DIR, SIZE_R, F32, I32, tiles, cutLine, makeRingScanner} from './wutil.js';
 import {patch, eraMat, roadMaterial} from './materials.js';
 
@@ -15,10 +16,10 @@ const LAND = ['none', 'residential', 'commercial', 'industrial', 'farmland', 'fa
   'parking', 'square', 'cemetery', 'construction', 'brownfield', 'greenhouse', 'religious', 'education', 'railway', 'scrub', 'rock', 'gravel', 'wetland', 'water', 'hospital', 'flowers'];
 const L = Object.fromEntries(LAND.map((k, i) => [k, i]));
 const LAND_COLOR = {
-  none: '#85b35c', residential: '#9cb37c', commercial: '#c4beb2', industrial: '#bbb6ad', farmland: '#c2be74', farmyard: '#b9ae8c', meadow: '#86b55b', orchard: '#77a650', vineyard: '#9fb05e',
-  forest: '#3d6b38', grass: '#8bc062', park: '#76b554', garden: '#85ba60', pitch: '#60a644', playground: '#d9caa0', pool: '#5ab3d6', parking: '#9f9f9c', square: '#dbd0b8',
-  cemetery: '#83a871', construction: '#c7a77c', brownfield: '#b4a78b', greenhouse: '#afc09a', religious: '#c3bba3', education: '#a7bc82', railway: '#a59e92', scrub: '#70914b',
-  rock: '#a29e95', gravel: '#cbc3b1', wetland: '#709e7e', water: '#5e8286', hospital: '#adc092', flowers: '#bcc46a',
+  none: '#b0cd92', residential: '#c4d6ab', commercial: '#e1d9c7', industrial: '#d1d2c8', farmland: '#e4ce88', farmyard: '#d2bc9e', meadow: '#a9cf88', orchard: '#86bc80', vineyard: '#b5c77a',
+  forest: '#558c79', grass: '#a2ce87', park: '#86c990', garden: '#98cf91', pitch: '#66b692', playground: '#e8ca85', pool: '#68c8d1', parking: '#a9b5b7', square: '#ebdac0',
+  cemetery: '#99bfa2', construction: '#d3b493', brownfield: '#bfae99', greenhouse: '#bad3b2', religious: '#ddd0b5', education: '#b6d59f', railway: '#ada99e', scrub: '#8eb495',
+  rock: '#a4aeb6', gravel: '#d6c9b8', wetland: '#6cad9b', water: '#53b5ba', hospital: '#b2ceb0', flowers: '#c7d57a',
 };
 const SEASON_COLOR = {
   autumn: {meadow: '#a7b35e', none: '#a7b35e', orchard: '#a99b4c', vineyard: '#c2994a', forest: '#6c7a3a', grass: '#a9b765', park: '#a3b45f', residential: '#b2b98a', farmland: '#c9b77a', flowers: '#c2a75e'},
@@ -26,9 +27,9 @@ const SEASON_COLOR = {
 };
 // width, lift above the ground, colour
 const ROAD = {
-  motorway: [11, .42, '#6f7479'], trunk: [9, .4, '#71767b'], primary: [8, .38, '#73787d'], secondary: [7, .36, '#767b80'], tertiary: [6.5, .34, '#787d82'],
-  minor: [5, .32, '#7b8085'], residential: [5, .32, '#7b8085'], living: [4.5, .32, '#b9ad97'], service: [3.2, .3, '#868a8e'], pedestrian: [5, .3, '#d8ccb4'],
-  track: [2.6, .28, '#b9a582'], foot: [1.6, .27, '#d3c8ae'], cycle: [2.2, .29, '#b8786c'],
+  motorway: [11, .42, '#798a98'], trunk: [9, .4, '#7b8d9a'], primary: [8, .38, '#81929e'], secondary: [7, .36, '#8698a2'], tertiary: [6.5, .34, '#8a9da7'],
+  minor: [5, .32, '#94a6ad'], residential: [5, .32, '#94a6ad'], living: [4.5, .32, '#d6c6ad'], service: [3.2, .3, '#a0adb1'], pedestrian: [5, .3, '#ecd9b8'],
+  track: [2.6, .28, '#d4b68e'], foot: [1.6, .27, '#efdfbe'], cycle: [2.2, .29, '#d76f56'],
 };
 const CAR = new Set(['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor', 'residential', 'living']);
 const MAIN = new Set(['motorway', 'trunk', 'primary', 'secondary', 'tertiary']);
@@ -40,22 +41,23 @@ const STEEP_OK = new Set(['protection_forest', 'mudflow_barrier', 'forest', 'vin
 const UPGRADE = new Set(['landmark', 'voice', 'school', 'kindergarten', 'library', 'train_station', 'health_center', 'community_center', 'youth_center', 'stage', 'market', 'cafe', 'repair_cafe', 'makerspace', 'coworking', 'multigenerational_house', 'neighbour_help', 'digital_lab']);
 const NEAR_ROAD = new Set(['bus_stop', 'bike_station', 'car_sharing', 'cargo_bike_hub', 'cafe', 'repair_cafe', 'market', 'tram_stop', 'idea_wall']);
 export const CHANGE_ICON = {car_free: '🚶', tram: '🚋', bike_street: '🚲', tree_avenue: '🌳', depave_park: '🌱', flower_meadow: '🌼', new_housing: '🏡', solar_roofs: '☀️', green_roofs: '🌿', river_restore: '🏞️', keep: '💚'};
-const WALLS = ['#faf4e8', '#f6e3b8', '#f3d3ae', '#f0cf9a', '#f7efdf', '#efdfc6', '#f0c9ae', '#e6ead9', '#f8e9c8', '#ecd3a8', '#dfe8df', '#f3dbd0', '#fbf7ee', '#f5dca6'];
-const WALLS_HIST = ['#f8edd4', '#f0d49a', '#eec98f', '#e9dcc4', '#f6e4bd', '#e8bf98', '#f2d7c4'];
-const WALLS_WORK = ['#d8d6d0', '#cdd1d6', '#dbd7cc', '#d2d6d9'];
-const ROOFS = ['#8a4d3a', '#995842', '#645c58', '#736c67', '#a36148', '#7e4334', '#8e513e'];
-const ROOFS_HIST = ['#964b36', '#854231', '#a4563c', '#74483a'];
+const WALLS = ['#fff0d6', '#f4c97f', '#f3bb9c', '#d2e6df', '#fef5e1', '#f2dcc2', '#edae91', '#bbd7c6', '#ffdf9a', '#f6ccab', '#c2dbe3', '#f7d2c5', '#f2ebd6'];
+const WALLS_HIST = ['#fff0cf', '#efc184', '#fac791', '#ebd4bc', '#ffe8b6', '#eda580', '#f7cab2'];
+const WALLS_WORK = ['#d3d9d4', '#b6cdd6', '#dbd8cb', '#c9dada'];
+const ROOFS = ['#bb5949', '#d57153', '#546c7b', '#78848a', '#c66a4d', '#a8483b', '#bd6047'];
+const ROOFS_HIST = ['#bd5540', '#a84e40', '#d06a4f', '#a05c4c'];
 
 // Each horizontal band shares its vertex attributes across all columns.
 // Bands with the same height use exactly the same local triangle indices.
 // Adjacent bands overlap by one vertex row, without copying the source data.
-export function terrainTiles(pos, cols, nors, n, block = 56) {
+export function terrainTiles(pos, cols, nors, n, block = 56, present = cols) {
   const tiles = [], patterns = new Map(), p = new THREE.Vector3();
   for (let z = 0; z < n - 1; z += block) {
     const rows = Math.min(block, n - 1 - z);
     const start = z * n * 3, end = (z + rows + 1) * n * 3;
     const position = new THREE.BufferAttribute(pos.subarray(start, end), 3);
     const color = new THREE.BufferAttribute(cols.subarray(start, end), 3, true);
+    const today = present === cols ? color : new THREE.BufferAttribute(present.subarray(start, end), 3, true);
     const normal = new THREE.BufferAttribute(nors.subarray(start, end), 3, true);
     const Index = position.count <= 65535 ? Uint16Array : Uint32Array;
     for (let x = 0; x < n - 1; x += block) {
@@ -73,7 +75,7 @@ export function terrainTiles(pos, cols, nors, n, block = 56) {
         patterns.set(key, index);
       }
       const g = new THREE.BufferGeometry(), box = new THREE.Box3();
-      g.setAttribute('position', position); g.setAttribute('color', color); g.setAttribute('normal', normal);
+      g.setAttribute('position', position); g.setAttribute('color', color); g.setAttribute('aToday', today); g.setAttribute('normal', normal);
       g.setIndex(index);
       for (let j = z; j <= z + rows; j++) for (let i = x; i <= x + width; i++) {
         const v = (j * n + i) * 3;
@@ -708,6 +710,8 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
     const replaced = replacedSoFar;
     // --- terrain mesh (analytic heightfield normals + Uint8 RGB / Int8 normal packed buffers: ~2x smaller GPU upload) ---
     const pos = new Float32Array(NX * NX * 3), cols = new Uint8Array(NX * NX * 3), nors = new Int8Array(NX * NX * 3), cc = new THREE.Color(), bankC = new THREE.Color('#c6beaa');
+    // Never paint a proposed park over today's parking area, even offline.
+    const present = new Uint8Array(cols.length);
     const nz = noise2(seed + 3), forestN = noise2(seed + 11);
     const colorOf = k => (SEASON_COLOR[season]?.[k]) || LAND_COLOR[k] || LAND_COLOR.none;
     const landRgb = new Float32Array(LAND.length * 3), landBankable = new Uint8Array(LAND.length), landWinterKeep = new Uint8Array(LAND.length);
@@ -719,7 +723,7 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
       landWinterKeep[li] = ['water', 'pool', 'parking', 'square'].includes(k) ? 1 : 0;
     }
     const rgbOf = hex => { cc.set(hex); return [cc.r, cc.g, cc.b]; };
-    const C_SNOW_IN = rgbOf('#eef2f5'), C_SNOW_OUT = rgbOf('#f4f7fa'), C_PEAK = rgbOf('#f2f4f6'), C_ROCK_STEEP = rgbOf('#8c8a86'), C_ROCK_HI = rgbOf('#a5a198'), C_ALP = rgbOf('#a9ae86'), C_FOR_AUT = rgbOf('#a68a3c'), C_FOR = rgbOf('#3f6b37');
+    const C_SNOW_IN = rgbOf('#eef2f5'), C_SNOW_OUT = rgbOf('#f4f7fa'), C_PEAK = rgbOf('#f2f4f6'), C_ROCK_STEEP = rgbOf('#8397ac'), C_ROCK_HI = rgbOf('#acb9c3'), C_ALP = rgbOf('#b8c5a3'), C_FOR_AUT = rgbOf('#bf9a58'), C_FOR = rgbOf('#558979');
     const C_MEAD = rgbOf(colorOf('meadow')), C_GRASS = rgbOf(colorOf('grass')), C_ROCK_IN = rgbOf(colorOf('rock'));
     const br = bankC.r, bg = bankC.g, bb = bankC.b;
     const bankProximity = (ci, cj) => {
@@ -743,10 +747,11 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
         const sl2 = gx * gx + gz * gz, nl = 127 / Math.sqrt(sl2 + 1);
         nors[v3] = (-gx * nl) | 0; nors[v3 + 1] = nl | 0; nors[v3 + 2] = (-gz * nl) | 0;
         const nn = fbm(nz, x * .00625, z * .00625, 2);
-        let r, g, b, bank = 0;
+        let r, g, b, bank = 0, previous = -1;
         const ci = jOk ? Math.floor((x + RH) * invRC) : -1;
         if (ci >= 0 && ci < RN) {
           const c = cj * RN + ci, li = landFuture[c];
+          if (land[c] !== li) previous = land[c];
           if (winter && !landWinterKeep[li]) { r = C_SNOW_IN[0]; g = C_SNOW_IN[1]; b = C_SNOW_IN[2]; }
           else if (li === 0 && sl2 > TAN38_2) { r = C_ROCK_IN[0]; g = C_ROCK_IN[1]; b = C_ROCK_IN[2]; }
           else { r = landRgb[li * 3]; g = landRgb[li * 3 + 1]; b = landRgb[li * 3 + 2]; }
@@ -758,12 +763,21 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
         else if (abs > 750 && sl2 > TAN8_2 && fbm(forestN, x * .0025, z * .0025, 3) > -.15) { const C0 = season === 'autumn' && nn > .2 ? C_FOR_AUT : C_FOR; r = C0[0]; g = C0[1]; b = C0[2]; }
         else { const C0 = nn > .25 ? C_MEAD : C_GRASS; r = C0[0]; g = C0[1]; b = C0[2]; }
         if (bank > 0) { const bk = bank * .68; r += (br - r) * bk; g += (bg - g) * bk; b += (bb - b) * bk; }
-        const lMul = (1 + nn * .06) * 255;
-        cols[v3] = r * lMul > 255 ? 255 : r * lMul | 0; cols[v3 + 1] = g * lMul > 255 ? 255 : g * lMul | 0; cols[v3 + 2] = b * lMul > 255 ? 255 : b * lMul | 0;
+        cols[v3] = Math.round(r * 255); cols[v3 + 1] = Math.round(g * 255); cols[v3 + 2] = Math.round(b * 255);
+        if (previous < 0) {
+          present[v3] = cols[v3]; present[v3 + 1] = cols[v3 + 1]; present[v3 + 2] = cols[v3 + 2];
+        } else {
+          const snow = winter && !landWinterKeep[previous];
+          const rock = previous === L.none && sl2 > TAN38_2;
+          for (let k = 0; k < 3; k++) {
+            const value = snow ? C_SNOW_IN[k] : rock ? C_ROCK_IN[k] : landRgb[previous * 3 + k];
+            present[v3 + k] = Math.round(value * 255);
+          }
+        }
       }
     }
     const tmat = photoMaterial(), terrainG = new THREE.Group(); terrainG.name = 'terrain'; root.add(terrainG);
-    for (const g of terrainTiles(pos, cols, nors, NX)) {
+    for (const g of terrainTiles(pos, cols, nors, NX, 56, present)) {
       const q = new THREE.Mesh(g, tmat); q.receiveShadow = true; terrainG.add(q);
     }
     out.setOrtho = o => { const u = tmat.userData.u; out.hasPhoto = true; if (o.core) { u.uCore.value = o.core.tex; u.uCoreBox.value.set(...o.core.box); u.uHasCore.value = 1; } if (o.wide) { u.uWide.value = o.wide.tex; u.uWideBox.value.set(...o.wide.box); u.uHasWide.value = 1; } };
@@ -872,14 +886,15 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
       const minor = !MAIN.has(r.c) && !r.f.tram && !r.bridge, parts = minor ? cutLine(r.pts, own, .86) : [r.pts], cut = parts.length !== 1 || parts[0] !== r.pts;
       if (cut) r.f.cut = own.some(t => t.wet && r.pts.some(p => Math.hypot(p.x - t.x, p.z - t.z) < t.r * .8)) ? 2 : 1;
       const changed = r.f.carFree || r.f.tram || r.f.bike || r.f.flowers || r.f.water || r.f.gone || cut;
-      addRibbon(changed ? now : shared, r.pts, r.w, col, 0, 0, r.bridge);
+      const edged = r.c !== 'track' && r.c !== 'motorway' && r.c !== 'trunk';
+      addRibbon(changed ? now : shared, r.pts, r.w, col, 0, 0, r.bridge, 0, edged);
       if (r.bridge && r.pts.length >= 2) addBridge(bridges, r.pts, r.w, r.c === 'foot' || r.c === 'cycle' ? 'wood' : 'stone');
       if (r.f.gone) continue;
       if (MAIN.has(r.c) && r.c !== 'motorway' && !r.bridge) addRibbon(changed ? now : shared, r.pts, .22, '#e8e8e0', 0, .04, r.bridge, r.w);
       if (!changed) continue;
-      for (const q of parts) addRibbon(then, q, r.w, r.f.carFree ? (winter ? '#e9e4da' : C.paving) : col, 0, 0, r.bridge);
+      for (const q of parts) addRibbon(then, q, r.w, r.f.carFree ? (winter ? '#e9e4da' : C.paving) : col, 0, 0, r.bridge, 0, edged);
       if (r.f.tram) { addRibbon(then, r.pts, 2.8, '#8a8f8a', 0, .05, r.bridge, r.w); addRibbon(then, r.pts, .2, '#555a5e', -.72, .1, r.bridge, r.w); addRibbon(then, r.pts, .2, '#555a5e', .72, .1, r.bridge, r.w); }
-      if (r.f.bike) for (const q of parts) addRibbon(then, q, 1.8, '#b8786c', r.w / 2 - 1.1, .05, r.bridge, r.w);
+      if (r.f.bike) for (const q of parts) addRibbon(then, q, 1.8, '#d76f56', r.w / 2 - 1.1, .05, r.bridge, r.w, true);
       if (r.f.flowers) for (const q of parts) addRibbon(then, q, 1.2, '#d98bb0', -r.w / 2 + .7, .05, r.bridge, r.w);
       // a narrow brook in a stone bed along the edge, as in many old Alpine towns; not across squares
       if (r.f.water && !r.bridge && r.w > 2.4) for (const q of cutLine(r.pts, taken, .9)) {
@@ -926,21 +941,30 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
     // --- trees that are there today (single combined scan + orchard pass + fast 2-sample mountain slope) ---
     const trees = out.trees, tr = rng(seed + 99), maxT = lite ? 14000 : 32000;
     for (let i = 0; i < site.trees.length; i += 2) trees.push({x: site.trees[i], z: site.trees[i + 1], kind: 'leaf', s: .9 + tr() * .4});
-    const occTreeMask = OCC.building | OCC.road | OCC.water | OCC.rail;
+    const noPlant = OCC.building | OCC.water | OCC.rail;
+    const occTreeMask = noPlant | OCC.road | OCC.minor;
+    function openVerge(x, z, clearance) {
+      const c = cellOf(x, z);
+      if (c < 0 || occ[c] & noPlant) return false;
+      // Use exact widths where the detailed street index exists. Beyond it
+      // the four-metre raster covers minor paths as well as motor traffic.
+      if (Math.max(Math.abs(x), Math.abs(z)) < doorLim - 12) return allIdx.nearest(x, z, true).d >= clearance;
+      return !(occ[c] & (OCC.road | OCC.minor)) && carIdx.nearest(x, z, true).d >= clearance;
+    }
     // the protected trees stand out: large, with room around them (a list may put one a few steps off, onto a roof)
     const grand = [];
     for (const s of site.spots || []) if (s.k === 'tree') {
-      let at = null; for (let r = 0; r <= 14 && !at; r += 2) for (let a = 0; a < 6.28 && !at; a += r ? .7 : 7) { const x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r, c = cellOf(x, z); if (c >= 0 && !(occ[c] & (OCC.building | OCC.water | OCC.rail))) at = {x, z}; }
-      if (at) grand.push({...at, kind: CONIFERS.has(s.sp) ? 'pine' : 'big', s: 1.75, grand: true});
+      const at = treePosition(s, (x, z) => openVerge(x, z, 1.65) && !grand.some(g => Math.hypot(g.x - x, g.z - z) < 3));
+      if (at) grand.push({...at, kind: CONIFERS.has(s.sp) ? 'pine' : 'big', species: s.sp, s: 1.75, grand: true});
     }
     const roomy = (x, z) => !grand.some(g => Math.abs(g.x - x) < 9 && Math.abs(g.z - z) < 9);
     if (grand.length) { const keep = trees.filter(q => roomy(q.x, q.z)); trees.length = 0; for (const q of keep) trees.push(q); trees.push(...grand); }
-    const stepF = lite ? 13 : 9.5;
+    const stepF = lite ? 13 : 9.5, woods = [];
     for (let z = -RH + stepF / 2; z < RH && trees.length < maxT; z += stepF) for (let x = -RH + stepF / 2; x < RH && trees.length < maxT; x += stepF) {
       const px = x + (tr() - .5) * stepF * .8, pz = z + (tr() - .5) * stepF * .8, c = cellOf(px, pz);
       if (c < 0 || (occ[c] & occTreeMask) || (grand.length && !roomy(px, pz))) continue;
       const k = land[c];
-      if (k === L.forest) trees.push({x: px, z: pz, kind: H(px, pz) + e0 > 1100 || tr() < .45 ? 'pine' : 'leaf', s: 1.1 + tr() * .7});
+      if (k === L.forest) woods.push({x: px, z: pz, kind: H(px, pz) + e0 > 1100 || tr() < .45 ? 'pine' : 'leaf', s: 1.1 + tr() * .7});
       else if ((k === L.park || k === L.cemetery || k === L.garden) && tr() < .24) trees.push({x: px, z: pz, kind: tr() < .3 ? 'big' : 'leaf', s: .8 + tr() * .5});
       else if ((k === L.residential || k === L.none) && tr() < .085 && builtUp(px, pz)) trees.push({x: px, z: pz, kind: tr() < .25 ? 'pine' : 'leaf', s: .7 + tr() * .4});
       else if (k === L.scrub && tr() < .18) trees.push({x: px, z: pz, kind: 'leaf', s: .6 + tr() * .3});
@@ -951,6 +975,7 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
       const px = x + (tr() - .5) * oStep * .8, pz = z + (tr() - .5) * oStep * .8, c = cellOf(px, pz);
       if (c >= 0 && !(occ[c] & occTreeMask) && land[c] === L.orchard) trees.push({x: px, z: pz, kind: 'fruit', s: .8 + tr() * .2});
     }
+    for (const t of thinForest(woods, maxT - trees.length)) trees.push(t);
     // the mountains around (2-sample gradient + 2-octave treeline noise)
     const TAN8_2M = 0.01975, TAN42_2M = 0.8107;
     for (let i = 0; i < (lite ? 4000 : 9000); i++) {
@@ -1008,17 +1033,8 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
       return {heights: hs, n: N, step: ST, half: CH, mask, maskN: RN, maskHalf: RH, season};
     };
 
-    // --- lamps (spaced ~30 m along 10 m-resampled streets) ---
-    for (const r of roadsAll) {
-      if (!r.car || r.c === 'motorway' || r.bridge) continue;
-      for (let k = 1; k < r.pts.length; k += 3) {
-        const a = r.pts[k - 1], b = r.pts[k], dx = b.x - a.x, dz = b.z - a.z, Ls = Math.hypot(dx, dz) || 1, sg = k % 2 ? 1 : -1;
-        const x = b.x - dz / Ls * (r.w / 2 + .8) * sg, z = b.z + dx / Ls * (r.w / 2 + .8) * sg, c = cellOf(x, z);
-        if (!builtUp(x, z) || (c >= 0 && occ[c] & (OCC.building | OCC.water))) continue;
-        out.lamps.push({x, z, y: H(x, z)});
-        if (out.lamps.length > (lite ? 900 : 2200)) break;
-      }
-    }
+    out.lamps = streetLights(roadsAll, (x, z) =>
+      builtUp(x, z) && roomy(x, z) && openVerge(x, z, .6), H, lite ? 900 : 2200);
 
     // --- who moves where ---
     const chains = list => chainsOf(list).filter(c => c.len > 80);
@@ -1182,6 +1198,13 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
   function entrance(A, B, px, pz, ox, oz, g, hc, wide) {
     const ux = oz, uz = -ox, at = (n, y, hw, h, hd, c) => addOBox(A, px + ox * n, y, pz + oz * n, ux, uz, hw, h, hd, c), w = wide ? 1.25 : .56, stone = plainCol('#ddd6c8'), leaf = kindCol(DOORS[(hc >>> 6) % DOORS.length], wide ? 6 : 10);
     at(.05, g - .3, w + .17, 2.86, .08, stone); at(.1, g + .05, w, 2.02, .07, leaf); at(.1, g + 2.12, w, .30, .07, kindCol('#ffdf9c', 12)); at(.42, g - .5, w + .35, .62, .48, stone);
+    if (Math.hypot(px, pz) < 225) {
+      at(.11, g + 2.49, w + .24, .12, .14, stone);
+      const trim = plainCol('#493832');
+      for (const h of [.26, 1, 1.91]) at(.17, g + h, w - .045, .078, .026, trim);
+      const u = wide ? .19 : w - .15;
+      addOBox(A, px + .23 * ox + u * ux, g + .93, pz + .23 * oz + u * uz, ux, uz, .027, .29, .047, plainCol('#dbad5a'));
+    }
     if (wide || (hc >>> 9) % 3) { at(.55, g + 2.66, w + .45, .1, .62, plainCol(wide ? '#8b9298' : '#7a5236')); } if (wide) at(.17, g + .05, .04, 2.02, .04, stone);
   }
   // a cloth awning over a shop window, with a valance
@@ -1261,11 +1284,15 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
     const plinthBase = cat === 'work' ? '#9e9d98' : cat === 'church' || cat === 'historic' ? '#b8afa0' : '#c3bab0';
     const plinthKey = plinthBase + '>' + wallHex;
     let plinthCol = colorCache.get(plinthKey);
-    if (!plinthCol) colorCache.set(plinthKey, plinthCol = cachedCol(plinthBase).clone().lerp(wall, .28));
+    if (!plinthCol) {
+      plinthCol = cachedCol(plinthBase).clone().lerp(wall, .28);
+      plinthCol.b += KIND.masonry; // stone courses
+      colorCache.set(plinthKey, plinthCol);
+    }
     const corniceCol = scaleCol(wallHex, .86);
     const timberUpper = cat === 'residential' && near && B.area < 240 && B.eave >= 5.2 && B.eave < 12 && B.ridge > 1.2 && (hc % 5 === 0);
     const timberHex = (hc >>> 3) & 1 ? '#9a6d45' : '#855b38';
-    const timberCol = cachedCol(timberHex);
+    const timberCol = kindCol(timberHex, KIND.wood);
     const roofCol = cachedCol(cat === 'church' || cat === 'historic' ? ROOFS_HIST[(hc >>> 4) % ROOFS_HIST.length] : ROOFS[(hc >>> 4) % ROOFS.length]);
     const flatCol = cachedCol(cat === 'work' ? '#969692' : '#a4a098');
     const parapetCol = scaleCol(wallHex, .92);
@@ -1274,12 +1301,20 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
 
     const wallAO = scaleCol(wallHex, .85);
     const wallTopAO = scaleCol(wallHex, .92);
-    const plinthAOKey = plinthKey + '*.8';
-    let plinthAO = colorCache.get(plinthAOKey);
-    if (!plinthAO) colorCache.set(plinthAOKey, plinthAO = plinthCol.clone().multiplyScalar(.80));
-    const timberAO = scaleCol(timberHex, .90);
+    // Shade the pigment only, preserving the material tag in blue.
+    const shade = (name, color, tag, amount) => {
+      const key = name + '|' + tag + '*' + amount;
+      let q = colorCache.get(key);
+      if (!q) {
+        q = color.clone().multiplyScalar(amount);
+        q.b += tag * (1 - amount);
+        colorCache.set(key, q);
+      }
+      return q;
+    };
+    const plinthAO = shade(plinthKey, plinthCol, KIND.masonry, .80), timberAO = shade(timberHex, timberCol, KIND.wood, .90);
     const sillCol = cachedCol('#dbd4c7');
-    const balWood = cachedCol('#8c5f38'), balFlower = cachedCol('#c84d42'), balLeaf = cachedCol('#4a8739');
+    const balWood = kindCol('#8c5f38', 10), balFlower = plainCol(hc & 16 ? '#da5041' : '#c93759'), balLeaf = kindCol('#54813a', 4);
     const close = dist < (lite ? 320 : 460);
     // the front door goes on the side that faces the nearest street
     let door = -1;
@@ -1333,7 +1368,21 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
             const y0 = Math.max(g, B.g0) + 2.4, wh = Math.min(4.6, top - y0 - 1.2);
             if (wh < 1.3) continue;
             const ax = px - ux + nx, az = pz - uz + nzz, bx = px + ux + nx, bz = pz + uz + nzz;
-            pane2(winsLit, ax, az, bx, bz, y0, y0 + wh);
+            if (dist < 440) {
+              // Round-headed windows with a radial stone surround and a projecting sill.
+              const u = dx / Ls, v = dz / Ls, spring = y0 + wh - hw;
+              const stone = plainCol('#c8b79c'), glass = plainCol('#354856');
+              const point = (s, y, d) => [px + u * s - v * d, y, pz + v * s + u * d];
+              const inside = point(0, spring, -1), center = point(0, spring, .085);
+              const arc = (i, r) => point(Math.cos(i * Math.PI / 10) * r, spring + Math.sin(i * Math.PI / 10) * r, .085);
+              for (let i = 0; i < 10; i++) {
+                out3(A, center, arc(i, hw), arc(i + 1, hw), glass, ...inside);
+                quadOut(A, arc(i, hw), arc(i, hw + .16), arc(i + 1, hw + .16), arc(i + 1, hw), i === 4 || i === 5 ? sillCol : stone, ...inside);
+              }
+              for (const s of [-1, 1]) addOBox(A, px + s * u * (hw + .08), y0, pz + s * v * (hw + .08), u, v, .08, spring - y0, .11, stone);
+              addOBox(A, px + nx, y0 - .17, pz + nzz, u, v, hw + .23, .17, .2, stone);
+              pane(winsLit, ax, az, bx, bz, y0 + .06 * (spring - y0), spring - .06 * (spring - y0));
+            } else pane2(winsLit, ax, az, bx, bz, y0, y0 + wh);
           }
         } else if (cat === 'work') {
           // horizontal ribbon / clerestory industrial windows
@@ -1357,10 +1406,17 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
           if (addBalc) {
             const mx = (x1 + x2) * .5 + ox * .55, mz = (z1 + z2) * .5 + oz * .55;
             const by = Math.max(H(mx, mz), B.g0) + 3.05, bw = Math.min(3.8, Ls * .36);
-            addOBox(A, mx, by, mz, ux1, uz1, bw * .5, .18, .58, balWood);
-            addOBox(A, mx + ox * .48, by + .18, mz + oz * .48, ux1, uz1, bw * .5, .72, .08, balWood);
-            addOBox(A, mx + ox * .62, by + .82, mz + oz * .62, ux1, uz1, bw * .38, .22, .18, balLeaf);
-            addOBox(A, mx + ox * .64, by + 1.02, mz + oz * .64, ux1, uz1, bw * .34, .14, .16, balFlower);
+            const part = (u, n, y, w, h, d, col) => addOBox(A, mx + ox * n + ux1 * u, by + y, mz + oz * n + uz1 * u, ux1, uz1, w, h, d, col);
+            const rail = plainCol('#573926');
+            part(0, 0, 0, bw * .5, .18, .58, balWood);
+            part(0, .48, .18, bw * .5, .72, .07, balWood);
+            part(0, .48, .90, bw * .5 + .06, .09, .11, rail);
+            for (const s of [-1, 1]) part(s * (bw * .5 - .06), -.04, .18, .06, .79, .5, balWood);
+            if (!winter) {
+              part(0, .68, .59, bw * .37, .25, .16, plainCol('#a95537'));
+              part(0, .69, .81, bw * .39, .17, .18, balLeaf);
+              for (let i = -2; i <= 2; i++) part(bw * i * .15, .81, .89 + .047 * (i & 1), bw * .059, .16, .12, balFlower);
+            }
           }
           for (let w = 0; w < cnt; w++) {
             const t = (w + .5) / cnt, px = x1 + dx * t, pz = z1 + dz * t, g = H(px, pz);
@@ -1378,6 +1434,14 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
               // crisp light-stone window sill on close-up facades
               if (dist < 160 && !isShop && f < 3) {
                 addOBox(A, px + ox * .09, y0 - .14, pz + oz * .09, ux1, uz1, hw + .1, .12, .11, sillCol);
+                if (!winter && !addBalc && f === 1 && cat === 'residential' && ((hc + k + w) & 3) === 0) {
+                  addOBox(A, px + ox * .24, y0 - .08, pz + oz * .24, ux1, uz1, .54, .19, .14, plainCol('#9c533b'));
+                  addOBox(A, px + ox * .24, y0 + .11, pz + oz * .24, ux1, uz1, .57, .11, .16, balLeaf);
+                  for (const s of [-1, 0, 1]) {
+                    const x = px + ox * .33 + ux1 * s * .36, z = pz + oz * .33 + uz1 * s * .36;
+                    addFrustum(A, x, y0 + .19, z, .14, .05, s ? .15 : .22, 5, balFlower);
+                  }
+                }
               }
             }
           }
@@ -1397,7 +1461,7 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
       const churchRidge = Math.max(3.5, Math.min(B.ridge || 6, bb * 1.15));
       // sloped terracotta/slate/glazed roof over actual footprint via inset, or pitched gable
       const inset = insetRing(b.p, Math.min(4.8, bb * .55), false);
-      if (ratio > .72 && !b.holes && bb > 2) {
+      if (ratio > .94 && !b.holes && bb > 2) {
         const A1 = a + .55, B1 = bb + .55;
         const P = (s, t, y) => [cx + ux * s * A1 + vx * t * B1, y, cz + uz * s * A1 + vz * t * B1];
         const e1 = P(-1, -1, top), e2 = P(1, -1, top), e3 = P(1, 1, top), e4 = P(-1, 1, top), r1 = P(-1, 0, top + churchRidge), r2 = P(1, 0, top + churchRidge);
@@ -1414,13 +1478,17 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
         } else {
           for (const [p, q, s] of triangulate([b.p, ...(b.holes || [])])) up(A, [p.x, top, p.z], [q.x, top, q.z], [s.x, top, s.z], isBolzanoDom ? new THREE.Color('#426b4d') : naveRoofCol);
         }
-        // ALWAYS build the commanding steep pitched central nave gable spine (even on 100+ vertex Gothic cathedrals!)
+        // A narrower central nave rises from the roof over the actual footprint.
         if (bb > 3) {
           const nA = a * (isBolzanoDom ? .84 : .74), nB = bb * (isBolzanoDom ? .66 : .52);
           const nH = isBolzanoDom ? Math.max(12.5, Math.min(16, churchRidge * 1.12)) : Math.min(churchRidge, nB * 1.1);
-          const baseY = top + rh - .35;
+          const baseY = top + rh + .12;
           const P = (s, t, y) => [cx + ux * s * nA + vx * t * nB, y, cz + uz * s * nA + vz * t * nB];
           const mid = [cx, top - 1, cz];
+          for (const s of [-1, 1]) {
+            quadOut(A, P(s, -1, top), P(s, 1, top), P(s, 1, baseY), P(s, -1, baseY), wall, ...mid);
+            quadOut(A, P(-1, s, top), P(1, s, top), P(1, s, baseY), P(-1, s, baseY), naveRoofCol, ...mid); // only a hand's breadth shows: no pale line across the roof
+          }
           if (isBolzanoDom) {
             // Bolzano Dom's unmistakable steep glazed emerald-green & warm gold-ochre patterned tile roof
             const segs = 22, rows = 6, darkGreen = new THREE.Color('#335e3e'), brightGreen = new THREE.Color('#477853'), goldTile = new THREE.Color('#bd9140');
@@ -1489,7 +1557,7 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
 
     // --- rectangular pitched roof: gable (Satteldach) or hipped (Walmdach) ---
     const ridge = Math.min(B.ridge, rect.b * 1.4);
-    const pitchedOk = ridge > .95 && ratio > .72 && !b.holes && rect.b > 1.8 && (cat !== 'work' || ridge > 2.2);
+    const pitchedOk = ridge > .95 && ratio > .86 && !b.holes && rect.b > 1.8 && (cat !== 'work' || ridge > 2.2);
     if (pitchedOk) {
       const {cx, cz, ux, uz, a, b: bb} = rect, o = .55, A1 = a + o, B1 = bb + o, vx = -uz, vz = ux;
       const P = (s, t, y) => [cx + ux * s * A1 + vx * t * B1, y, cz + uz * s * A1 + vz * t * B1];
@@ -1513,6 +1581,13 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
       }
       // dark timber eave underside
       quadOut(A, e1, e4, e3, e2, eaveUnderCol, cx, top + 5, cz);
+      if (dist < 240 && cat !== 'work') {
+        addOBox(A, cx, top + ridge - .072, cz, ux, uz, A1 * (1 - hipIn), .16, .14, plainCol('#995341'));
+        for (const s of [-1, 1]) {
+          const e = P(0, s, top);
+          addOBox(A, e[0], top - .19, e[2], ux, uz, A1, .2, .073, plainCol('#654739'));
+        }
+      }
       // chimney on residential / historic pitched roofs near center
       if (near && (cat === 'residential' || cat === 'historic') && B.area > 65 && (hc % 2 === 0)) {
         const cs = ((hc >>> 5) & 1) ? .32 : -.32, ct = ((hc >>> 6) & 1) ? .25 : -.25;
@@ -1729,9 +1804,13 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
 
   // a flat ribbon along points (with y when given), into an indexed buffer
   // `on` = width of the street this ribbon lies on: it then follows the street's surface, not the ground below
-  function addRibbon(rib, pts, w, color, off = 0, lift = 0, bridge = false, on = 0) {
+  function addRibbon(rib, pts, w, color, off = 0, lift = 0, bridge = false, on = 0, edged = false) {
     const c = cachedCol(color), base = rib.v.length / 3, n = pts.length, hw = w * .5;
     const rv = rib.v, rc = rib.c, rii = rib.ii, cr = c.r, cg = c.g, cb = c.b;
+    // Signed strip width in decimetres, packed above the blue pigment.
+    // The road vertex shader unpacks this before interpolation. No extra mesh
+    // or vertex buffer for kerbs, gutters and bike lane edges.
+    const tag = edged ? 2 * Math.round(w * 10) : 0;
     const useF = Boolean(rv.p3), useI = Boolean(rii.p6);
     for (let i = 0; i < n; i++) {
       const p = pts[i], q = pts[i + 1 < n ? i + 1 : n - 1], o = pts[i > 0 ? i - 1 : 0];
@@ -1751,8 +1830,8 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
       const yL = useBridge ? p.y + lift : on ? (yOnA + (yOnB - yOnA) * (eL / on + .5) + lift) : (H(xL, zL) + dyP + lift);
       const eR = off + hw, xR = p.x - dz * eR, zR = p.z + dx * eR;
       const yR = useBridge ? p.y + lift : on ? (yOnA + (yOnB - yOnA) * (eR / on + .5) + lift) : (H(xR, zR) + dyP + lift);
-      if (useF) { rv.p3(xL, yL, zL); rv.p3(xR, yR, zR); rc.p3(cr, cg, cb); rc.p3(cr, cg, cb); }
-      else { rv.push(xL, yL, zL, xR, yR, zR); rc.push(cr, cg, cb, cr, cg, cb); }
+      if (useF) { rv.p3(xL, yL, zL); rv.p3(xR, yR, zR); rc.p3(cr, cg, cb - tag); rc.p3(cr, cg, cb + tag); }
+      else { rv.push(xL, yL, zL, xR, yR, zR); rc.push(cr, cg, cb - tag, cr, cg, cb + tag); }
       if (i) { const k = base + i * 2; if (useI) rii.p6(k - 2, k, k - 1, k - 1, k, k + 1); else rii.push(k - 2, k, k - 1, k - 1, k, k + 1); }
     }
   }
@@ -1905,79 +1984,37 @@ function chainsOf(list) {
 export function groundMaterial(winter, half) {
   const u = {uCore: {value: null}, uWide: {value: null}, uCoreBox: {value: new THREE.Vector4()}, uWideBox: {value: new THREE.Vector4()}, uHasCore: {value: 0}, uHasWide: {value: 0}, uSnow: {value: winter ? 1 : 0}};
   const m = patch(new THREE.MeshLambertMaterial({vertexColors: true}), 'ground', {uniforms: u,
-    vHead: 'varying float vNy;', vBegin: 'vNy = normal.y;',
-    fHead: 'varying float vNy; uniform float uHasCore, uHasWide, uSnow; uniform sampler2D uCore, uWide; uniform vec4 uCoreBox, uWideBox;',
+    vHead: 'attribute vec3 aToday; varying vec3 vToday; varying float vNy;',
+    vBegin: 'vNy = normal.y; vToday = aToday;',
+    fHead: 'varying vec3 vToday; varying float vNy; uniform float uHasCore, uHasWide, uSnow; uniform sampler2D uCore, uWide; uniform vec4 uCoreBox, uWideBox;',
     fColor: `
-      vec2 P = vWPos.xz; float edge = distance(P, uWave.xy) + (znN(P * .03) - .5) * 26. * step(.001, uWave.w) - uWave.z;
-      vec3 ph = vec3(-1.);
-      // beyond the mapped square the real photo stays, also in 2050: true forests, fields and rocks
-      float off = max(abs(P.x), abs(P.y)) + (znN(P * .008) - .5) * 220., farK = (1. - uSnow) * smoothstep(${(half * .86).toFixed(1)}, ${(half * 1.12).toFixed(1)}, off), photoK = (1. - uSnow) * .38;
-      if (uHasCore + uHasWide > .5 && (edge > -30. || farK + photoK > 0.)) {
-        vec2 uc = (P - uCoreBox.xy) / (uCoreBox.zw - uCoreBox.xy), uw = (P - uWideBox.xy) / (uWideBox.zw - uWideBox.xy);
-        if (uHasWide > .5 && uw.x > 0. && uw.y > 0. && uw.x < 1. && uw.y < 1.) ph = texture2D(uWide, vec2(uw.x, 1. - uw.y)).rgb;
-        if (min(ph.x, min(ph.y, ph.z)) > .985) ph = vec3(-1.); // white: no photo beyond the border
-        vec2 ue = min(uc, 1. - uc); float inC = uHasCore * smoothstep(0., .02, min(ue.x, ue.y));
-        if (inC > 0.) ph = mix(ph.x < 0. ? vec3(.3) : ph, texture2D(uCore, vec2(uc.x, 1. - uc.y)).rgb, inC);
-        if (ph.x >= 0.) ph = pow(ph, vec3(2.05)) * 1.45;
+      vec2 p = vWPos.xz;
+      float future = futureAt(p);
+      vec3 c = mix(vToday, diffuseColor.rgb, future);
+      float outskirts = smoothstep(${(half * .84).toFixed(1)}, ${(half * 1.18).toFixed(1)}, max(abs(p.x), abs(p.y)));
+      // Use broad land-cover colours from the orthophoto. Mip levels suppress
+      // baked roof shadows and fine detail under the modelled streets.
+      vec2 uc = (p - uCoreBox.xy) / max(uCoreBox.zw - uCoreBox.xy, vec2(1.));
+      vec2 uw = (p - uWideBox.xy) / max(uWideBox.zw - uWideBox.xy, vec2(1.));
+      vec3 photo = vec3(1.);
+      if (uHasWide > .5 && all(greaterThan(uw, vec2(0.))) && all(lessThan(uw, vec2(1.))))
+        photo = texture2D(uWide, vec2(uw.x, 1. - uw.y), 1.6).rgb;
+      if (uHasCore > .5 && all(greaterThan(uc, vec2(0.))) && all(lessThan(uc, vec2(1.))))
+        photo = texture2D(uCore, vec2(uc.x, 1. - uc.y), 2.).rgb;
+      if (min(photo.r, min(photo.g, photo.b)) < .98 && uSnow < .5) {
+        float green = smoothstep(.015, .062, photo.g - max(photo.r, photo.b));
+        float bright = dot(photo, vec3(.3, .6, .1));
+        vec3 fields = mix(vec3(.115, .29, .21), vec3(.42, .62, .31), smoothstep(.23, .42, bright));
+        vec3 rock = mix(vec3(.29, .37, .42), vec3(.65, .67, .62), smoothstep(.31, .54, bright));
+        vec3 tint = mix(rock, fields, green);
+        c = mix(c, tint, mix(.16 * (1. - future), .54, outskirts));
       }
-      float d = distance(cameraPosition, vWPos), big = znN(P * .011), mid = znN(P * .061);
-      vec3 c = diffuseColor.rgb;
-      float green = smoothstep(.0, .12, c.g - max(c.r, c.b)) * (1. - uSnow);
-      c = mix(c, vec3(dot(c, vec3(.34, .56, .10))), green * .24); c *= 1. + (big - .5) * .22 + (mid - .5) * .14;
-      c = mix(c, c * vec3(1.16, 1.02, .80), green * smoothstep(.45, .85, big) * .6);
-      // mown stripes, one direction per field
-      if (d < 1600. && green > .1) { vec2 f = floor(P / 74. + big * 1.3); float a = znH(f) * 3.14; float st = dot(P, vec2(cos(a), sin(a)));
-        c *= 1. + (smoothstep(-.25, .25, sin(st * .72)) - .5) * .085 * green * (1. - smoothstep(500., 1600., d)) * step(.35, znH(f + 7.)); }
-      if (d < 260.) { float k = 1. - smoothstep(90., 260., d), g = znN(P * 1.1) * .5 + znN(P * 3.7) * .5; c *= 1. + (g - .5) * .42 * k * (.35 + green * .65);
-        vec2 fc = floor(P * 2.6); float fh = znH(fc), fl = step(.975, fh) * smoothstep(.24, .14, length(fract(P * 2.6) - .5 + (fh * 37. - 36.5) * .5)) * green * k * smoothstep(.5, .7, mid); c = mix(c, fh > .99 ? vec3(.86, .82, .74) : vec3(.85, .70, .22), fl * .8); }
-      // rock faces on the steep sides, banded like the Dolomites
-      float cliff = smoothstep(.80, .60, vNy) * smoothstep(60., 300., vWPos.y);
-      if (cliff > .01) { float strata = sin(vWPos.y * .11 + big * 7.) * .5 + sin(vWPos.y * .031 + mid * 3.) * .5; c = mix(c, vec3(.46, .42, .37) * (1. + strata * .16 + (mid - .5) * .3), cliff * .9); }
-      if (ph.x >= 0.) {
-        vec3 g = ph * vec3(1.12, 1.16, .92); float gl = dot(g, vec3(.3, .6, .1)); g = max(mix(vec3(gl), g, 1.22), 0.) * .92 / (1. + gl * .7); // the photo, a little fresher and softer
-        c = mix(c, c * clamp(.45 + gl * 3.4, .55, 1.5), photoK * green);
-        vec3 near2 = mix(g, c * .92, .6) * (1. + ((znN(P * 1.7) * .5 + znN(P * 5.3) * .5) - .5) * .5 * (1. - smoothstep(60., 220., d))); g = mix(near2, g, smoothstep(80., 480., d));
-        c = mix(c, g, farK);
-        // Crisp close-up procedural surface synthesis for "Heute" (Today) walk/street views:
-        // replaces blurry 1.2m/px orthophoto smudges & baked roof-shadow ink-blots up close with
-        // sharp porphyry cobblestones on squares, mineral asphalt on roads/parking, and lush grass turf
-        if (d < 220. && edge > -3.5) {
-          float nearT = (1. - uSnow) * (1. - smoothstep(26., 210., d));
-          float streetK = (1. - uSnow) * (1. - smoothstep(18., 105., d));
-          float cobK = (1. - uSnow) * (1. - smoothstep(12., 78., d));
-          float pL = dot(ph, vec3(.299, .587, .114));
-          // True green check: strict excess of green over BOTH red and blue (never matches blue/grey shadows!)
-          float pG = smoothstep(.022, .085, ph.g - max(ph.r, ph.b));
-          // Lift & warm baked dark orthophoto shadow spills so real 3D dynamic shadows read cleanly
-          float shMask = smoothstep(.30, .05, pL) * (1. - pG * .35);
-          ph *= mix(1., clamp(.44 / max(pL, .05), 1., 3.1), nearT * shMask * .82);
-          float pL2 = dot(ph, vec3(.299, .587, .114));
-          ph = mix(ph, vec3(pL2 * 1.07, pL2 * 1.02, pL2 * .93), nearT * shMask * .68);
-          // Landuse-guided surface synthesis right around the walker
-          float warmLand = smoothstep(.04, .14, diffuseColor.r - diffuseColor.b) * (1. - green);
-          float isTurf = max(pG, green);
-          float isPaved = (1. - isTurf) * max(warmLand, smoothstep(.05, .16, ph.r - ph.b) * .55);
-          // Smoothly transition from blurred aerial pixels to clean architectural stone / lawn color modulated by soft macro photo tone
-          vec3 cleanSurf = diffuseColor.rgb * clamp(.74 + pL2 * .52, .72, 1.18);
-          ph = mix(ph, cleanSurf, streetK * max(warmLand * .84, max(isPaved * .66, isTurf * .58)));
-          if (cobK > .01 && isPaved > .15) {
-            vec2 cb = P / vec2(.50, .36); cb.x += mod(floor(cb.y), 2.) * .5;
-            vec2 cid = floor(cb), cf = abs(fract(cb) - .5);
-            float joint = max(smoothstep(.40, .485, cf.x), smoothstep(.38, .485, cf.y));
-            float stTone = znH(cid) - .5, stHue = znH(cid + 13.7) - .5;
-            ph *= vec3(1. + stHue * .045 * cobK * isPaved, 1., 1. - stHue * .045 * cobK * isPaved);
-            ph *= 1. + cobK * isPaved * (stTone * .19 - joint * .27);
-          }
-          float micro = znN(P * mix(7.2, 2.8, isTurf)) * .55 + znN(P * mix(20., 10.5, isTurf)) * .45;
-          ph *= 1. + (micro - .5) * (.28 + isTurf * .24) * nearT;
-        }
-        c = mix(c, ph, smoothstep(-3., 3., edge));
-      }
-      if (uWhite > .001) {
-        float hold = smoothstep(.28, .66, vNy + (big - .5) * .35) * uWhite;
-        vec3 snow = vec3(.86, .90, .95) * (.94 + .10 * mid);
-        c = mix(c, snow, hold * .92);
-      }
-      diffuseColor.rgb = c;`});
+      float high = smoothstep(25., 300., vWPos.y);
+      float cliff = (1. - smoothstep(.63, .82, vNy)) * high;
+      vec3 stone = mix(vec3(.32, .40, .49), vec3(.54, .62, .68), smoothstep(600., 720., vWPos.y));
+      c = mix(c, stone, .76 * cliff);
+      c = mix(c, vec3(.38, .56, .64), outskirts * (.12 + .20 * high));
+      if (uWhite > 0.) c = mix(c, vec3(.87, .93, .97), smoothstep(.42, .69, vNy) * uWhite);
+      diffuseColor.rgb = atlasTint(c, future);`});
   m.userData.u = u; return m;
 }

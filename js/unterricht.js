@@ -6,6 +6,7 @@ import {placeLinks, sheetLink} from './ortswahl.js';
 import {t, pick, lang, setLang, applyTexts, langSwitch} from './texts.js';
 import './texts-klasse.js';
 import {RUNDE, STRATEGIE, DECISION, walkSheet, strategySheet, decisionSheet} from './arbeitsblatt.js';
+import {GROUPS, LEVELS, levelFor} from './gruppen.js';
 import {CHAPTERS, flowFor, minutesFor, factsFor, wording, isYoung} from './questions.js';
 
 const T = (de, it, en) => ({de, it, en});
@@ -49,7 +50,7 @@ const PLAN = {
   ],
   other: [T('Anpassen', 'Adattamenti', 'Adaptations'), [
     [T('Zeit', 'Tempi', 'Timing'), T('Mini etwa 20 Minuten, kurz 30, lang 50. Plant bei eigenen Fragen nach der angezeigten Zeit.', 'Mini circa 20 minuti, breve 30, lungo 50. Per le domande personalizzate controllate la stima.', 'Allow about 20 minutes for mini, 30 for short or 50 for long. Check the estimate for custom sets.')],
-    [T('6–9 Jahre', '6–9 anni', 'Ages 6–9'), T('In Paaren erzählen, zeichnen und einer erwachsenen Person diktieren.', 'Raccontare a coppie, disegnare e dettare a un adulto.', 'Work in pairs, draw and dictate to an adult.')],
+    [T('6–10 Jahre', '6–10 anni', 'Ages 6–10'), T('In Paaren erzählen, zeichnen und einer erwachsenen Person diktieren.', 'Raccontare a coppie, disegnare e dettare a un adulto.', 'Work in pairs, draw and dictate to an adult.')],
     [T('Auf Papier', 'Su carta', 'On paper'), T('Skizze, Fragebogen und Beschluss reichen aus. Figuren und Sprechblasen lassen sich auch ausschneiden.', 'Bastano schizzo, questionario e decisione. Potete anche ritagliare personaggi e fumetti.', 'Use a sketch, the questionnaire and the decision sheet. You can also cut out characters and speech bubbles.')],
   ]],
 };
@@ -154,10 +155,32 @@ let cls = {questions: 'short', place: {name: ''}}, store = null, withAi = false,
 
 const sheet = (s, name, body, cls = '') => `<section class="sheet ${cls}" id="${s.id}"><header><h2>${s.e} ${name}</h2><button type="button" class="btn sec small noprint" data-print="${s.id}">🖨️ ${p(W.print)}</button></header>${body}</section>`;
 
+let paperGroup = '';
+function groupPaper(flow) {
+  const age = levelFor(cls.age);
+  const blocks = flow.filter(s => s.chapter && (!paperGroup || s.chapter.id === paperGroup || s.chapter.id === 'own'));
+  return `<div class="group-filters noprint">
+    <label>${esc(t('tAge'))}<select class="t" id="paperLevel">${Object.entries(LEVELS).map(([v, name]) =>
+      `<option value="${v}" ${v === age ? 'selected' : ''}>${p(name)}</option>`).join('')}</select></label>
+    <label>${esc(t('kGroupPick'))}<select class="t" id="paperGroup"><option value="">${esc(t('tAllGroups'))}</option>
+    ${GROUPS.map(g => `<option value="${g.id}" ${g.id === paperGroup ? 'selected' : ''}>${p(g.name)}</option>`).join('')}</select></label>
+  </div>
+  ${blocks.map(({chapter: ch, no}) => {
+    const qs = flow.filter(s => s.no === no && s.q);
+    return `<article class="group-sheet">
+      <div class="top-line"><span>${esc(cls.place?.name || t('appName'))} · ${p(LEVELS[age])}</span><span>${p(PAPER.nick)} ___________</span></div>
+      <h3>${ch.e} ${p(ch.name)}</h3><p>${p(ch.intro)}</p>
+      ${qs.map(({q}, i) => `<div class="q"><b>${i + 1}. ${p(q.q)}</b><div class="line"></div><div class="line"></div></div>`).join('')}
+      <p class="muted">${esc(t('kGroupPrivacy'))}</p>
+    </article>`;
+  }).join('')}`;
+}
+
 function paper() {
   const flow = flowFor(cls), young = isYoung(cls); let nr = 0;
   const lines = n => '<div class="line"></div>'.repeat(n);
-  return `<div class="seg noprint" id="set">${['mini', 'short', 'long', ...(cls.questions === 'custom' ? ['custom'] : [])].map(v => `<button type="button" data-v="${v}" aria-pressed="${cls.questions === v}">${esc(t({mini: 'tMini', short: 'tShort', long: 'tLong', custom: 'tCustom'}[v]))}</button>`).join('')}</div>
+  const picker = `<div class="seg noprint" id="set">${['mini', 'short', 'long', 'groups', ...(cls.pick?.length || cls.questions === 'custom' ? ['custom'] : [])].map(v => `<button type="button" data-v="${v}" aria-pressed="${cls.questions === v}">${esc(t({mini: 'tMini', short: 'tShort', long: 'tLong', groups: 'tGroups', custom: 'tCustom'}[v]))}</button>`).join('')}</div>`;
+  const content = cls.questions === 'groups' ? groupPaper(flow) : `
     <p class="muted noprint">${esc(t('tQCount', {q: flow.filter(s => s.q).length, s: flow.stations, m: minutesFor(cls)}))}. ${p(PAPER.type)}</p>
     <div class="top-line"><span>${esc(t('appName'))}${cls.place?.name ? ` · ${esc(cls.place.name)}` : ''}</span><span>${p(PAPER.nick)} ______________</span></div>
     <p>${esc(t(onServer ? 'kPrivacy' : 'kPrivacyWeb'))}</p>
@@ -166,7 +189,8 @@ function paper() {
       const q = wording(s.q, young), sparks = pick(q.sparks);
       return `<div class="q"><b>${++nr}. ${p(q.q)}</b>${sparks.length ? `<small>${p(PAPER.ideas)} ${sparks.map(esc).join(' · ')}</small>` : ''}${lines(young ? 4 : 5)}</div>`;
     }).join('')}
-    <div class="mapsheet" id="mapsheet" hidden><h3>🗺️ ${p(PAPER.mapTitle)}</h3><p>${p(PAPER.map)}</p><p class="muted noprint">${p(PAPER.mapHint)}</p><div class="pinmap"><canvas></canvas><div class="zoom"><button type="button" data-z=".7" aria-label="${esc(t('kZoomIn'))}">+</button><button type="button" data-z="1.45" aria-label="${esc(t('kZoomOut'))}">−</button></div></div></div>`;
+    `;
+  return `${picker}${content}<div class="mapsheet" id="mapsheet" hidden><h3>🗺️ ${p(PAPER.mapTitle)}</h3><p>${p(PAPER.map)}</p><p class="muted noprint">${p(PAPER.mapHint)}</p><div class="pinmap"><canvas></canvas><div class="zoom"><button type="button" data-z=".7" aria-label="${esc(t('kZoomIn'))}">+</button><button type="button" data-z="1.45" aria-label="${esc(t('kZoomOut'))}">−</button></div></div></div>`;
 }
 
 function paint() {
@@ -198,6 +222,9 @@ function paint() {
     letter.oninput = () => letters.set(key, letter.innerText);
   }
   view.querySelectorAll('[data-answer]').forEach(field => field.oninput = () => { notes[field.dataset.answer] = field.innerText; });
+  const level = view.querySelector('#paperLevel'), group = view.querySelector('#paperGroup');
+  if (level) level.onchange = () => { cls = {...cls, age: level.value}; paint(); };
+  if (group) group.onchange = () => { paperGroup = group.value; paint(); };
   drawPlace();
 }
 
@@ -213,6 +240,7 @@ async function loadPlace(at) {
 
 // the class's own map as the last page of the paper version
 async function drawPlace() {
+  map?.close(); map = null;
   const box = view.querySelector('#mapsheet');
   if (!box || !cls.place?.realMap || !mapRequest) return;
   try {
