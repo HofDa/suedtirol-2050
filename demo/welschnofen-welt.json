@@ -41,7 +41,7 @@
    {"id": "p12", "district": "d5", "type": "biomass_heating", "shape": "none", "color": null, "name": "Eggentaler Holz-Fernwärme & Solardächer", "description": "Heimisches Holz aus der nachhaltigen Waldpflege und Solardächer in der Handwerkerzone liefern 100 % saubere Energie.", "why": "Wärme aus dem eigenen Wald, Strom von der Bergsonne.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 8"], "anchor": "a4"},
    {"id": "p13", "district": "d5", "type": "meadow", "shape": "none", "color": null, "name": "Blühende Bergwiesen Pretzenberg", "description": "Über 90 Hektar sonnige Wiesen westlich des Dorfes bleiben unverbaut, blühend und voller Bergkräuter.", "why": "Lebensraum für Wildbienen, Schmetterlinge und Bergbauern.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐝 Biene 3"], "anchor": "a1"},
    {"id": "p14", "district": "d1", "type": "library", "shape": "none", "color": null, "name": "Bibliothek & Sternendorf-Haus", "description": "Die Bibliothek wird zum Treffpunkt mit Himmels-Teleskopen (verbunden mit der Sternwarte Gummer) und warmem Lichtschutz-Konzept.", "why": "Schützt den klaren Dolomiten-Sternenhimmel gegen Lichtverschmutzung.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2"], "anchor": "l6"},
-   {"id": "p15", "district": "d3", "type": "custom", "shape": "sphere", "color": "#e07b8a", "name": "König-Laurin-Alpenglühen-Observatorium", "description": "Eine schwebende rote Glaskugel am Festplatz fängt abends das Enrosadira-Licht des Rosengartens ein und öffnet nachts den Blick auf die Milchstraße.", "why": "Feiert die Dolomitensage, den dunklen Nachthimmel und die Magie des Eggentals.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2", "🦊 Fuchs 1"], "anchor": "a14"}
+   {"id": "p15", "district": "d3", "type": "car_sharing", "shape": "none", "color": null, "name": "Autos zum Teilen am Festplatz", "description": "Drei Elektroautos stehen für alle bereit, die nur selten eines brauchen.", "why": "Ein geteiltes Auto ersetzt mehrere eigene.", "theme": "mobility", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2", "🦊 Fuchs 1"], "anchor": "a14"}
   ],
   "energy": [{"source": "biomass", "share": 38}, {"source": "solar", "share": 34}, {"source": "hydro", "share": 20}, {"source": "heat_pump", "share": 8}],
   "tour": [
@@ -49,7 +49,7 @@
    {"place": "p7", "text": "Die Kabinenbahn Laurin 1 schwebt direkt vom Dorf lautlos und elektrisch hinauf zum Rosengarten."},
    {"place": "p3", "text": "Aus dem riesigen Parkplatz Plangenbrugg wurde ein kühler Dolomiten-Bürgerpark für Kinder und Familien."},
    {"place": "p10", "text": "Nach dem Vaia-Sturm wächst an den Hängen Richtung Karersee ein neuer, artenreicher Klimawald aus Lärchen, Tannen und Zirben."},
-   {"place": "p15", "text": "Abends leuchtet der Rosengarten im Alpenglühen – und dank Sternendorf-Beleuchtung funkelt nachts die ganze Milchstraße."}
+   {"place": "p15", "text": "Am Festplatz stehen drei Elektroautos zum Teilen. Nachts bleiben viele Lampen aus, damit man die Sterne sieht."}
   ],
   "voices": [
    {"from": "🦌 Hirsch 9", "text": "Pflanzt nach Vaia einen bunten Mischwald, der Stürme und Hitze aushält!"},

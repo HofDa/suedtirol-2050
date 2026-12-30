@@ -22,19 +22,19 @@ const W = {
 };
 
 const PLAN = {
-  id: 'plan', e: '🗓️', name: T('Stundenplan', 'Piano della lezione', 'Lesson plan'),
+  id: 'plan', name: T('Stundenplan', 'Piano della lezione', 'Lesson plan'),
   fits: T('Geografie, Geschichte, Biologie, Sprache und politische Bildung. Am Ende zeigt jede Gruppe eine Beobachtung, einen Vorschlag für 2050 und einen überprüfbaren ersten Schritt.', 'Geografia, storia, biologia, lingue ed educazione civica. Ogni gruppo presenta un’osservazione, una proposta per il 2050 e un primo passo verificabile.', 'Geography, history, biology, languages and citizenship. Each group presents an observation, a proposal for 2050 and a first step it can test.'),
   parts: [
     [T('Vorbereitung', 'Preparazione', 'Preparation'), [
       [null, T('Gemeinde und Alter wählen, Fragen prüfen, Geräte und Einverständnis klären. Arbeitsblätter ausdrucken. Keine Namen, Wohnadressen oder personenbezogenen Fotos sammeln.', 'Scegliete comune ed età, provate le domande, verificate dispositivi e consensi e stampate le schede. Evitate nomi, indirizzi di casa e foto di persone.', 'Choose the municipality and age, try the questions, check permissions and devices, and print the sheets. Avoid names, home addresses and photos of people.')],
       [null, T('Optionaler Rundgang außerhalb der Unterrichtszeit unten. Geht die vorgeschlagene Strecke vorher ab. Prüft Verkehr, Barrieren, Steigung und Zugänge. Plant eine gleichwertige Aufgabe im Klassenraum.', 'Giro facoltativo oltre ai tempi qui sotto. Verificate di persona il percorso proposto, il traffico, le barriere, le pendenze e gli accessi. Preparate un’attività equivalente in aula.', 'An optional walk takes extra time. Check the suggested route in person for traffic, barriers, slopes and access. Prepare an equivalent classroom activity.')],
     ]],
-    [T('1 · Heute entdecken · 50 Minuten', '1 · Esplorare il presente · 50 minuti', '1 · Explore today · 50 minutes'), [
+    [T('Erste Stunde: Heute entdecken', 'Prima lezione: esplorare il presente', 'First lesson: explore today'), [
       [10, T('Zeigt die Heute-Karte. Findet einen alten Baum, einen historischen Ort oder einen Treffpunkt. Was ist auf der Karte nicht zu sehen?', 'Aprite la mappa di oggi. Trovate un albero antico, un luogo storico o un punto di ritrovo. Che cosa manca sulla mappa?', 'Open today’s map. Find an old tree, a historic place or a meeting point. What is missing from the map?')],
       [25, T('Nehmt je einen Ort. Bearbeitet die zwei Fachaufgaben der Station anhand der Karte, eurer Skizzen oder der Notizen vom Rundgang. Trennt Beobachtung und Vermutung.', 'Scegliete una tappa per gruppo. Svolgete i due compiti con la mappa, gli schizzi o gli appunti della passeggiata. Distinguete osservazioni e ipotesi.', 'Choose one stop per group. Do its two subject tasks using the map, sketches or field notes. Separate observations from guesses.')],
       [15, T('Was soll bleiben? Was ist bei Hitze oder starkem Regen schwierig? Wer ist betroffen und wen solltet ihr fragen?', 'Che cosa va conservato? Quali difficoltà sorgono con il caldo o la pioggia forte? Chi ne risente e chi dovreste ascoltare?', 'What should stay? What gets difficult in heat or heavy rain? Who is affected and whom should you ask?')],
     ]],
-    [T('2 · Ideen für 2050 · 50 Minuten', '2 · Idee per il 2050 · 50 minuti', '2 · Ideas for 2050 · 50 minutes'), [
+    [T('Zweite Stunde: Ideen für 2050', 'Seconda lezione: idee per il 2050', 'Second lesson: ideas for 2050'), [
       [15, T('Füllt das Strategieblatt aus. Zeichnet die Idee oder schreibt zwei Sätze für eine Figur. Wer macht was für wen?', 'Compilate la scheda della strategia. Disegnate l’idea o scrivete due frasi per un personaggio. Chi fa che cosa e per chi?', 'Fill in the strategy sheet. Draw the idea or write two sentences for a character. Who does what for whom?')],
       [30, T('Beantwortet allein oder zu zweit den kurzen Fragebogen mit Tiernamen. Markiert bei Beobachtung und Strategie denselben Ort. Ihr könnt Fragen auslassen.', 'Da soli o in coppia rispondete al questionario breve con nomi di animali. Segnate lo stesso punto per osservazione e strategia. Potete saltare le domande.', 'Use animal nicknames to answer the short questionnaire individually or in pairs. Mark the same place for your observation and proposal. You can skip questions.')],
       [5, T('Vergleicht zwei Ideen. Was könnt ihr vor Ort überprüfen?', 'Confrontate due idee. Che cosa potete verificare sul posto?', 'Compare two ideas. What could you check in the field?')],
@@ -42,7 +42,7 @@ const PLAN = {
     [T('Vor der nächsten Stunde', 'Prima della prossima lezione', 'Before the next lesson'), [
       [null, T('Antworten einsammeln, persönliche Angaben ausblenden und das Klassenmodell bauen. Vorschläge mit den Originalen vergleichen. Das funktioniert im Browser auch ohne KI und ohne Veröffentlichung.', 'Raccogliete le risposte, nascondete i dati personali e create il modello della classe. Confrontate le proposte con gli originali. Nel browser si può lavorare senza IA e senza pubblicare.', 'Collect the answers, hide personal details and build the class model. Compare proposals with the originals. The browser can do this without AI or publication.')],
     ]],
-    [T('2 · Prüfen und entscheiden · 50 Minuten', '2 · Verificare e decidere · 50 minuti', '2 · Check and decide · 50 minutes'), [
+    [T('Dritte Stunde: Prüfen und entscheiden', 'Terza lezione: verificare e decidere', 'Third lesson: check and decide'), [
       [15, T('Schaltet zwischen heute und 2050 um. Lest die Sprechblasen. Fehlt eine Idee? Was hat das Modell falsch verstanden?', 'Passate da oggi al 2050. Leggete i fumetti. Manca un’idea? Che cosa ha frainteso il modello?', 'Switch between today and 2050. Read the speech bubbles. Is anything missing? What did the model misunderstand?')],
       [15, T('Nutzt das Klassengespräch und zwei Gesprächskarten zu Gerechtigkeit, Mitsprache oder KI. Wer darf über den Vorschlag entscheiden?', 'Usate la discussione in classe e due carte su equità, partecipazione o IA. Chi può decidere sulla proposta?', 'Use the discussion view and two cards on fairness, participation or AI. Who should decide on the proposal?')],
       [20, T('Füllt den Klassenbeschluss aus. Haltet Gegenstimmen fest und legt einen ersten Versuch mit Datum und Messgröße fest.', 'Compilate la decisione della classe. Registrate i dissensi e concordate una prima prova con una data e una misura.', 'Complete the class decision sheet. Record objections and agree on a first experiment, a review date and something to measure.')],
@@ -70,7 +70,7 @@ const CARDS = [
 ];
 
 const PLAY = {
-  id: 'rollenspiel', e: '🎭', name: T('Rollenspiel: Der Parkplatz', 'Gioco di ruolo: il parcheggio', 'Role play: The car park'),
+  id: 'rollenspiel', name: T('Rollenspiel: Der Parkplatz', 'Gioco di ruolo: il parcheggio', 'Role play: The car park'),
   text: T('Mitten im Ort wird ein großer Parkplatz frei. Die Gemeinde hat Geld für ein Vorhaben. Ihr seid der Rat, der eine Empfehlung abgibt. Gruppen zu acht, ungefähr 35 Minuten.', 'In mezzo al paese si libera un grande parcheggio. Il Comune ha soldi per un solo progetto. Voi siete il consiglio che dà una raccomandazione. Gruppi di otto, circa 35 minuti.', 'A big car park in the middle of the place becomes free. The municipality has money for one project. You are the council that makes a recommendation. Groups of eight, about 35 minutes.'),
   roles: [
     [T('Junge Familie', 'Giovane famiglia', 'Young family'), T('Ihr sucht seit zwei Jahren eine Wohnung, die ihr bezahlen könnt.', 'Cercate da due anni una casa che potete permettervi.', 'You have been looking for a home you can afford for two years.')],
@@ -92,7 +92,7 @@ const PLAY = {
 };
 
 const KI = {
-  id: 'ki', e: '🤖', name: T('Wo steckt KI im Projekt?', 'Dove si usa l’IA?', 'Where does the project use AI?'),
+  id: 'ki', name: T('Wo steckt KI im Projekt?', 'Dove si usa l’IA?', 'Where does the project use AI?'),
   items: [
     [T('Klassenmodell', 'Modello della classe', 'Class model'), T('Die lokale Variante erkennt Stichwörter und verwendet Markierungen. Eine Sprechblase kann eine gekürzte Antwort zeigen. Dazu braucht es keine generative KI.', 'La versione locale riconosce parole chiave e usa i punti segnati. Un fumetto può mostrare una risposta abbreviata. Non occorre l’IA generativa.', 'The local version uses keywords and map pins. A speech bubble may show a shortened answer. Generative AI is optional.')],
     [T('Externe Hilfe', 'Aiuto esterno', 'External help'), T('Wer einen Auftrag an Claude gibt, teilt sichtbare Antworten, Tiernamen und Ortsangaben. Besprecht mit eurer Schule, welche Daten dafür in Frage kommen. Namen und private Angaben vorher entfernen.', 'Chi chiede aiuto a Claude condivide risposte visibili, pseudonimi e dati sul luogo. Concordate con la scuola quali dati usare. Eliminate prima nomi e informazioni private.', 'A request to Claude shares visible answers, animal nicknames and place information. Check with the school which data may be used. Remove names and private details first.')],
@@ -103,7 +103,7 @@ const KI = {
 };
 
 const FEEL = {
-  id: 'gefuehle', e: '💛', name: T('Wenn das Thema belastet', 'Quando il tema pesa', 'When the topic weighs on someone'),
+  id: 'gefuehle', name: T('Wenn das Thema belastet', 'Quando il tema pesa', 'When the topic weighs on someone'),
   items: [
     [T('Gefühle dürfen da sein.', 'Le emozioni possono esserci.', 'Feelings are allowed.'), T('Sorge, Wut oder Trauer sind verständlich. Fragt nach, statt schnell zu trösten.', 'Preoccupazione, rabbia o tristezza sono comprensibili. Fate domande invece di consolare in fretta.', 'Worry, anger or sadness are understandable. Ask, rather than comforting too quickly.')],
     [T('Keine Schreckensbilder.', 'Niente immagini scioccanti.', 'No shocking pictures.'), T('Kurze Fakten, und gleich die Frage: Was hilft dagegen? Wer kümmert sich schon darum?', 'Informazioni brevi e subito la domanda: che cosa aiuta? Chi se ne occupa già?', 'Short facts, and straight away the question: what helps? Who is already working on it?')],
@@ -115,7 +115,7 @@ const FEEL = {
 };
 
 const LETTER = {
-  id: 'eltern', e: '✉️', name: T('Elternbrief (Vorlage)', 'Lettera ai genitori (modello)', 'Letter to parents (template)'),
+  id: 'eltern', name: T('Elternbrief (Vorlage)', 'Lettera ai genitori (modello)', 'Letter to parents (template)'),
   note: T('Eine Vorlage, kein geprüfter Rechtstext. Stimmt sie mit der Schulführung und den Datenschutzverantwortlichen ab. Ihr könnt den Text hier direkt ändern.', 'È un modello, non un testo legale verificato. Concordatelo con la dirigenza e con chi si occupa di privacy. Potete modificare il testo direttamente qui.', 'This is a template, not a checked legal text. Agree it with the school management and whoever is responsible for data protection. You can edit the text right here.'),
   withAi: T('mit Claude', 'con Claude', 'with Claude'), noAi: T('ohne KI', 'senza IA', 'without AI'),
   hello: T('Liebe Eltern und Erziehungsberechtigte,', 'Cari genitori e tutori,', 'Dear parents and guardians,'),
@@ -130,7 +130,7 @@ const LETTER = {
 };
 
 const PAPER = {
-  id: 'fragebogen', e: '🖨️',
+  id: 'fragebogen',
   nick: T('Mein Tier und meine Zahl:', 'Il mio animale e il mio numero:', 'My animal and my number:'),
   ideas: T('Ideen:', 'Idee:', 'Ideas:'),
   mapTitle: T('Karte', 'Mappa', 'Map'),
@@ -138,7 +138,7 @@ const PAPER = {
   mapHint: T('Vor dem Drucken könnt ihr die Karte verschieben und vergrößern.', 'Prima di stampare potete spostare e ingrandire la mappa.', 'You can move and zoom the map before printing.'),
   type: T('Später eintippen: Fragebogen öffnen, Tier wählen, Antworten übertragen, abschicken, „Nächste Person“.', 'Per inserirle dopo: aprire il questionario, scegliere l’animale, copiare le risposte, inviare, “Prossima persona”.', 'To type them in later: open the questionnaire, choose the animal, copy the answers, send, “Next person”.'),
 };
-const SOURCES = {id: 'quellen', e: '🔎', name: T('Quellen der Fakten', 'Fonti delle informazioni', 'Sources of the facts'),
+const SOURCES = {id: 'quellen', name: T('Quellen der Fakten', 'Fonti delle informazioni', 'Sources of the facts'),
   text: T('Quellen zu den Texten an den Stationen. Achtet darauf, für welchen Ort und welches Jahr eine Angabe gilt.', 'Fonti per i testi delle tappe. Controllate il luogo e l’anno a cui si riferisce ogni dato.', 'Sources for the station notes. Check which place and year each figure refers to.')};
 
 // ---------- the page helpers ----------
@@ -153,7 +153,7 @@ const onServer = document.documentElement.hasAttribute('data-server');
 const view = document.getElementById('view'), params = new URLSearchParams(location.search);
 let cls = {questions: 'short', place: {name: ''}}, store = null, withAi = false, only = params.get('blatt'), map = null, place = null;
 
-const sheet = (s, name, body, cls = '') => `<section class="sheet ${cls}" id="${s.id}"><header><h2>${s.e} ${name}</h2><button type="button" class="btn sec small noprint" data-print="${s.id}">🖨️ ${p(W.print)}</button></header>${body}</section>`;
+const sheet = (s, name, body, cls = '') => `<section class="sheet ${cls}" id="${s.id}"><header><h2>${name}</h2><button type="button" class="link noprint" data-print="${s.id}">${p(W.print)}</button></header>${body}</section>`;
 
 let paperGroup = '';
 function groupPaper(flow) {
@@ -168,8 +168,8 @@ function groupPaper(flow) {
   ${blocks.map(({chapter: ch, no}) => {
     const qs = flow.filter(s => s.no === no && s.q);
     return `<article class="group-sheet">
-      <div class="top-line"><span>${esc(cls.place?.name || t('appName'))} · ${p(LEVELS[age])}</span><span>${p(PAPER.nick)} ___________</span></div>
-      <h3>${ch.e} ${p(ch.name)}</h3><p>${p(ch.intro)}</p>
+      <div class="top-line"><span>${esc(cls.place?.name || t('appName'))}, ${p(LEVELS[age])}</span><span>${p(PAPER.nick)} ___________</span></div>
+      <h3>${p(ch.name)}</h3><p>${p(ch.intro)}</p>
       ${qs.map(({q}, i) => `<div class="q"><b>${i + 1}. ${p(q.q)}</b><div class="line"></div><div class="line"></div></div>`).join('')}
       <p class="muted">${esc(t('kGroupPrivacy'))}</p>
     </article>`;
@@ -182,25 +182,25 @@ function paper() {
   const picker = `<div class="seg noprint" id="set">${['mini', 'short', 'long', 'groups', ...(cls.pick?.length || cls.questions === 'custom' ? ['custom'] : [])].map(v => `<button type="button" data-v="${v}" aria-pressed="${cls.questions === v}">${esc(t({mini: 'tMini', short: 'tShort', long: 'tLong', groups: 'tGroups', custom: 'tCustom'}[v]))}</button>`).join('')}</div>`;
   const content = cls.questions === 'groups' ? groupPaper(flow) : `
     <p class="muted noprint">${esc(t('tQCount', {q: flow.filter(s => s.q).length, s: flow.stations, m: minutesFor(cls)}))}. ${p(PAPER.type)}</p>
-    <div class="top-line"><span>${esc(t('appName'))}${cls.place?.name ? ` · ${esc(cls.place.name)}` : ''}</span><span>${p(PAPER.nick)} ______________</span></div>
+    <div class="top-line"><span>${esc(t('appName'))}${cls.place?.name ? `, ${esc(cls.place.name)}` : ''}</span><span>${p(PAPER.nick)} ______________</span></div>
     <p>${esc(t(onServer ? 'kPrivacy' : 'kPrivacyWeb'))}</p>
     ${flow.map(s => {
-      if (s.chapter) { const facts = factsFor(s.chapter, cls); return `<div class="st"><h3>${s.chapter.e} ${p(s.chapter.name)}</h3><p>${p(s.chapter.intro)}</p>${facts.map(f => `<p>💡 ${p(young && f.kid || f.text)} <small>(${esc(f.src)})</small></p>`).join('')}${s.chapter.id === 'climate' ? `<p>💛 ${esc(t('kFeel'))}</p>` : ''}</div>`; }
+      if (s.chapter) { const facts = factsFor(s.chapter, cls); return `<div class="st"><h3>${p(s.chapter.name)}</h3><p>${p(s.chapter.intro)}</p>${facts.map(f => `<p>${p(young && f.kid || f.text)} <small>(${esc(f.src)})</small></p>`).join('')}${s.chapter.id === 'climate' ? `<p>${esc(t('kFeel'))}</p>` : ''}</div>`; }
       const q = wording(s.q, young), sparks = pick(q.sparks);
-      return `<div class="q"><b>${++nr}. ${p(q.q)}</b>${sparks.length ? `<small>${p(PAPER.ideas)} ${sparks.map(esc).join(' · ')}</small>` : ''}${lines(young ? 4 : 5)}</div>`;
+      return `<div class="q"><b>${++nr}. ${p(q.q)}</b>${sparks.length ? `<small>${p(PAPER.ideas)} ${sparks.map(esc).join(', ')}</small>` : ''}${lines(young ? 4 : 5)}</div>`;
     }).join('')}
     `;
-  return `${picker}${content}<div class="mapsheet" id="mapsheet" hidden><h3>🗺️ ${p(PAPER.mapTitle)}</h3><p>${p(PAPER.map)}</p><p class="muted noprint">${p(PAPER.mapHint)}</p><div class="pinmap"><canvas></canvas><div class="zoom"><button type="button" data-z=".7" aria-label="${esc(t('kZoomIn'))}">+</button><button type="button" data-z="1.45" aria-label="${esc(t('kZoomOut'))}">−</button></div></div></div>`;
+  return `${picker}${content}<div class="mapsheet" id="mapsheet" hidden><h3>${p(PAPER.mapTitle)}</h3><p>${p(PAPER.map)}</p><p class="muted noprint">${p(PAPER.mapHint)}</p><div class="pinmap"><canvas></canvas><div class="zoom"><button type="button" data-z=".7" aria-label="${esc(t('kZoomIn'))}">+</button><button type="button" data-z="1.45" aria-label="${esc(t('kZoomOut'))}">−</button></div></div></div>`;
 }
 
 function paint() {
   const facts = CHAPTERS.flatMap(c => c.facts);
   const all = [
-    [PLAN, PLAN.name, () => `<p>${p(PLAN.fits)}</p>${PLAN.parts.map(([h, rows]) => `<h3>${p(h)}</h3><table>${rows.map(([m, x]) => `<tr><td>${m ? `${m} min` : '•'}</td><td>${p(x)}</td></tr>`).join('')}</table>`).join('')}<h3>${p(PLAN.other[0])}</h3>${list(PLAN.other[1])}`],
+    [PLAN, PLAN.name, () => `<p>${p(PLAN.fits)}</p>${PLAN.parts.map(([h, rows]) => `<h3>${p(h)}</h3>${rows[0][0] ? `<table>${rows.map(([m, x]) => `<tr><td>${m} min</td><td>${p(x)}</td></tr>`).join('')}</table>` : rows.map(([, x]) => `<p>${p(x)}</p>`).join('')}`).join('')}<h3>${p(PLAN.other[0])}</h3>${list(PLAN.other[1])}`],
     [RUNDE, RUNDE.name, walk, 'paper walk'],
     [STRATEGIE, STRATEGIE.name, () => strategySheet(cls.place?.name, link('beschluss')), 'paper'],
     [DECISION, DECISION.name, () => decisionSheet(cls.place?.name, notes), 'paper'],
-    [{id: 'karten', e: '🗣️'}, T('Gesprächskarten', 'Carte di discussione', 'Discussion cards'), () => `<div class="cards">${CARDS.map(([k, n, x], i) => `<article><span class="cap">${i + 1} · ${p(k)}</span><b>${p(n)}</b><p>${p(x)}</p></article>`).join('')}</div>`],
+    [{id: 'karten'}, T('Gesprächskarten', 'Carte di discussione', 'Discussion cards'), () => `<div class="cards">${CARDS.map(([k, n, x], i) => `<article><span class="cap">${i + 1}. ${p(k)}</span><b>${p(n)}</b><p>${p(x)}</p></article>`).join('')}</div>`],
     [PLAY, PLAY.name, () => `<p>${p(PLAY.text)}</p><div class="cards">${PLAY.roles.map(([n, x]) => `<article><b>${p(n)}</b><p>${p(x)}</p></article>`).join('')}</div>${list(PLAY.steps, 'ol')}`],
     [KI, KI.name, () => list(KI.items)],
     [FEEL, FEEL.name, () => list(FEEL.items)],
@@ -212,7 +212,7 @@ function paint() {
   const shown = only ? all.filter(([s]) => s.id === only) : all;
   if (!shown.length) { only = null; return paint(); }
   map?.close(); map = null;
-  view.innerHTML = `<h1>${only ? '' : p(W.title)}</h1>${only ? `<p class="noprint"><a href="${esc(link())}">← ${p(W.all)}</a></p>` : `<p class="lead">${p(W.lead)}</p><nav class="toc">${all.map(([s, n]) => `<a class="v-chip" href="#${s.id}">${s.e} ${p(n)}</a>`).join('')}</nav>`}
+  view.innerHTML = `<h1>${only ? '' : p(W.title)}</h1>${only ? `<p class="noprint"><a href="${esc(link())}">${p(W.all)}</a></p>` : `<p class="lead">${p(W.lead)}</p><nav class="toc">${all.map(([s, n]) => `<a href="#${s.id}">${p(n)}</a>`).join('')}</nav>`}
     ${shown.map(([s, n, body, c]) => sheet(s, p(n), body(), c)).join('')}`;
   if (only) view.querySelector('h1').remove();
   const letter = view.querySelector('.letter');

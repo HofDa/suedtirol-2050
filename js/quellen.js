@@ -16,5 +16,5 @@ const SOURCES = {
 };
 export function sourcesHtml(lang, around = true) {
   const p = o => o[lang] || o.de;
-  return `<b>${p(SOURCES.title)}</b> · ${[SOURCES.osm, SOURCES.suedtirol, ...(around ? [SOURCES.around] : []), SOURCES.changed].map(p).join(' ')}`;
+  return `<b>${p(SOURCES.title)}:</b> ${[SOURCES.osm, SOURCES.suedtirol, ...(around ? [SOURCES.around] : []), SOURCES.changed].map(p).join(' ')}`;
 }

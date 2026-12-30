@@ -19,6 +19,9 @@
 <link rel="modulepreload" href="vendor/three.js">
 <link rel="modulepreload" href="js/welt.js">
 <link rel="modulepreload" href="js/texts.js">
+<link rel="modulepreload" href="js/zeichen.js">
+<link rel="modulepreload" href="js/zeichen-pfade.js">
+<link rel="preload" href="vendor/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="js/orte.js">
 <link rel="modulepreload" href="js/plan.js">
 <link rel="modulepreload" href="js/geo.js">
@@ -44,75 +47,80 @@
 <link rel="modulepreload" href="js/heute.js">
 </head>
 <body class="world">
-<canvas id="c" tabindex="0" aria-label="3D-Welt"></canvas>
+<canvas id="c" tabindex="0" aria-label="3D"></canvas>
 <div id="horizon" aria-label="Nachbarorte"></div>
 <div id="markers" aria-label="Ideen"></div>
 <div id="bubble" hidden></div>
 <div id="flash"></div>
 
 <header id="head">
-  <a class="brand home" href="./" data-t="home" data-t-attr="aria-label"><img src="img/zeichen.svg" alt="" width="34" height="34"></a>
-  <div class="titlebox"><h1 id="title"></h1><p id="tagline"></p></div>
-</header>
-<div id="quest">
-  <button type="button" class="pill" id="foundBtn"></button>
-  <button type="button" class="pill" id="themeBtn" aria-expanded="false" aria-controls="themes"></button>
-  <button type="button" class="pill impact-pill" id="impactBtn" aria-expanded="false" aria-controls="impactPop">🧭 <b id="impactVal" data-t="wImpact"></b></button>
-  <button type="button" class="pill build-pill" id="buildBtn" aria-pressed="false">➕ <span data-t="wBuild"></span></button>
-  <a class="pill cta" id="planBtn" href="lehrer.html" hidden><span data-t="stPlan2050"></span></a>
-  <nav id="themes" aria-label="Themen" hidden></nav>
+  <div class="titlebox">
+    <a class="home" href="./" data-t="appName"></a>
+    <h1 id="title"></h1>
+    <p id="tagline" hidden></p>
+  </div>
+  <div id="era" hidden role="group">
+    <button type="button" data-e="today" aria-pressed="false" data-t="wToday"></button>
+    <button type="button" data-e="future" aria-pressed="true" data-t="w2050"></button>
+    <button type="button" data-e="compare" aria-pressed="false" data-t="wCompare"></button>
+  </div>
+  <div id="heute" class="bar"></div>
+  <div id="quest" class="bar">
+    <button type="button" id="foundBtn"></button>
+    <button type="button" id="tourBtn"><span data-t="wTour"></span></button>
+    <button type="button" id="themeBtn" aria-expanded="false" aria-controls="themes"></button>
+    <button type="button" id="impactBtn" aria-expanded="false" aria-controls="impactPop"><span id="impactVal" data-t="wImpact"></span></button>
+    <button type="button" class="go" id="buildBtn" aria-pressed="false"><span data-t="wBuild"></span></button>
+  </div>
+  <nav id="themes" data-t="wThemes" data-t-attr="aria-label" hidden></nav>
   <aside id="impactPop" hidden aria-labelledby="impactVal"></aside>
-</div>
-<div id="heute"></div>
+</header>
 <div id="side">
-  <button type="button" class="round" id="infoBtn" aria-controls="panel" aria-expanded="false" data-t="wInfo" data-t-attr="title">ℹ️</button>
-  <a class="round" id="stBtn" href="suedtirol.html" data-t="wAllSouthTyrol" data-t-attr="title">🏔️</a>
-  <button type="button" class="round" id="homeBtn">🏠</button>
-  <button type="button" class="round" id="photo">📷</button>
-  <button type="button" class="round" id="recBtn" aria-expanded="false">🎬</button>
-  <button type="button" class="round" id="weatherBtn">☀️</button>
-  <button type="button" class="round" id="soundBtn" aria-pressed="false">🔈</button>
-  <button type="button" class="round" id="pinsBtn" aria-pressed="true">📍</button>
-  <button type="button" class="round" id="mapBtn" aria-pressed="true" hidden>🧭</button>
+  <button type="button" id="infoBtn" data-sg="info" aria-controls="panel" aria-expanded="false" data-t="wInfo" data-t-attr="title"></button>
+  <a id="stBtn" href="suedtirol.html" data-sg="map" data-t="wAllSouthTyrol" data-t-attr="title"></a>
+  <button type="button" id="homeBtn" data-sg="fit"></button>
+  <button type="button" id="moreBtn" data-sg="more" aria-controls="more" aria-expanded="false" data-t="wMoreTools" data-t-attr="title"></button>
+</div>
+<div id="more" hidden>
+  <button type="button" id="photo" data-sg="camera"><span data-t="wPostcard"></span></button>
+  <button type="button" id="recBtn" data-sg="video" aria-expanded="false"><span data-t="wVideo"></span></button>
+  <button type="button" id="weatherBtn" data-sg="sun"><span data-t="wWeather"></span><small></small></button>
+  <button type="button" id="soundBtn" data-sg="sound" aria-pressed="false"><span data-t="wSound"></span></button>
+  <button type="button" id="pinsBtn" data-sg="pin" aria-pressed="true"><span data-t="wPins"></span></button>
+  <button type="button" id="mapBtn" data-sg="compass" aria-pressed="true" hidden><span data-t="wMiniMap"></span></button>
 </div>
 <div id="recMenu" hidden>
   <button type="button" class="btn small" id="recAutoBtn" data-t="wVideoAuto"></button>
   <button type="button" class="btn small sec" id="recFreeBtn" data-t="wVideoFree"></button>
 </div>
-<button type="button" id="recBadge" hidden><i></i><b>REC 0:00</b> · <span data-t="wVideoStop"></span></button>
+<button type="button" id="recBadge" hidden><i></i><b>REC 0:00</b> <span data-t="wVideoStop"></span></button>
 
 <aside id="card" hidden aria-live="polite"></aside>
 <aside id="builder" hidden aria-label="Idee bauen"></aside>
 <div id="mini" hidden><canvas id="map" role="img"></canvas><b>N</b></div>
 
 <div id="scrubber" hidden>
-  <span>🛰️ <b data-t="wToday"></b></span>
+  <b data-t="wToday"></b>
   <input type="range" id="waveSlider" min="0" max="100" step="1" value="50" data-t="wCompare" data-t-attr="aria-label">
-  <span>✨ <b data-t="w2050"></b></span>
+  <b data-t="w2050"></b>
 </div>
 
 <div id="toolbar">
-  <div class="seg" id="era" hidden>
-    <button type="button" data-e="today" aria-pressed="false">🛰️ <span data-t="wToday"></span></button>
-    <button type="button" data-e="compare" aria-pressed="false" data-t="wCompare" data-t-attr="title">↔️</button>
-    <button type="button" data-e="future" aria-pressed="true">✨ <span data-t="w2050"></span></button>
+  <div id="modes" role="group">
+    <button type="button" data-m="orbit" data-sg="tower" aria-pressed="true"><span data-t="wOverview"></span></button>
+    <button type="button" data-m="walk" data-sg="walk" aria-pressed="false"><span data-t="wWalk"></span></button>
+    <button type="button" data-m="fly" data-sg="glide" aria-pressed="false"><span data-t="wFly"></span></button>
+    <button type="button" data-m="ride" data-sg="tram" aria-pressed="false"><span data-t="wRide"></span></button>
   </div>
-  <div class="seg" id="modes">
-    <button type="button" data-m="orbit" aria-pressed="true">🏔️ <span data-t="wOverview"></span></button>
-    <button type="button" data-m="walk" aria-pressed="false">🚶 <span data-t="wWalk"></span></button>
-    <button type="button" data-m="fly" aria-pressed="false">🦅 <span data-t="wFly"></span></button>
-    <button type="button" data-m="ride" aria-pressed="false">🚋 <span data-t="wRide"></span></button>
-  </div>
-  <button type="button" class="btn small" id="tourBtn">📖 <span data-t="wTour"></span></button>
-  <div class="time"><button type="button" id="timeBtn">☀️</button><input type="range" id="time" min="5" max="23" step="0.25" value="10.5" aria-label="Tageszeit"><b id="clock">10:30</b><button type="button" id="cycleBtn" aria-pressed="false">▶️</button></div>
+  <div class="time"><button type="button" id="timeBtn" data-sg="sun"></button><input type="range" id="time" min="5" max="23" step="0.25" value="10.5" data-t="wTime" data-t-attr="aria-label"><b id="clock">10:30</b><button type="button" id="cycleBtn" data-sg="play" aria-pressed="false"></button></div>
 </div>
 <p id="hint" role="status"></p>
 <p id="caption"></p>
-<p id="attrib" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://geoservices.buergernetz.bz.it" target="_blank" rel="noopener">Land Südtirol</a></p>
+<p id="attrib" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://geoservices.buergernetz.bz.it" target="_blank" rel="noopener">Land Südtirol</a></p>
 <div id="stick" hidden><i></i></div>
 
 <aside id="panel" hidden>
-  <div class="panel-head"><div class="langs" id="langs"></div><button class="round" id="closePanel" data-t="wClose" data-t-attr="title">✕</button></div>
+  <div class="panel-head"><div class="langs" id="langs"></div><button type="button" class="x" id="closePanel" data-sg="close" data-t="wClose" data-t-attr="title"></button></div>
   <div id="panelBody"></div>
 </aside>
 

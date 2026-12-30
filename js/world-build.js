@@ -6,7 +6,7 @@
 // come from the plan; layout is derived deterministically from its ids.
 import {MAX_IDEAS} from './ideen.js';
 import * as THREE from '../vendor/three.js';
-import {Kit, BUILD, FOOT, ICON, C, alpineHouse, flatBuilding, bike, car, human, animalKid, kidArm} from './prefabs.js';
+import {Kit, BUILD, FOOT, signOf, C, alpineHouse, flatBuilding, bike, car, human, animalKid, kidArm} from './prefabs.js';
 import {KIND, windowGeometry} from './kit.js';
 import {mainMaterial, windowMaterial, waterMaterial, roadMaterial, patch, eraMat, U} from './materials.js';
 import {makeForest, makeShrubs, makeGrass} from './nature.js';
@@ -142,7 +142,7 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
     const foot = (FOOT[p.type] || 15) * SIZE_K[p.size];
     const copies = [];
     let top = -Infinity;
-    const pl = {p, d, copies, foot, icon: ICON[p.type] || '✨', top: 0};
+    const pl = {p, d, copies, foot, icon: signOf(p), top: 0};
     for (let c = 0; c < p.count; c++) {
       const at = G.spot(p, d, foot, c, placesOut);
       if (LEVEL.has(p.type) && !at.upgrade) G.flatten?.(at.x, at.z, foot * .95);
@@ -325,7 +325,7 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
     const d = districts.find(dd => Math.hypot(c.x - dd.x, c.z - dd.z) < dd.r) || centerD;
     const group = new THREE.Group(); group.position.set(c.x, y, c.z); futureRoot.add(group);
     placesOut.push({p: {id: ch.id, name: ch.title, description: ch.text, why: '', theme: ch.theme, wild: false, count: 1, contributors: ch.contributors, type: 'change', change: ch.change, size: 'medium', ...(ch.strategy ? {strategy: ch.strategy} : {})},
-      d, copies: [{x: c.x, z: c.z, group, upgrade: true}], foot: c.o.kind === 'area' ? Math.min(120, Math.sqrt(c.o.m2) * .6) : 40, icon: CHANGE_ICON[ch.change] || '✨', top: y + 10, change: true, feature: c.o});
+      d, copies: [{x: c.x, z: c.z, group, upgrade: true}], foot: c.o.kind === 'area' ? Math.min(120, Math.sqrt(c.o.m2) * .6) : 40, icon: CHANGE_ICON[ch.change] || 'star', top: y + 10, change: true, feature: c.o});
   }
 
   // street lamps: pole and arm, a warm lantern and, at night, a pool of light on the ground
@@ -678,7 +678,7 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
       id: item.id, district: centerD.id, type: item.type || 'park', shape: item.shape || 'none', color: item.color || null,
       name: item.name || 'Meine Idee', description: item.description || '', why: item.why || '',
       theme: item.theme || 'community', wild: Boolean(item.wild), size: item.size || 'medium', count: 1,
-      contributors: item.contributors || ['✨ Du'], strategy: item.strategy || null, customUser: true,
+      contributors: item.contributors || ['Du'], strategy: item.strategy || null, customUser: true,
     };
     const x = item.x, z = item.z, baseY = H(x, z), ry = Math.atan2(centerD.x - x, centerD.z - z);
     const s = SIZE_K[p.size] || 1, foot = (FOOT[p.type] || 14) * s;
@@ -710,7 +710,7 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
     group.userData.rotors = addedRotors;
     if (kit.bob) { const bb = {group, base: group.position.y, amp: kit.bob, ph: rand() * 6}; bobbers.push(bb); group.userData.bob = bb; }
     const top = Math.max(baseY + 8, Number.isFinite(kit.maxY) ? baseY + kit.maxY : baseY + 8);
-    const pl = {p, d: centerD, copies: [{x, z, group, ry}], foot, icon: ICON[p.type] || '✨', top, customUser: true};
+    const pl = {p, d: centerD, copies: [{x, z, group, ry}], foot, icon: signOf(p), top, customUser: true};
     if (p.strategy) {
       if (p.type === 'voice') {
         pl.copies[0].upgrade = true;

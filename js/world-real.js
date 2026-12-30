@@ -40,7 +40,7 @@ const STEEP_OK = new Set(['protection_forest', 'mudflow_barrier', 'forest', 'vin
 // a real building can simply "become" these: no new model, the marker sits on it
 const UPGRADE = new Set(['landmark', 'voice', 'school', 'kindergarten', 'library', 'train_station', 'health_center', 'community_center', 'youth_center', 'stage', 'market', 'cafe', 'repair_cafe', 'makerspace', 'coworking', 'multigenerational_house', 'neighbour_help', 'digital_lab']);
 const NEAR_ROAD = new Set(['bus_stop', 'bike_station', 'car_sharing', 'cargo_bike_hub', 'cafe', 'repair_cafe', 'market', 'tram_stop', 'idea_wall']);
-export const CHANGE_ICON = {car_free: '🚶', tram: '🚋', bike_street: '🚲', tree_avenue: '🌳', depave_park: '🌱', flower_meadow: '🌼', new_housing: '🏡', solar_roofs: '☀️', green_roofs: '🌿', river_restore: '🏞️', keep: '💚'};
+export const CHANGE_ICON = {car_free: 'walk', tram: 'tram', bike_street: 'bike', tree_avenue: 'avenue', depave_park: 'plant', flower_meadow: 'flower', new_housing: 'homes', solar_roofs: 'solar', green_roofs: 'grass', river_restore: 'waterfall', keep: 'heart'};
 const WALLS = ['#fff0d6', '#f4c97f', '#f3bb9c', '#d2e6df', '#fef5e1', '#f2dcc2', '#edae91', '#bbd7c6', '#ffdf9a', '#f6ccab', '#c2dbe3', '#f7d2c5', '#f2ebd6'];
 const WALLS_HIST = ['#fff0cf', '#efc184', '#fac791', '#ebd4bc', '#ffe8b6', '#eda580', '#f7cab2'];
 const WALLS_WORK = ['#d3d9d4', '#b6cdd6', '#dbd8cb', '#c9dada'];
@@ -261,6 +261,8 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
   for (const a of site.areas) fillRingsVal(a.rings, land, L[a.k] ?? 0);
   for (const w of site.water) scanRings(w.rings, (s, e) => { land.fill(L.water, s, e + 1); for (let c = s; c <= e; c++) occ[c] |= OCC.water; });
   const waterAreaCovers = (x, z) => { const c = cellOf(x, z); return c >= 0 && land[c] === L.water; };
+  // rivers that are already mapped as an area; asked before the lines below mark themselves as water
+  const mappedAsArea = new Set(site.waterways.filter(w => w.k !== 'stream' && resample(w.p, 5).every(p => waterAreaCovers(p.x, p.z))));
   for (const w of site.waterways) {
     const half = w.k === 'river' ? 9 : w.k === 'canal' ? 4 : 1.6;
     stamp(w.p, half, c => { occ[c] |= OCC.water; if (w.k !== 'stream') land[c] = L.water; });
@@ -793,11 +795,11 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
       const rib = {v: [], c: [], ii: []};
       for (const w of site.waterways) {
         const width = w.k === 'river' ? 18 : w.k === 'canal' ? 7 : 2.6;
+        if (mappedAsArea.has(w)) continue;
         const pts = resample(w.p, 5);
-        if (w.k !== 'stream' && pts.every(p => waterAreaCovers(p.x, p.z))) continue;
         addRibbon(rib, pts, width, '#3f97c2', 0, .3, false);
       }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v.concat(indexedToFlat(rib)), 3)); g.computeVertexNormals();
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v.concat(faceUp(rib)), 3)); g.computeVertexNormals();
       root.add(new THREE.Mesh(g, waterMat));
     }
 
@@ -1835,7 +1837,6 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
       if (i) { const k = base + i * 2; if (useI) rii.p6(k - 2, k, k - 1, k - 1, k, k + 1); else rii.push(k - 2, k, k - 1, k - 1, k, k + 1); }
     }
   }
-  function indexedToFlat(rib) { const o = []; for (const i of rib.ii) o.push(rib.v[i * 3], rib.v[i * 3 + 1], rib.v[i * 3 + 2]); return o; }
 
   return out;
 }
@@ -1892,6 +1893,12 @@ function insetRing(raw, targetDist, isHole = false) {
 }
 
 // ---------- geometry helpers ----------
+/** Triangles of a ribbon facing up. Ribbons are wound for the double-sided street material, water is only drawn from above. */
+export function faceUp(rib) {
+  const o = [];
+  for (let k = rib.ii.length - 1; k >= 0; k--) { const i = rib.ii[k] * 3; o.push(rib.v[i], rib.v[i + 1], rib.v[i + 2]); }
+  return o;
+}
 export function resample(flat, step) {
   const out = [];
   for (let i = 0; i < flat.length; i += 2) {

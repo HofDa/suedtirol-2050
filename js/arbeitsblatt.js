@@ -13,7 +13,7 @@ const km = m => (m / 1000).toLocaleString(lang, {minimumFractionDigits: 1, maxim
 const lines = n => '<div class="line"></div>'.repeat(n);
 
 export const RUNDE = {
-  id: 'runde', e: '🥾', name: T('Runde durch den Ort', 'Giro per il paese', 'Walk through the place'),
+  id: 'runde', name: T('Runde durch den Ort', 'Giro per il paese', 'Walk through the place'),
   indoors: T('Im Klassenzimmer oder ohne Karte', 'In classe o senza mappa', 'Indoors or without a map'),
   sketch: T('Zeichnet einen öffentlichen Ort aus dem Gedächtnis. Markiert Schatten, Treffpunkte und eine Barriere. Was habt ihr selbst beobachtet? Was müsst ihr noch prüfen?', 'Disegnate a memoria un luogo pubblico. Segnate l’ombra, i punti di ritrovo e un ostacolo. Che cosa avete osservato? Che cosa resta da verificare?', 'Sketch a public place from memory. Mark shade, meeting points and a barrier. What have you observed yourselves? What do you still need to check?'),
   group: T('Gruppe:', 'Gruppo:', 'Group:'), date: T('Datum:', 'Data:', 'Date:'),
@@ -32,7 +32,7 @@ export const RUNDE = {
 };
 
 export const STRATEGIE = {
-  id: 'strategie', e: '💬', name: T('Unsere Strategie', 'La nostra strategia', 'Our strategy'),
+  id: 'strategie', name: T('Unsere Strategie', 'La nostra strategia', 'Our strategy'),
   text: T('Wählt einen Ort der Runde. Haltet fest, was ihr dort beobachtet habt und wie eure Idee den Menschen und der Natur hilft.', 'Scegliete una tappa. Annotate ciò che avete osservato e come la vostra idea aiuta le persone e la natura.', 'Pick one stop. Record what you observed there and how your idea helps people and nature.'),
   rows: [
     [T('Unser Ort:', 'Il nostro luogo:', 'Our place:'), T('ein Platz, ein Baum, ein Haus, eine Straße …', 'una piazza, un albero, una casa, una strada …', 'a square, a tree, a house, a street …'), 1],
@@ -73,7 +73,7 @@ export function walkMap(site, route) {
   const target = new Set(route.stops.map(i => site.spots[i]).map(q => site.buildings.findIndex(b => inside(b.p, q.x, q.z))));
   const houses = site.buildings.filter(b => hit(b.p)); s += `<path fill="#cfc3b8" d="${houses.map(b => trace(b.p, true)).join('')}"/>`;
   const own = [...target].filter(i => i >= 0).map(i => site.buildings[i]); if (own.length) s += `<path fill="#b0674d" d="${own.map(b => trace(b.p, true)).join('')}"/>`;
-  s += `<path fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="${n1(11 * u)}" d="${trace(L)}"/><path fill="none" stroke="#e8590c" stroke-width="${n1(5.5 * u)}" stroke-dasharray="${n1(13 * u)} ${n1(8 * u)}" d="${trace(L)}"/>`;
+  s += `<path fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="${n1(11 * u)}" d="${trace(L)}"/><path fill="none" stroke="#c8321f" stroke-width="${n1(5.5 * u)}" stroke-dasharray="${n1(13 * u)} ${n1(8 * u)}" d="${trace(L)}"/>`;
   // names of the streets the walk uses, along the street
   const text = (n, px, pz, size, more = '') => `<text x="${n1(px - x0)}" y="${n1(pz - z0)}" font-size="${n1(size * u)}" ${more}>${esc(n)}</text>`, named = new Map();
   for (const r of site.roads) if (r.n && hit(r.p)) for (let i = 2; i < r.p.length; i += 2) {
@@ -86,13 +86,13 @@ export function walkMap(site, route) {
     if (pts.some(([px, pz]) => px < x0 || px > x1 || pz < z0 || pz > z1 || taken.some(q => Math.hypot(q[0] - px, q[1] - pz) < q[2] + 9 * u))) continue; for (const q of pts) taken.push([q[0], q[1], 9 * u]);
     const a = o.a > 90 ? o.a - 180 : o.a < -90 ? o.a + 180 : o.a; s += text(n, o.mx, o.mz - 9 * u, 15, `text-anchor="middle" fill="#4a4036" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="${n1(4 * u)}" transform="rotate(${n1(a)} ${n1(o.mx - x0)} ${n1(o.mz - z0)})"`);
   }
-  s += `<circle cx="${n1(-x0)}" cy="${n1(-z0)}" r="${n1(13 * u)}" fill="#1d3b30" stroke="#fff" stroke-width="${n1(3 * u)}"/>` + text(walkStart(site).label, 0, 32 * u, 18, `text-anchor="middle" fill="#1d3b30" font-weight="800" paint-order="stroke" stroke="#fff" stroke-width="${n1(5 * u)}"`) + `<path fill="#fff" d="M${n1(-x0 - 4 * u)} ${n1(-z0 - 6 * u)}l${n1(10 * u)} ${n1(6 * u)}l${n1(-10 * u)} ${n1(6 * u)}z"/>`;
-  route.stops.forEach((i, n) => { const q = site.spots[i]; s += `<circle cx="${n1(q.x - x0)}" cy="${n1(q.z - z0)}" r="${n1(17 * u)}" fill="#e8590c" stroke="#fff" stroke-width="${n1(3.5 * u)}"/>` + text(n + 1, q.x, q.z + 7.5 * u, 22, 'text-anchor="middle" fill="#fff" font-weight="800"'); });
+  s += `<circle cx="${n1(-x0)}" cy="${n1(-z0)}" r="${n1(13 * u)}" fill="#1b2a2b" stroke="#fff" stroke-width="${n1(3 * u)}"/>` + text(walkStart(site).label, 0, 32 * u, 18, `text-anchor="middle" fill="#1b2a2b" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="${n1(5 * u)}"`) + `<path fill="#fff" d="M${n1(-x0 - 4 * u)} ${n1(-z0 - 6 * u)}l${n1(10 * u)} ${n1(6 * u)}l${n1(-10 * u)} ${n1(6 * u)}z"/>`;
+  route.stops.forEach((i, n) => { const q = site.spots[i]; s += `<circle cx="${n1(q.x - x0)}" cy="${n1(q.z - z0)}" r="${n1(17 * u)}" fill="#c8321f" stroke="#fff" stroke-width="${n1(3.5 * u)}"/>` + text(n + 1, q.x, q.z + 7.5 * u, 22, 'text-anchor="middle" fill="#fff" font-weight="700"'); });
   // north and a scale to measure with
   const bar = [50, 100, 200, 250, 500].filter(m => m < W * .3).at(-1) || 50, bx = 26 * u, by0 = H - 24 * u;
-  s += `<g><rect x="${n1(bx - 12 * u)}" y="${n1(by0 - 30 * u)}" width="${n1(bar + 24 * u)}" height="${n1(42 * u)}" rx="${n1(8 * u)}" fill="#fff" fill-opacity=".88"/><path fill="none" stroke="#1d3b30" stroke-width="${n1(3 * u)}" d="M${n1(bx)} ${n1(by0 - 7 * u)}V${n1(by0)}H${n1(bx + bar)}V${n1(by0 - 7 * u)}"/><text x="${n1(bx + bar / 2)}" y="${n1(by0 - 9 * u)}" font-size="${n1(17 * u)}" font-weight="700" fill="#1d3b30" text-anchor="middle">${bar} m</text></g>
-    <g transform="translate(${n1(W - 34 * u)} ${n1(40 * u)}) scale(${n1(u * 10) / 10})"><circle r="24" fill="#fff" fill-opacity=".9"/><path d="M0 -17L8 11L0 5L-8 11Z" fill="#c43d2b"/><text y="-24" font-size="17" font-weight="800" text-anchor="middle" fill="#c43d2b" paint-order="stroke" stroke="#fff" stroke-width="4">N</text></g>`;
-  return `<svg class="walkmap" viewBox="0 0 ${n1(W)} ${n1(H)}" role="img" aria-label="${p(RUNDE.name)}" font-family="system-ui, sans-serif" stroke-linejoin="round" stroke-linecap="butt">${s}</svg>`;
+  s += `<g><rect x="${n1(bx - 12 * u)}" y="${n1(by0 - 30 * u)}" width="${n1(bar + 24 * u)}" height="${n1(42 * u)}" rx="${n1(8 * u)}" fill="#fff" fill-opacity=".88"/><path fill="none" stroke="#1b2a2b" stroke-width="${n1(3 * u)}" d="M${n1(bx)} ${n1(by0 - 7 * u)}V${n1(by0)}H${n1(bx + bar)}V${n1(by0 - 7 * u)}"/><text x="${n1(bx + bar / 2)}" y="${n1(by0 - 9 * u)}" font-size="${n1(17 * u)}" font-weight="700" fill="#1b2a2b" text-anchor="middle">${bar} m</text></g>
+    <g transform="translate(${n1(W - 34 * u)} ${n1(40 * u)}) scale(${n1(u * 10) / 10})"><circle r="24" fill="#fff" fill-opacity=".9"/><path d="M0 -17L8 11L0 5L-8 11Z" fill="#1b2a2b"/><text y="-24" font-size="17" font-weight="700" text-anchor="middle" fill="#1b2a2b" paint-order="stroke" stroke="#fff" stroke-width="4">N</text></g>`;
+  return `<svg class="walkmap" viewBox="0 0 ${n1(W)} ${n1(H)}" role="img" aria-label="${p(RUNDE.name)}" font-family="'Ort Null', 'Atkinson Next', system-ui, sans-serif" stroke-linejoin="round" stroke-linecap="butt">${s}</svg>`;
 }
 function inside(q, px, pz) { let on = false; for (let i = 0, j = q.length - 2; i < q.length; j = i, i += 2) if ((q[i + 1] > pz) !== (q[j + 1] > pz) && px < (q[j] - q[i]) * (pz - q[i + 1]) / (q[j + 1] - q[i + 1]) + q[i]) on = !on; return on; }
 function onLine(L, px, pz, d) { for (let i = 2; i < L.length; i += 2) { const ax = L[i - 2], az = L[i - 1], dx = L[i] - ax, dz = L[i + 1] - az, f = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(ax + dx * f - px, az + dz * f - pz) < d) return true; } return false; }
@@ -101,42 +101,42 @@ function onLine(L, px, pz, d) { for (let i = 2; i < L.length; i += 2) { const ax
 // place: {site, name, look} once loaded; {wait: true}, {fail: true} or null before
 export function walkSheet(place, next = 'unterricht.html?blatt=strategie') {
   const indoors = `<h3>${p(RUNDE.indoors)}</h3><p>${p(RUNDE.sketch)}</p>
-    <div class="field-sketch"></div>${lines(3)}<p class="noprint"><a href="${esc(next)}">${p(STRATEGIE.name)} →</a></p>`;
+    <div class="field-sketch"></div>${lines(3)}<p class="noprint"><a href="${esc(next)}">${p(STRATEGIE.name)}</a></p>`;
   if (place?.wait) return `<p class="muted" role="status">${p(RUNDE.wait)}</p>`;
   if (!place || place.fail) return `<p class="noprint" role="status">${p(place ? RUNDE.fail : RUNDE.choose)}</p>
-    <p class="row noprint"><a class="btn" href="suedtirol.html">🏔️ ${p(RUNDE.south)}</a></p>${indoors}`;
+    <p class="row noprint"><a class="btn" href="suedtirol.html">${p(RUNDE.south)}</a></p>${indoors}`;
   const {site, name, look} = place, spots = site.spots || [], route = place.route ??= spots.length ? walkFor(site) : null;
-  const go = look ? `<p class="row noprint"><a class="btn small" href="${esc(look)}" target="_blank" rel="noopener">🛰️ ${p(RUNDE.look)}</a></p>` : '';
+  const go = look ? `<p class="row noprint"><a class="btn small sec" href="${esc(look)}" target="_blank" rel="noopener">${p(RUNDE.look)}</a></p>` : '';
   if (!spots.length) return `<p>${p(RUNDE.none)}</p>${go}${indoors}`;
-  const about = s => [pick(kindOf(s).name), speciesName(s), ...dating(s)].filter((q, i, all) => q && all.indexOf(q) === i).map(esc).join(' · ');
+  const about = s => [pick(kindOf(s).name), speciesName(s), ...dating(s)].filter((q, i, all) => q && all.indexOf(q) === i).map(esc).join(', ');
   const list = route ? route.stops : spots.slice(0, 6).map((_, i) => i), rest = spots.map((_, i) => i).filter(i => !list.includes(i)), from = new Set(list.map(i => spots[i].l));
   return `<div class="top-line"><span>${esc(x('walkTitle', {o: name || '…'}))}</span><span>${p(RUNDE.group)} ____________ ${p(RUNDE.date)} ________</span></div>
     ${route ? `<div class="teacher"><b>${p(RUNDE.teacher)}</b> ${p(RUNDE.check)}</div>` : ''}${go}
     ${route ? `<p><b>${esc(x('walkInfo', {n: route.stops.length, k: km(route.length), m: route.minutes}))}</b></p>${walkMap(site, route)}<ol class="legend">${list.map(i => `<li>${esc(spotName(spots[i]))} <small>${p(kindOf(spots[i]).name)}</small></li>`).join('')}</ol>` : `<p>${esc(x('walkNone'))}</p>`}
     <p class="small-print">${p(RUNDE.rules)}</p>
-    <p>✏️ ${p(RUNDE.missing)}</p>
-    ${list.map((i, n) => { const s = spots[i], k = kindOf(s), {two, ask} = tasksFor(spots, i);
+    <p>${p(RUNDE.missing)}</p>
+    ${list.map((i, n) => { const s = spots[i], {two, ask} = tasksFor(spots, i);
       return `<div class="stop"><h3><i>${n + 1}</i> ${esc(spotName(s))} <small>${about(s)}</small></h3>${LIVED_IN.has(s.k) ? `<p class="small-print">${esc(x('lived'))}</p>` : ''}
-        ${two.map(([subject, what]) => `<p><b class="subj">${p(subject)}</b> ${p(what)}</p>${lines(2)}`).join('')}<p class="ask">${k.e} <b>${esc(x('ask'))}</b> ${p(ask)}</p>${lines(2)}</div>`; }).join('')}
+        ${two.map(([subject, what]) => `<p><b class="subj">${p(subject)}</b> ${p(what)}</p>${lines(2)}`).join('')}<p class="ask"><b>${esc(x('ask'))}</b> ${p(ask)}</p>${lines(2)}</div>`; }).join('')}
     ${rest.length ? `<p class="rest"><b>${p(RUNDE.others)}</b> ${rest.map(i => `${esc(spotName(spots[i]))} (${p(kindOf(spots[i]).name)})`).join(', ')}</p>` : ''}
-    <p class="back">💬 ${p(RUNDE.back)} <a class="noprint" href="${esc(next)}">${p(STRATEGIE.name)} →</a></p>
-    <p class="small-print">${[...from].map(l => p(X.from[l] || X.from.o)).join(' · ')} · © OpenStreetMap</p>
-    ${list.some(i => officialPage(spots[i])) ? `<p class="small-print noprint">${esc(x('page'))}: ${list.filter(i => officialPage(spots[i])).map(i => `<a href="${esc(officialPage(spots[i]))}" target="_blank" rel="noopener">${esc(spotName(spots[i]))}</a>`).join(' · ')}</p>` : ''}`;
+    <p class="back">${p(RUNDE.back)} <a class="noprint" href="${esc(next)}">${p(STRATEGIE.name)}</a></p>
+    <p class="small-print">${[...from].map(l => p(X.from[l] || X.from.o)).join(', ')}, © OpenStreetMap</p>
+    ${list.some(i => officialPage(spots[i])) ? `<p class="small-print noprint">${esc(x('page'))}: ${list.filter(i => officialPage(spots[i])).map(i => `<a href="${esc(officialPage(spots[i]))}" target="_blank" rel="noopener">${esc(spotName(spots[i]))}</a>`).join(', ')}</p>` : ''}`;
 }
 
 export function strategySheet(town = '', next = 'unterricht.html?blatt=beschluss') {
   return `<div class="top-line">${town ? `<b>${esc(town)}</b>` : ''}<span>${p(RUNDE.group)} ______________________</span><span>${p(RUNDE.date)} ____________</span></div><p>${p(STRATEGIE.text)}</p>
     ${STRATEGIE.rows.map(([h, help, n]) => `<div class="q"><b>${p(h)}</b><small>${p(help)}</small>${lines(n)}</div>`).join('')}
-    <h3>${p(STRATEGIE.show)}</h3><div class="show"><div><p>☐ ${p(STRATEGIE.build)}</p><div class="draw"></div></div>
-      <div><p>☐ ${p(STRATEGIE.talk)}</p><svg viewBox="0 0 300 250" role="img" aria-label="${p(STRATEGIE.talk)}"><path d="M24 6H276Q292 6 292 22V122Q292 138 276 138H110L82 166L84 138H24Q8 138 8 122V22Q8 6 24 6Z" fill="#fff" stroke="#1d3b30" stroke-width="2.5"/><path d="M28 44H272M28 74H272M28 104H272" stroke="#9fb3a8"/>
-        <g fill="none" stroke="#1d3b30" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="66" cy="192" r="17"/><path d="M54 180L50 166L62 175M78 180L82 166L70 175M54 209Q46 226 48 244H84Q86 226 78 209M50 220L34 212M82 220L98 206"/><path d="M60 190v1M72 190v1M61 198q5 4 10 0"/></g></svg></div></div>
-    <p class="noprint muted">${p(STRATEGIE.enter)} <a href="${esc(next)}">${esc(t('tRecord'))} →</a></p>`;
+    <h3>${p(STRATEGIE.show)}</h3><div class="show"><div><p><i class="tick"></i>${p(STRATEGIE.build)}</p><div class="draw"></div></div>
+      <div><p><i class="tick"></i>${p(STRATEGIE.talk)}</p><svg viewBox="0 0 300 250" role="img" aria-label="${p(STRATEGIE.talk)}"><path d="M24 6H276Q292 6 292 22V122Q292 138 276 138H110L82 166L84 138H24Q8 138 8 122V22Q8 6 24 6Z" fill="#fff" stroke="#1b2a2b" stroke-width="2.5"/><path d="M28 44H272M28 74H272M28 104H272" stroke="#8d9a9b"/>
+        <g fill="none" stroke="#1b2a2b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="66" cy="192" r="17"/><path d="M54 180L50 166L62 175M78 180L82 166L70 175M54 209Q46 226 48 244H84Q86 226 78 209M50 220L34 212M82 220L98 206"/><path d="M60 190v1M72 190v1M61 198q5 4 10 0"/></g></svg></div></div>
+    <p class="noprint muted">${p(STRATEGIE.enter)} <a href="${esc(next)}">${esc(t('tRecord'))}</a></p>`;
 }
 
 // A paper or editable class decision. Keep what was decided separate from a
 // model's suggested changes. No personal data or automatic uploads are needed.
 export const DECISION = {
-  id: 'beschluss', e: '🗳️', name: T('Unser Klassenbeschluss', 'La decisione della classe', 'Our class decision'),
+  id: 'beschluss', name: T('Unser Klassenbeschluss', 'La decisione della classe', 'Our class decision'),
   lead: T('Vergleicht zwei Ideen für denselben Ort. Haltet fest, wie ihr entscheidet und wer eine andere Meinung hat.', 'Confrontate due idee per lo stesso luogo. Annotate come decidete e quali opinioni diverse sono emerse.', 'Compare two ideas for the same place. Record how you decide and what people disagree about.'),
   hint: T('Hier eintippen oder auf Papier schreiben. Verwendet Rollen statt Namen. Druckt eure Notizen vor dem Schließen oder speichert sie als PDF. Sie bleiben nur auf dieser Seite.', 'Scrivete qui o su carta. Usate ruoli anziché nomi. Prima di chiudere stampate o salvate in PDF. Gli appunti restano solo su questa pagina.', 'Type here or write on paper. Use roles instead of names. Print or save as PDF before closing. These notes stay on this page only.'),
   rows: [
@@ -152,7 +152,7 @@ export function decisionSheet(town, notes) {
   return `<div class="top-line"><b>${esc(town || t('appName'))}</b><span>${p(RUNDE.date)} ____________</span></div>
     <p>${p(DECISION.lead)}</p><p class="note noprint">${p(DECISION.hint)}</p>
     ${DECISION.rows.map(([heading, ask], i) => `<div class="q">
-      <b id="decision-title-${i}">${i + 1} · ${p(heading)}</b><small id="decision-question-${i}">${p(ask)}</small>
+      <b id="decision-title-${i}">${i + 1}. ${p(heading)}</b><small id="decision-question-${i}">${p(ask)}</small>
       <div class="decision-answer" data-answer="${i}" role="textbox" aria-multiline="true"
         aria-labelledby="decision-title-${i}" aria-describedby="decision-question-${i}" contenteditable="plaintext-only">${esc(notes[i])}</div></div>`).join('')}`;
 }

@@ -72,8 +72,8 @@ export class MiniMap {
     g.fillStyle = '#c9dab4'; g.fillRect(0, 0, s, s); g.imageSmoothingQuality = 'high';
     g.drawImage(this.big, q(x - span), q(z - span), span * 2 * this.k, span * 2 * this.k, 0, 0, s, s);
     for (const d of dots) { const px = (d.x - x + span) * k, py = (d.z - z + span) * k; if (px < -9 || py < -9 || px > s + 9 || py > s + 9) continue; g.beginPath(); g.arc(px, py, s * .024, 0, 7); g.fillStyle = d.on ? 'rgba(255,255,255,.75)' : d.c; g.fill(); g.lineWidth = s * .011; g.strokeStyle = d.on ? d.c : '#fff'; g.stroke(); }
-    g.save(); g.translate(s / 2, s / 2); g.rotate(-yaw); g.beginPath(); g.moveTo(0, -s * .30); g.arc(0, 0, s * .30, -Math.PI / 2 - .42, -Math.PI / 2 + .42); g.lineTo(0, 0); g.fillStyle = 'rgba(47,125,85,.20)'; g.fill();
-    g.beginPath(); g.moveTo(0, -s * .062); g.lineTo(s * .043, s * .046); g.lineTo(0, s * .022); g.lineTo(-s * .043, s * .046); g.closePath(); g.fillStyle = '#1d3b30'; g.strokeStyle = '#fff'; g.lineWidth = s * .014; g.stroke(); g.fill(); g.restore();
+    g.save(); g.translate(s / 2, s / 2); g.rotate(-yaw); g.beginPath(); g.moveTo(0, -s * .30); g.arc(0, 0, s * .30, -Math.PI / 2 - .42, -Math.PI / 2 + .42); g.lineTo(0, 0); g.fillStyle = 'rgba(27,42,43,.16)'; g.fill();
+    g.beginPath(); g.moveTo(0, -s * .062); g.lineTo(s * .043, s * .046); g.lineTo(0, s * .022); g.lineTo(-s * .043, s * .046); g.closePath(); g.fillStyle = '#c8321f'; g.strokeStyle = '#fff'; g.lineWidth = s * .014; g.stroke(); g.fill(); g.restore();
   }
   at(e) { const b = this.cv.getBoundingClientRect(), v = this.view; return {x: v.x + ((e.clientX - b.left) / b.width * 2 - 1) * v.span, z: v.z + ((e.clientY - b.top) / b.height * 2 - 1) * v.span}; }
 }

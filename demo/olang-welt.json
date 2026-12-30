@@ -41,14 +41,14 @@
    {"id": "p12", "district": "d5", "type": "solar_field", "shape": "none", "color": null, "name": "Großes Sonnenkraftwerk Handwerkerzone Rasen", "description": "Über 19 Hektar Gewerbedächer erzeugen genug sauberen Sonnenstrom für Gondelbahn, E-Shuttles und alle Haushalte in Olang.", "why": "Saubere Energie im Großformat auf bereits bebauten Dächern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 6"], "anchor": "a9"},
    {"id": "p13", "district": "d5", "type": "biomass_heating", "shape": "none", "color": null, "name": "Olanger Holz-Fernwärme & Energie-Knoten", "description": "Heimisches Holz aus der nachhaltigen Waldpflege heizt ganz Olang klimaneutral auch im tiefsten Pustertaler Winter.", "why": "Macht die Gemeinde unabhängig von importiertem Gas und Öl.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 6"], "anchor": "a12"},
    {"id": "p14", "district": "d5", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendige Rienz & Pustertal-Rad-Allee", "description": "Breite Kiesbänke, Weiden und der durchgehende Pustertal-Radweg schaffen einen grünen Korridor entlang der Rienz.", "why": "Hochwasserschutz und perfekter Radweg nach Bruneck und Toblach.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🐟 Forelle 4"], "anchor": "w1"},
-   {"id": "p15", "district": "d4", "type": "custom", "shape": "giant_tree", "color": "#58a665", "name": "Riesen-Baumhaus-Sternwarte in der Kinderwelt", "description": "Ein riesiges hölzernes Baumhaus am Waldrand lässt Kinder hoch über die Wipfel bis zu den Dolomiten und nachts zu den Sternen blicken.", "why": "Macht die Olanger Kinderwelt zum magischsten Naturort des Pustertals.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐻 Bär 9", "🐿️ Eichhörnchen 5"], "anchor": "a34"}
+   {"id": "p15", "district": "d4", "type": "tree_house", "shape": "none", "color": null, "name": "Baumhaus in der Kinderwelt", "description": "Am Waldrand steht ein Baumhaus aus Lärchenholz. Die Kinder haben mitgeplant.", "why": "Was man selbst plant, darauf passt man auf.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐻 Bär 9", "🐿️ Eichhörnchen 5"], "anchor": "a33"}
   ],
   "energy": [{"source": "solar", "share": 38}, {"source": "biomass", "share": 34}, {"source": "hydro", "share": 22}, {"source": "heat_pump", "share": 6}],
   "tour": [
    {"place": "p1", "text": "Willkommen in Olang 2050! Rund um Rathaus, Peter-Sigmayr-Platz und Mittelschule ist Mitterolang ruhig und autofrei."},
    {"place": "p3", "text": "Am Bahnhof Olang-Antholz steigen Gäste und Pendler direkt vom Pustertalzug in E-Shuttles zum Kronplatz und ins Antholzertal um."},
    {"place": "p4", "text": "Neben dem Natur-Freibad und entsiegelten Parks entstehen bezahlbare Holzhäuser direkt am Zug."},
-   {"place": "p10", "text": "In Oberolang lockt die vergrößerte Wald-Kinderwelt mit Baumhaus-Sternwarte für Kinder und Familien."},
+   {"place": "p10", "text": "In Oberolang lockt die vergrößerte Wald-Kinderwelt mit einem Baumhaus, das Kinder mitgeplant haben."},
    {"place": "p12", "text": "Und 19 Hektar Solardächer in der Handwerkerzone Rasen versorgen Seilbahn und Dorf mit sauberem Sonnenstrom."}
   ],
   "voices": [

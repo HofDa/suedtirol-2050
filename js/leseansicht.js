@@ -28,9 +28,9 @@ export function readTown({site, plan, name, links, example, today, sketch, noMap
   function paint() {
     document.title = (now ? name : plan.title) + ' · ' + t('appName');
     const seen = new Set([...root.querySelectorAll('details[open]')].map(el => el.id));
-    root.innerHTML = `<header class="top noprint"><a class="brand" href="./"><img src="img/zeichen.svg" width="38" height="38" alt="">${esc(t('appName'))}</a><div class="langs"></div></header>
+    root.innerHTML = `<header class="top noprint"><a class="brand" href="./">${esc(t('appName'))}</a><div class="langs"></div></header>
       <p class="note noprint">${esc(t(noMap ? 'wMapMissing' : 'wNoWebgl'))}</p>
-      ${site || noMap ? `<div class="seg noprint"><button type="button" aria-pressed="${now}" data-today>${esc(x('step1'))}</button><button type="button" aria-pressed="${!now}" data-future>${esc(x('step2'))}</button></div>` : ''}
+      ${site || noMap ? `<div class="seg noprint"><button type="button" aria-pressed="${now}" data-today>${esc(t('wToday'))}</button><button type="button" aria-pressed="${!now}" data-future>2050</button></div>` : ''}
       <h1>${esc(now ? t('wBrixenToday', {o: name}) : sketch ? t('wsSketch') : plan.title)}</h1>
       <nav class="row noprint">
         ${site ? `<a class="btn" href="${esc(links.walk)}">${esc(t('stWalk'))}</a>` : ''}
@@ -43,19 +43,19 @@ export function readTown({site, plan, name, links, example, today, sketch, noMap
             <p class="note">${esc(x('walkCheck'))}</p>${walkMap(site, walk)}` : ''}
           <h2>${esc(x('spots'))}</h2>
           ${order.map((i, j) => { const s = spots[i], {two, ask} = tasksFor(spots, i);
-            return `<details id="spot${i}" ${seen.has('spot' + i) ? 'open' : ''}><summary>${j < marked.length ? j + 1 + '. ' : ''}${kindOf(s).e} ${esc(spotName(s))}</summary>
+            return `<details id="spot${i}" ${seen.has('spot' + i) ? 'open' : ''}><summary>${j < marked.length ? j + 1 + '. ' : ''}${esc(spotName(s))} <small>${esc(pick(kindOf(s).name))}</small></summary>
             ${two.map(([sub, task]) => `<p><b>${esc(pick(sub))}</b> ${esc(pick(task))}</p>`).join('')}
             <p class="note">${esc(pick(ask))}</p></details>`;
           }).join('') || `<p>${esc(t('wsAsk'))}</p>`}
-        </section><button class="btn noprint" data-future>${esc(x('step2'))} →</button>` : `
+        </section><button class="btn noprint" data-future>${esc(t('wsSee'))}</button>` : `
         <p class="lead" style="margin-top:18px">${esc(sketch ? t('wsAsk') : plan.summary)}</p>
         ${example ? `<p class="note">${esc(x('example'))} · ${esc(t('wImpactNote'))}</p>` : ''}
-        ${strategies.map(s => `<article class="card"><h2>💬 ${esc(s.title)}</h2>${s.local ? `<small>${esc(t('wsLocal'))}</small>` : ''}<p>${esc(s.problem)}</p><q>${esc(s.text)}</q></article>`).join('')}
+        ${strategies.map(s => `<article class="card"><h2>${esc(s.title)}</h2>${s.local ? `<small>${esc(t('wsLocal'))}</small>` : ''}<p>${esc(s.problem)}</p><q>${esc(s.text)}</q></article>`).join('')}
         ${plan.agreements.length ? `<article class="card"><h2>${esc(t('wAgreements'))}</h2>${plan.agreements.map(a => `<p><b>${esc(a.title)}</b> ${esc(a.text)}</p>`).join('')}</article>` : ''}
         ${plan.first_steps.length ? `<article class="card"><h2>${esc(t('wFirstSteps'))}</h2>${plan.first_steps.map(a => `<p><b>${esc(a.title)}</b> ${esc(a.text)} ${esc(a.who)}</p>`).join('')}</article>` : ''}
-        ${TOPICS.map(([id, icon, key, themes]) => {
+        ${TOPICS.map(([id, key, themes]) => {
           const subset = ideas.filter(i => i.type !== 'voice' && themes.includes(i.theme));
-          return subset.length ? `<details id="topic-${id}" class="card"><summary>${icon} ${esc(t(key))}</summary>
+          return subset.length ? `<details id="topic-${id}" class="card"><summary>${esc(t(key))}</summary>
             ${subset.map(i => `<p><b>${esc(i.name || i.title)}</b> ${esc(i.description || i.text)} ${esc(i.why)}</p>`).join('')}</details>` : '';
         }).join('')}
         ${plan.tensions.map(a => `<p><b>${esc(a.topic)}</b> ${a.sides.map(esc).join(' · ')} ${esc(a.question)}</p>`).join('')}

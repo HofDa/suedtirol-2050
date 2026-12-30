@@ -4,7 +4,9 @@ import {drawSite} from './minimap.js';
 import {catalog, whatIsAt} from './geo.js';
 import {t, lang} from './texts.js';
 import {kindOf, walkStart} from './aufgaben.js';
+import {drawSign} from './zeichen.js';
 
+const FONT = '"Ort Null", "Atkinson Next", system-ui, sans-serif';
 const LABEL = { // catalogue labels (English) in German and Italian
   'car park': ['Parkplatz', 'parcheggio'], park: ['Park', 'parco'], 'sports field': ['Sportplatz', 'campo sportivo'], playground: ['Spielplatz', 'parco giochi'], square: ['Platz', 'piazza'], meadow: ['Wiese', 'prato'],
   'apple orchard': ['Apfelwiese', 'meleto'], vineyard: ['Weinberg', 'vigneto'], field: ['Feld', 'campo'], cemetery: ['Friedhof', 'cimitero'], 'building site': ['Baustelle', 'cantiere'], 'unused land': ['ungenutzte Fläche', 'area inutilizzata'],
@@ -93,21 +95,21 @@ export class PinMap {
     // names, the most useful first, never on top of each other
     const boxes = []; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
     const label = (n, x, y, size, color, weight = 700) => {
-      g.font = `${weight} ${size}px system-ui, sans-serif`; const tw = g.measureText(n).width / 2 + 4 * r, th = size * .75;
+      g.font = `${weight} ${size}px ${FONT}`; const tw = g.measureText(n).width / 2 + 4 * r, th = size * .75;
       if (x - tw < 0 || x + tw > W || y < th || y > H - th || boxes.some(b => Math.abs(b.x - x) < b.w + tw && Math.abs(b.y - y) < b.h + th)) return;
       boxes.push({x, y, w: tw, h: th}); g.lineWidth = 3.5 * r; g.strokeStyle = 'rgba(255,255,255,.92)'; g.strokeText(n, x, y); g.fillStyle = color; g.fillText(n, x, y);
     };
     const start = walkStart(this.site);
-    g.font = `${20 * r}px system-ui, sans-serif`; g.fillText(start.icon, X(0), Z(0)); boxes.push({x: X(0), y: Z(0), w: 12 * r, h: 12 * r});
-    label(start.label, X(0), Z(0) + 23 * r, 12 * r, '#1d3b30', 800);
+    g.beginPath(); g.arc(X(0), Z(0), 13 * r, 0, 7); g.fillStyle = '#1b2a2b'; g.fill(); g.fillStyle = '#fff'; drawSign(g, start.icon, X(0), Z(0), 15 * r); boxes.push({x: X(0), y: Z(0), w: 14 * r, h: 14 * r});
+    label(start.label, X(0), Z(0) + 24 * r, 13 * r, '#1b2a2b', 700);
     // protected trees and historic places, the best first
-    for (const o of this.icons) { const x = X(o.x), y = Z(o.z), s = 11 * r; if (x < s || x > W - s || y < s || y > H - s || boxes.some(b => Math.abs(b.x - x) < b.w + s && Math.abs(b.y - y) < b.h + s)) continue; boxes.push({x, y, w: s, h: s}); g.beginPath(); g.arc(x, y, s, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2 * r; g.strokeStyle = o.c; g.stroke(); g.font = `${12.5 * r}px system-ui, sans-serif`; g.fillStyle = '#1d3b30'; g.fillText(o.e, x, y + r); }
-    for (const o of this.names) if (o.k !== 'street' || v.span < 700) label(o.n, X(o.x), Z(o.z) + (o.s ? 20 * r : 0), (o.k === 'quarter' ? 14 : 11.5) * r, o.k === 'water' ? '#1f6d95' : o.k === 'street' ? '#6b5a48' : '#1d3b30', o.k === 'quarter' ? 800 : 650);
+    for (const o of this.icons) { const x = X(o.x), y = Z(o.z), s = 11 * r; if (x < s || x > W - s || y < s || y > H - s || boxes.some(b => Math.abs(b.x - x) < b.w + s && Math.abs(b.y - y) < b.h + s)) continue; boxes.push({x, y, w: s, h: s}); g.beginPath(); g.arc(x, y, s, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 1.5 * r; g.strokeStyle = o.c; g.stroke(); g.fillStyle = o.c; drawSign(g, o.e, x, y, 12.5 * r); }
+    for (const o of this.names) if (o.k !== 'street' || v.span < 700) label(o.n, X(o.x), Z(o.z) + (o.s ? 20 * r : 0), (o.k === 'quarter' ? 14 : 11.5) * r, o.k === 'water' ? '#1f6d95' : o.k === 'street' ? '#5d5348' : '#1b2a2b', o.k === 'quarter' ? 700 : 600);
     for (const p of this.pins) {
       const x = X(p.x), y = Z(p.z), s = (p.on ? 19 : 15) * r; if (x < -s || x > W + s || y < -s || y > H + 3 * s) continue;
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x - s * .55, y - s * 1.15); g.lineTo(x + s * .55, y - s * 1.15); g.closePath(); g.fillStyle = p.c || '#e8725f'; g.fill();
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x - s * .55, y - s * 1.15); g.lineTo(x + s * .55, y - s * 1.15); g.closePath(); g.fillStyle = p.c || '#c8321f'; g.fill();
       g.beginPath(); g.arc(x, y - s * 1.7, s, 0, 7); g.fill(); g.lineWidth = 2.5 * r; g.strokeStyle = '#fff'; g.stroke();
-      g.font = `${s * 1.15}px system-ui, sans-serif`; g.fillStyle = '#fff'; g.fillText(p.e || '•', x, y - s * 1.66);
+      g.fillStyle = '#fff'; if (p.mark) { g.font = `700 ${s * 1.1}px ${FONT}`; g.fillText(p.mark, x, y - s * 1.66); } else { g.beginPath(); g.arc(x, y - s * 1.7, s * .3, 0, 7); g.fill(); }
     }
   }
 }

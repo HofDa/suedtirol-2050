@@ -41,7 +41,7 @@
    {"id": "p12", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "807 ha Urwüchsiger Schutzwald & Wildtierkorridor", "description": "Die gewaltigen Lärchen- und Fichtenwälder rund um Proveis binden große Mengen CO₂, bremsen Schneelawinen und bieten Hirschen und Adlern Ruhe.", "why": "Natürliche Lebensversicherung für das höchstgelegene Dorf am Deutschnonsberg.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 2", "🦅 Adler 6"], "anchor": "a2"},
    {"id": "p13", "district": "d2", "type": "coworking", "shape": "none", "color": null, "name": "Berg-Coworking & Dorfladen Obergampen", "description": "In einem sanierten Bauernhaus in Obergampen teilen sich Dorfladen, Poststelle und schnelle Glasfaser-Arbeitsplätze ein warmes Holzhaus.", "why": "Ermöglicht Wohnen in der Bergnatur und modernes Arbeiten zugleich.", "theme": "work", "wild": false, "size": "small", "count": 1, "contributors": ["🐺 Wolf 9"], "anchor": "q2"},
    {"id": "p14", "district": "d4", "type": "playground", "shape": "none", "color": null, "name": "Entsiegelter Natur-Spiel- & Rastplatz Nordwest", "description": "Der versiegelte Parkplatz im Nordwesten weicht einem offenen Holz- und Wasser-Spielplatz mit Obstbäumen und Bänken am Wanderstart.", "why": "Macht den Dorfeingang grün und einladend für Kinder und Wanderer.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🐿️ Eichhörnchen 10"], "anchor": "a17"},
-   {"id": "p15", "district": "d2", "type": "custom", "shape": "spiral", "color": "#a8764c", "name": "Lärchen-Aussichtsspirale über die Nonsberger Alpen", "description": "Eine sanft geschwungene Holzspirale wie ein riesiges Klöppelmuster erhebt sich auf den Südwiesen und schenkt einen weiten Blick in die Berge.", "why": "Verbindet Proveiser Handwerkskunst mit einem magischen Lieblingsplatz der Kinder.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Eule 3", "🐢 Schildkröte 5"], "anchor": "a4"}
+   {"id": "p15", "district": "d2", "type": "workshop", "shape": "none", "color": null, "name": "Klöppelwerkstatt", "description": "Ältere Leute zeigen das Klöppeln, Jugendliche entwerfen neue Muster.", "why": "Das Handwerk bleibt im Dorf und bringt etwas Geld.", "theme": "work", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Eule 3", "🐢 Schildkröte 5"], "anchor": "a4"}
   ],
   "energy": [{"source": "biomass", "share": 45}, {"source": "solar", "share": 35}, {"source": "hydro", "share": 20}],
   "tour": [
@@ -49,7 +49,7 @@
    {"place": "p3", "text": "In der Klöppel-, Textil- und Holzwerkstatt treffen jahrhundertealte Kunst und Ideen von 2050 aufeinander."},
    {"place": "p2", "text": "Die Grundschule Proveis und das Berg-Coworking in Obergampen halten das kleine Dorf lebendig."},
    {"place": "p6", "text": "Hochalpine Solardächer und 807 Hektar Bergwald versorgen Proveis komplett mit sauberer Energie."},
-   {"place": "p15", "text": "Auf der hölzernen Klöppel-Aussichtsspirale blicken wir über alle 116 Dörfer Südtirols in eine grüne Zukunft!"}
+   {"place": "p15", "text": "In der Klöppelwerkstatt lernen Jugendliche ein altes Handwerk und entwerfen eigene Muster."}
   ],
   "voices": [
    {"from": "🦉 Eule 3", "text": "Proveis ist klein, hoch oben und wunderschön – mit Schule, Dorfladen, Coworking und E-Bus bleiben wir 2050 gern hier!"},

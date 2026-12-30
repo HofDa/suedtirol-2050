@@ -232,21 +232,21 @@
    {
     "id": "p6",
     "district": "d3",
-    "type": "custom",
-    "shape": "giant_tree",
-    "color": "#4f9a3f",
-    "name": "Wunderbaum-Campus an der Schule",
-    "description": "Ein riesiger begehbarer Schattenbaum mit Holzplattformen in den Ästen zum Lesen, Lernen und Chillen.",
-    "why": "Der schönste Platz für Unterricht im Freien – und im Sommer herrlich kühl.",
-    "theme": "fantasy",
-    "wild": true,
+    "type": "shade_trees",
+    "shape": "none",
+    "color": null,
+    "name": "Unterricht unter Bäumen",
+    "description": "Im Schulhof stehen Bäume, Holzbänke und eine Tafel. Bis in den Juni findet Unterricht draußen statt.",
+    "why": "In den Klassenräumen wird es im Bozner Kessel früh zu heiß.",
+    "theme": "climate",
+    "wild": false,
     "size": "medium",
     "count": 1,
     "contributors": [
      "🐿️ Eichhörnchen 1",
      "🦊 Fuchs 7"
     ],
-    "anchor": "a6"
+    "anchor": "l1"
    },
    {
     "id": "p7",
@@ -287,14 +287,14 @@
    {
     "id": "p9",
     "district": "d3",
-    "type": "custom",
-    "shape": "dome",
-    "color": "#58a8cc",
-    "name": "Fluss-Pavillon am Museion-Platz",
-    "description": "Ein leuchtender Glas-Pavillon direkt neben dem Museion zeigt live Wasserstand, Temperatur und Fische in Talfer und Eisack.",
-    "why": "Macht Natur und Klima mitten in der Stadt spürbar.",
-    "theme": "fantasy",
-    "wild": true,
+    "type": "digital_lab",
+    "shape": "none",
+    "color": null,
+    "name": "Flusswerkstatt am Museion",
+    "description": "Ein offener Raum zeigt Wasserstand und Temperatur von Talfer und Eisack. Klassen vergleichen die Werte mit früheren Jahren.",
+    "why": "Zahlen helfen, wenn über die Flüsse entschieden wird.",
+    "theme": "digital",
+    "wild": false,
     "size": "small",
     "count": 1,
     "contributors": [
@@ -378,14 +378,14 @@
    {
     "id": "p14",
     "district": "d2",
-    "type": "custom",
-    "shape": "floating_island",
-    "color": "#64b878",
-    "name": "Schwebender Schattengarten über der Talfer",
-    "description": "Eine begrünte schwebende Garteninsel über der Talfer sammelt Regenwasser und spendet an Hitzetagen feinen kühlen Sprühnebel.",
-    "why": "Kühlt den Bozner Kessel von oben und bietet Bienen ein Blütenparadies.",
-    "theme": "fantasy",
-    "wild": true,
+    "type": "flower_strip",
+    "shape": "none",
+    "color": null,
+    "name": "Blühstreifen an der Talfer",
+    "description": "Am Rand der Talferwiesen wird nur zweimal im Jahr gemäht. Wildbienen finden dort vom Frühling bis zum Herbst Nahrung.",
+    "why": "In der Stadt gibt es wenig Platz für Insekten.",
+    "theme": "nature",
+    "wild": false,
     "size": "medium",
     "count": 1,
     "contributors": [
@@ -618,14 +618,14 @@
    {
     "id": "p27",
     "district": "d5",
-    "type": "vertical_farm",
+    "type": "greenhouse",
     "shape": "none",
     "color": null,
-    "name": "Gewächshaus-Turm Bozner Boden",
-    "description": "Ein gläserner Vertical-Farming-Turm zieht das ganze Jahr Kräuter, Salate und Tomaten mit Regenwasser und Solarstrom.",
-    "why": "Viel frisches Gemüse auf kleinster Fläche ohne weite Lkw-Fahrten.",
+    "name": "Gewächshäuser am Bozner Boden",
+    "description": "Neben den Hallen wachsen Salat und Kräuter unter Glas. Geheizt wird mit Abwärme aus den Betrieben.",
+    "why": "Von hier hat das Gemüse kurze Wege in die Stadt.",
     "theme": "food",
-    "wild": true,
+    "wild": false,
     "size": "medium",
     "count": 1,
     "contributors": [
@@ -802,14 +802,14 @@
    {
     "id": "p37",
     "district": "d7",
-    "type": "custom",
-    "shape": "spiral",
-    "color": "#e8725f",
-    "name": "Virgl-Aussichtsturm mit Riesenrutsche",
-    "description": "Vom hölzernen Aussichtsturm am Virgl schaut man bis zum Rosengarten – und saust über eine lange Spiralrutsche zurück in den Park.",
-    "why": "Macht den Hausberg von Bozen zum Lieblingsabenteuer für alle Kinder.",
-    "theme": "fantasy",
-    "wild": true,
+    "type": "playground",
+    "shape": "none",
+    "color": null,
+    "name": "Waldspielplatz am Virgl",
+    "description": "Im Schatten der Bäume liegen Kletterstämme und eine Rutsche am Hang.",
+    "why": "An heißen Tagen ist es oben angenehmer als im Talkessel.",
+    "theme": "community",
+    "wild": false,
     "size": "medium",
     "count": 1,
     "contributors": [
@@ -852,11 +852,11 @@
    },
    {
     "place": "p5",
-    "text": "Das ist unsere Mittelschule Aufschnaiter – mit grünem Hof, Rad-Hub in der Sparkassenstraße und dem großen Wunderbaum-Campus gleich nebenan."
+    "text": "Das ist unsere Mittelschule Aufschnaiter – mit grünem Hof, Rad-Hub in der Sparkassenstraße und Unterricht unter Bäumen gleich nebenan."
    },
    {
     "place": "p12",
-    "text": "Hier rauscht die Talfer wieder frei über Kiesbänke. Über ihr schwebt unser kühler Schattengarten, und in den Talferwiesen treffen sich alle Sprachen auf der offenen Bühne."
+    "text": "Hier rauscht die Talfer wieder frei über Kiesbänke. Am Rand blühen Wiesen für Wildbienen, und in den Talferwiesen treffen sich alle Sprachen auf der offenen Bühne."
    },
    {
     "place": "c4",

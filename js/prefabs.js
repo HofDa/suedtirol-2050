@@ -483,8 +483,6 @@ export const BUILD = {
       k.box(w + .8, .1, .95, C.roof2, 0, 3.24, .28, 0, .32); k.box(w + .8, .1, .7, C.roof2, 0, 3.2, -.38, 0, -.42);
       k.small(() => plain(k, () => { for (let i = 0; i < 26; i++) { const x = -w * .43 + (i % 9) * w * .108, h = .98 + (i / 9 | 0) * .64 + (i * 7 % 3) * .05; k.box(.3, .3 + (i % 4 === 0 ? .12 : 0), .02, note[(i * 5 + q + 7) % 6], x, h, .09, 0, 0, ((i * 13) % 7 - 3) * .035); k.box(.17, .025, .012, '#6b6355', x, h + .19, .105); k.box(.13, .025, .012, '#6b6355', x - .02, h + .12, .105); if (i % 3 === 0) for (let j = 0; j < 2 + i % 3; j++) k.cyl(.03, .03, .02, '#2f8f8b', x - .09 + j * .08, h + .03, .11, 7, 0, Math.PI / 2); } }));
     }, y);
-    // a light bulb as big as a door: the sign everyone finds
-    k.in(-6.6 * s, 3.4, .3, () => { k.cyl(.5, .6, .5, C.stoneDark, 0, 0, 0, 14); plain(k, () => { for (let i = 0; i < 4; i++) k.cyl(.42 - i * .02, .42 - i * .02, .14, i % 2 ? '#b9bfc2' : C.metalDark, 0, .5 + i * .15, 0, 14); }); light(k, () => k.lathe([[.36, 1.08], [.5, 1.35], [.92, 2.0], [1.0, 2.5], [.78, 3.05], [.4, 3.32], [0, 3.4]], '#ffe28a', 0, 0, 0, 20)); }, y);
     // table with paper and pens
     k.in(3.9 * s, 3.3, .1, () => { k.box(1.9, .1, .9, C.woodLight, 0, .72, 0); posts(k, [[-.8, -.3], [.8, -.3], [-.8, .3], [.8, .3]], .72, 0, .09); k.small(() => plain(k, () => { for (let i = 0; i < 5; i++) k.box(.28, .02, .28, note[i], -.7 + i * .34, .83, (i % 2) * .2 - .1, i * .5); k.cyl(.09, .09, .2, C.blue, .78, .82, .1, 9); for (let i = 0; i < 4; i++) k.bar(.75 + i * .02, .85, .1, .7 + i * .05, 1.16, .06 + i * .03, .015, pal[i], 4); })); }, y);
     person(k, -1.1, .9, C.red, {arms: 'up', ry: Math.PI, kid: true, h: 6}); person(k, .6, 1, C.green, {arms: 'fore', ry: Math.PI, h: 17}); person(k, -3.9 * s, 1.9, C.blue, {arms: 'fore', ry: 2.7, h: 25}); person(k, 3.7 * s, 2.3, C.orange, {arms: 'fore', kid: true, h: 12}); person(k, 2.3, 3.9, C.purple, {ry: -2.5, h: 30}); bench(k, -2.6, 4.2, Math.PI, {sitters: 2}); pot(k, 6.9 * s, .2, .5); pot(k, -6.9 * s, .1, .5); lamp(k, 6.9 * s, 4.4);
@@ -833,6 +831,13 @@ const SHAPES = {
     for (let i = 0; i < 4; i++) k.small(() => k.in(...polar(4.3 * S, 1.2 + i * 1.2), Math.PI / 2 - 1.2 - i * 1.2, () => human(k, {shirt: pal[i], h: i * 19, kid: i % 2 > 0, arms: i % 2 ? 'wave' : 'down'}), y + H + .5)); const q = P.at(-1); person(k, q[0] + d[0] / l * 2.4, q[2] + d[1] / l * 2.4, C.yellow, {kid: true, arms: 'up', sit: true, ry: Math.atan2(d[0], d[1]), y: -.1}); person(k, q[0] + 2.8, q[2] + 1, C.red, {arms: 'wave'}); k.block(0, 0, 4 * S);
   },
   bridge(k, r, S, p, c, y) {
+    if (!p.wild) { // a timber bridge for people and bicycles, as it could be built
+      const L = 44 * S, h = 3.6, up = x => y + h - (Math.abs(x) / (L / 2)) ** 2 * 1.1, n = 22;
+      for (let i = 0; i < n; i++) { const x0 = (i / n - .5) * L, x1 = x0 + L / n, xm = (x0 + x1) / 2, a = Math.atan2(up(x1) - up(x0), x1 - x0); k.box(L / n + .06, .22, 4.4, C.wood, xm, up(xm), 0, 0, 0, a); for (const q of [-1, 1]) { k.box(L / n + .06, .75, .4, C.wood2, xm, up(xm) - .8, q * 1.9, 0, 0, a); k.box(L / n + .06, .12, .2, C.wood2, xm, up(xm) + 1.25, q * 2.15, 0, 0, a); k.box(L / n + .06, .08, .08, C.wood2, xm, up(xm) + .75, q * 2.15, 0, 0, a); k.box(.16, 1.15, .16, C.wood2, x0, up(x0) + .2, q * 2.15); } }
+      for (const q of [-1, 1]) { const x = q * L * .46; k.box(2.6, h + 1.4, 5.2, C.stone, x, y - 2.2, 0); const len = 13, dy = h - 1.1, ang = Math.atan2(dy, len); k.box(Math.hypot(len, dy) + .2, .3, 4.4, C.stone, q * (L / 2 + len / 2), y + dy / 2, 0, 0, 0, -q * ang); }
+      for (let i = 0; i < 4; i++) { const x = (i / 3 - .5) * L * .6; k.small(() => k.in(x, i % 2 ? 1 : -1, i % 2 ? 1.57 : -1.57, () => human(k, {shirt: pal[i], h: i * 29, stride: .3, kid: i % 3 === 0}), up(x) + .22)); }
+      return;
+    }
     const L = 48 * S, h = 8.5 * S, up = x => h - (Math.abs(x) / (L / 2)) ** 2 * 3.2 * S, g = x => y + up(x); // a gently curved deck with trees on it
     for (let i = 0; i < 24; i++) { const x0 = (i / 24 - .5) * L, x1 = x0 + L / 24, xm = (x0 + x1) / 2, a = Math.atan2(up(x1) - up(x0), x1 - x0); k.box(L / 24 + .1, .3, 5.6, C.wood, xm, g(xm), 0, 0, 0, a); k.box(L / 24 + .1, .5, 4.6, C.stone, xm, g(xm) - .5, 0, 0, 0, a); for (const q of [-1, 1]) { k.box(L / 24 + .08, .1, .12, C.wood2, xm, g(xm) + 1.4, q * 2.75, 0, 0, a); k.small(() => k.box(.1, 1.2, .1, C.wood2, x0, g(x0) + .3, q * 2.75)); } }
     plain(k, () => { for (const q of [-1, 1]) { const P = Array.from({length: 33}, (_, i) => { const t = i / 32 * Math.PI; return [Math.cos(t) * L * .44, y + 2.4 * S + Math.sin(t) * 17 * S, q * (3.4 + Math.sin(t) * -1.6)]; }); k.tube(P, .55 * S, c, 56, 10); for (let i = 3; i < 30; i += 2) { const [x, py, z] = P[i]; if (py > g(x) + 1) k.bar(x, py, z, x, g(x) + .2, q * 2.75, .06, C.white, 5); } } for (let i = 11; i < 23; i += 3) { const t = i / 32 * Math.PI; k.bar(Math.cos(t) * L * .44, y + 2.4 * S + Math.sin(t) * 17 * S, 3.4 - Math.sin(t) * 1.6, Math.cos(t) * L * .44, y + 2.4 * S + Math.sin(t) * 17 * S, -3.4 + Math.sin(t) * 1.6, .28 * S, c, 8); } });
@@ -856,16 +861,19 @@ export const FOOT = {
   council_circle: 13, idea_wall: 9, neighbour_help: 13, digital_lab: 13, data_center: 17, voice: 4,
 };
 
+// the map symbol of each kind of place (zeichen.js)
+/** sign of an idea; ideas without a type of their own are known by their shape */
+export const signOf = p => ({bridge: 'bridge', floating_island: 'islet', giant_tree: 'tree'})[p.type === 'custom' && p.shape] || ICON[p.type] || 'star';
 export const ICON = {
-  house: '🏠', row_houses: '🏘️', apartment_block: '🏢', multigenerational_house: '👵', tiny_houses: '🛖', tree_house: '🌳',
-  plaza: '⛲', market: '🧺', school: '🏫', kindergarten: '🧸', library: '📚', youth_center: '🎧', community_center: '🎪', health_center: '🩺',
-  cafe: '☕', repair_cafe: '🔧', makerspace: '🧰', stage: '🎭', landmark: '⛪',
-  park: '🌳', forest: '🌲', protection_forest: '🌲', orchard: '🍎', vineyard: '🍇', meadow: '🌼', community_garden: '🥕', farm: '🐄',
-  greenhouse: '🌱', vertical_farm: '🥬', beehives: '🐝', flower_strip: '🌸', pond: '🐸', river_restoration: '🏞️', wildlife_bridge: '🦌',
-  solar_field: '☀️', agri_pv: '🌾', wind_turbine: '💨', hydro_plant: '💧', biomass_heating: '🔥', geothermal: '🌋', battery_storage: '🔋',
-  train_station: '🚆', tram_stop: '🚋', bus_stop: '🚌', cable_car: '🚡', bike_station: '🚲', car_sharing: '🚗', cargo_bike_hub: '📦',
-  water_retention: '🌧️', rain_garden: '🌿', shade_trees: '🌳', cooling_fountain: '💦', mudflow_barrier: '⛰️',
-  playground: '🛝', sports_field: '⚽', swimming_pond: '🏊', skate_park: '🛹', climbing_wall: '🧗', bike_park: '🚵',
-  workshop: '🪚', coworking: '💻', factory: '🏭', custom: '✨',
-  council_circle: '🗳️', idea_wall: '💡', neighbour_help: '🫶', digital_lab: '🤖', data_center: '🖥️', voice: '💬',
+  house: 'home', row_houses: 'rows', apartment_block: 'building', multigenerational_house: 'homes', tiny_houses: 'cabin', tree_house: 'playhouse',
+  plaza: 'fountain', market: 'market', school: 'school', kindergarten: 'climb', library: 'library', youth_center: 'music', community_center: 'together', health_center: 'health',
+  cafe: 'cafe', repair_cafe: 'tools', makerspace: 'toolbox', stage: 'stage', landmark: 'landmark',
+  park: 'tree', forest: 'conifer', protection_forest: 'conifer', orchard: 'broadleaf', vineyard: 'grapes', meadow: 'flower', community_garden: 'bed', farm: 'farm',
+  greenhouse: 'plant', vertical_farm: 'plant', beehives: 'flower', flower_strip: 'flower', pond: 'reeds', river_restoration: 'waterfall', wildlife_bridge: 'bridge',
+  solar_field: 'solar', agri_pv: 'solar', wind_turbine: 'turbine', hydro_plant: 'watermill', biomass_heating: 'fire', geothermal: 'geyser', battery_storage: 'battery',
+  train_station: 'rail', tram_stop: 'tram', bus_stop: 'bus', cable_car: 'gondola', bike_station: 'bike', car_sharing: 'car', cargo_bike_hub: 'bikeshare',
+  water_retention: 'water', rain_garden: 'shrub', shade_trees: 'shade', cooling_fountain: 'fountain', mudflow_barrier: 'rocks',
+  playground: 'playground', sports_field: 'ball', swimming_pond: 'swim', skate_park: 'skate', climbing_wall: 'wall', bike_park: 'bikepark',
+  workshop: 'tools', coworking: 'lamp', factory: 'factory', custom: 'star',
+  council_circle: 'hall', idea_wall: 'board', neighbour_help: 'hand', digital_lab: 'chip', data_center: 'chip', voice: 'speech',
 };

@@ -14,6 +14,7 @@
 <link rel="icon" href="img/zeichen.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/start.css">
+<link rel="preload" href="vendor/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="js/fragen.js">
 <link rel="modulepreload" href="js/texts.js">
 <link rel="modulepreload" href="js/texts-klasse.js">
@@ -23,10 +24,11 @@
 <body>
 <div class="wrap">
   <div class="top">
-    <a class="brand" href="./"><img src="img/zeichen.svg" width="38" height="38" alt=""><span data-t="appName"></span></a>
+    <a class="brand" href="./" data-t="appName"></a>
     <nav class="start-nav" hidden>
-      <a href="unterricht.html" data-t="tMaterial"></a>
+      <a href="suedtirol.html" data-t="openAtlas"></a>
       <a href="lehrer.html" data-t="roleTeacher"></a>
+      <a href="unterricht.html" data-t="tMaterial"></a>
     </nav>
     <div class="langs" id="langs"></div>
   </div>
@@ -35,63 +37,57 @@
 <dialog id="mapDialog"></dialog>
 
 <template id="tpl-start">
-  <section class="welcome" aria-labelledby="headline">
-    <div class="welcome-text">
-      <p class="overline" data-t="homeRegion"></p>
-      <h1 id="headline"><span data-t="homeToday"></span> <em data-t="homeFuture"></em></h1>
-      <p class="lead" data-t="appTag"></p>
-      <form class="muni-pick town-find" id="find" role="search">
-        <label class="sr-only" for="findName" data-t="findTown"></label>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input id="findName" autocomplete="off" type="search" data-t="findTown" data-t-attr="placeholder">
-        <button type="submit" class="btn"><span data-t="discoverTown"></span> →</button>
-        <div class="muni-ac" id="foundTowns" hidden></div>
-      </form>
-      <a class="open-atlas" href="suedtirol.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>
-        <span data-t="openAtlas"></span>
-      </a>
-    </div>
-    <figure class="village">
-      <img src="img/dorf.svg" alt="" width="620" height="465">
-      <figcaption class="speech" aria-live="polite" data-t="homeObserve"></figcaption>
-      <div class="time-switch" role="group">
-        <button type="button" aria-pressed="true" data-t="wToday" data-year="today"></button>
-        <button type="button" aria-pressed="false" data-year="future">2050</button>
-      </div>
-    </figure>
-  </section>
-  <div class="class-join">
+  <div class="welcome">
     <div>
+      <h1 id="headline" data-t="homeTitle"></h1>
+      <p class="lead" data-t="appTag"></p>
+    </div>
+    <form class="muni-pick town-find" id="find" role="search">
+      <label for="findName" data-t="homeFind"></label>
+      <div class="row">
+        <input class="t" id="findName" autocomplete="off" type="search" data-t="findTown" data-t-attr="placeholder">
+        <button type="submit" class="btn" data-t="discoverTown"></button>
+      </div>
+      <div class="muni-ac" id="foundTowns" hidden></div>
+      <p class="muted"><a href="suedtirol.html" data-t="homeMap"></a></p>
+    </form>
+  </div>
+  <figure class="compare">
+    <div class="views">
+      <img src="img/meran-heute.webp" alt="" width="1680" height="760">
+      <img src="img/meran-2050.webp" alt="" width="1680" height="760">
+      <b data-t="wToday"></b><b>2050</b>
+      <input type="range" id="cut" min="0" max="100" step="0.5" value="50">
+      <i></i>
+    </div>
+    <figcaption data-t="homePicture"></figcaption>
+  </figure>
+  <div class="columns">
+    <section>
+      <h2 data-t="homeStepOne"></h2>
+      <p data-t="homeStepOneText"></p>
+      <p><a href="unterricht.html?blatt=runde" data-t="homeWalk"></a></p>
+    </section>
+    <section>
+      <h2 data-t="homeStepTwo"></h2>
+      <p data-t="homeStepTwoText"></p>
+      <p><a href="unterricht.html?blatt=strategie" data-t="homeSheet"></a></p>
+    </section>
+    <section class="class-join">
       <h2 data-t="joinClass"></h2>
       <p id="joinHelp" data-t="noCode"></p>
       <p id="joinMsg" role="status"></p>
-    </div>
-    <form id="join" class="row">
-      <label class="sr-only" for="code" data-t="classCode"></label>
-      <input class="t code grow" id="code" maxlength="8" autocomplete="off" data-t="classCode" data-t-attr="placeholder">
-      <button class="btn" data-t="join"></button>
-    </form>
-  </div>
-  <div class="phases">
-    <section>
-      <span class="step-index">1</span>
-      <div><h2 data-t="homeStepOne"></h2><p data-t="homeStepOneText"></p>
-        <a href="unterricht.html?blatt=runde" data-t="homeWalk"></a></div>
-    </section>
-    <section>
-      <span class="step-index">2</span>
-      <div><h2 data-t="homeStepTwo"></h2><p data-t="homeStepTwoText"></p>
-        <a href="unterricht.html?blatt=strategie" data-t="homeSheet"></a></div>
+      <form id="join" class="row">
+        <label class="sr-only" for="code" data-t="classCode"></label>
+        <input class="t code" id="code" maxlength="8" autocomplete="off" data-t="classCode" data-t-attr="placeholder">
+        <button class="btn sec" data-t="join"></button>
+      </form>
+      <p><a href="lehrer.html" data-t="homeStartClass"></a></p>
     </section>
   </div>
   <section id="classWorlds" class="card" hidden>
-    <h2 data-t="wClassWorlds"></h2><div class="valley-strip"></div>
+    <h2 data-t="wClassWorlds"></h2><ul></ul>
   </section>
-  <nav class="home-actions">
-    <a class="btn" href="lehrer.html"><span data-t="homeStartClass"></span> →</a>
-    <a class="btn sec" href="unterricht.html" data-t="tMaterial"></a>
-  </nav>
 </template>
 
 <script type="module" src="js/fragen.js"></script>

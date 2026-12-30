@@ -77,6 +77,17 @@ The world is drawn as an illustration: plain colour areas, two soft steps of lig
 - `js/world-real.js` holds the palettes for walls, roofs, ground and streets. The aerial photo only tints large areas such as meadows and fields.
 - `js/streetscape.js` places street lamps and trees. Where the map has more forest than a device can draw, `thinForest` keeps the woods near the start complete and thins the others evenly.
 
+### The interface
+
+The pages follow the legend of a hiking map: white panels, thin lines, one green for the main action and one red for the trail. No emoji, shadows, gradients or slogans. Colours, buttons and headings live in `css/app.css`; the other style sheets only arrange them.
+
+- The typeface is Atkinson Hyperlegible Next, served from `vendor/fonts/`. Its slashed zero makes "2050" hard to read, so `tools/null.py` cuts a plain zero, which `css/app.css` loads first. Class codes keep the slashed one.
+- `js/zeichen.js` draws the symbols on pages, buttons and map markers. The shapes come from the Maki and Temaki map icons. `tools/zeichen.mjs` collects them into `js/zeichen-pfade.js`.
+- `tools/tiere.html` draws the animal portraits in `img/tiere.webp` from the figures of the 3D world.
+- `img/meran-heute.webp` and `img/meran-2050.webp` show the same view of Meran in both eras for the slider on the start page.
+
+The example towns only contain measures that could really be built. Floating gardens, giant trees and other inventions remain available for the pupils' own ideas (`wild: true`). A bridge without `wild` is a plain timber bridge for people and bicycles.
+
 ### Places to discover
 
 `node tools/entdecken.mjs` downloads the official lists of South Tyrol and writes one small file per 10 × 10 km square to `data/entdecken/` (about 350 KB in all, a page loads one to four of them). It leaves out natural monuments that lost their protection, buildings that no longer stand, plain houses known only by their address, stations of the cross and protection zones. Run it again now and then: the lists change, and an old tree may have fallen.
@@ -157,6 +168,7 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 | `js/prompt.js` | the request to Claude |
 | `js/world-build.js` | layout, moving things, invented worlds |
 | `js/prefabs.js`, `js/parts.js`, `js/figures.js` | models of the places, people, vehicles, furniture and the pupils' animals |
+| `css/app.css`, `js/zeichen.js`, `js/zeichen-pfade.js` | shared look of all pages, map symbols |
 | `js/kit.js` | basic shapes, palette, kinds of surface |
 | `js/warm.js` | compiles the graphics programs early |
 | `js/geo.js` | real place: OpenStreetMap and province data, site file, list of features for Claude |
@@ -171,6 +183,8 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 | `demo/` | example worlds and `beispiel-antworten.json` for the teacher page |
 | `tools/*.test.mjs` | tests |
 | `vendor/three.js` | three.js 0.180 with OrbitControls (`tools/build-three.sh`) |
+| `vendor/fonts/` | Atkinson Hyperlegible Next (SIL Open Font License) |
+| `tools/zeichen.mjs`, `tools/null.py`, `tools/tiere.html` | make the symbols (Maki and Temaki, CC0), the plain zero and the animal portraits |
 | `vendor/jsqr.js` | jsQR 1.4.0 (`tools/build-jsqr.sh`), loaded only where the browser cannot read QR codes itself |
 | `tools/build-site.mjs`, `.github/workflows/website.yml` | the website |
 

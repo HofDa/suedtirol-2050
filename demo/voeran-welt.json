@@ -41,7 +41,7 @@
    {"id": "p12", "district": "d4", "type": "farm", "shape": "none", "color": null, "name": "Vöraner Bergbauernhöfe & Almkäserei", "description": "Auf den 69 Hektar Nordwiesen liefern Bergbauernhöfe Heumilch, Käse, Beeren und Brot direkt für den Dorfplatz und die Schulküche.", "why": "Stärkt kleine Familienhöfe und hält die offene Almlandschaft lebendig.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🦔 Igel 4"], "anchor": "a3"},
    {"id": "p13", "district": "d5", "type": "river_restoration", "shape": "none", "color": null, "name": "Lebendiger Aschler Bach & Quellenschutz", "description": "Entlang von fast fünf Kilometern Aschler Bach bleiben Feuchtwiesen, Ufergehölze und glasklare Bergquellen dauerhaft geschützt.", "why": "Sichert sauberes Trinkwasser am Berg auch in trockeneren Sommern.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐢 Schildkröte 9"], "anchor": "w1"},
    {"id": "p14", "district": "d5", "type": "sports_field", "shape": "none", "color": null, "name": "Natur-Sportpark & Spielwiese Ost", "description": "Der Sportplatz an der Vöraner Straße wird um eine Holzkletterwand, Laufpfade im Schatten und eine Blumenwiese ergänzt.", "why": "Bietet Kindern und Vereinen vielseitige Bewegung mit Bergblick.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐺 Wolf 6"], "anchor": "a31"},
-   {"id": "p15", "district": "d2", "type": "custom", "shape": "dome", "color": "#5f8db8", "name": "Knottnkino-Sternen- & Wetterkuppel", "description": "Eine lichtarme Holz-und-Glaskuppel über den Wiesen südlich der Schule lädt abends zum Sterne-Beobachten und tagsüber als Klimastation ein.", "why": "Zeigt Kindern den klaren Nachthimmel über dem Tschögglberg ohne Lichtverschmutzung.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Eule 3", "🐿️ Eichhörnchen 7"], "anchor": "a11"}
+   {"id": "p15", "district": "d2", "type": "idea_wall", "shape": "none", "color": null, "name": "Wetterstation auf der Lärchenwiese", "description": "Klassen lesen Temperatur und Regen ab und vergleichen mit dem Talboden.", "why": "An heißen Tagen ist der Unterschied groß.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Eule 3", "🐿️ Eichhörnchen 7"], "anchor": "a11"}
   ],
   "energy": [{"source": "solar", "share": 42}, {"source": "biomass", "share": 38}, {"source": "hydro", "share": 20}],
   "tour": [
@@ -49,7 +49,7 @@
    {"place": "p4", "text": "Gleich ums Eck schwebt die Seilbahn Vöran lautlos aus dem Etschtal herauf – ohne Autostau am Berg."},
    {"place": "p5", "text": "Über den Beimsteinknott spazieren wir auf stillen Pfaden Richtung Knottnkino mit Dolomitenblick."},
    {"place": "p8", "text": "Die Handwerkerzone Premar erzeugt mit der kräftigen Bergsonne sauberen Strom für das ganze Dorf."},
-   {"place": "p15", "text": "Zum Schluss blicken wir aus der Sternen- und Wetterkuppel hinaus über die weiten Lärchenwiesen!"}
+   {"place": "p15", "text": "Zum Schluss lesen wir an der Wetterstation ab, wie viel kühler es hier oben ist als im Tal."}
   ],
   "voices": [
    {"from": "🦅 Adler 5", "text": "Mit der Seilbahn sind wir schnell im Tal, und oben am Berg bleibt es endlich still genug, um die Vögel zu hören."},

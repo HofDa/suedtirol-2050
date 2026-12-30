@@ -41,7 +41,7 @@
    {"id": "p12", "district": "d3", "type": "vineyard", "shape": "none", "color": null, "name": "Sonnige Bio-Weingärten am Osthang", "description": "Trockenmauern, Kräuterzeilen und pilzwiderstandsfähige Reben verwandeln die Weingärten über der Passer in artenreiche Lebensräume.", "why": "Bindet Regenwasser am Hang und bewahrt die Südtiroler Kulturlandschaft.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐢 Schildkröte 10"], "anchor": "a30"},
    {"id": "p13", "district": "d2", "type": "protection_forest", "shape": "none", "color": null, "name": "559 ha Klimastabiler Texel-Schutzwald", "description": "Mischwälder aus Lärche, Buche, Eiche und Kiefer schützen Riffian oberhalb des Dorfes vor Muren, Steinschlag und Starkregen.", "why": "Hält die steilen Hänge am Eingang des Passeiertals dauerhaft sicher.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 7"], "anchor": "a1"},
    {"id": "p14", "district": "d4", "type": "sports_field", "shape": "none", "color": null, "name": "Grüner Sportpark & Schattengarten Hofbrunn", "description": "Der Sportplatz im Süden erhält schattige Baumreihen, Trinkbrunnen, ein solarbetriebenes Vereinshaus und blühende Wiesenränder.", "why": "Bewegung im Freien bleibt auch an warmen Sommertagen angenehm und lebendig.", "theme": "community", "wild": false, "size": "medium", "count": 1, "contributors": ["🐺 Wolf 4"], "anchor": "a28"},
-   {"id": "p15", "district": "d3", "type": "custom", "shape": "arch", "color": "#4f9a72", "name": "Waaler-Holzbogen & Aussicht über die Passer", "description": "Ein begehbarer Holzbogen aus Passeirer Lärchenholz nahe der Ruine Waalerhaus rahmt den Blick auf Passer, Maiser Waal und Texelgruppe.", "why": "Ein kreatives Wahrzeichen der Kinder für Wasser, Wald und Weitblick.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Eule 2", "🦦 Fischotter 8"], "anchor": "l9"}
+   {"id": "p15", "district": "d3", "type": "water_retention", "shape": "none", "color": null, "name": "Speicher am Maiser Waal", "description": "Ein kleiner Speicher hält Waalwasser für trockene Wochen zurück. Die Bauern teilen sich die Zeiten auf.", "why": "Obstwiesen und Gärten brauchen im Sommer verlässlich Wasser.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Eule 2", "🦦 Fischotter 8"], "anchor": "w3"}
   ],
   "energy": [{"source": "hydro", "share": 45}, {"source": "solar", "share": 35}, {"source": "biomass", "share": 20}],
   "tour": [
@@ -49,7 +49,7 @@
    {"place": "p2", "text": "Gleich oberhalb liefert die Grundschule Riffian eigenen Sonnenstrom und forscht im Schulgarten."},
    {"place": "p6", "text": "Hinunter zur lebendigen Passer mit Kiesbänken, Badebuchten und dem plätschernden Maiser Waal."},
    {"place": "p8", "text": "Mit Ökostrom schwebt die Seilbahn hinauf in die Berge, während im Tal der E-Express rollt."},
-   {"place": "p15", "text": "Zum Abschluss blicken wir durch den grünen Waaler-Holzbogen über das ganze blühende Passeiertal!"}
+   {"place": "p15", "text": "Zum Abschluss stehen wir am Maiser Waal, der Obstwiesen und Gärten durch trockene Wochen bringt."}
   ],
   "voices": [
    {"from": "🦊 Fuchs 1", "text": "Wenn der Kirchweg autofrei ist, können wir sicher von der Schule bis zur Bibliothek und zum Jugendraum laufen."},

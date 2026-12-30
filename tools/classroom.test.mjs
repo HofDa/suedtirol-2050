@@ -59,7 +59,7 @@ test('all 116 municipalities have one distinct map, an example and a walk with r
     const marks = site.spots;
     assert.ok(marks?.length && marks.every(q => q.l === 's' || q.l === 'o'), m.id);
     const origin = walkStart(site);
-    assert.equal(origin.icon, site.school?.n?.trim() ? '🏫' : '🚩', m.id);
+    assert.equal(origin.icon, site.school?.n?.trim() ? 'school' : 'flag', m.id);
     const route = walkFor(site);
     assert.ok(route?.stops.length >= 3 && route.stops.every(i => marks[i]?.n), m.id);
     assert.equal(new Set(route.stops).size, route.stops.length);
@@ -80,7 +80,7 @@ test('all 116 municipalities have one distinct map, an example and a walk with r
 });
 
 test('fieldwork identifies the map start independently of the example class', async () => {
-  for (const [id, label, icon] of [['tirol', 'Start', '🚩'], ['aldein', 'Schule', '🏫']]) {
+  for (const [id, label, icon] of [['tirol', 'Start', 'flag'], ['aldein', 'Schule', 'school']]) {
     const site = await siteAt(id), origin = walkStart(site);
     assert.equal(origin.label, label);
     assert.equal(origin.icon, icon);
@@ -178,7 +178,17 @@ test('local ideas survive shared links, including older links without a speech b
   assert.equal(mergeIdeas([item,old],decoded).length,2);
   assert.deepEqual(decodeCustom('not-a-link'),[]);
   assert.equal(mergeIdeas(Array.from({length:60},(_,x)=>({...old,x})),[]).length,MAX_IDEAS);
-  assert.deepEqual(TOPICS.flatMap(q=>q[3]).sort(),[...THEMES].sort());
+  assert.deepEqual(TOPICS.flatMap(q=>q[2]).sort(),[...THEMES].sort());
   const counts=countIdeas([{p:old},{p:item}], [{topic:'ai'}, {topic:'decisions'}]);
   assert.deepEqual([counts.nature, counts.decisions, counts.ai, counts.energy],[1,2,1,0]);
+});
+
+test('the example towns only propose what could really be built', async () => {
+  for (const {id, worldUrl} of Object.values(DEMOS)) {
+    const {plan} = JSON.parse(await readFile(new URL('../' + worldUrl, import.meta.url), 'utf8'));
+    for (const p of plan.places) {
+      assert.ok(!p.wild && p.theme !== 'fantasy', `${id}: ${p.name}`);
+      if (p.type === 'custom') assert.equal(p.shape, 'bridge', `${id}: ${p.name}`);
+    }
+  }
 });

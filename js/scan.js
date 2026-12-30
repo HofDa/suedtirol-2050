@@ -35,7 +35,7 @@ async function reader() {
 export async function scan({title, help, onData}) {
   const box = document.createElement('dialog'); box.className = 'scan'; document.body.append(box);
   box.innerHTML = `<h2>${esc(title)}</h2><p>${esc(help)}</p><div class="cam"><video playsinline muted></video><i></i><p class="wait"><span class="spinner"></span></p></div>
-    <p class="said" role="status"></p><ul class="got"></ul><div class="nav"><button type="button" class="btn ghost" id="flip" hidden>🔄 ${esc(t('sOther'))}</button><span class="grow"></span><button type="button" class="btn big" id="end">${esc(t('kPinClose'))}</button></div>`;
+    <p class="said" role="status"></p><ul class="got"></ul><div class="nav"><button type="button" class="btn ghost" id="flip" hidden>${esc(t('sOther'))}</button><span class="grow"></span><button type="button" class="btn big" id="end">${esc(t('kPinClose'))}</button></div>`;
   const video = box.querySelector('video'), said = box.querySelector('.said'), rows = new Collector(), before = new Set();
   let stream = null, open = true, cams = [], cam = -1;
   const stop = () => { stream?.getTracks().forEach(x => x.stop()); stream = null; };
@@ -70,7 +70,7 @@ export async function scan({title, help, onData}) {
             navigator.vibrate?.(60);
             if (a === true) { box.close(); break; }
             said.innerHTML = `<span class="${a.ok ? 'ok' : 'err'}">${esc(a.text)}</span>`;
-            if (a.ok) { box.querySelector('.cam').animate?.([{outline: '6px solid #3d8f62'}, {outline: '6px solid transparent'}], 900); box.querySelector('.got').insertAdjacentHTML('afterbegin', `<li>✓ ${esc(a.name || a.text)}</li>`); }
+            if (a.ok) { box.querySelector('.cam').animate?.([{outline: '6px solid #1f6f4a'}, {outline: '6px solid transparent'}], 900); box.querySelector('.got').insertAdjacentHTML('afterbegin', `<li>${esc(a.name || a.text)}</li>`); }
           }
         }
         await new Promise(r => setTimeout(r, 70));

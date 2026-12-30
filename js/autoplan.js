@@ -201,12 +201,12 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
   });
 
   addP({
-    district: 'd2', type: 'custom', shape: 'giant_tree', color: '#4f9a3f', wild: true, theme: 'fantasy',
-    name: L(lang, 'Begehbarer Wunderbaum', 'Albero gigante delle idee', 'Walk-in giant treehouse'),
-    description: L(lang, 'Hoch oben in den Ästen warten schattige Lesedecks, Aussichtspunkte und Nistplätze für Vögel.',
-      'Tra i rami si trovano terrazze per leggere all’ombra, belvedere e nidi per gli uccelli.',
-      'Shady reading decks, lookouts and bird nests perched high in the branches.'),
-    why: L(lang, 'Verbindet Fantasie, Natur und Schatten mitten im Ort.', 'Unisce fantasia, natura e ombra nel cuore del paese.', 'Blends imagination, nature and shade right in town.'),
+    district: 'd2', type: 'tree_house', theme: 'community',
+    name: L(lang, 'Baumhaus im Park', 'Casa sull’albero nel parco', 'Tree house in the park'),
+    description: L(lang, 'Kinder und eine Tischlerei bauen zusammen ein Baumhaus aus Holz von hier.',
+      'Bambini e falegnami costruiscono insieme una casa sull’albero con legno locale.',
+      'Children and a local joinery build a tree house together, using timber from nearby.'),
+    why: L(lang, 'Was man selbst baut, darauf passt man auf.', 'Di quello che si costruisce ci si prende cura.', 'People look after what they have built themselves.'),
     contributors: [NICKS[7]], anchor: aPark?.id || null,
   });
 
@@ -241,12 +241,12 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
       contributors: [NICKS[4], NICKS[6]], anchor: wRiver.id,
     });
     addP({
-      district: 'd3', type: 'custom', shape: 'floating_island', color: '#6ec486', wild: true, theme: 'fantasy',
-      name: L(lang, `Schwebender Bienengarten über ${riverName}`, `Giardino sospeso delle api`, `Floating bee garden`),
-      description: L(lang, 'Eine blühende Garteninsel schwebt über dem Wasser – ein Paradies für Wildbienen und Schmetterlinge.',
-        'Un’isola fiorita sospesa sull’acqua, paradiso per api selvatiche e farfalle.',
-        'A flowering island floating above the water—a haven for wild bees and butterflies.'),
-      why: L(lang, 'Fantasievolle grüne Oase ohne wertvolle Fläche zu verbrauchen.', 'Un’oasi verde creativa senza consumare suolo.', 'A playful green oasis without taking up ground space.'),
+      district: 'd3', type: 'flower_strip', theme: 'nature',
+      name: L(lang, `Blühstreifen an ${riverName}`, `Strisce fiorite lungo ${riverName}`, `Flower strips along ${riverName}`),
+      description: L(lang, 'Am Ufer wird nur zweimal im Jahr gemäht. Wildbienen finden dort vom Frühling bis zum Herbst Nahrung.',
+        'La riva si falcia solo due volte l’anno. Le api selvatiche vi trovano cibo dalla primavera all’autunno.',
+        'The bank is mown only twice a year, so wild bees find food there from spring to autumn.'),
+      why: L(lang, 'Ein Streifen am Rand nimmt niemandem Platz weg.', 'Una striscia lungo la riva non toglie spazio a nessuno.', 'A strip along the edge takes space from nobody.'),
       contributors: [NICKS[3]], anchor: wRiver.id,
     });
   } else {

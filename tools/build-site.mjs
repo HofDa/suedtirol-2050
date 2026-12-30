@@ -11,7 +11,8 @@ const json = file => JSON.parse(readFileSync(join(root, file), 'utf8'));
 const assets = new Set([
   '404.html', 'index.html', 'suedtirol.html', 'lehrer.html', 'unterricht.html', 'welt.html',
   'css/app.css', 'css/start.css', 'css/unterricht.css', 'css/welt.css',
-  'img/dorf.svg', 'img/zeichen.svg', 'img/vorschau.jpg',
+  'img/zeichen.svg', 'img/vorschau.jpg', 'img/tiere.webp', 'img/meran-heute.webp', 'img/meran-2050.webp',
+  'vendor/fonts/atkinson-next-latin.woff2', 'vendor/fonts/atkinson-next-latin-ext.woff2', 'vendor/fonts/OFL.txt',
   'vendor/jsqr.js', 'vendor/jsqr.LICENSE', 'vendor/three.js', 'vendor/three.LICENSE',
   'data/grid.json', 'data/dem.bin', 'data/inside.bin', 'data/gemeinden.json',
   'demo/beispiel-antworten.json', 'welten/index.json',

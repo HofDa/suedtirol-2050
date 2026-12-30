@@ -41,7 +41,7 @@
    {"id": "p12", "district": "d5", "type": "farm", "shape": "none", "color": null, "name": "Ladinische Bergbauernhöfe & Viles", "description": "Über 100 Hektar blühende Bergwiesen rund um Pinei, Ras und Costa sichern Heumilch, Käse und das historische Bild der Viles.", "why": "Bewahrt ladinische Baukultur und artenreiche Almwiesen.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 10"], "anchor": "a5"},
    {"id": "p13", "district": "d5", "type": "solar_field", "shape": "none", "color": null, "name": "Holz-Fernwärme & Solardächer Toblino", "description": "Solardächer auf allen Handwerksbetrieben in Toblino plus regionale Holz-Fernwärme und Wasserkraft liefern 100 % saubere Energie.", "why": "Klimaneutrale Energie für Seilbahnen, Hotels und Häuser.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 7"], "anchor": "a7"},
    {"id": "p14", "district": "d5", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Bezahlbare Holz-Viles für junge Enneberger", "description": "Neue, warme Wohnungen aus heimischem Holz halten junge Familien und Handwerker in ihrer ladinischen Heimat.", "why": "Damit St. Vigil ein lebendiges Dorf bleibt und kein reiner Ferienort.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦉 Uhu 2"], "anchor": "a14"},
-   {"id": "p15", "district": "d2", "type": "custom", "shape": "floating_island", "color": "#58b09c", "name": "Schwebender Murmeltier- & Fanes-Sagengarten", "description": "Eine grüne Holz-Plattform über dem Fanes-Park erzählt die berühmte ladinische Sage vom Reich der Fanes und erinnert an den Bund zwischen Mensch und Murmeltier.", "why": "Verbindet jahrhundertealte Sagen mit modernem Naturschutz.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2", "🦎 Salamander 4"], "anchor": "a20"}
+   {"id": "p15", "district": "d2", "type": "stage", "shape": "none", "color": null, "name": "Erzählplatz am Parkeingang", "description": "Auf Holzbänken erzählen Klassen die Fanes-Sage auf Ladinisch.", "why": "Eine Sprache bleibt lebendig, wenn man sie benutzt.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 2", "🦎 Salamander 4"], "anchor": "l11"}
   ],
   "energy": [{"source": "hydro", "share": 38}, {"source": "biomass", "share": 32}, {"source": "solar", "share": 24}, {"source": "heat_pump", "share": 6}],
   "tour": [
@@ -49,7 +49,7 @@
    {"place": "p4", "text": "Am UNESCO-Naturparkhaus Fanes-Sennes-Prags beginnt das vollkommen autofreie Rautal mit leisen E-Shuttles."},
    {"place": "p7", "text": "Elektrische Gondelbahnen schweben mit 100 % Berg-Ökostrom zum Kronplatz und hinüber nach Piculin."},
    {"place": "p10", "text": "Der glasklare Gebirgsbach Ega d'Al Plan rauscht durch blühende Uferparks und über 660 Hektar Schutzwald."},
-   {"place": "p15", "text": "Und im schwebenden Fanes-Sagengarten entdecken Kinder, wie Mensch und Natur im Einklang leben können."}
+   {"place": "p15", "text": "Und auf dem Erzählplatz am Parkeingang hören Kinder die Fanes-Sage auf Ladinisch."}
   ],
   "voices": [
    {"from": "🦅 Adler 5", "text": "Das ganze Tal bis Pederü nur noch mit E-Bus, Rad und zu Fuß – dann gehören die Berge wieder der Stille!"},

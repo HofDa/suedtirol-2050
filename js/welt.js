@@ -19,13 +19,18 @@ import {warmToday, warmFuture} from './warm.js';
 import {makeSky, lightAt} from './sky.js';
 import {Rig} from './move.js';
 import {Sound, Found, MiniMap, confetti, postcard, Recorder} from './play.js';
+import {sign, face, plainName, putSign, placeSigns} from './zeichen.js';
+import {ICON} from './prefabs.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const params = new URLSearchParams(location.search);
-const THEME_COLOR = {climate: '#3c8dd6', energy: '#f2b630', mobility: '#e8725f', community: '#e98aa6', democracy: '#2f8f8b', digital: '#4b4fa8', nature: '#4f9a3f', food: '#d65a4a', housing: '#a77b4f', work: '#7a8a99', culture: '#9a6cc2', fantasy: '#c45ad6'};
+const THEME_COLOR = {climate: '#2f7fb5', energy: '#b87a08', mobility: '#cf5a46', community: '#bf5a80', democracy: '#2b8580', digital: '#4b55a0', nature: '#3f8a4a', food: '#b9493c', housing: '#94683f', work: '#62727f', culture: '#8158a8', fantasy: '#a44fb5'};
+const swatch = th => `<i class="sw" style="background:${THEME_COLOR[th]}"></i>`;
+// who had an idea: the animal as a small portrait with its name
+const people = list => list.map(n => `<span class="kid">${face(n)}${esc(plainName(n))}</span>`).join(' ');
+const closeX = () => `<button type="button" class="x" aria-label="${esc(t('wClose'))}">${sign('close')}</button>`;
 const SPEECH = {de: 'de-DE', it: 'it-IT', en: 'en-GB'};
-const RIDE_ICON = {tram: '🚋', cabin: '🚠', bus: '🚌', bike: '🚲', car: '🚗'};
 const quiet = params.has('ruhig') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -36,7 +41,7 @@ let workshopIdea = null, buildMode = false, buildIdx = 0, savedCustom = [], hori
 let curWeather = 'sunny', snowTarget = 0, snowCur = 0, compareOn = false, scrubU = 1, recAutoTimer = 0, dayCycle = false;
 const sound = new Sound(), recorder = new Recorder(), markers = [];
 const WEATHERS = ['sunny', 'cloudy', 'rain', 'snow'];
-const W_ICON = {sunny: '☀️', cloudy: '⛅', rain: '🌧️', snow: '❄️'};
+const W_ICON = {sunny: 'sun', cloudy: 'cloud', rain: 'rain', snow: 'snow'}, W_TEXT = {sunny: 'wWeatherSunny', cloudy: 'wWeatherCloudy', rain: 'wWeatherRain', snow: 'wWeatherSnow'};
 const demo = demoFor(params.get('ort'));
 const liveE = params.has('E') ? Number(params.get('E')) : NaN, liveN = params.has('N') ? Number(params.get('N')) : NaN;
 const linked = /^#plan=([jz][\w-]+)/.exec(location.hash)?.[1] || null; // a whole world inside the link
@@ -46,29 +51,30 @@ const incomingIdeas = /[#&]ideen=([^&]*)/.exec(location.hash);
 const isAuto2050 = isLiveSpot && params.get('auto') === '1';
 
 const BUILD_PALETTE = [
-  {type: 'cooling_fountain', icon: '⛲', theme: 'climate', de: 'Wasserspiel', it: 'Fontana fresca', en: 'Cooling fountain'},
-  {type: 'park', icon: '🌳', theme: 'nature', de: 'Schattenpark', it: 'Parco verde', en: 'Shade park'},
-  {type: 'tree_house', icon: '🌿', theme: 'housing', de: 'Baumhaus', it: 'Casa sull’albero', en: 'Tree house'},
-  {type: 'wind_turbine', icon: '💨', theme: 'energy', de: 'Windrad', it: 'Pala eolica', en: 'Wind turbine'},
-  {type: 'solar_field', icon: '☀️', theme: 'energy', de: 'Solarpark', it: 'Parco solare', en: 'Solar park'},
-  {type: 'swimming_pond', icon: '🏊', theme: 'climate', de: 'Badeteich', it: 'Laghetto balneare', en: 'Swim pond'},
-  {type: 'community_garden', icon: '🥕', theme: 'food', de: 'Schulgarten', it: 'Orto condiviso', en: 'Garden'},
-  {type: 'skate_park', icon: '🛹', theme: 'culture', de: 'Skatepark', it: 'Skatepark', en: 'Skate park'},
-  {type: 'youth_center', icon: '🎵', theme: 'community', de: 'Jugendtreff', it: 'Spazio giovani', en: 'Youth hub'},
-  {type: 'council_circle', icon: '🗳️', theme: 'democracy', de: 'Rat der Kinder', it: 'Consiglio', en: 'Council circle'},
-  {type: 'neighbour_help', icon: '🫶', theme: 'community', de: 'Helfen & teilen', it: 'Aiuto tra vicini', en: 'Help & share'},
-  {type: 'digital_lab', icon: '🤖', theme: 'digital', de: 'KI-Werkstatt', it: 'Laboratorio IA', en: 'AI workshop'},
-  {type: 'multigenerational_house', icon: '🏡', theme: 'housing', de: 'Holzhaus', it: 'Casa in legno', en: 'Timber home'},
-  {type: 'custom', shape: 'floating_island', color: '#6ec486', wild: true, icon: '🏝️', theme: 'fantasy', de: 'Schwebegarten', it: 'Isola volante', en: 'Floating island'},
-  {type: 'custom', shape: 'giant_tree', color: '#4f9a3f', wild: true, icon: '🌲', theme: 'fantasy', de: 'Wunderbaum', it: 'Albero gigante', en: 'Giant tree'},
+  {type: 'cooling_fountain', theme: 'climate', de: 'Wasserspiel', it: 'Fontana fresca', en: 'Cooling fountain'},
+  {type: 'park', theme: 'nature', de: 'Schattenpark', it: 'Parco verde', en: 'Shade park'},
+  {type: 'tree_house', theme: 'housing', de: 'Baumhaus', it: 'Casa sull’albero', en: 'Tree house'},
+  {type: 'wind_turbine', theme: 'energy', de: 'Windrad', it: 'Pala eolica', en: 'Wind turbine'},
+  {type: 'solar_field', theme: 'energy', de: 'Solarpark', it: 'Parco solare', en: 'Solar park'},
+  {type: 'swimming_pond', theme: 'climate', de: 'Badeteich', it: 'Laghetto balneare', en: 'Swim pond'},
+  {type: 'community_garden', theme: 'food', de: 'Schulgarten', it: 'Orto condiviso', en: 'Garden'},
+  {type: 'skate_park', theme: 'culture', de: 'Skatepark', it: 'Skatepark', en: 'Skate park'},
+  {type: 'youth_center', theme: 'community', de: 'Jugendtreff', it: 'Spazio giovani', en: 'Youth hub'},
+  {type: 'council_circle', theme: 'democracy', de: 'Rat der Kinder', it: 'Consiglio', en: 'Council circle'},
+  {type: 'neighbour_help', theme: 'community', de: 'Helfen & teilen', it: 'Aiuto tra vicini', en: 'Help & share'},
+  {type: 'digital_lab', theme: 'digital', de: 'KI-Werkstatt', it: 'Laboratorio IA', en: 'AI workshop'},
+  {type: 'multigenerational_house', theme: 'housing', de: 'Holzhaus', it: 'Casa in legno', en: 'Timber home'},
+  {type: 'custom', shape: 'floating_island', color: '#6ec486', wild: true, icon: 'islet', theme: 'fantasy', de: 'Schwebegarten', it: 'Isola volante', en: 'Floating island'},
+  {type: 'custom', shape: 'giant_tree', color: '#4f9a3f', wild: true, icon: 'tree', theme: 'fantasy', de: 'Wunderbaum', it: 'Albero gigante', en: 'Giant tree'},
 ];
+const paletteSign = b => sign(b.icon || ICON[b.type] || 'star');
 // phones and small tablets get a lighter world
 const touch = matchMedia('(pointer: coarse)').matches;
 const openToday = startsToday(params, location.hash);
 const isDemo = !isLiveSpot && !params.get('k') && !params.has('lokal') && !params.has('datei') && !linked && !klasse;
 const lite = params.has('lite') || (touch && Math.min(screen.width, screen.height) < 820) || (navigator.deviceMemory && navigator.deviceMemory < 4);
 
-applyTexts();
+applyTexts(); placeSigns();
 langSwitch($('langs'), () => { applyTexts(); heute?.relabel(); relabelStart(); paintEra(); if (!$('panel').hidden) paintPanel(); paintThemes(); paintFound(); paintImpact(); paintTitles(); makeHorizon(); if (buildMode) paintBuilder(); if (card) card.refresh(); hint(); });
 
 // ---------- load ----------
@@ -116,8 +122,7 @@ async function main() {
   plan = checked.plan;
   bundle.plan = plan; // Only the validated fields may travel in a class-model link.
   document.title = `${plan.title} · ${t('appName')}`;
-  $('title').textContent = plan.title; $('tagline').textContent = plan.tagline;
-
+  $('title').textContent = plan.title;
 
   // Compile while the larger site snapshot is still transferring/parsing.
   if (canRender && (earlyDemo || isLiveSpot)) {
@@ -141,8 +146,6 @@ async function main() {
       bundle = synthesize2050Plan(site, bundle.place, lang);
       plan = bundle.plan;
       exploreOnly = false;
-      document.title = `${plan.title} · ${t('appName')}`;
-      $('title').textContent = plan.title; $('tagline').textContent = plan.tagline;
     }
   } else {
     const {loadSite} = await import('./store.js');
@@ -180,11 +183,8 @@ async function main() {
   world = buildWorld(plan, bundle.place, dem, {site, terrain, lite, deferFuture});
   found = new Found(params.get('k') || plan.title, world.places.map(q => q.p.id));
   setup();
-  if (site && (isLiveSpot || isDemo)) {
-    $('planBtn').href = activityLinks().project;
-    $('planBtn').hidden = false;
-  }
-  if (exploreOnly) { $('foundBtn').hidden = true; $('tourBtn').hidden = true; }
+  if (exploreOnly) { $('foundBtn').hidden = true; $('themeBtn').hidden = true; }
+  if (exploreOnly || !plan.tour.length) $('tourBtn').hidden = true;
   paintThemes(); paintFound(); paintTitles(); makeMarkers();
   restoreCustomIdeas();
   const discoveries = world.site && startToday();
@@ -308,13 +308,14 @@ function paintEra() {
   $('era').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', compareOn ? b.dataset.e === 'compare' : b.dataset.e === era));
   const now = !compareOn && era === 'today'; document.body.classList.toggle('today', now);
   if (plan && site) {
-    const example = isDemo || isAuto2050;
-    $('title').textContent = now ? t('wBrixenToday', {o: townName()}) : exploreOnly ? t('wsSketch') : plan.title;
-    $('tagline').textContent = now ? x('todaySub') : exploreOnly ? t('wsSketchHint') : (example ? x('example') + ' · ' : '') + plan.tagline;
-    document.title = $('title').textContent + ' · ' + t('appName');
+    // an example is named after its town and says that nobody has planned it
+    const example = isDemo || isAuto2050, note = now ? '' : exploreOnly ? t('wsSketchHint') : example ? t('wExampleNote') : plan.tagline;
+    $('title').textContent = now || example || exploreOnly ? townName() : plan.title;
+    $('tagline').textContent = note; $('tagline').hidden = !note;
+    document.title = `${$('title').textContent} · ${now ? t('wToday') : '2050'} · ${t('appName')}`;
     if (!$('panel').hidden) paintPanel();
   }
-  syncHeaderRight();
+  syncHead();
 }
 function toggleCompare(on) {
   if (!world?.site) return;
@@ -397,13 +398,13 @@ function setup() {
   };
   picture.onTier = applyTier; applyTier(picture.T);
   rig = new Rig({camera, canvas: $('c'), world, scene, stick: $('stick'), onMode: modeChanged}); controls = rig.controls;
-  addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? 62 : 50; camera.updateProjectionMatrix(); picture.resize(innerWidth, innerHeight); mini?.resize(); syncHeaderRight(); });
+  addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? 62 : 50; camera.updateProjectionMatrix(); picture.resize(innerWidth, innerHeight); mini?.resize(); syncHead(); });
   if (innerWidth < innerHeight) { camera.fov = 62; camera.updateProjectionMatrix(); }
   // dynamic weather particles (switches seamlessly between rain streaks, snowflakes, and off)
   curWeather = plan.setting.weather || 'sunny';
   snowTarget = snowCur = plan.setting.season === 'winter' || curWeather === 'snow' ? 1 : 0;
   if (curWeather === 'rain' || curWeather === 'snow') applyWeatherParticles(curWeather);
-  $('weatherBtn').textContent = W_ICON[curWeather] || '☀️';
+  paintWeather();
   // glowing ground ring shown while hovering in 3D Idea Builder mode
   buildRing = new THREE.Group();
   const rOuter = new THREE.Mesh(new THREE.RingGeometry(5.2, 7.0, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({color: '#e8725f', transparent: true, opacity: .88, side: THREE.DoubleSide, depthWrite: false}));
@@ -419,8 +420,9 @@ function setup() {
   $('time').addEventListener('input', e => { setCycle(false); setTime(+e.target.value, true); });
   $('timeBtn').onclick = () => { setCycle(false); setTime([7, 10.5, 15, 19, 21.5].find(h => h > hour + .4) ?? 7); };
   $('cycleBtn').onclick = () => setCycle(!dayCycle);
-  $('weatherBtn').onclick = () => setWeather(WEATHERS[(WEATHERS.indexOf(curWeather) + 1) % WEATHERS.length], true);
-  $('photo').onclick = photo;
+  $('weatherBtn').onclick = () => setWeather(WEATHERS[(WEATHERS.indexOf(curWeather) + 1) % WEATHERS.length]);
+  $('moreBtn').onclick = () => openMore($('more').hidden);
+  $('photo').onclick = () => { openMore(false); photo(); };
   $('recBtn').onclick = () => {
     if (recorder.active) { recorder.stop(); return; }
     const o = $('recMenu').hidden; $('recMenu').hidden = !o; $('recBtn').setAttribute('aria-expanded', o);
@@ -435,9 +437,9 @@ function setup() {
     $('mapBtn').setAttribute('aria-pressed', !$('mini').hidden);
     ensureMiniMap();
   };
-  $('soundBtn').onclick = () => { const on = sound.toggle(); $('soundBtn').setAttribute('aria-pressed', on); $('soundBtn').textContent = on ? '🔊' : '🔈'; if (on) sound.bell(); };
-  $('themeBtn').onclick = () => { $('impactPop').hidden = true; $('impactBtn').setAttribute('aria-expanded', false); const o = $('themes').hidden; $('themes').hidden = !o; $('themeBtn').setAttribute('aria-expanded', o); };
-  $('impactBtn').onclick = () => { $('themes').hidden = true; $('themeBtn').setAttribute('aria-expanded', false); const o = $('impactPop').hidden; $('impactPop').hidden = !o; $('impactBtn').setAttribute('aria-expanded', o); if (o) paintImpact(); };
+  $('soundBtn').onclick = () => { const on = sound.toggle(); $('soundBtn').setAttribute('aria-pressed', on); if (on) sound.bell(); };
+  $('themeBtn').onclick = () => { const o = $('themes').hidden; closePops(); $('themes').hidden = !o; $('themeBtn').setAttribute('aria-expanded', o); syncHead(); };
+  $('impactBtn').onclick = () => { const o = $('impactPop').hidden; closePops(); $('impactPop').hidden = !o; $('impactBtn').setAttribute('aria-expanded', o); if (o) paintImpact(); syncHead(); };
   $('buildBtn').onclick = () => toggleBuilder(!buildMode);
   $('foundBtn').onclick = nextIdea;
   $('tourBtn').onclick = () => tour ? endTour() : startTour();
@@ -450,10 +452,15 @@ function setup() {
   });
   addEventListener('keydown', e => {
     if (e.target.closest?.('input, textarea')) return;
-    if (e.key === 'Escape') { heute?.closed(); if (buildMode) toggleBuilder(false); if (compareOn) toggleCompare(false); $('recMenu').hidden = true; $('impactPop').hidden = true; $('impactBtn').setAttribute('aria-expanded', false); if (tour) endTour(); closeCard(); bubble(null); togglePanel(false); }
+    if (e.key === 'Escape') { heute?.closed(); if (buildMode) toggleBuilder(false); if (compareOn) toggleCompare(false); openMore(false); closePops(); if (tour) endTour(); closeCard(); bubble(null); togglePanel(false); }
     const m = {1: 'orbit', 2: 'walk', 3: 'fly', 4: 'ride'}[e.key]; if (m) setMode(m);
     if (e.key === 'm' && world.site) $('mapBtn').click(); if (e.key === 'n') era === 'today' ? heute?.next() : nextIdea();
   });
+}
+
+function openMore(on) { $('more').hidden = !on; $('moreBtn').setAttribute('aria-expanded', on); if (!on) { $('recMenu').hidden = true; $('recBtn').setAttribute('aria-expanded', false); } }
+function closePops() {
+  $('themes').hidden = $('impactPop').hidden = true; $('themeBtn').setAttribute('aria-expanded', false); $('impactBtn').setAttribute('aria-expanded', false); syncHead();
 }
 
 // Small touch screens start with the map hidden. Build it only on first use.
@@ -478,24 +485,24 @@ function applyWeatherParticles(w) {
   weather.material.uniforms.uK.value.set(snow ? 2.6 : 30, snow ? 1.4 : .12, snow ? 280 : 190, snow ? .85 : .32);
 }
 
-function setWeather(w, announce = false) {
+function setWeather(w) {
   if (!WEATHERS.includes(w)) return;
   curWeather = w;
   sky.userData.u.cov.value = {sunny: .40, cloudy: .74, rain: .90, snow: .85}[w] ?? .40;
   snowTarget = w === 'snow' || plan.setting.season === 'winter' ? 1 : 0;
   if (w === 'rain' || w === 'snow') applyWeatherParticles(w);
   else if (weather) weather.visible = false;
-  $('weatherBtn').textContent = W_ICON[w];
+  paintWeather();
   applyTime(hour);
-  if (announce) toast(t({sunny: 'wWeatherSunny', cloudy: 'wWeatherCloudy', rain: 'wWeatherRain', snow: 'wWeatherSnow'}[w]), 3500);
 }
+function paintWeather() { putSign($('weatherBtn'), W_ICON[curWeather] || 'sun'); $('weatherBtn').querySelector('small').textContent = t(W_TEXT[curWeather] || 'wWeatherSunny'); }
 
 // ---------- classroom WebM video exporter ----------
 function startRecording({autoFilm = false} = {}) {
-  $('recMenu').hidden = true; $('recBtn').setAttribute('aria-expanded', false);
+  openMore(false);
   if (!Recorder.supported()) { toast(t('wVideoNoSup'), 5000); return; }
   if (buildMode) toggleBuilder(false);
-  closeCard(); togglePanel(false); $('themes').hidden = true; $('impactPop').hidden = true;
+  closeCard(); togglePanel(false); closePops();
   clearTimeout(recAutoTimer);
   const label = site?.name || bundle.place?.name || plan.title;
   const ok = recorder.start(picture.renderer.domElement, {
@@ -530,7 +537,7 @@ function setCycle(on) {
   dayCycle = Boolean(on);
   timeTween = null;
   $('cycleBtn').setAttribute('aria-pressed', dayCycle);
-  $('cycleBtn').textContent = dayCycle ? '⏸️' : '▶️';
+  putSign($('cycleBtn'), dayCycle ? 'pause' : 'play');
   if (dayCycle) toast(t('wCycleOn'), 3500);
 }
 let timeTween = null;
@@ -549,7 +556,7 @@ function applyTime(h) {
   K.hazeCol.copy(L.haze); K.sunCol.copy(L.sunCol); K.sunDir.copy(L.dir); K.exposure = L.exposure; K.night = L.night; K.bloom = .11 + L.night * .56 + L.gold * .12; K.haze = {rain: 2.4, snow: 2.1, cloudy: 1.5}[curWeather] || 1;
   world.setLight({dir: L.light, sky: L.sky, sunCol: L.sun, sunAmt: L.sunAmt * .26, day: L.day, night: L.night, amb: L.hemiSky.clone().multiplyScalar(L.hemiAmt * .3)});
   const x = h % 24, hh = Math.floor(x), mm = Math.floor((x - hh) * 60 / 15) * 15;
-  $('clock').textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; $('timeBtn').textContent = L.night > .6 ? '🌙' : L.gold > .5 ? (x < 12 ? '🌅' : '🌇') : '☀️';
+  $('clock').textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; const lamp = L.night > .6 ? 'moon' : 'sun'; if ($('timeBtn').dataset.sg !== lamp || !$('timeBtn').firstChild) putSign($('timeBtn'), lamp);
   document.body.classList.toggle('night', L.night > .5); shadowDirty = true;
 }
 
@@ -572,21 +579,21 @@ function setMode(m, opts = {}) {
 function modeChanged(m) {
   $('modes').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
   document.body.dataset.mode = m; $('stick').hidden = !touch || (m !== 'walk' && m !== 'fly'); shadowDirty = true;
-  if (m === 'ride') toast(`${RIDE_ICON[rig.rideKind]} ${pick(RIDE_INFO[rig.rideKind])} · ${t('wRideHelp')}`, 6000); else hint();
+  if (m === 'ride') toast(`${pick(RIDE_INFO[rig.rideKind])}. ${t('wRideHelp')}`, 6000); else hint();
 }
 
 // ---------- markers ----------
 function addMarker(cls, icon, label, color, onclick, extra) {
   const el = document.createElement('button'); el.className = 'mk ' + cls; el.type = 'button';
   if (color) el.style.setProperty('--ring', color);
-  el.innerHTML = `<span class="lb">${esc(label)}</span><span class="ic">${icon}</span><span class="tip"></span>`; el.setAttribute('aria-label', label); el.onclick = onclick;
+  el.innerHTML = `<span class="lb">${esc(label)}</span><span class="ic">${sign(icon)}</span><span class="tip"></span>`; el.setAttribute('aria-label', label); el.onclick = onclick;
   const m = {el, label, labelLen: label.length, ...extra}; el.addEventListener('pointerenter', () => { hoverMk = m; }); el.addEventListener('pointerleave', () => { if (hoverMk === m) hoverMk = null; });
   $('markers').append(el); markers.push(m); return m;
 }
 function addPlaceMarker(pl) {
-  return addMarker((pl.p.wild ? 'wild' : '') + (found.has(pl.p.id) ? ' seen' : ''), pl.icon, pl.p.name, THEME_COLOR[pl.p.theme] || '#2f7d55', () => openPlace(pl), {pl, pos: new THREE.Vector3(pl.copies[0].x, pl.top + 4, pl.copies[0].z)});
+  return addMarker(found.has(pl.p.id) ? 'seen' : '', pl.icon, pl.p.name, THEME_COLOR[pl.p.theme] || '#3f8a4a', () => openPlace(pl), {pl, pos: new THREE.Vector3(pl.copies[0].x, pl.top + 4, pl.copies[0].z)});
 }
-function startLabel({label, name}) { return name ? label + ' · ' + name : label; }
+function startLabel({label, name}) { return name ? label + ', ' + name : label; }
 function relabelStart() {
   const m = markers.find(m => m.origin);
   if (!m) return;
@@ -612,7 +619,7 @@ function makeMarkers() {
 // what there is to discover today, with the walk past it
 async function startToday() {
   const {Today} = await import('./heute.js');
-  heute = new Today({world, site, quiet}, {addMarker, toast, speak: text => speak(text, lang), setEra, painted: syncHeaderRight, overview: () => { if (rig.mode !== 'orbit') setMode('orbit'); overview(); }, confetti: () => confetti(true),
+  heute = new Today({world, site, quiet}, {addMarker, toast, speak: text => speak(text, lang), setEra, painted: syncHead, overview: () => { if (rig.mode !== 'orbit') setMode('orbit'); overview(); }, confetti: () => confetti(true),
     showCard: (html, extra, about) => { card = about; showCard(html, extra); }, closeCard,
     fly: pl => { if (rig.mode === 'orbit') focusPlace(pl); else if (rig.mode === 'walk') rig.set('walk', {place: pl}); }, look: () => rig.mode === 'orbit' ? controls.target : camera.position,
     workshop: startWorkshop, sheetHref: () => activityLinks().walk});
@@ -620,15 +627,12 @@ async function startToday() {
 }
 
 // ---------- 3D horizon signposts to neighbouring South Tyrol municipalities ----------
-let headerRight = 580, pillsRight = 470, pillsLow = 126, sideRect;
-function syncHeaderRight() {
+// Labels keep out of the panel in the corner and the buttons on the right.
+let headBox = {right: 0, bottom: 0}, sideRect;
+function syncHead() {
   // Read once per layout change. Map labels move every frame.
-  sideRect = $('side').getBoundingClientRect();
-  headerRight = Math.min(innerWidth - 80, ($('head')?.querySelector('.titlebox')?.getBoundingClientRect().right || 580) + 16);
-  const pills = document.body.classList.contains('today') ? [...$('heute').children].map(q => q.getBoundingClientRect()).filter(q => q.width) : [];
-  pillsRight = pills.length ? Math.max(...pills.map(q => q.right)) + 12 : 470;
-  pillsLow = pills.length ? Math.max(...pills.map(q => q.bottom)) + 20 : 126;
-  document.documentElement.style.setProperty('--low', `${pillsLow - 14}px`);
+  sideRect = $('side').getBoundingClientRect(); headBox = $('head').getBoundingClientRect();
+  document.documentElement.style.setProperty('--low', `${Math.round(headBox.bottom)}px`);
 }
 function shortTown(m, l) {
   const s = l === 'it' ? (m.it || m.de) : m.de;
@@ -638,7 +642,7 @@ function makeHorizon() {
   const box = $('horizon'); if (!box) return;
   box.innerHTML = ''; horizonItems = [];
   if (!world?.site || !neighbors.length) return;
-  syncHeaderRight();
+  syncHead();
   const R_HZ = 3800, baseY = world.H(0, 0);
   for (const {m, d, dx, dz} of neighbors) {
     const len = Math.hypot(dx, dz) || 1, hx = dx / len * R_HZ, hz = dz / len * R_HZ;
@@ -647,10 +651,10 @@ function makeHorizon() {
     const href = m.demo ? `welt.html?ort=${m.demo}&heute=1` : `welt.html?${new URLSearchParams({E: String(m.E), N: String(m.N), name: full, heute: '1'})}`;
     const el = document.createElement('a');
     el.className = 'hz'; el.href = href; el.title = full;
-    el.innerHTML = `${m.demo ? '✨' : '🏔️'} ${esc(lbl)}<small>${(d / 1000).toFixed(0)} km</small>`;
+    el.innerHTML = `${esc(lbl)} <small>${(d / 1000).toFixed(0)} km</small>`;
     el.style.display = 'none';
     box.append(el);
-    horizonItems.push({el, pos: new THREE.Vector3(hx, hy, hz), w: Math.min(180, lbl.length * 7.2 + 66), shown: false});
+    horizonItems.push({el, pos: new THREE.Vector3(hx, hy, hz), w: Math.min(180, lbl.length * 7.6 + 48), shown: false});
   }
 }
 const hzDir = new THREE.Vector3(), camFwd = new THREE.Vector3();
@@ -667,7 +671,7 @@ function placeHorizon() {
     const sx = (v3.x * .5 + .5) * W;
     let sy = (-v3.y * .5 + .5) * Hh;
     if (sy < 24) sy = 24;
-    const topLeftClash = (sy < pillsLow && sx - h.w * .5 < pillsRight) || (sy < 72 && sx - h.w * .5 < headerRight);
+    const topLeftClash = sy < headBox.bottom + 18 && sx - h.w * .5 < headBox.right + 12;
     const onScreen = v3.z < 1 && sx - h.w * .5 > 14 && sx + h.w * .5 < W - 66 && sy >= 20 && sy < Hh - 140 && !topLeftClash;
     const b = [sx - h.w * .5, sy - 14, sx + h.w * .5, sy + 14];
     const clash = boxes.some(q => b[0] < q[2] + 8 && b[2] + 8 > q[0] && b[1] < q[3] + 6 && b[3] + 6 > q[1]);
@@ -680,16 +684,14 @@ function placeHorizon() {
 }
 
 // ---------- a discussion starter based on the actual map ----------
-function paintImpact(bump = false) {
+function paintImpact() {
   if (!world) return;
-  if (bump) { $('impactBtn').classList.remove('bump'); void $('impactBtn').offsetWidth; $('impactBtn').classList.add('bump'); }
   const pop = $('impactPop');
   if (pop.hidden) return;
   const counts = countIdeas(world.places, plan.agreements), max = Math.max(1, ...Object.values(counts));
   pop.innerHTML = `<h3>${esc(t('wImpactTitle'))}</h3>
-    ${TOPICS.map(([key, icon, label]) => `<div class="imp-row"><div class="imp-head"><span>${icon} ${esc(t(label))}</span><b>${counts[key]}</b></div>
-      <div class="imp-bar"><i style="width:${100 * counts[key] / max}%;background:var(--green)"></i></div></div>`).join('')}
-    <p class="imp-tip">${esc(t('wImpactTip'))}</p><p class="imp-note">${esc(t('wImpactNote'))}</p>`;
+    <table>${TOPICS.map(([key, label]) => `<tr><th scope="row">${esc(t(label))}</th><td><i style="width:${100 * counts[key] / max}%"></i></td><td>${counts[key]}</td></tr>`).join('')}</table>
+    <p>${esc(t('wImpactTip'))}</p><p class="muted small">${esc(t('wImpactNote'))}</p>`;
 }
 
 // ---------- live interactive 3D idea builder ----------
@@ -734,7 +736,7 @@ function addIdea(item) {
   addPlaceMarker(pl);
   savedCustom.push(item);
   saveCustomIdeas();
-  confetti(); sound.ding(); shadowDirty = true; paintThemes(); paintImpact(true);
+  confetti(); sound.ding(); shadowDirty = true; paintThemes(); paintImpact();
   return pl;
 }
 function ideaHash(planToken) {
@@ -783,7 +785,7 @@ function toggleBuilder(on) {
   if (buildMode) {
     if (tour) endTour(true);
     if (compareOn) toggleCompare(false);
-    closeCard(); togglePanel(false); $('themes').hidden = true; $('impactPop').hidden = true; $('impactBtn').setAttribute('aria-expanded', false);
+    closeCard(); togglePanel(false); closePops(); openMore(false);
     if (era === 'today') setEra('future', true);
     if (rig.mode === 'fly' || rig.mode === 'ride') setMode('orbit', {ms: 300});
     paintBuilder();
@@ -794,15 +796,15 @@ function paintBuilder() {
   const portable = !linked && (params.has('lokal') || params.has('datei'));
   const prevName = el.querySelector('#bName')?.value || '';
   const prevWhy = el.querySelector('#bWhy')?.value || '';
-  el.innerHTML = `<button type="button" class="round x" aria-label="${esc(t('wClose'))}">✕</button>
-    <h2>➕ ${esc(t('wBuildTitle'))}</h2>
-    ${workshopIdea ? `<p class="note">${esc(workshopIdea.name)} · ${esc(workshopIdea.problem)}</p>` : ''}
+  el.innerHTML = `${closeX()}
+    <h2>${esc(t('wBuildTitle'))}</h2>
+    <p class="b-tip" id="bTip">${esc(t('wBuildPick'))}</p>
+    ${workshopIdea ? `<p class="note"><b>${esc(workshopIdea.name)}</b> ${esc(workshopIdea.problem)}</p>` : ''}
     <button type="button" class="btn small sec" id="bEdit" hidden></button>
-    <div class="b-grid">${BUILD_PALETTE.map((b, i) => `<button type="button" class="b-item" data-i="${i}" aria-pressed="${i === buildIdx}"><b>${b.icon}</b><span>${esc(pick(b))}</span></button>`).join('')}</div>
+    <div class="b-grid">${BUILD_PALETTE.map((b, i) => `<button type="button" class="b-item" data-i="${i}" aria-pressed="${i === buildIdx}">${paletteSign(b)}<span>${esc(pick(b))}</span></button>`).join('')}</div>
     <input type="text" class="t" id="bName" aria-label="${esc(t('wBuildName'))}" maxlength="64" placeholder="${esc(t('wBuildName'))}" value="${esc(prevName)}">
     <input type="text" class="t" id="bWhy" aria-label="${esc(t('wBuildWhy'))}" maxlength="260" placeholder="${esc(t('wBuildWhy'))}" value="${esc(prevWhy)}">
-    <p class="b-tip" id="bTip">👆 ${esc(t('wBuildPick'))}</p>
-    ${savedCustom.length ? `<div class="b-acts"><small>✨ ${esc(t('wBuildCount', {n: savedCustom.length}))}</small><button type="button" class="btn small ghost" id="bUndo">↩️ ${esc(t('wBuildUndo'))}</button><button type="button" class="btn small sec" id="bShare">🔗 ${esc(t(portable ? 'wsModelShare' : 'wBuildShare'))}</button></div>` : ''}`;
+    ${savedCustom.length ? `<div class="b-acts"><small>${esc(t('wBuildCount', {n: savedCustom.length}))}</small><button type="button" class="btn small ghost" id="bUndo">${esc(t('wBuildUndo'))}</button><button type="button" class="btn small sec" id="bShare">${esc(t(portable ? 'wsModelShare' : 'wBuildShare'))}</button></div>` : ''}`;
   el.querySelector('.x').onclick = () => toggleBuilder(false);
   const edit = el.querySelector('#bEdit'), grid = el.querySelector('.b-grid');
   el.scrollTop = 0;
@@ -816,7 +818,7 @@ function paintBuilder() {
     el.querySelectorAll('.b-item').forEach((x, idx) => x.setAttribute('aria-pressed', idx === buildIdx));
     if (matchMedia('(max-width: 720px), (max-height: 640px)').matches) {
       // Keep space for placing the model and for editing its name on a phone.
-      edit.textContent = BUILD_PALETTE[buildIdx].icon + ' ' + pick(BUILD_PALETTE[buildIdx]) + ' · ' + t('wBuildEdit');
+      edit.innerHTML = `${paletteSign(BUILD_PALETTE[buildIdx])} ${esc(pick(BUILD_PALETTE[buildIdx]))}, ${esc(t('wBuildEdit'))}`;
       grid.hidden = true; edit.hidden = false; el.scrollTop = 0;
       edit.focus({preventScroll: true});
     }
@@ -860,9 +862,9 @@ function placeUserIdea(x, z) {
     x: +x.toFixed(1), z: +z.toFixed(1),
     type: P.type, shape: P.shape || 'none', color: P.color || null, wild: Boolean(P.wild), theme: P.theme,
     name: nameIn || label,
-    description: `${P.icon} ${nameIn || label} – ${t('wYou')}.`,
+    description: nameIn && nameIn !== label ? `${label}, ${t('wsLocal')}` : t('wsLocal'),
     why: whyIn,
-    contributors: [`✨ ${t('wYou')}`],
+    contributors: [t('wsLocal')],
   };
   if (workshopIdea && whyIn) {
     item.strategy = localStrategy(item.id, workshopIdea.name, workshopIdea.problem, whyIn);
@@ -885,7 +887,7 @@ function removeUserIdea(pl) {
   if (mi >= 0) { markers[mi].el.remove(); markers.splice(mi, 1); }
   savedCustom = savedCustom.filter(x => x.id !== pl.p.id);
   saveCustomIdeas();
-  closeCard(); shadowDirty = true; paintThemes(); paintImpact(true);
+  closeCard(); shadowDirty = true; paintThemes(); paintImpact();
   if (!$('panel').hidden) paintPanel();
 }
 const v3 = new THREE.Vector3();
@@ -922,7 +924,7 @@ function placeMarkers() {
       const b = [cx - half, top, cx + half, bottom];
       const clash = labelBoxes.some(q => b[0] < q[2] + 6 && b[2] + 6 > q[0] && top < q[3] + 4 && bottom + 4 > q[1])
         || visible.some(v => v.m !== m && !v.dimmed && v.sx > b[0] - 16 && v.sx < b[2] + 16 && v.sy > top && v.sy < bottom + 44);
-      if (showLabel || (!clash && top > (b[0] < pillsRight ? pillsLow : 68) && bottom < Hh - 76 && sx > 4 && sx < right)) {
+      if (showLabel || (!clash && top > (b[0] < headBox.right + 12 ? headBox.bottom + 6 : 10) && bottom < Hh - 76 && sx > 4 && sx < right)) {
         const shift = Math.round((cx - sx) / s);
         if (m.shift !== shift) { m.el.style.setProperty('--shift', shift + 'px'); m.shift = shift; }
         showLabel = true;
@@ -945,7 +947,7 @@ function bubble(k) {
   // two pupils with one strategy share it out: one tells the plan, the other what it is against
   const says = p.strategy ? (q.n % 2 ? p.strategy.problem : p.strategy.text) : k.long ? p.why || p.description : p.why && p.why.length < 150 ? p.why : p.description;
   const mates = p.strategy ? world.kids.filter(o => o.pl === q.pl) : [], next = mates.length > 1 && p.strategy.problem ? mates[(mates.indexOf(q) + 1) % mates.length] : null;
-  el.innerHTML = `<b>${esc(q.name)}</b><p>${esc(says)}</p><div class="row">${card?.place === q.pl ? '' : `<button type="button" class="btn small sec" data-o>${q.pl.icon} ${esc(p.name)}</button>`}${next ? `<button type="button" class="btn small ghost" data-n>${esc(String(next.name).split(' ')[0])} 💬 →</button>` : ''}</div>`;
+  el.innerHTML = `<b class="kid">${face(q.name)}${esc(plainName(q.name))}</b><p>${esc(says)}</p>${card?.place === q.pl ? '' : `<button type="button" class="link" data-o>${esc(p.name)}</button>`}${next ? `<button type="button" class="link" data-n>${face(next.name)}${esc(t('wNextVoice'))}</button>` : ''}`;
   el.querySelector('[data-o]')?.addEventListener('click', () => { bubble(null); openPlace(q.pl, {noFly: rig.mode !== 'orbit'}); });
   el.querySelector('[data-n]')?.addEventListener('click', () => bubble({...k, i: world.kids.indexOf(next)}));
   el.hidden = false; talk.w = el.offsetWidth; talk.h = el.offsetHeight; discover(q.pl);
@@ -959,18 +961,18 @@ function stepBubble() {
   if (!talk) return;
   const q = world.kids[talk.i], el = $('bubble'); v3.set(q.x, q.g.position.y + 2.5, q.z); const d = camera.position.distanceTo(v3); v3.project(camera);
   if (v3.z > 1 || d > 420 || !q.g.visible) { el.style.visibility = 'hidden'; return; }
-  const w = talk.w || el.offsetWidth, h = talk.h || el.offsetHeight, x = (v3.x * .5 + .5) * innerWidth, y = (-v3.y * .5 + .5) * innerHeight, X = Math.max(10, Math.min(innerWidth - w - 10, x - w / 2)), Y = Math.max(74, Math.min(innerHeight - h - 100, y - h - 14));
+  const w = talk.w || el.offsetWidth, h = talk.h || el.offsetHeight, x = (v3.x * .5 + .5) * innerWidth, y = (-v3.y * .5 + .5) * innerHeight, X = Math.max(10, Math.min(innerWidth - w - 10, x - w / 2)), Y = Math.max(x - w / 2 < headBox.right ? headBox.bottom + 8 : 12, Math.min(innerHeight - h - 100, y - h - 14));
   el.style.visibility = Math.abs(v3.x) > 1.25 ? 'hidden' : ''; el.style.transform = `translate3d(${X.toFixed(1)}px, ${Y.toFixed(1)}px, 0)`; el.style.setProperty('--tail', `${Math.max(18, Math.min(w - 18, x - X)).toFixed(0)}px`);
 }
 
 // ---------- finding all the ideas ----------
-function paintFound() { if (!found) return; $('foundBtn').innerHTML = `<i style="--p:${found.all ? found.n / found.all : 0}"></i><span>💡 <b>${found.n}</b> / ${found.all} <em>${esc(t('wFound'))}</em></span>`; $('foundBtn').title = t('wFindNext'); }
+function paintFound() { if (!found) return; $('foundBtn').innerHTML = `${found.n} ${esc(t('wOf'))} ${found.all} <em>${esc(t('wFound'))}</em>`; $('foundBtn').title = t('wFindNext'); }
 function discover(pl) {
   if (!pl || !found.add(pl.p.id)) return;
-  paintFound(); markers.find(m => m.pl === pl)?.el.classList.add('seen'); $('foundBtn').classList.remove('bump'); void $('foundBtn').offsetWidth; $('foundBtn').classList.add('bump'); sound.ding();
+  paintFound(); markers.find(m => m.pl === pl)?.el.classList.add('seen'); sound.ding();
   const th = pl.p.theme, same = world.places.filter(q => q.p.theme === th);
-  if (found.n === found.all) { confetti(true); toast('🎉 ' + t('wAllDone', {n: found.all}), 9000); }
-  else if (same.length > 1 && same.every(q => found.has(q.p.id))) { confetti(); toast(`${THEME_INFO[th].e} ${t('wThemeDone', {t: pick(THEME_INFO[th])})}`, 5000); }
+  if (found.n === found.all) { confetti(true); toast(t('wAllDone', {n: found.all}), 9000); }
+  else if (same.length > 1 && same.every(q => found.has(q.p.id))) toast(t('wThemeDone', {t: pick(THEME_INFO[th])}), 5000);
   paintThemes();
 }
 // flies (or walks) to the nearest idea that has not been opened yet
@@ -990,7 +992,7 @@ function setupPicking() {
   const aim = e => { ndc.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ndc, camera); };
   // small moving things: nearest one to the finger on the screen
   const nearOnScreen = (e, list, at, px, far) => { let best = null, bs = px; for (const o of list) { at(o, v3); const d = camera.position.distanceTo(v3); if (d > far) continue; v3.project(camera); if (v3.z > 1) continue; const s = Math.hypot((v3.x * .5 + .5) * innerWidth - e.clientX, (-v3.y * .5 + .5) * innerHeight - e.clientY); if (s < Math.max(px, 700 / d)) if (s < bs || !best) { bs = s; best = o; } } return best; };
-  cv.addEventListener('pointerdown', e => { down = {x: e.clientX, y: e.clientY, t: performance.now()}; $('recMenu').hidden = true; $('recBtn').setAttribute('aria-expanded', false); });
+  cv.addEventListener('pointerdown', e => { down = {x: e.clientX, y: e.clientY, t: performance.now()}; openMore(false); });
   cv.addEventListener('pointerleave', () => { if (buildRing) buildRing.visible = false; });
   cv.addEventListener('pointermove', e => {
     if (!buildMode || !buildRing || e.buttons) return;
@@ -1006,7 +1008,7 @@ function setupPicking() {
       if (g) placeUserIdea(g.point.x, g.point.z);
       return;
     }
-    const mode = rig.mode; $('themes').hidden = true; aim(e);
+    const mode = rig.mode; closePops(); aim(e);
     if (era === 'today' && !wave && heute) { const it = nearOnScreen(e, heute.items, (q, v) => v.set(q.x, q.pl.top - 5, q.z), touch ? 34 : 24, 500); if (it) { heute.open(it.i); return; } }
     if (era === 'future') { const q = nearOnScreen(e, world.kids.filter(q => q.g.visible), (q, v) => v.set(q.x, q.y + 1.3, q.z), touch ? 30 : 20, 230); if (q) { bubble({i: world.kids.indexOf(q), long: true}); return; } }
     const mv = nearOnScreen(e, [...world.movers.filter(m => m.kind !== 'ped' && m.obj.visible && m.obj.parent?.visible !== false), ...world.cabins.filter(c => c.era === 'both' || era === 'future')], (m, v) => v.copy(m.obj.position).add({x: 0, y: m.kind ? 1.4 : -2, z: 0}), touch ? 22 : 15, 700);
@@ -1050,16 +1052,16 @@ function showCard(html, extra) {
 const AGREED_AT = {council_circle: 'decisions', idea_wall: 'decisions', neighbour_help: 'together', digital_lab: 'ai', data_center: 'ai'};
 function placeHtml(pl, step) {
   const p = pl.p, th = THEME_INFO[p.theme], rules = pl.customUser ? [] : (plan?.agreements || []).filter(a => a.topic === AGREED_AT[p.type]).slice(0, 3);
-  return `<button class="round x" aria-label="${esc(t('wClose'))}">✕</button>
+  const facts = [`${swatch(p.theme)}${esc(pick(th))}`, p.count > 1 ? `${p.count} ×` : '', p.change ? esc(pick(CHANGE_INFO[p.change])) : '', esc(realName(pl) || pl.d.name)].filter(Boolean);
+  return `${closeX()}
     ${step || ''}
-    <div class="ch"><div class="big" style="background:${THEME_COLOR[p.theme]}22">${pl.icon}</div><div><h2>${esc(p.name)}</h2>
-    <div class="tags"><span class="tag" style="background:${THEME_COLOR[p.theme]}33">${th.e} ${esc(pick(th))}</span>${p.wild && p.theme !== 'fantasy' ? `<span class="tag wild">🚀 ${esc(t('wWild'))}</span>` : ''}${p.count > 1 ? `<span class="tag">× ${p.count}</span>` : ''}${p.change ? `<span class="tag">${esc(pick(CHANGE_INFO[p.change]))}</span>` : ''}${realName(pl) ? `<span class="tag real">🗺️ ${esc(realName(pl))}</span>` : `<span class="tag">📍 ${esc(pl.d.name)}</span>`}</div></div></div>
-    ${p.type === 'voice' || p.strategy?.local ? '' : `<p>${esc(p.description)}</p>${p.why ? `<p class="why"><b>${esc(t('wWhy'))}</b> ${esc(p.why)}</p>` : ''}`}
+    <div class="ch"><span class="disc" style="--ring:${THEME_COLOR[p.theme]}">${sign(pl.icon)}</span><div><h2>${esc(p.name)}</h2><p class="facts">${facts.map(f => `<span>${f}</span>`).join('')}</p></div></div>
+    ${p.type === 'voice' || p.strategy?.local ? '' : `<p>${esc(p.description)}</p>${p.why ? `<p><b>${esc(t('wWhy'))}</b> ${esc(p.why)}</p>` : ''}`}
     ${p.strategy ? strategyHtml(p.strategy, p.type !== 'voice') : ''}
-    ${p.contributors.length ? `<p class="who">${esc(t('wFrom'))}: ${p.contributors.map(esc).join(', ')}</p>` : ''}
+    ${p.contributors.length ? `<p class="who">${esc(t('wFrom'))} ${people(p.contributors)}</p>` : ''}
     ${rules.length ? `<div class="agreed"><b>${esc(t('wAgreed'))}</b><ul>${rules.map(a => `<li>${esc(a.title)}</li>`).join('')}</ul></div>` : ''}`;
 }
-const strategyHtml = (s, named) => `<div class="strat"><b>💬 ${esc(x('strategy'))}${s.local ? ` <i>${esc(t('wsLocal'))}</i>` : s.example ? ` <i>${esc(x('example'))}</i>` : ''}${named ? ': ' + esc(s.title) : ''}</b>${s.problem ? `<p><small>${esc(s.local ? t('wsObserved') : x('problem'))}</small> ${esc(s.problem)}</p>` : ''}<q>${esc(s.text)}</q></div>`;
+const strategyHtml = (s, named) => `<div class="strat"><h3>${esc(x('strategy'))}${named ? ': ' + esc(s.title) : ''}${s.local ? ` <small>${esc(t('wsLocal'))}</small>` : s.example ? ` <small>${esc(x('example'))}</small>` : ''}</h3>${s.problem ? `<p><b>${esc(s.local ? t('wsObserved') : x('problem'))}</b> ${esc(s.problem)}</p>` : ''}<q>${esc(s.text)}</q></div>`;
 // the real place an idea or change sits on, by name
 function realName(pl) {
   const o = pl.feature || (pl.p.anchor && world.catalog.find(c => c.id === pl.p.anchor));
@@ -1068,18 +1070,18 @@ function realName(pl) {
 function openStart() {
   const s = world.school, y = world.H(s.x, s.z), start = walkStart(site);
   card = {origin: true, refresh: openStart};
-  showCard(`<button class="round x" aria-label="${esc(t('wClose'))}">✕</button><div class="ch"><div class="big">${start.icon}</div><div><h2>${esc(start.label)}</h2>${start.name ? `<p class="muted" style="margin:2px 0 0">${esc(start.name)}</p>` : ''}</div></div>`);
+  showCard(`${closeX()}<div class="ch"><span class="disc start">${sign(start.icon)}</span><div><h2>${esc(start.label)}</h2>${start.name ? `<p class="facts">${esc(start.name)}</p>` : ''}</div></div>`);
   if (rig.mode === 'orbit') rig.flyTo(new THREE.Vector3(s.x + 110, y + 85, s.z + 140), new THREE.Vector3(s.x, y + 5, s.z));
 }
 function openBuilding(b) {
   card = {building: b, refresh: () => openBuilding(b)};
-  showCard(`<button class="round x" aria-label="${esc(t('wClose'))}">✕</button><div class="ch"><div class="big">🏛️</div><div><h2>${esc(b.name)}</h2><div class="tags"><span class="tag real">🗺️ ${esc(t('wRealPlace'))}</span></div></div></div>`);
+  showCard(`${closeX()}<div class="ch"><span class="disc">${sign('building')}</span><div><h2>${esc(b.name)}</h2><p class="facts">${esc(t('wRealPlace'))}</p></div></div>`);
 }
 function openPlace(pl, opts = {}) {
   if (!pl) return;
   if (buildMode) toggleBuilder(false);
   card = {place: pl, refresh: () => openPlace(pl, {...opts, noFly: true})};
-  showCard(placeHtml(pl) + `<div class="acts"><button class="btn small sec" data-a="read">🔊 ${esc(t('wRead'))}</button>${rig.mode !== 'walk' ? `<button class="btn small sec" data-a="walk">🚶 ${esc(t('wWalk'))}</button>` : ''}${pl.customUser ? `<button class="btn small ghost" data-a="remove">🗑️ ${esc(t('wBuildRemove'))}</button>` : ''}<span class="grow"></span><button class="btn small" data-a="next">${esc(t('wTourNext'))} →</button></div>`, el => {
+  showCard(placeHtml(pl) + `<div class="acts"><button class="link" data-a="read">${esc(t('wRead'))}</button>${rig.mode !== 'walk' ? `<button class="link" data-a="walk">${esc(t('wWalkThere'))}</button>` : ''}${pl.customUser ? `<button class="link" data-a="remove">${esc(t('wBuildRemove'))}</button>` : ''}<span class="grow"></span><button class="btn small" data-a="next">${esc(t('wTourNext'))}</button></div>`, el => {
     el.querySelector('[data-a="read"]').onclick = () => speak([pl.p.name + '.', pl.p.description, pl.p.why, pl.p.type !== 'voice' && pl.p.strategy?.text].filter(Boolean).join(' '));
     el.querySelector('[data-a="walk"]')?.addEventListener('click', () => setMode('walk'));
     el.querySelector('[data-a="remove"]')?.addEventListener('click', () => removeUserIdea(pl));
@@ -1126,8 +1128,8 @@ const FEATURE = {
 };
 function openDistrict(d) {
   card = {district: d, refresh: () => openDistrict(d)};
-  showCard(`<button class="round x" aria-label="${esc(t('wClose'))}">✕</button>
-    <div class="ch"><div class="big">🏘️</div><div><h2>${esc(d.name)}</h2><div class="tags">${d.features.map(f => `<span class="tag">${esc(pick(FEATURE[f]))}</span>`).join('')}</div></div></div>
+  showCard(`${closeX()}
+    <div class="ch"><span class="disc">${sign('homes')}</span><div><h2>${esc(d.name)}</h2><p class="facts">${d.features.map(f => `<span>${esc(pick(FEATURE[f]))}</span>`).join('')}</p></div></div>
     <p>${esc(d.description)}</p>`);
 }
 
@@ -1140,9 +1142,9 @@ function startTour() {
 function showStop() {
   const stop = plan.tour[tour.i], pl = world.places.find(q => q.p.id === stop.place), n = plan.tour.length;
   card = {place: pl, refresh: showStop};
-  showCard(placeHtml(pl, `<p class="step">🧭 ${tour.i + 1} / ${n}</p>`).replace(`<p>${esc(pl.p.description)}</p>`, `<p><b>${esc(stop.text)}</b></p><p>${esc(pl.p.description)}</p>`) +
-    `<div class="acts"><button class="btn small ghost" data-a="prev" ${tour.i ? '' : 'disabled'}>←</button><button class="btn small sec" data-a="read">🔊 ${esc(t('wRead'))}</button><span class="grow"></span><button class="btn small" data-a="next">${tour.i < n - 1 ? esc(t('wTourNext')) + ' →' : esc(t('wTourEnd'))}</button></div>`, el => {
-    el.querySelector('[data-a="prev"]').onclick = () => { tour.i--; showStop(); };
+  showCard(placeHtml(pl, `<p class="step">${esc(t('wTourStop', {i: tour.i + 1, n}))}</p>`).replace(`<p>${esc(pl.p.description)}</p>`, `<p><b>${esc(stop.text)}</b></p><p>${esc(pl.p.description)}</p>`) +
+    `<div class="acts"><button class="link" data-a="read">${esc(t('wRead'))}</button><span class="grow"></span>${tour.i ? `<button class="btn small sec" data-a="prev">${esc(t('wTourBack'))}</button>` : ''}<button class="btn small" data-a="next">${esc(t(tour.i < n - 1 ? 'wTourNext' : 'wTourEnd'))}</button></div>`, el => {
+    el.querySelector('[data-a="prev"]')?.addEventListener('click', () => { tour.i--; showStop(); });
     el.querySelector('[data-a="next"]').onclick = () => { if (tour.i < n - 1) { tour.i++; showStop(); } else endTour(); };
     el.querySelector('[data-a="read"]').onclick = () => speak(stop.text);
   });
@@ -1151,7 +1153,7 @@ function showStop() {
 function endTour(stay) { tour = null; paintTitles(); closeCard(); if (!stay) overview(); }
 function paintTitles() {
   $('tourBtn').querySelector('span').textContent = t(tour ? 'wTourEnd' : 'wTour'); paintEra();
-  for (const [id, k] of [['photo', 'wPostcard'], ['recBtn', 'wVideo'], ['weatherBtn', 'wWeather'], ['cycleBtn', 'wCycle'], ['soundBtn', 'wSound'], ['pinsBtn', 'wPins'], ['homeBtn', 'wHome'], ['mapBtn', 'wMap'], ['timeBtn', 'wTime'], ['map', 'wMap']]) { $(id).title = t(k); $(id).setAttribute('aria-label', t(k)); }
+  for (const [id, k] of [['cycleBtn', 'wCycle'], ['homeBtn', 'wHome'], ['timeBtn', 'wTime'], ['map', 'wMap'], ['infoBtn', 'wInfo'], ['stBtn', 'wAllSouthTyrol'], ['moreBtn', 'wMoreTools']]) { $(id).title = t(k); $(id).setAttribute('aria-label', t(k)); }
 }
 
 // ---------- speech ----------
@@ -1173,9 +1175,9 @@ function guessLang() {
 function paintThemes() {
   const all = world?.places || [], present = [...new Set(all.map(q => q.p.theme))], n = th => { const l = all.filter(q => q.p.theme === th); return `${l.filter(q => found.has(q.p.id)).length}/${l.length}`; };
   $('themes').innerHTML = `<button type="button" data-th="" aria-pressed="${!theme}">${esc(t('wAll'))}</button>` +
-    present.map(th => `<button type="button" data-th="${th}" aria-pressed="${theme === th}">${THEME_INFO[th].e} ${esc(pick(THEME_INFO[th]))} <small>${n(th)}</small></button>`).join('');
-  $('themes').onclick = e => { const b = e.target.closest('button'); if (!b) return; theme = b.dataset.th || null; paintThemes(); };
-  $('themeBtn').innerHTML = theme ? `${THEME_INFO[theme].e} <span>${esc(pick(THEME_INFO[theme]))}</span>` : `🎨 <span>${esc(t('wThemes'))}</span>`;
+    present.map(th => `<button type="button" data-th="${th}" aria-pressed="${theme === th}">${swatch(th)}${esc(pick(THEME_INFO[th]))} <small>${n(th)}</small></button>`).join('');
+  $('themes').onclick = e => { const b = e.target.closest('button'); if (!b) return; theme = b.dataset.th || null; paintThemes(); closePops(); };
+  $('themeBtn').innerHTML = theme ? swatch(theme) + esc(pick(THEME_INFO[theme])) : esc(t('wThemes'));
 }
 function togglePanel(open = $('panel').hidden) {
   $('panel').hidden = !open; $('infoBtn').setAttribute('aria-expanded', open);
@@ -1190,39 +1192,34 @@ function paintPanel() {
   const strategies = [...own, ...plan.strategies];
   const byTheme = {};
   for (const pl of world?.places || []) (byTheme[pl.p.theme] ||= []).push(pl);
+  const links = activityLinks(), example = isDemo || isAuto2050, plan2050 = links.project ? `<a class="btn sec" href="${esc(links.project)}">${esc(t('stPlan2050'))}</a>` : '';
   $('panelBody').innerHTML = `
-    <h1>${esc($('title').textContent)}</h1>
-    ${current ? `<p>${esc(t('wsChoose'))}</p>${heute?.panel() || ''}
-      <div class="row"><button class="btn" type="button" data-workshop>${esc(x('step2'))} →</button>
-      ${activityLinks().project ? `<a class="btn sec" href="${esc(activityLinks().project)}">${esc(t('stPlan2050'))}</a>` : ''}</div>` : `
-    <p class="pill">${esc(isDemo || isAuto2050 ? x('example') : exploreOnly ? t('wsSketch') : t('wClassDraft'))}</p>
-    <p>${esc(exploreOnly ? t('wsSketchHint') : plan.summary)}</p>
-    ${site ? `<button class="btn small" type="button" data-workshop>💬 ${esc(t('wsMake'))}</button>` : ''}
-    <button class="btn small sec" id="readSummary">🔊 ${esc(t('wRead'))}</button>
-    ${plan.energy.length ? `<h2>⚡ ${esc(t('wEnergy'))}</h2><p class="muted small">${esc(t('wEnergyHelp'))}</p><div class="energy">${plan.energy.map(e => `<i style="width:${e.share / total * 100}%;background:${ENERGY_INFO[e.source].c}" title="${esc(pick(ENERGY_INFO[e.source]))} ${e.share}%"></i>`).join('')}</div>
-      <div class="legend">${plan.energy.map(e => `<span><b style="background:${ENERGY_INFO[e.source].c}"></b>${esc(pick(ENERGY_INFO[e.source]))} ${e.share} %</span>`).join('')}</div>` : ''}
-    ${strategies.length ? `<h2>💬 ${esc(x('strategies'))}</h2>${strategies.map(s => `<button type="button" class="strat-row" data-strat="${esc(s.id)}"><b>${esc(s.title)}${s.local ? ` <i>${esc(t('wsLocal'))}</i>` : s.example ? ` <i>${esc(x('example'))}</i>` : ''}</b><small>${esc(s.problem)}</small><q>${esc(s.text)}</q>${s.contributors.length ? `<span>${s.contributors.map(esc).join(', ')}</span>` : ''}</button>`).join('')}` : ''}
-    ${plan.agreements.length ? `<h2>📜 ${esc(t('wAgreements'))}</h2>${Object.entries(AGREEMENT_INFO).map(([topic, info]) => { const list = plan.agreements.filter(a => a.topic === topic); return list.length ? `<h3 class="agree-h">${info.e} ${esc(pick(info))}</h3>${list.map(a => `<div class="agree ${topic}"><b>${esc(a.title)}</b><p>${esc(a.text)}</p>${a.contributors.length ? `<span>${a.contributors.map(esc).join(', ')}</span>` : ''}</div>`).join('')}` : ''; }).join('')}` : ''}
-    ${plan.first_steps.length ? `<h2>👣 ${esc(t('wFirstSteps'))}</h2><ol class="steps-now">${plan.first_steps.map(x => `<li><b>${esc(x.title)}</b>${x.text ? ` ${esc(x.text)}` : ''}<span>${x.who ? `${esc(t('wWho'))} ${esc(x.who)}` : ''}${x.contributors.length ? ` · ${x.contributors.map(esc).join(', ')}` : ` · ${esc(t('wSuggestion'))}`}</span></li>`).join('')}</ol>` : ''}
-    ${plan.voices.length ? `<h2>✉️ ${esc(t('wVoices'))}</h2>${plan.voices.map(v => `<div class="voice"><q>${esc(v.text)}</q><span>${esc(v.from)}</span></div>`).join('')}` : ''}
-    ${plan.tensions.length ? `<h2>⚖️ ${esc(t('wTensions'))}</h2>${plan.tensions.map(x => `<div class="tension"><b>${esc(x.topic)}</b><ul>${x.sides.map(s => `<li>${esc(s)}</li>`).join('')}</ul><i>${esc(x.question)}</i></div>`).join('')}` : ''}
-    ${plan.missing.length ? `<h2>🔍 ${esc(t('wMissing'))}</h2><ul>${plan.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
-    ${world?.places?.length ? `<h2>💡 ${esc(t('wIdeas'))}</h2>
-    <div class="idea-list">${Object.entries(byTheme).map(([th, list]) => `<p class="muted" style="margin:10px 0 2px">${THEME_INFO[th].e} ${esc(pick(THEME_INFO[th]))}</p>` + list.map(pl => `<button data-id="${esc(pl.p.id)}"><span>${pl.icon}</span><span>${esc(pl.p.name)}</span></button>`).join('')).join('')}</div>` : ''}
-    ${exploreOnly ? `<p style="margin-top:16px"><a class="btn" href="${esc($('planBtn').href)}">✨ ${esc(t('wPlanHere'))}</a></p>` : ''}
-    ${kids.length ? `<h2>🙌 ${esc(t('wKids'))}</h2><div class="kids">${kids.map(k => `<span>${esc(k)}</span>`).join('')}</div>` : ''}
+    <h1>${esc(current ? t('wBrixenToday', {o: townName()}) : $('title').textContent)}</h1>
+    ${current ? `<p>${esc(t('wsChoose'))}</p>
+      <div class="row"><button class="btn" type="button" data-workshop>${esc(t('wsMake'))}</button>${plan2050}</div>${heute?.panel() || ''}` : `
+    ${example ? `<p class="muted">${esc(t('wExampleNote'))}</p>` : ''}
+    <p>${esc(exploreOnly ? t('wsSketchHint') : plan.summary)}${exploreOnly ? '' : ` <button class="link" id="readSummary">${esc(t('wRead'))}</button>`}</p>
+    <div class="row">${site ? `<button class="btn" type="button" data-workshop>${esc(t('wsMake'))}</button>` : ''}${plan2050}</div>
+    ${strategies.length ? `<h2>${esc(x('strategies'))}</h2>${strategies.map(s => `<button type="button" class="strat-row" data-strat="${esc(s.id)}"><b>${esc(s.title)}</b>${s.local ? ` <small>${esc(t('wsLocal'))}</small>` : s.example ? ` <small>${esc(x('example'))}</small>` : ''}<span>${esc(s.problem)}</span><q>${esc(s.text)}</q>${s.contributors.length ? `<span>${people(s.contributors)}</span>` : ''}</button>`).join('')}` : ''}
+    ${world?.places?.length ? `<h2>${esc(t('wIdeas'))}</h2>
+    <div class="idea-list">${Object.entries(byTheme).map(([th, list]) => `<h3>${esc(pick(THEME_INFO[th]))}</h3>` + list.map(pl => `<button data-id="${esc(pl.p.id)}"><span class="disc" style="--ring:${THEME_COLOR[th]}">${sign(pl.icon)}</span><span>${esc(pl.p.name)}</span></button>`).join('')).join('')}</div>` : ''}
+    ${plan.agreements.length ? `<h2>${esc(t('wAgreements'))}</h2>${Object.entries(AGREEMENT_INFO).map(([topic, info]) => { const list = plan.agreements.filter(a => a.topic === topic); return list.length ? `<h3>${esc(pick(info))}</h3><ul class="plain">${list.map(a => `<li><b>${esc(a.title)}</b> ${esc(a.text)}${a.contributors.length ? `<span>${people(a.contributors)}</span>` : ''}</li>`).join('')}</ul>` : ''; }).join('')}` : ''}
+    ${plan.first_steps.length ? `<h2>${esc(t('wFirstSteps'))}</h2><ol class="plain">${plan.first_steps.map(q => `<li><b>${esc(q.title)}</b>${q.text ? ` ${esc(q.text)}` : ''}<span>${q.who ? `${esc(t('wWho'))} ${esc(q.who)}. ` : ''}${q.contributors.length ? people(q.contributors) : esc(t('wSuggestion'))}</span></li>`).join('')}</ol>` : ''}
+    ${plan.voices.length ? `<h2>${esc(t('wVoices'))}</h2><ul class="plain">${plan.voices.map(v => `<li><q>${esc(v.text)}</q><span>${people([v.from])}</span></li>`).join('')}</ul>` : ''}
+    ${plan.tensions.length ? `<h2>${esc(t('wTensions'))}</h2><ul class="plain">${plan.tensions.map(q => `<li><b>${esc(q.topic)}</b><ul>${q.sides.map(o => `<li>${esc(o)}</li>`).join('')}</ul>${esc(q.question)}</li>`).join('')}</ul>` : ''}
+    ${plan.missing.length ? `<h2>${esc(t('wMissing'))}</h2><ul>${plan.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+    ${plan.energy.length ? `<h2>${esc(t('wEnergy'))}</h2><p class="muted">${esc(t('wEnergyHelp'))}</p><div class="energy">${plan.energy.map(e => `<i style="width:${e.share / total * 100}%;background:${ENERGY_INFO[e.source].c}" title="${esc(pick(ENERGY_INFO[e.source]))} ${e.share}%"></i>`).join('')}</div>
+      <div class="legend">${plan.energy.map(e => `<span><i class="sw" style="background:${ENERGY_INFO[e.source].c}"></i>${esc(pick(ENERGY_INFO[e.source]))} ${e.share} %</span>`).join('')}</div>` : ''}
+    ${kids.length ? `<h2>${esc(t('wKids'))}</h2><p class="kids">${people(kids)}</p>` : ''}
     `}
-    ${neighbors.length ? `<h2>🧭 ${esc(t('wNearbyTowns'))}</h2>
-    <div class="row" style="gap:6px">${neighbors.slice(0, 6).map(({m, d, dx, dz}) => {
+    ${neighbors.length ? `<h2>${esc(t('wNearbyTowns'))}</h2>
+    <ul class="towns">${neighbors.slice(0, 6).map(({m, d, dx, dz}) => {
       const href = m.demo ? `welt.html?ort=${m.demo}&heute=1` : `welt.html?${new URLSearchParams({E: String(m.E), N: String(m.N), name: townLabel(m, lang), heute: '1'})}`;
-      return `<a class="btn small sec" href="${href}">${m.demo ? '✨ ' : ''}${esc(townLabel(m, lang))} <small style="opacity:.7;font-weight:600">${(d / 1000).toFixed(0)} km ${compassDir(dx, dz)}</small></a>`;
-    }).join('')}</div>` : ''}
-    <h2>🏔️ ${esc(t('wSouthTyrol'))}</h2>
-    <div class="row" style="gap:6px">
-      <a class="btn small" href="suedtirol.html">🗺️ ${esc(t('wAllSouthTyrol'))}</a>
-    </div>
-    <p class="muted" style="margin-top:22px">${world?.site ? sourcesHtml(lang, false) : esc(t(world?.real ? 'wRealTerrain' : 'wFakeTerrain'))}${bundle.generatedAt ? ` · ${new Date(bundle.generatedAt).toLocaleDateString(lang)}` : ''}</p>
-    <p><label class="btn small ghost">📂 ${esc(t('wLoadPlan'))}<input type="file" id="planFile" accept=".json,application/json" hidden></label></p>`;
+      return `<li><a href="${href}">${esc(townLabel(m, lang))}</a> <small>${(d / 1000).toFixed(0)} km ${compassDir(dx, dz)}</small></li>`;
+    }).join('')}</ul>` : ''}
+    <p><a href="suedtirol.html">${esc(t('wAllSouthTyrol'))}</a></p>
+    <div class="panel-foot"><p>${world?.site ? sourcesHtml(lang, false) : esc(t(world?.real ? 'wRealTerrain' : 'wFakeTerrain'))}${bundle.generatedAt ? `, ${new Date(bundle.generatedAt).toLocaleDateString(lang)}` : ''}</p>
+    <label class="link">${esc(t('wLoadPlan'))}<input type="file" id="planFile" accept=".json,application/json" hidden></label></div>`;
   $('readSummary')?.addEventListener('click', () => speak(exploreOnly ? t('wsSketchHint') : plan.summary));
   $('panelBody').onclick = e => {
     if (e.target.closest('[data-workshop]')) { togglePanel(false); startWorkshop(heute?.at); return; }
@@ -1258,7 +1255,7 @@ function photo() {
   const old = picture.tier, n = lite ? old : Math.max(old, 3), keep = picture.onTier;
   if (n !== old) { picture.onTier = () => {}; picture.setTier(n); }
   picture.render(scene, camera); // the picture has to be read in the same moment it is drawn
-  const card2 = postcard(picture.renderer.domElement, {title: `${t('wGreetings')} ${site?.name || bundle.place?.name || plan.title}`, line: plan.title, stamp: (THEME_INFO[card?.place?.p.theme]?.e || '🏔️') + ' ' + new Date().toLocaleDateString(lang)});
+  const card2 = postcard(picture.renderer.domElement, {title: `${t('wGreetings')} ${site?.name || bundle.place?.name || plan.title}`, line: plan.title, stamp: new Date().toLocaleDateString(lang)});
   if (n !== old) { picture.setTier(old); picture.onTier = keep; }
   card2.toBlob(b => {
     const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(b), download: `${plan.title.replace(/[^\p{L}\p{N}]+/gu, '-')}.png`});

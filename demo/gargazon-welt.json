@@ -41,7 +41,7 @@
    {"id": "p12", "district": "d4", "type": "solar_field", "shape": "none", "color": null, "name": "Solar-Gewerbe Winkelau & Obstlager-Kraftwerk", "description": "Alle Hallen und Obstlager im Norden tragen leistungsstarke Solardächer für die gemeinsame Bürger-Energiegemeinschaft.", "why": "Erneuerbare Energie ohne einen einzigen Quadratmeter Obstgarten zu opfern.", "theme": "energy", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a27"},
    {"id": "p13", "district": "d5", "type": "agri_pv", "shape": "none", "color": null, "name": "Blühende Bio-Obstgärten & Agri-Solar Südwest", "description": "In den 350 Hektar Obstgärten rund um Gargazon wachsen Bio-Äpfel unter schattenspendenden Solar-Hageldächern neben bunten Bienen-Blühstreifen.", "why": "Schützt Ernten vor Sonnenbrand und Hagel und stärkt Bienen und Stromnetz.", "theme": "food", "wild": false, "size": "large", "count": 2, "contributors": ["🐝 Biene 10"], "anchor": "a1"},
    {"id": "p14", "district": "d1", "type": "multigenerational_house", "shape": "none", "color": null, "name": "Kühle Holz-Wohnungen nahe Bahnhof & Naturbad", "description": "Kompakte, begrünte Holzhäuser mit Schattenpergolen ermöglichen jungen Familien ein bezahlbares, autofreies Leben im Dorf.", "why": "Lebendige Nachbarschaft mit 5 Minuten Weg zum Zug.", "theme": "housing", "wild": false, "size": "medium", "count": 2, "contributors": ["🦊 Fuchs 1"], "anchor": "a30"},
-   {"id": "p15", "district": "d2", "type": "custom", "shape": "dome", "color": "#c96ea8", "name": "Orchideen- & Wasserpflanzen-Glaskuppel Gargazon", "description": "Eine tropisch blühende, solarbeheizte Glaskuppel nahe dem Naturbad verbindet Gargazons weltbekannte Orchideen-Tradition mit einer spannenden Wasserfilter-Schau für Schulklassen.", "why": "Feiert Orchideen und biologische Wasserreinigung als grünes Wunder von 2050.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 4", "🐟 Forelle 6"], "anchor": "a23"}
+   {"id": "p15", "district": "d2", "type": "rain_garden", "shape": "none", "color": null, "name": "Wassergarten beim Naturbad", "description": "Schilf und Seerosen reinigen das Wasser, bevor es zurück ins Becken läuft. Klassen untersuchen Proben unter dem Mikroskop.", "why": "Das Bad kommt so ohne Chlor aus.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 4", "🐟 Forelle 6"], "anchor": "a8"}
   ],
   "energy": [{"source": "solar", "share": 60}, {"source": "hydro", "share": 20}, {"source": "heat_pump", "share": 14}, {"source": "biomass", "share": 6}],
   "tour": [
@@ -49,7 +49,7 @@
    {"place": "p1", "text": "Mitten im Dorf bilden der autofreie Gemeindeplatz, der Festplatz-Park und der 5.479 m² große Sonnenspielplatz ein schattiges Paradies."},
    {"place": "p9", "text": "Aus 417 Hektar kühlem Tschögglberg-Wald fließt der lebendige Aschler Bach herab und kühlt die Sommerabende."},
    {"place": "p11", "text": "Eine begrünte Solar-Schallschutzwand an der MeBo und Solardächer im Gewerbe liefern Ruhe und sauberen Strom."},
-   {"place": "p13", "text": "Und blühende Bio-Obstgärten, die renaturierte Etsch und die neue Orchideen-Kuppel machen Gargazon fit für 2050."}
+   {"place": "p13", "text": "Und blühende Bio-Obstgärten, die renaturierte Etsch und der Wassergarten beim Naturbad helfen Gargazon durch heiße Sommer."}
   ],
   "voices": [
    {"from": "🐟 Forelle 6", "text": "Unser chlorfreies Naturbad zeigt ganz Europa, wie wunderbar Schwimmen ganz ohne Chemie ist!"},

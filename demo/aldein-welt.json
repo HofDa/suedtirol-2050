@@ -41,7 +41,7 @@
    {"id": "p12", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Holz-Fernwärme & Handwerker-Solar", "description": "Schadholz aus den umliegenden Wäldern und Solardächer in der Handwerkerzone liefern saubere Wärme und Strom.", "why": "100 % regionale Energie direkt vom eigenen Berg.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 9"], "anchor": "a29"},
    {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Regglberg-Mischwald", "description": "Nach Windwurf und Borkenkäfer wächst ein widerstandsfähiger Mischwald aus Lärchen, Buchen, Tannen und Kiefern.", "why": "Schützt Böden, Quellen und Wege langfristig.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🐐 Steinbock 9", "🦌 Hirsch 3"], "anchor": "a4"},
    {"id": "p14", "district": "d5", "type": "wind_turbine", "shape": "none", "color": null, "name": "Sauberer Bergstrom am Kamm", "description": "Zwei leise genossenschaftliche Windräder ergänzen im Winter den Sonnenstrom der Dorfdächer.", "why": "Unabhängige Energieversorgung in allen vier Jahreszeiten.", "theme": "energy", "wild": false, "size": "medium", "count": 2, "contributors": ["🦅 Adler 2"], "anchor": null},
-   {"id": "p15", "district": "d3", "type": "custom", "shape": "dome", "color": "#58a8c4", "name": "Zeit-Kuppel über der Urzeit-Schlucht", "description": "Eine schwebende Glaskuppel zeigt wie ein 4D-Kino, wie hier vor 250 Millionen Jahren Saurier am tropischen Meer liefen.", "why": "Verbindet Urzeitforschung und Klimazukunft für alle Schulklassen.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 4", "🦊 Fuchs 1"], "anchor": "a14"}
+   {"id": "p15", "district": "d3", "type": "digital_lab", "shape": "none", "color": null, "name": "Klimawerkstatt im Dorfmuseum", "description": "Klassen vergleichen die Gesteinsschichten der Schlucht mit Wetterdaten von heute. Eine KI sortiert die Messreihen, die Klasse prüft das Ergebnis.", "why": "In den Schichten sieht man, wie sich das Klima früher verändert hat.", "theme": "digital", "wild": false, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 4", "🦊 Fuchs 1"], "anchor": "l2"}
   ],
   "energy": [{"source": "biomass", "share": 34}, {"source": "solar", "share": 34}, {"source": "wind", "share": 16}, {"source": "hydro", "share": 10}, {"source": "heat_pump", "share": 6}],
   "tour": [
@@ -49,7 +49,7 @@
    {"place": "p4", "text": "An der Geoparc-Grundschule lernen Kinder draußen über Natur, Klima und 280 Millionen Jahre Erdgeschichte."},
    {"place": "p8", "text": "Das geschützte Hochmoor speichert Wasser und CO₂ wie ein riesiger natürlicher Schwamm."},
    {"place": "p7", "text": "In der Bletterbachschlucht bleibt die Natur wild – Besucher kommen leise mit E-Shuttles statt im Autostau."},
-   {"place": "p15", "text": "In der Zeit-Kuppel erleben Schulklassen Vergangenheit und Zukunft unserer Alpen direkt nebeneinander."}
+   {"place": "p15", "text": "In der Klimawerkstatt vergleichen Schulklassen die Schichten der Schlucht mit dem Wetter von heute."}
   ],
   "voices": [
    {"from": "🦎 Salamander 4", "text": "Schützt unseren Bletterbach und die Moore – sie erzählen Millionen Jahre Geschichte!"},

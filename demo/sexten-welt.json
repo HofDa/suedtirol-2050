@@ -42,7 +42,7 @@
    {"id": "p13", "district": "d4", "type": "biomass_heating", "shape": "none", "color": null, "name": "Sextner Fernwärme & Solar-Gemeinschaft", "description": "Heimisches Holz und gebäudeintegrierte Solardächer sorgen auf 1.300 Metern auch im tiefsten Winter für saubere Wärme.", "why": "100 % klimaneutrales Dorf im Hochgebirge.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 6"], "anchor": "a2"},
    {"id": "p14", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Klimafitter Dolomiten-Schutzwald", "description": "Über 600 Hektar stabiler Mischwald aus Lärchen, Zirben und Fichten schützen vor Lawinen, Steinschlag und Muren.", "why": "Lebender Schutzschild im Hochgebirge.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a3"},
    {"id": "p15", "district": "d5", "type": "landmark", "shape": "none", "color": null, "name": "Friedens- & Klimapfad Werk Mitterberg", "description": "Die historische Festung wird zum europäischen Friedens- und Klimamuseum, das Jugendgruppen aus Italien und Österreich zusammenbringt.", "why": "Aus Geschichte lernen für eine friedliche, gemeinsame Zukunft.", "theme": "culture", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Uhu 1"], "anchor": "l13"},
-   {"id": "p16", "district": "d3", "type": "custom", "shape": "arch", "color": "#e5b84b", "name": "Goldener Bogen der Sextner Sonnenuhr", "description": "Ein filigraner Holz- und Sonnenlicht-Bogen auf den Talwiesen misst die Jahreszeiten mit den Schatten der Fünf Gipfel und zeigt den täglichen Solarstrom des Dorfes.", "why": "Verbindet die größte steinerne Sonnenuhr der Welt mit sauberer Sonnenenergie.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 6", "🦊 Fuchs 2"], "anchor": "a6"}
+   {"id": "p16", "district": "d3", "type": "idea_wall", "shape": "none", "color": null, "name": "Sonnenuhr am Bachweg", "description": "Klassen bauen eine Sonnenuhr aus Steinen. Daneben steht, wie viel Sonnenstrom das Dorf heute macht.", "why": "Die Sextner Sonnenuhr aus Gipfeln ist das Vorbild.", "theme": "energy", "wild": false, "size": "medium", "count": 1, "contributors": ["🐐 Steinbock 6", "🦊 Fuchs 2"], "anchor": "w1"}
   ],
   "energy": [{"source": "biomass", "share": 36}, {"source": "solar", "share": 32}, {"source": "hydro", "share": 24}, {"source": "heat_pump", "share": 8}],
   "tour": [
@@ -50,7 +50,7 @@
    {"place": "p4", "text": "Der Helmjet Sexten schwebt elektrisch und lautlos direkt vom Tal hinauf in die Bergwelt."},
    {"place": "p5", "text": "Wo früher Autos an der Dolomitenstraße parkten, empfängt heute ein blühender Wiesenpark Besucher und Kinder."},
    {"place": "p7", "text": "Im Natur-Freibad Waldheim baden Familien mit direktem Blick auf die Sextner Sonnenuhr."},
-   {"place": "p16", "text": "Und der goldene Sonnenuhr-Bogen verbindet die berühmten Dolomitengipfel mit der sauberen Sonnenenergie des ganzen Tals."}
+   {"place": "p16", "text": "Und an der Sonnenuhr am Bachweg steht, wie viel Sonnenstrom das Dorf heute macht."}
   ],
   "voices": [
    {"from": "🦅 Adler 5", "text": "Lasst das Fischleintal und unsere Straßen frei von Autostaus – mit E-Bus und Zug klappt es viel besser!"},

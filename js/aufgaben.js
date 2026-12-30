@@ -12,38 +12,38 @@ const T = (de, it, en) => ({de, it, en});
 const START = T('Start', 'Partenza', 'Start'), SCHOOL = T('Schule', 'Scuola', 'School');
 export function walkStart(site) {
   const name = typeof site?.school?.n === 'string' ? site.school.n.trim() : '';
-  return name ? {name, icon: '🏫', label: pick(SCHOOL), distance: 'away'}
-    : {name: '', icon: '🚩', label: pick(START), distance: 'awayStart'};
+  return name ? {name, icon: 'school', label: pick(SCHOOL), distance: 'away'}
+    : {name: '', icon: 'flag', label: pick(START), distance: 'awayStart'};
 }
 
 // ---------- kinds of places ----------
 const GREEN = '#3f8f3a', BLUE = '#2f86c5', OLD = '#a8643a', TECH = '#66788a', STONE = '#8a7a5c';
 export const KINDS = {
-  tree: ['🌳', GREEN, T('Baum, Naturdenkmal', 'Albero, monumento naturale', 'Tree, natural monument')],
-  grove: ['🌿', GREEN, T('Naturdenkmal', 'Monumento naturale', 'Natural monument')],
-  water: ['💧', BLUE, T('Gewässer, Naturdenkmal', 'Acqua, monumento naturale', 'Water, natural monument')],
-  wet: ['🐸', BLUE, T('Feuchtgebiet, Naturdenkmal', 'Zona umida, monumento naturale', 'Wetland, natural monument')],
-  rock: ['🪨', STONE, T('Gestein, Naturdenkmal', 'Roccia, monumento naturale', 'Rock, natural monument')],
-  church: ['⛪', OLD, T('Kirche', 'Chiesa', 'Church')],
-  chapel: ['⛪', OLD, T('Kapelle', 'Cappella', 'Chapel')],
-  monastery: ['🔔', OLD, T('Kloster', 'Convento', 'Monastery')],
-  castle: ['🏰', OLD, T('Burg oder Schloss', 'Castello', 'Castle')],
-  fort: ['🏯', OLD, T('Tor, Turm oder Mauer', 'Porta, torre o mura', 'Gate, tower or wall')],
-  manor: ['🏛️', OLD, T('Ansitz', 'Residenza storica', 'Manor house')],
-  house: ['🏠', OLD, T('Historisches Haus', 'Casa storica', 'Historic house')],
-  inn: ['🍲', OLD, T('Historisches Gasthaus', 'Locanda storica', 'Historic inn')],
-  public: ['🏛️', OLD, T('Öffentliches Gebäude', 'Edificio pubblico', 'Public building')],
-  garden: ['🌷', GREEN, T('Garten oder Pavillon', 'Giardino o padiglione', 'Garden or pavilion')],
-  sight: ['⭐', OLD, T('Sehenswürdigkeit', 'Attrazione', 'Sight')],
-  farm: ['🛖', OLD, T('Historischer Hof', 'Maso storico', 'Historic farm')],
-  mill: ['⚙️', TECH, T('Altes Handwerk und Technik', 'Antichi mestieri e tecnica', 'Old crafts and technology')],
-  wayside: ['🕯️', OLD, T('Bildstock oder Kreuz', 'Edicola o croce', 'Wayside shrine or cross')],
-  memorial: ['🗿', OLD, T('Denkmal', 'Monumento', 'Memorial')],
-  fountain: ['⛲', BLUE, T('Brunnen', 'Fontana', 'Fountain')],
-  bridge: ['🌉', TECH, T('Brücke', 'Ponte', 'Bridge')],
-  station: ['🚉', TECH, T('Bahnhof oder Seilbahn', 'Stazione o funivia', 'Station or cable car')],
-  museum: ['🖼️', OLD, T('Museum', 'Museo', 'Museum')],
-  viewpoint: ['🔭', GREEN, T('Aussichtspunkt', 'Punto panoramico', 'Viewpoint')],
+  tree: ['tree', GREEN, T('Baum, Naturdenkmal', 'Albero, monumento naturale', 'Tree, natural monument')],
+  grove: ['broadleaf', GREEN, T('Naturdenkmal', 'Monumento naturale', 'Natural monument')],
+  water: ['water', BLUE, T('Gewässer, Naturdenkmal', 'Acqua, monumento naturale', 'Water, natural monument')],
+  wet: ['reeds', BLUE, T('Feuchtgebiet, Naturdenkmal', 'Zona umida, monumento naturale', 'Wetland, natural monument')],
+  rock: ['boulder', STONE, T('Gestein, Naturdenkmal', 'Roccia, monumento naturale', 'Rock, natural monument')],
+  church: ['church', OLD, T('Kirche', 'Chiesa', 'Church')],
+  chapel: ['church', OLD, T('Kapelle', 'Cappella', 'Chapel')],
+  monastery: ['worship', OLD, T('Kloster', 'Convento', 'Monastery')],
+  castle: ['castle', OLD, T('Burg oder Schloss', 'Castello', 'Castle')],
+  fort: ['gate', OLD, T('Tor, Turm oder Mauer', 'Porta, torre o mura', 'Gate, tower or wall')],
+  manor: ['landmark', OLD, T('Ansitz', 'Residenza storica', 'Manor house')],
+  house: ['home', OLD, T('Historisches Haus', 'Casa storica', 'Historic house')],
+  inn: ['inn', OLD, T('Historisches Gasthaus', 'Locanda storica', 'Historic inn')],
+  public: ['hall', OLD, T('Öffentliches Gebäude', 'Edificio pubblico', 'Public building')],
+  garden: ['garden', GREEN, T('Garten oder Pavillon', 'Giardino o padiglione', 'Garden or pavilion')],
+  sight: ['star', OLD, T('Sehenswürdigkeit', 'Attrazione', 'Sight')],
+  farm: ['barn', OLD, T('Historischer Hof', 'Maso storico', 'Historic farm')],
+  mill: ['watermill', TECH, T('Altes Handwerk und Technik', 'Antichi mestieri e tecnica', 'Old crafts and technology')],
+  wayside: ['church', OLD, T('Bildstock oder Kreuz', 'Edicola o croce', 'Wayside shrine or cross')],
+  memorial: ['monument', OLD, T('Denkmal', 'Monumento', 'Memorial')],
+  fountain: ['fountain', BLUE, T('Brunnen', 'Fontana', 'Fountain')],
+  bridge: ['bridge', TECH, T('Brücke', 'Ponte', 'Bridge')],
+  station: ['rail', TECH, T('Bahnhof oder Seilbahn', 'Stazione o funivia', 'Station or cable car')],
+  museum: ['museum', OLD, T('Museum', 'Museo', 'Museum')],
+  viewpoint: ['view', GREEN, T('Aussichtspunkt', 'Punto panoramico', 'Viewpoint')],
 };
 export const kindOf = s => { const [e, c, name] = KINDS[s.k] || KINDS.sight; return {e, c, name}; };
 
@@ -198,7 +198,7 @@ export const X = {
   walkCheck: T('Der Weg kommt vom Computer. Geht ihn als Lehrperson vorher ab: Verkehr, Steigung, private Wege.', 'Il percorso è calcolato dal computer. L’insegnante lo percorra prima: traffico, pendenza, strade private.', 'The route comes from the computer. Teachers, please walk it first: traffic, slopes, private paths.'),
   walkNone: T('Von hier aus konnte keine Runde berechnet werden. Sucht euch ein oder zwei Orte aus.', 'Da qui non è stato possibile calcolare un giro. Scegliete uno o due luoghi.', 'We could not find a circular walk from here. Pick one or two places to explore.'),
   more: T('Mehr Aufgaben', 'Altri compiti', 'More tasks'), start: T('Runde ansehen', 'Guarda il giro', 'See the walk'), end: T('Runde beenden', 'Termina il giro', 'End the walk'), sheet: T('Arbeitsblatt', 'Scheda', 'Worksheet'), stop: T('Station {i} von {n}', 'Tappa {i} di {n}', 'Stop {i} of {n}'), away: T('{m} m Luftlinie von der Schule', '{m} m in linea d’aria dalla scuola', '{m} m in a straight line from the school'), awayStart: T('{m} m Luftlinie vom Start', '{m} m in linea d’aria dalla partenza', '{m} m in a straight line from the start'), up: T('{h} m bergauf', '{h} m in salita', '{h} m uphill'),
-  here: T('Wir waren hier', 'Ci siamo stati', 'We were here'), wasHere: T('✅ Wir waren hier', '✅ Ci siamo stati', '✅ We were here'), tasks: T('Aufgaben', 'Compiti', 'Tasks'), ask: T('Und 2050?', 'E nel 2050?', 'And in 2050?'),
+  here: T('Wir waren hier', 'Ci siamo stati', 'We were here'), wasHere: T('Wir waren hier', 'Ci siamo stati', 'We were here'), tasks: T('Aufgaben', 'Compiti', 'Tasks'), ask: T('Und 2050?', 'E nel 2050?', 'And in 2050?'),
   page: T('Amtliche Seite', 'Pagina ufficiale', 'Official page'), lived: T('Bitte nur von außen ansehen, hier wohnen oder arbeiten Menschen.', 'Guardate solo da fuori: qui vivono o lavorano persone.', 'Please look from the outside only, people live or work here.'),
   from: {s: T('Quelle: Autonome Provinz Bozen – Südtirol', 'Fonte: Provincia autonoma di Bolzano – Alto Adige', 'Source: Autonomous Province of Bolzano – South Tyrol'), o: T('Quelle: OpenStreetMap', 'Fonte: OpenStreetMap', 'Source: OpenStreetMap')},
   allFound: T('Alle {n} Orte entdeckt! Jetzt macht ihr den Ort klimafit.', 'Scoperti tutti i {n} luoghi! Ora rendete il paese a prova di clima.', 'All {n} places discovered! Now make your place climate-fit.'),

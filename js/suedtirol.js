@@ -4,6 +4,8 @@ import {findTowns, placeLinks} from './ortswahl.js';
 import {officialSpots, chooseSpots} from './entdecken.js';
 import {spotName, kindOf} from './aufgaben.js';
 import {t, pick, lang, applyTexts, langSwitch} from './texts.js';
+import './texts-klasse.js';
+import {sign} from './zeichen.js';
 import {loadDem, drawMap, describe, nearestTown, inStudyArea} from './terrain.js';
 import {fetchSchools, orthoUrl, inProvince} from './geo.js';
 import {DEMOS, DISTRICTS, loadGemeinden, townLabel, shippedSite} from './orte.js';
@@ -41,10 +43,10 @@ function paintTowns() {
   $('towns').innerHTML = list.map(m => {
     const active = pickedMuni === m;
     const lbl = townLabel(m, lang);
-    const sub = m.lld && !lbl.includes(m.lld) ? `${m.it} · ${m.lld}` : (lang === 'de' && m.it !== m.de ? m.it : lang === 'it' && m.de !== m.it ? m.de : pick(DISTRICTS[m.g]));
+    const sub = m.lld && !lbl.includes(m.lld) ? `${m.it}, ${m.lld}` : (lang === 'de' && m.it !== m.de ? m.it : lang === 'it' && m.de !== m.it ? m.de : pick(DISTRICTS[m.g]));
     return `<button type="button" class="muni" data-id="${m.id}" aria-pressed="${active}">
       <b>${esc(lbl)}</b>
-      <span>${esc(sub || '')} · ${m.el} m</span>
+      <span>${esc(sub || '')}, ${m.el} m</span>
     </button>`;
   }).join('') || `<p class="muted">${esc(t('noTown'))}</p>`;
 }
@@ -133,7 +135,7 @@ function paintSchools() {
   const at = s => `left:${(s.E - photoBox.E0) / (photoBox.E1 - photoBox.E0) * 100}%;top:${(photoBox.N1 - s.N) / (photoBox.N1 - photoBox.N0) * 100}%`;
   $('schoolPins').innerHTML = schoolList.map((s, i) => `<button type="button" class="sp" data-i="${i}" style="${at(s)}" title="${esc(s.name)}" aria-label="${esc(s.name)}"></button>`).join('');
   $('schools').innerHTML = schoolList.length
-    ? `<span class="muted small">${esc(t('tSchoolsNear'))}:</span>` + schoolList.slice(0, 8).map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${Math.hypot(s.E - exact.E, s.N - exact.N) < 8}">${s.kind === 'kindergarten' ? '🧸' : '🏫'} ${esc(s.name)}</button>`).join('')
+    ? `<span class="muted small">${esc(t('tSchoolsNear'))}:</span>` + schoolList.slice(0, 8).map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${Math.hypot(s.E - exact.E, s.N - exact.N) < 8}">${esc(s.name)}</button>`).join('')
     : '';
 }
 
@@ -161,15 +163,14 @@ function paintPicked() {
   if (!exact) return;
   const E = Math.round(exact.E), N = Math.round(exact.N);
   const titleBase = pickedMuni ? townLabel(pickedMuni, lang) : pickedName;
-  $('pickTitle').textContent = pickedSchool ? `${titleBase} · ${pickedSchool}` : titleBase;
+  $('pickTitle').textContent = pickedSchool ? `${titleBase}, ${pickedSchool}` : titleBase;
   if (dem && marker) {
     const d = describe(dem, marker.col, marker.row);
     const names = {valley: {de: 'Tal', it: 'valle', en: 'valley'}, slope: {de: 'Hang', it: 'pendio', en: 'slope'}, basin: {de: 'Talkessel', it: 'conca', en: 'basin'}, plateau: {de: 'Hochebene', it: 'altopiano', en: 'plateau'}};
-    const distName = pickedMuni?.g ? ` · ${pick(DISTRICTS[pickedMuni.g])}` : '';
-    const popStr = pickedMuni?.pop ? ` · ${pickedMuni.pop.toLocaleString(lang)} Einw.` : '';
-    const meta = `📍 ≈ ${d.elevation} m · ${pick(names[d.terrain])}${distName}${lang === 'de' ? popStr : ''}`;
-    $('where').textContent = `${titleBase} · ${meta} · ${t(map2d ? 'stMap2d' : 'st3dHint')}`;
-    $('pickMeta').textContent = `${meta} · UTM ${E}, ${N}`;
+    const distName = pickedMuni?.g ? `, ${pick(DISTRICTS[pickedMuni.g])}` : '';
+    const popStr = pickedMuni?.pop ? `, ${pickedMuni.pop.toLocaleString(lang)} Einwohner` : '';
+    const meta = `${d.elevation} m, ${pick(names[d.terrain])}${distName}${lang === 'de' ? popStr : ''}`;
+    $('pickMeta').textContent = meta;
   }
   const urls = placeLinks({E, N, name: titleBase, school: pickedSchool}, pickedDemo);
   $('goExplore').href = urls.today;
@@ -189,7 +190,7 @@ async function showLandmarks(point) {
     const spots = saved?.spots || chooseSpots(await officialSpots(E, N), {});
     if (point !== exact || !spots.length) return;
     box.innerHTML = `<b>${esc(t('stStops'))}</b><ul>${spots.slice(0, 3).map(s =>
-      `<li><span aria-hidden="true">${kindOf(s).e}</span> ${esc(spotName(s))}</li>`).join('')}</ul>`;
+      `<li><span class="disc" style="--ring:${kindOf(s).c}">${sign(kindOf(s).e)}</span>${esc(spotName(s))}</li>`).join('')}</ul>`;
     box.hidden = false;
   } catch { /* the location and the links still work */ }
 }

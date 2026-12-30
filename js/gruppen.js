@@ -2,15 +2,15 @@
 // keeps its original meaning when the teacher changes the level later.
 const T = (de, it, en) => ({de, it, en});
 export const LEVELS = {
-  '6-10': T('6–10 Jahre · Volksschule', '6–10 anni · Scuola primaria', 'Ages 6–10 · Primary school'),
-  '10-14': T('10–14 Jahre · Sekundarstufe I', '10–14 anni · Secondaria di I grado', 'Ages 10–14 · Lower secondary'),
-  '14-19': T('14–19 Jahre · Sekundarstufe II', '14–19 anni · Secondaria di II grado', 'Ages 14–19 · Upper secondary'),
+  '6-10': T('6–10 Jahre, Volksschule', '6–10 anni, scuola primaria', 'Ages 6–10, primary school'),
+  '10-14': T('10–14 Jahre, Sekundarstufe I', '10–14 anni, secondaria di I grado', 'Ages 10–14, lower secondary'),
+  '14-19': T('14–19 Jahre, Sekundarstufe II', '14–19 anni, secondaria di II grado', 'Ages 14–19, upper secondary'),
 };
 export const LEGACY_AGES = ['6-9', '10-12', '13-15', '16-19'];
 export const levelFor = age => Object.hasOwn(LEVELS, age) ? age : age === '6-9' ? '6-10' : age === '16-19' ? '14-19' : '10-14';
 
 const topics = [
-  {id: 'g1', e: '🚲',
+  {id: 'g1',
     name: T('Gruppe 1 · Versorgung, Ernährung und Mobilität', 'Gruppo 1 · Approvvigionamento, alimentazione e mobilità', 'Group 1 · Supplies, food and transport'),
     intro: T('Verfolgt den Weg eines Lebensmittels und euren Schulweg. Was könnte 2050 einfacher und klimafreundlicher sein?', 'Seguite il percorso di un alimento e quello per andare a scuola. Che cosa potrebbe diventare più facile e rispettoso del clima nel 2050?', 'Trace the journey of a food item and your journey to school. What could be easier and better for the climate in 2050?'),
     '6-10': [
@@ -39,7 +39,7 @@ const topics = [
       T('Wie bleibt euer Ort auch ohne eigenes Auto gut erreichbar?', 'Come garantire che il vostro paese resti accessibile anche senza auto propria?', 'How can your town stay accessible to people without a car?'),
       T('Wie lassen sich Versorgung, Mobilität und Klimaschutz miteinander verbinden?', 'Come conciliare approvvigionamento, mobilità e tutela del clima?', 'How can your town combine reliable supplies, mobility and climate action?'),
     ]},
-  {id: 'g2', e: '🏡',
+  {id: 'g2',
     name: T('Gruppe 2 · Wohnen, Energie und Lebensräume', 'Gruppo 2 · Abitare, energia e ambienti di vita', 'Group 2 · Housing, energy and habitats'),
     intro: T('Vergleicht einen sonnigen und einen schattigen Platz. Wie können Menschen, Tiere und Pflanzen hier 2050 gut leben?', 'Confrontate un luogo al sole con uno all’ombra. Come potranno vivere bene qui persone, animali e piante nel 2050?', 'Compare a sunny spot with a shady one. How could people, animals and plants thrive here in 2050?'),
     '6-10': [
@@ -69,7 +69,7 @@ const topics = [
       T('Wie lassen sich Bauen und Naturschutz vereinbaren?', 'Come conciliare l’edilizia e la tutela della natura?', 'How can construction and nature conservation go hand in hand?'),
       T('Wie kann langfristig eine hohe Lebensqualität gesichert werden?', 'Come garantire un’alta qualità della vita a lungo termine?', 'How can a high quality of life be sustained over time?'),
     ]},
-  {id: 'g3', e: '💡',
+  {id: 'g3',
     name: T('Gruppe 3 · Bildung, Arbeit und Zukunftstechnologien', 'Gruppo 3 · Istruzione, lavoro e tecnologie del futuro', 'Group 3 · Education, work and future technologies'),
     intro: T('Schaut euch eine Schule oder einen Betrieb an. Was könnten Menschen und Maschinen dort 2050 tun? Wer entscheidet darüber?', 'Osservate una scuola o un’azienda. Che cosa potrebbero fare le persone e le macchine nel 2050? Chi decide?', 'Look at a school or workplace. What could people and machines do there in 2050? Who decides?'),
     '6-10': [
@@ -99,7 +99,7 @@ const topics = [
       T('Welche Chancen und Herausforderungen bringt die technologische Entwicklung?', 'Quali opportunità e sfide comporta lo sviluppo tecnologico?', 'What opportunities and challenges come with technological change?'),
       T('Wie kann eine zukunftsfähige Arbeitswelt gestaltet werden?', 'Come possiamo costruire un mondo del lavoro adatto al futuro?', 'How can we shape a world of work fit for the future?'),
     ]},
-  {id: 'g4', e: '🤝',
+  {id: 'g4',
     name: T('Gruppe 4 · Zusammenleben, Kultur und Freizeit', 'Gruppo 4 · Convivenza, cultura e tempo libero', 'Group 4 · Community, culture and leisure'),
     intro: T('Beobachtet einen Treffpunkt. Wer ist da und wer fehlt? Stellt euch vor, wie ihr den Ort 2050 gemeinsam nutzen könnt.', 'Osservate un luogo di incontro. Chi c’è e chi manca? Immaginate come usarlo insieme nel 2050.', 'Observe a meeting place. Who is there and who is missing? Imagine how you could share it in 2050.'),
     '6-10': [
@@ -135,5 +135,5 @@ export const GROUPS = topics.map(({id, name, intro, e}) => ({id, name, intro, e,
 export const GROUP_QUESTIONS = topics.flatMap(topic => Object.keys(LEVELS).flatMap(age =>
   topic[age].map((q, i) => ({
     id: topic.id + '_' + age.split('-')[0] + '_' + (i + 1), ch: topic.id, age,
-    q, pin: true, e: topic.e, sparks: T([], [], []),
+    q, pin: true, sparks: T([], [], []),
   }))));

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../vendor/three.js';
 import {Kit, windowGeometry} from '../js/kit.js';
-import {buildingTile, terrainTiles} from '../js/world-real.js';
+import {buildingTile, faceUp, terrainTiles} from '../js/world-real.js';
 import {F32, I32, makeRingScanner, tiles} from '../js/wutil.js';
 
 test('cell-centre rasterization clips spans, preserves holes and clears reused rows', () => {
@@ -78,4 +78,14 @@ test('four corners per window preserve shader order and use wide indices for lar
   const many = windowGeometry(new Float32Array(16385 * 12));
   assert.ok(many.index.array instanceof Uint32Array);
   assert.equal(many.index.array.at(-2), 65539);
+});
+
+test('streams and rivers drawn as ribbons face up, otherwise the water is invisible', () => {
+  // left and right bank of a stream flowing east, in the corner order the ribbons use
+  const o = faceUp({v: [0, 0, -1, 0, 0, 1, 5, 0, -1, 5, 0, 1], ii: [0, 2, 1, 1, 2, 3]});
+  assert.equal(o.length, 18);
+  for (let t = 0; t < o.length; t += 9) {
+    const [a, b, c] = [0, 3, 6].map(k => new THREE.Vector3(...o.slice(t + k, t + k + 3)));
+    assert.ok(b.sub(a).cross(c.sub(a)).y > 0);
+  }
 });

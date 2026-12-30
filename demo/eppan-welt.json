@@ -43,7 +43,7 @@
    {"id": "p14", "district": "d5", "type": "agri_pv", "shape": "none", "color": null, "name": "Schatten-Agri-PV über Apfel- & Beerengärten", "description": "Lichtdurchlässige Solar-Dächer schützen die Äpfel bei Girlan und Gand vor Hagel und liefern sauberen Strom.", "why": "Doppelte Ernte aus Sonne und Obst im Klimawandel.", "theme": "energy", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 8"], "anchor": "a19"},
    {"id": "p15", "district": "d5", "type": "water_retention", "shape": "none", "color": null, "name": "Regen-Schwammpark am Furglauerbach", "description": "Naturnahe Rückhaltebecken fangen Sommergewitter auf und speisen im Hochsommer die Gärten und Brunnen.", "why": "Schützt vor Überflutung und Trockenheit zugleich.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🐟 Forelle 11"], "anchor": "w1"},
    {"id": "p16", "district": "d5", "type": "market", "shape": "none", "color": null, "name": "Überetscher Bauern- & Obstmarkt", "description": "Direktverkauf für Trauben, Äpfel, Kastanien, Brot und Gemüse aus allen Eppaner Fraktionen.", "why": "Kurze Wege vom Feld auf den Tisch.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐿️ Eichhörnchen 1"], "anchor": "a17"},
-   {"id": "p17", "district": "d3", "type": "custom", "shape": "arch", "color": "#4ab394", "name": "Kühler Eislöcher-Windbogen", "description": "Ein begrünter Natursteinbogen lenkt abends die kühle Fallluft vom Mendelhang sanft durch die Gassen von St. Michael.", "why": "Eine natürliche Klimaanlage ganz ohne Strom.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 3", "🦊 Fuchs 2"], "anchor": "a20"}
+   {"id": "p17", "district": "d3", "type": "idea_wall", "shape": "none", "color": null, "name": "Messpunkt am Rathausplatz", "description": "Klassen messen am selben Tag die Temperatur auf dem Rathausplatz und bei den Eislöchern.", "why": "So sehen sie, wie die Natur ohne Strom kühlt.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 3", "🦊 Fuchs 2"], "anchor": "a2"}
   ],
   "energy": [{"source": "solar", "share": 52}, {"source": "biomass", "share": 18}, {"source": "heat_pump", "share": 14}, {"source": "hydro", "share": 10}, {"source": "geothermal", "share": 6}],
   "tour": [
@@ -51,7 +51,7 @@
    {"place": "p3", "text": "Wo früher der große Tetterparkplatz in der Sonne glühte, liegt heute der schattige Tetterpark."},
    {"place": "p11", "text": "An der Bahnhofstraße gleitet alle zehn Minuten die Überetsch-Tram Richtung Bozen und Kaltern vorbei."},
    {"place": "p8", "text": "Westlich des Dorfes verbindet der stille Burgenpfad Schloss Moos-Schulthaus, Gandegg und Englar mitten durch Bio-Weingärten."},
-   {"place": "p17", "text": "Und der grüne Windbogen bringt abends die natürliche Kühle der Mendel und der Eislöcher bis ins Zentrum."}
+   {"place": "p17", "text": "Und bei den Eislöchern messen Klassen, wie kühl die Luft aus dem Gestein kommt."}
   ],
   "voices": [
    {"from": "🦊 Fuchs 2", "text": "Bitte baut endlich die Bahn oder Tram ins Überetsch – wir stehen jeden Morgen im Stau!"},

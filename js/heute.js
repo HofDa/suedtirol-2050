@@ -7,6 +7,7 @@ import {officialPage} from './entdecken.js';
 import {walkFor} from './runde.js';
 import {walkStart, kindOf, spotName, speciesName, dating, tasksFor, LIVED_IN, X, x} from './aufgaben.js';
 import {t, pick, lang} from './texts.js';
+import {sign} from './zeichen.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const visitId = s => `${s.k}:${s.x},${s.z}`;
@@ -53,7 +54,7 @@ export class Today {
       let px = s.x, pz = s.z, high = s.k === 'tree' ? 17 : 5, foot = s.k === 'tree' ? 9 : 14, line;
       if (B) { let sx = 0, sz = 0; const n = B.p.length / 2; for (let j = 0; j < n; j++) { sx += B.p[j * 2]; sz += B.p[j * 2 + 1]; } px = sx / n; pz = sz / n; high = (B.h || 9) + 4; foot = Math.max(12, Math.max(...B.p.map((v, j) => Math.abs(v - (j % 2 ? pz : px))))); line = B.p; }
       else { line = []; const r = s.k === 'tree' ? 6.5 : 8; for (let a = 0; a < 28; a++) line.push(s.x + Math.cos(a / 28 * 6.2832) * r, s.z + Math.sin(a / 28 * 6.2832) * r); }
-      const ring = band(line, ground, {color: '#ffb52e', width: .8, closed: true, behind: .16}); if (ring) this.group.add(ring);
+      const ring = band(line, ground, {color: '#ffffff', width: .8, closed: true, behind: .16}); if (ring) this.group.add(ring);
       const it = {s, i, k, b, visitId: visitId(s), pl: {p: {}, copies: [{x: px, z: pz, upgrade: true}], foot, top: y + high}, x: px, z: pz};
       it.m = ui.addMarker('spot' + (this.seen.has(visitId(s)) ? ' seen' : ''), k.e, spotName(s), k.c, () => this.open(i), {today: true, spot: i, pl: it.pl, pos: new THREE.Vector3(px, y + high + 3, pz)});
       return it;
@@ -65,7 +66,7 @@ export class Today {
     try { this.route = walkFor(this.site); } catch (e) { console.warn('runde', e); }
     this.routeReady = true;
     if (this.route) {
-      const l = band(this.route.line, this.ground, {color: '#ff6a2b', width: 1.15, dash: 10, behind: .32}); if (l) { this.trail = l; this.group.add(l); }
+      const l = band(this.route.line, this.ground, {color: '#c8321f', width: 1.15, dash: 10, behind: .32}); if (l) { this.trail = l; this.group.add(l); }
       this.route.stops.forEach((i, n) => { const el = this.items[i].m.el; el.classList.add('stop'); el.dataset.n = n + 1; });
       let up = 0; const L = this.route.line; for (let i = 2; i < L.length; i += 2) up += Math.max(0, this.world.H(L[i], L[i + 1]) - this.world.H(L[i - 2], L[i - 1])); this.route.up = Math.round(up / 10) * 10;
     }
@@ -82,11 +83,10 @@ export class Today {
   paint() {
     queueMicrotask(() => this.ui.painted());
     const n = this.items.filter(it => this.seen.has(visitId(it.s))).length, all = this.items.length, r = this.route;
-    this.box.innerHTML = `<b class="pill now">${esc(x('step1'))}</b>
-      ${all ? `<button type="button" class="pill count" data-h="next" title="${esc(x('spots'))}"><i style="--p:${n / all}"></i><span>🔎 <b>${n}</b> / ${all} <em>${esc(x('found'))}</em></span></button>` : ''}
-      ${r ? `<button type="button" class="pill" data-h="walk" aria-pressed="${Boolean(this.walk)}">🥾 ${esc(x('walk'))} <em>${km(r.length)} km</em></button>` : ''}
-      ${all ? `<a class="pill" href="${esc(this.ui.sheetHref())}" target="_blank" rel="noopener">🖨️ <span>${esc(x('sheet'))}</span></a>` : ''}
-      <button type="button" class="pill cta" data-h="future">${esc(x('step2'))} →</button>`;
+    this.box.innerHTML = `${all ? `<button type="button" data-h="next" title="${esc(x('spots'))}">${n} ${esc(t('wOf'))} ${all} <em>${esc(x('found'))}</em></button>` : ''}
+      ${r ? `<button type="button" data-h="walk" aria-pressed="${Boolean(this.walk)}">${esc(x('walk'))} <em>${km(r.length)} km</em></button>` : ''}
+      ${all ? `<a href="${esc(this.ui.sheetHref())}" target="_blank" rel="noopener">${esc(x('sheet'))}</a>` : ''}
+      <button type="button" class="go" data-h="future">${esc(t('wsMake'))}</button>`;
     this.box.onclick = e => {
       const h = e.target.closest('[data-h]')?.dataset.h;
       if (h === 'next') this.next(); if (h === 'walk') this.walk ? this.endWalk() : this.startWalk(); if (h === 'future') this.ui.workshop(this.at);
@@ -102,15 +102,15 @@ export class Today {
     const it = this.items[i]; if (!it) return; const {s, k} = it, {two, more, ask} = tasksFor(this.spots, i), stop = this.walk ? this.route.stops.indexOf(i) : -1, page = officialPage(s), sp = speciesName(s), name = spotName(s), done = this.seen.has(visitId(s));
     if (this.walk && stop >= 0) this.walk.i = stop; else if (this.walk) this.walk = null;
     this.at = i; const n = this.route?.stops.length, d = Math.round(Math.hypot(s.x, s.z) / 10) * 10, li = q => `<li><b>${esc(pick(q[0]))}</b> ${esc(pick(q[1]))}</li>`;
-    this.ui.showCard(`<button class="round x" aria-label="${esc(t('wClose'))}">✕</button>
-      ${this.walk ? `<p class="step">🥾 ${esc(x('stop', {i: stop + 1, n}))}</p>` : ''}
-      <div class="ch"><div class="big" style="background:${k.c}22">${k.e}</div><div><h2>${esc(name)}</h2><div class="tags"><span class="tag" style="background:${k.c}2b">${esc(pick(k.name))}</span>${sp && !name.toLowerCase().includes(sp.toLowerCase().split(' ')[0]) ? `<span class="tag">${esc(sp)}</span>` : ''}${dating(s).map(q => `<span class="tag">${esc(q)}</span>`).join('')}${d >= 30 ? `<span class="tag real">📍 ${esc(x(walkStart(this.site).distance, {m: d}))}</span>` : ''}</div></div></div>
-      ${stop === 0 ? `<p class="src route-warning">${esc(x('walkCheck'))}</p>` : ''}
+    const facts = [pick(k.name), sp && !name.toLowerCase().includes(sp.toLowerCase().split(' ')[0]) ? sp : '', ...dating(s), d >= 30 ? x(walkStart(this.site).distance, {m: d}) : ''].filter(Boolean);
+    this.ui.showCard(`<button type="button" class="x" aria-label="${esc(t('wClose'))}">${sign('close')}</button>
+      ${this.walk ? `<p class="step">${esc(x('stop', {i: stop + 1, n}))}</p>` : ''}
+      <div class="ch"><span class="disc" style="--ring:${k.c}">${sign(k.e)}</span><div><h2>${esc(name)}</h2><p class="facts">${facts.map(f => `<span>${esc(f)}</span>`).join('')}</p></div></div>
+      ${stop === 0 ? `<p class="route-warning">${esc(x('walkCheck'))}</p>` : ''}
       <ul class="todo">${two.map(li).join('')}</ul>${more.length ? `<details class="todo-more"><summary>${esc(x('more'))}</summary><ul class="todo">${more.map(li).join('')}</ul></details>` : ''}
-      <p class="ask"><b>${esc(x('ask'))}</b> ${esc(pick(ask))}</p>
-      <button class="btn small sec" data-a="workshop">💬 ${esc(t('wsMake'))} →</button>
-      <p class="src">${LIVED_IN.has(s.k) ? esc(x('lived')) + ' ' : ''}${esc(pick(X.from[s.l] || X.from.o))}${page ? ` · <a href="${esc(page)}" target="_blank" rel="noopener">${esc(x('page'))}</a>` : ''}</p>
-      <div class="acts">${this.walk ? `<button class="btn small ghost" data-a="prev" ${stop ? '' : 'disabled'} aria-label="←">←</button>` : ''}<button class="btn small sec" data-a="read" title="${esc(t('wRead'))}">🔊</button><button class="btn small ${done ? '' : 'sec'}" data-a="here" aria-pressed="${done}">${done ? esc(x('wasHere')) : '☐ ' + esc(x('here'))}</button><span class="grow"></span><button class="btn small" data-a="next">${this.walk && stop === n - 1 ? esc(x('end')) : esc(t('wTourNext')) + ' →'}</button></div>`, el => {
+      <p class="ask"><b>${esc(x('ask'))}</b> ${esc(pick(ask))} <button class="link" data-a="workshop">${esc(t('wsMake'))}</button></p>
+      <p class="src">${LIVED_IN.has(s.k) ? esc(x('lived')) + ' ' : ''}${esc(pick(X.from[s.l] || X.from.o))}${page ? `. <a href="${esc(page)}" target="_blank" rel="noopener">${esc(x('page'))}</a>` : ''}</p>
+      <div class="acts"><button class="link" data-a="read">${esc(t('wRead'))}</button><button class="check" data-a="here" aria-pressed="${done}"><i>${done ? sign('tick') : ''}</i>${esc(x('here'))}</button><span class="grow"></span>${this.walk && stop ? `<button class="btn small sec" data-a="prev">${esc(t('wTourBack'))}</button>` : ''}<button class="btn small" data-a="next">${esc(this.walk && stop === n - 1 ? x('end') : t('wTourNext'))}</button></div>`, el => {
       el.querySelector('[data-a="read"]').onclick = () => this.ui.speak([name + '.', ...two.map(q => `${pick(q[0])}: ${pick(q[1])}`), pick(ask)].join(' '));
       el.querySelector('[data-a="workshop"]').onclick = () => this.ui.workshop(i);
       el.querySelector('[data-a="here"]').onclick = () => this.mark(i);
@@ -123,7 +123,7 @@ export class Today {
     const s = this.items[i].s, on = !this.seen.has(visitId(s)); on ? this.seen.add(visitId(s)) : this.seen.delete(visitId(s));
     try { localStorage.setItem(this.key, JSON.stringify([...this.seen])); } catch { /* private mode */ }
     this.items[i].m.el.classList.toggle('seen', on); this.paint(); this.open(i, {fly: false});
-    if (on && this.items.every(it => this.seen.has(visitId(it.s)))) { this.ui.confetti(); this.ui.toast('🎉 ' + x('allFound', {n: this.items.length}), 9000); }
+    if (on && this.items.every(it => this.seen.has(visitId(it.s)))) { this.ui.confetti(); this.ui.toast(x('allFound', {n: this.items.length}), 9000); }
   }
   // the spot a real building stands for
   ofBuilding(px, pz) { const it = this.items.find(q => q.b !== null && Math.hypot(q.x - px, q.z - pz) < 14); return it ? it.i : -1; }
@@ -137,8 +137,9 @@ export class Today {
   // ---------- list in the side panel ----------
   panel() {
     if (!this.items.length) return ''; const r = this.route;
-    return `<h2>🔎 ${esc(x('spots'))}</h2>${r ? `<p>🥾 ${esc(x('walkInfo', {n: r.stops.length, k: km(r.length), m: r.minutes}))}${r.up ? ` · ${esc(x('up', {h: r.up}))}` : ''}</p><p class="muted">${esc(x('walkCheck'))}</p>` : this.routeReady ? `<p class="muted">${esc(x('walkNone'))}</p>` : ''}
-      <div class="row" style="gap:6px">${r ? `<button type="button" class="btn small" data-walk>🥾 ${esc(x('start'))}</button>` : ''}<a class="btn small sec" href="${esc(this.ui.sheetHref())}" target="_blank" rel="noopener">🖨️ ${esc(x('sheet'))}</a></div>
-      <div class="idea-list spots">${this.items.map(it => `<button type="button" data-spot="${it.i}"><span>${it.k.e}</span><span>${esc(spotName(it.s))}${this.seen.has(visitId(it.s)) ? ' ✓' : ''}<small>${esc(pick(it.k.name))}</small></span></button>`).join('')}</div>`;
+    return `<h2>${esc(x('walk'))}</h2>${r ? `<p>${esc(x('walkInfo', {n: r.stops.length, k: km(r.length), m: r.minutes}))}${r.up ? `, ${esc(x('up', {h: r.up}))}` : ''}.</p><p class="muted">${esc(x('walkCheck'))}</p>` : this.routeReady ? `<p class="muted">${esc(x('walkNone'))}</p>` : ''}
+      <div class="row">${r ? `<button type="button" class="btn sec" data-walk>${esc(x('start'))}</button>` : ''}<a class="btn sec" href="${esc(this.ui.sheetHref())}" target="_blank" rel="noopener">${esc(x('sheet'))}</a></div>
+      <h2>${esc(x('spots'))}</h2>
+      <div class="idea-list spots">${this.items.map(it => `<button type="button" data-spot="${it.i}"${this.seen.has(visitId(it.s)) ? ' class="seen"' : ''}><span class="disc" style="--ring:${it.k.c}">${sign(it.k.e)}</span><span>${esc(spotName(it.s))}<small>${esc(pick(it.k.name))}</small></span>${this.seen.has(visitId(it.s)) ? sign('tick') : ''}</button>`).join('')}</div>`;
   }
 }

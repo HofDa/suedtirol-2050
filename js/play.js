@@ -53,20 +53,20 @@ export class Found {
 export function confetti(big = false) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv = Object.assign(document.createElement('canvas'), {className: 'confetti', width: innerWidth, height: innerHeight}), g = cv.getContext('2d'); document.body.append(cv);
-  const P = Array.from({length: big ? 220 : 90}, () => ({x: innerWidth * (.5 + (Math.random() - .5) * .3), y: innerHeight * .42, vx: (Math.random() - .5) * 13, vy: -5 - Math.random() * 10, r: Math.random() * 6, s: 5 + Math.random() * 7, c: ['#ffcf5c', '#e8725f', '#4fa3d1', '#5fae57', '#b07cd6', '#fff'][Math.random() * 6 | 0]}));
+  const P = Array.from({length: big ? 220 : 90}, () => ({x: innerWidth * (.5 + (Math.random() - .5) * .3), y: innerHeight * .42, vx: (Math.random() - .5) * 13, vy: -5 - Math.random() * 10, r: Math.random() * 6, s: 5 + Math.random() * 7, c: ['#e0b23a', '#c8321f', '#2f7fb5', '#3f8a4a', '#fff'][Math.random() * 6 | 0]}));
   let n = 0; const f = () => { g.clearRect(0, 0, cv.width, cv.height); for (const p of P) { p.vy += .24; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += .12; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.globalAlpha = Math.max(0, 1 - n / 170); g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2 * Math.abs(Math.cos(p.r * 1.7)) + 1); g.restore(); } if (++n < 170) requestAnimationFrame(f); else cv.remove(); }; f();
 }
 
 // ---------- a postcard of the current view ----------
 export function postcard(src, {title, line, stamp}) {
   const W = 1800, H = 1200, M = 54, foot = 168, cv = Object.assign(document.createElement('canvas'), {width: W, height: H}), g = cv.getContext('2d');
-  g.fillStyle = '#fffdf7'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
   const w = W - 2 * M, h = H - M - foot, a = src.width / src.height, b = w / h, sw = a > b ? src.height * b : src.width, sh = a > b ? src.height : src.width / b;
-  g.save(); g.beginPath(); g.roundRect(M, M, w, h, 22); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, M, M, w, h); g.restore();
-  const font = 'ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif';
-  g.fillStyle = '#1d3b30'; let fs = 58; do g.font = `800 ${fs}px ${font}`; while (g.measureText(title).width > w - 330 && (fs -= 2) > 26); g.fillText(title, M, H - 88);
-  g.fillStyle = '#4d6b5f'; g.font = `500 31px ${font}`; let s = line; while (g.measureText(s).width > w - 330 && s.length > 8) s = s.slice(0, -2); g.fillText(s === line ? s : s + '…', M, H - 38);
-  g.save(); g.translate(W - M - 118, H - 96); g.rotate(-.09); g.strokeStyle = g.fillStyle = '#c8553d'; g.lineWidth = 6; g.beginPath(); g.roundRect(-108, -58, 216, 116, 16); g.stroke(); g.textAlign = 'center'; g.font = `900 62px ${font}`; g.fillText('2050', 0, 14); g.font = `700 21px ${font}`; g.fillText(stamp, 0, 43); g.restore();
+  g.imageSmoothingQuality = 'high'; g.drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, M, M, w, h);
+  const font = '"Ort Null", "Atkinson Next", system-ui, sans-serif';
+  g.fillStyle = '#1b2a2b'; let fs = 58; do g.font = `700 ${fs}px ${font}`; while (g.measureText(title).width > w - 330 && (fs -= 2) > 26); g.fillText(title, M, H - 88);
+  g.fillStyle = '#55656a'; g.font = `400 31px ${font}`; let s = line; while (g.measureText(s).width > w - 330 && s.length > 8) s = s.slice(0, -2); g.fillText(s === line ? s : s + '…', M, H - 38);
+  g.textAlign = 'right'; g.font = `400 31px ${font}`; g.fillText(stamp, W - M, H - 38);
   return cv;
 }
 
@@ -104,13 +104,11 @@ export class Recorder {
       ctx.drawImage(this.src, 0, 0, W, H);
       // Crisp lower-left classroom title badge
       ctx.save();
-      ctx.font = '700 18px ui-rounded, "Segoe UI", system-ui, sans-serif';
-      const txt = `2050 · ${this.label}`;
+      ctx.font = '600 18px "Ort Null", "Atkinson Next", system-ui, sans-serif';
+      const txt = this.label;
       const tw = ctx.measureText(txt).width;
-      ctx.fillStyle = 'rgba(29,59,48,0.78)';
-      ctx.beginPath(); ctx.roundRect(18, H - 50, tw + 26, 34, 17); ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(txt, 31, H - 27);
+      ctx.fillStyle = '#fff'; ctx.fillRect(18, H - 50, tw + 24, 34);
+      ctx.fillStyle = '#1b2a2b'; ctx.fillText(txt, 30, H - 27);
       ctx.restore();
       this.raf = requestAnimationFrame(draw);
     };

@@ -41,7 +41,7 @@
    {"id": "p12", "district": "d4", "type": "protection_forest", "shape": "none", "color": null, "name": "535 ha Naturpark Texelgruppe Schutzwald", "description": "Oberhalb von Kuens bleibt der vielfältige Bergwald als grüner Schutzschild gegen Starkregen und als Heimat seltener Bergtiere erhalten.", "why": "Sichert den steilen Sonnenhang dauerhaft gegen Klimarisiken.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 7", "🦅 Adler 8"], "anchor": "a1"},
    {"id": "p13", "district": "d4", "type": "community_garden", "shape": "none", "color": null, "name": "Gemeinschafts- & Heilkräutergarten Nordwest", "description": "Auf den sonnigen Wiesen oberhalb des Ungerichthofs pflegen Familien, Schule und Nachbarn Beete für Gemüse, Beeren und Bergkräuter.", "why": "Fördert frisches Essen aus eigener Hand und gute Dorfnachbarschaft.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐢 Schildkröte 10"], "anchor": "a12"},
    {"id": "p14", "district": "d2", "type": "playground", "shape": "none", "color": null, "name": "Schatten-Spielplatz statt Asphaltparkplatz", "description": "Entsiegelte Parkflächen im Südosten des Zentrums verwandeln sich in einen kühlen Spiel-, Kletter- und Rastgarten mit Obstbäumen.", "why": "Schenkt Kindern Platz zum Toben statt heißem Asphalt.", "theme": "climate", "wild": false, "size": "small", "count": 1, "contributors": ["🐺 Wolf 5"], "anchor": "a13"},
-   {"id": "p15", "district": "d3", "type": "custom", "shape": "arch", "color": "#589c6e", "name": "Panorama-Holzbogen am Schlossweg", "description": "Ein geschwungener Holzbogen aus Kuenser Kastanie und Lärche entlang des autofreien Schlosswegs öffnet den Blick übers Meraner Becken bis zum Ifinger.", "why": "Ein leuchtendes Zeichen für sanftes Wandern und heimische Handwerkskunst.", "theme": "fantasy", "wild": true, "size": "medium", "count": 1, "contributors": ["🦉 Eule 2", "🦅 Adler 8"], "anchor": "s2"}
+   {"id": "p15", "district": "d3", "type": "shade_trees", "shape": "none", "color": null, "name": "Rastplatz am Schlossweg", "description": "Kastanien und Bänke aus Lärchenholz stehen am autofreien Weg.", "why": "Wer zu Fuß geht, braucht im Sommer Schatten.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦉 Eule 2", "🦅 Adler 8"], "anchor": "s2"}
   ],
   "energy": [{"source": "solar", "share": 44}, {"source": "hydro", "share": 36}, {"source": "biomass", "share": 20}],
   "tour": [
@@ -49,7 +49,7 @@
    {"place": "p4", "text": "Im Ungerichthof treffen historische Traktoren auf die E-Landtechnik-Werkstatt der Jugendlichen."},
    {"place": "p2", "text": "Die Grundschule und der Waldgarten-Kindergarten forschen mitten im Naturpark Texelgruppe."},
    {"place": "p7", "text": "Der glasklare Spronserbach kühlt den Hang, und oberhalb trägt die Seilbahn Wanderer autofrei auf die Hochmuth."},
-   {"place": "p15", "text": "Durch den Panorama-Holzbogen am Schlossweg genießen wir den weiten Blick über das grüne Burggrafenamt!"}
+   {"place": "p15", "text": "Zum Schluss rasten wir unter den Kastanien am Schlossweg und schauen über das Burggrafenamt."}
   ],
   "voices": [
    {"from": "🦊 Fuchs 1", "text": "Wenn wir die alten Parkplätze entsiegeln und den E-Bus im guten Takt haben, bleibt unser kleines Kuens ein echtes Gartenparadies."},

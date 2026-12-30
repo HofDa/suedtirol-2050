@@ -19,7 +19,7 @@ export function animalKid(k, emoji, shirt) {
   k.loaf(.38, .48, .2, .09, '#e8b23a', 0, .58, -.31); k.loaf(.27, .2, .08, .05, '#c98f20', 0, .63, -.43); for (const sx of [-1, 1]) k.bar(sx * .15, 1.12, -.2, sx * .17, .7, .27, .022, '#c98f20', 5);
   const y = 1.5;
   k.ball(.4, fur, 0, y, 0, .95, 20);
-  if (kind !== 'beak' && kind !== 'owl') { k.ball(.21, light, 0, y - .12, .26, .78, 14); k.ball(.062, '#2a2320', 0, y - .04, .465, .8, 9); k.ring(.07, .012, '#5a3a30', 0, y - .115, .455, 8, -.25, 0, Math.PI, 4); }
+  if (kind !== 'beak' && kind !== 'owl') { k.ball(.21, light, 0, y - .12, .26, .78, 14); k.ball(.062, '#2a2320', 0, y - .04, .465, .8, 9); k.ring(.075, .013, '#5a3a30', 0, y - .125, .458, 8, Math.PI + .25, 0, Math.PI, 4); }
   for (const sx of [-1, 1]) {
     if (kind === 'owl') { k.ball(.165, light, sx * .155, y + .06, .27, 1, 14); k.ball(.088, '#e8a52c', sx * .155, y + .06, .385, 1, 10); }
     k.ball(kind === 'owl' ? .055 : .062, '#1d1a18', sx * .15, y + .07, kind === 'owl' ? .45 : .345, 1.15, 10);

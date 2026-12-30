@@ -15,6 +15,7 @@ import {DEMOS, loadGemeinden, townLabel, shippedSite} from './orte.js';
 import {synthesizeFromAnswers} from './sofortplan.js';
 import {qrSvg} from './qr.js';
 import {packClass, findShared} from './teilen.js';
+import {sign, face, plainName} from './zeichen.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -57,7 +58,7 @@ function paintCount() {
   if (c.questions === 'groups') {
     const teams = GROUPS.map(g => ({...c, group: g.id}));
     const range = a => [...new Set(a)].sort((a, b) => a - b).join('–');
-    $('qcount').textContent = t('tPerGroup') + ' · ' + t('kGroupCount', {q: range(teams.map(s => questionsFor(s).length)), m: range(teams.map(minutesFor))});
+    $('qcount').textContent = t('tPerGroup') + ': ' + t('kGroupCount', {q: range(teams.map(s => questionsFor(s).length)), m: range(teams.map(minutesFor))});
     return;
   }
   $('qcount').textContent = t('tQCount', {q: flow.filter(s => s.q).length, s: flow.stations, m: minutesFor(c)});
@@ -72,12 +73,12 @@ function paintQuestions() {
   if (grouped) {
     const qs = questionsFor(c);
     $('qlist').innerHTML = GROUPS.map(g =>
-      `<fieldset><legend>${g.e} ${esc(pick(g.name))}</legend><ol>${qs.filter(q => q.ch === g.id).map(q => `<li>${esc(pick(q.q))}</li>`).join('')}</ol></fieldset>`).join('');
+      `<fieldset><legend>${esc(pick(g.name))}</legend><ol>${qs.filter(q => q.ch === g.id).map(q => `<li>${esc(pick(q.q))}</li>`).join('')}</ol></fieldset>`).join('');
     paintCount();
     return;
   }
   const on = chosen(), young = isYoung(c);
-  $('qlist').innerHTML = CHAPTERS.filter(ch => !ch.group && ch.id !== 'own').map(ch => `<fieldset><legend>${ch.e} ${esc(pick(ch.name))}</legend>${QUESTIONS.filter(q => q.ch === ch.id).map(q =>
+  $('qlist').innerHTML = CHAPTERS.filter(ch => !ch.group && ch.id !== 'own').map(ch => `<fieldset><legend>${esc(pick(ch.name))}</legend>${QUESTIONS.filter(q => q.ch === ch.id).map(q =>
     `<label><input type="checkbox" value="${q.id}" ${on.has(q.id) ? 'checked' : ''}> <span>${esc(pick(wording(q, young).q))}</span></label>`).join('')}</fieldset>`).join('');
   paintCount();
 }
@@ -162,7 +163,7 @@ function paintPin() {
 function paintSchools() {
   const at = s => `left:${(s.E - photoBox.E0) / (photoBox.E1 - photoBox.E0) * 100}%;top:${(photoBox.N1 - s.N) / (photoBox.N1 - photoBox.N0) * 100}%`;
   $('schoolPins').innerHTML = schoolList.map((s, i) => `<button type="button" class="sp" data-i="${i}" style="${at(s)}" title="${esc(s.name)}"></button>`).join('');
-  $('schools').innerHTML = schoolList.length ? `<span class="muted small">${esc(t('tSchoolsNear'))}:</span>` + schoolList.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${Math.hypot(s.E - exact.E, s.N - exact.N) < 5}">${s.kind === 'kindergarten' ? '🧸' : '🏫'} ${esc(s.name)}</button>`).join('') : '';
+  $('schools').innerHTML = schoolList.length ? `<span class="muted small">${esc(t('tSchoolsNear'))}:</span>` + schoolList.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${Math.hypot(s.E - exact.E, s.N - exact.N) < 5}">${esc(s.name)}</button>`).join('') : '';
 }
 function pickSchool(i) {
   const s = schoolList[i]; if (!s) return;
@@ -219,7 +220,7 @@ function paintWhere() {
   const d = describe(dem, marker.col, marker.row);
   const names = {valley: {de: 'Tal', it: 'valle', en: 'valley'}, slope: {de: 'Hang', it: 'pendio', en: 'slope'}, basin: {de: 'Talkessel', it: 'conca', en: 'basin'}, plateau: {de: 'Hochebene', it: 'altopiano', en: 'plateau'}};
   const town = nearestTown(dem, marker.col, marker.row);
-  $('where').textContent = `📍 ≈ ${d.elevation} m · ${pick(names[d.terrain])}${town ? ` · ${town.km.toFixed(1)} km → ${town.name}` : ''}`;
+  $('where').textContent = [`${d.elevation} m`, pick(names[d.terrain]), town && t('tKmTo', {k: town.km.toLocaleString(lang, {maximumFractionDigits: 1}), n: town.name})].filter(Boolean).join(', ');
 }
 
 function settings() {
@@ -265,7 +266,7 @@ $('setupForm').addEventListener('submit', async e => {
     teacher.name(className(cls));
     requestedPlace = null;
     if (requested.has('E')) history.replaceState(null, '', location.pathname);
-    $('setupMsg').innerHTML = isNew ? '' : `<span class="ok">✓ ${esc(t(cls.code === 'LOCAL' ? 'tLinkNew' : 'tSavedSet'))}</span>`;
+    $('setupMsg').innerHTML = isNew ? '' : `<span class="ok">${esc(t(cls.code === 'LOCAL' ? 'tLinkNew' : 'tSavedSet'))}</span>`;
     // the code can be handed out while the map is still loading
     if (isNew) $('setup').open = false;
     paint(); paintClasses();
@@ -287,7 +288,7 @@ $('deleteClass').onclick = async () => {
 };
 
 // ---------- the classes of this teacher ----------
-const className = c => [c.place?.name, c.place?.school].filter(Boolean).join(' · ') || c.code;
+const className = c => [c.place?.name, c.place?.school].filter(Boolean).join(', ') || c.code;
 function paintClasses() {
   const all = health?.ok ? teacher.mine() : [], el = $('classes');
   el.hidden = !all.length || (all.length === 1 && cls?.code === all[0].code);
@@ -302,11 +303,11 @@ function paintGuide() {
   const links = p.realMap && Number.isFinite(p.E) && Number.isFinite(p.N) ? placeLinks(p) : null;
   const q = cls ? cls.code === 'LOCAL' ? 'lokal=1' : 'k=' + encodeURIComponent(cls.code) : '';
   const sheet = id => 'unterricht.html?' + (q ? q + '&' : '') + 'blatt=' + id;
-  const action = (id, url, key) => `<a id="${id}" href="${esc(url)}" target="_blank" rel="noopener">${esc(t(key))} ↗</a>`;
-  box.innerHTML = `<section><h2>${esc(t('kPhaseOne'))}</h2><p>${esc(t('tFieldwork'))}</p>
+  const action = (id, url, key) => `<a id="${id}" href="${esc(url)}" target="_blank" rel="noopener">${esc(t(key))}</a>`;
+  box.innerHTML = `<section><h2>${esc(t('homeStepOne'))}</h2><p>${esc(t('tFieldwork'))}</p>
     <div>${links ? action('guideToday', links.today, 'stToday3D') + action('guideWalk', cls ? sheet('runde') : links.walk, 'tWalkSheet') : action('guideAtlas', 'suedtirol.html', 'wBackMap')}
     ${action('guidePlan', sheet('plan'), 'tLesson')}</div></section>
-    <section><h2>${esc(t('kPhaseTwo'))}</h2><p>${esc(t('tDeliberate'))}</p>
+    <section><h2>${esc(t('homeStepTwo'))}</h2><p>${esc(t('tDeliberate'))}</p>
     <div>${action('guideStrategy', !cls && links ? links.strategy : sheet('strategie'), 'tGroupSheet')}
     ${action('guideDecision', sheet('beschluss'), 'tRecord')}</div></section>`;
   const different = cls && !$('answersCard').hidden && requestedPlace && (!links || Math.hypot(p.E - requestedPlace.E, p.N - requestedPlace.N) > 2);
@@ -325,35 +326,35 @@ $('realMap').onchange = paintGuide;
 // Original, separate observations and proposals stay in the teacher's file.
 function showCouncil(box, usable, withMap) {
   const clean = nameSpots(usable, withMap ? site : null);
-  const prompts = [['care', '🫶'], ['decide', '🗳️'], ['dilemma', '⚖️'], ['ai', '🤖'], ['data', '🔐']];
+  const prompts = ['care', 'decide', 'dilemma', 'ai', 'data'];
   const discussion = new Map(answeredQuestions(cls, clean).map(q => [q.id, q]));
   for (const q of discussion.values()) {
-    if (q.age || (cls.questions === 'groups' && q.own)) prompts.push([q.id, q.e]);
+    if (q.age || (cls.questions === 'groups' && q.own)) prompts.push(q.id);
   }
   const quote = value => personal(value) ? `<mark>${esc(t('tCheck'))}</mark>` : `<q>${esc(value)}</q>`;
   const pin = point => {
     if (!point || !withMap) return '';
     const name = point.at?.name || point.at?.near;
     const i = site.spots?.findIndex(s => Math.round(s.x) === point.x && Math.round(s.z) === point.z) ?? -1;
-    if (i < 0) return name ? `<small>📍 ${esc(name)}</small>` : '';
+    if (i < 0) return name ? `<small>${esc(name)}</small>` : '';
     const label = (lang === 'it' && site.spots[i].it) || site.spots[i].n;
     const href = placeLinks(cls.place).today + '&blick=' + point.x + ',' + point.z;
-    return `<a href="${esc(href)}" target="_blank" rel="noopener">📍 ${esc(label)} ↗</a>`;
+    return `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
   };
   const sections = clean.filter(a => a.answers.strategy || a.answers.love || a.answers.bother);
   box.innerHTML = `<p class="note">${esc(t('tProjectHelp'))}</p>
     <div class="proposals">${sections.map((a, i) => `<article class="ans">
       <header><span>${esc(t('tContribution', {n: i + 1}))}</span>${a.demo ? `<small>${esc(t('tExampleTag'))}</small>` : ''}</header>
-      ${[['love', '💚', 'tKeep'], ['bother', '🔎', 'wsObserved'], ['strategy', '💬', 'tPropose']].map(([key, icon, label]) =>
-        a.answers[key] ? `<p><b>${icon} ${esc(t(label))}</b> ${pin(a.spots[key])}<br>${quote(a.answers[key])}</p>` : '').join('')}
+      ${[['love', 'tKeep'], ['bother', 'wsObserved'], ['strategy', 'tPropose']].map(([key, label]) =>
+        a.answers[key] ? `<p><b>${esc(t(label))}</b> ${pin(a.spots[key])}<br>${quote(a.answers[key])}</p>` : '').join('')}
     </article>`).join('')}</div>
-    ${prompts.map(([id, icon]) => {
+    ${prompts.map(id => {
       const voices = clean.filter(a => a.answers[id]);
       const q = discussion.get(id);
-      return voices.length ? `<article class="ans"><header>${icon} ${esc(pick(wording(q, isYoung(cls)).q))}</header>
-        ${voices.map(a => `<p>${a.demo ? `<small>${esc(t('tExampleTag'))}</small> · ` : ''}${pin(a.spots[id])} ${quote(a.answers[id])}</p>`).join('')}</article>` : '';
+      return voices.length ? `<article class="ans"><header>${esc(pick(wording(q, isYoung(cls)).q))}</header>
+        ${voices.map(a => `<p>${a.demo ? `<small>${esc(t('tExampleTag'))}</small> ` : ''}${pin(a.spots[id])} ${quote(a.answers[id])}</p>`).join('')}</article>` : '';
     }).join('')}
-    <p>${esc(t('tDebate'))}</p><p><a class="btn" href="${esc($('guideDecision').getAttribute('href'))}" target="_blank" rel="noopener">${esc(t('tRecord'))} ↗</a></p>`;
+    <p>${esc(t('tDebate'))}</p><p><a class="btn" href="${esc($('guideDecision').getAttribute('href'))}" target="_blank" rel="noopener">${esc(t('tRecord'))}</a></p>`;
 }
 
 // ---------- inviting ----------
@@ -371,24 +372,24 @@ async function paintInvite() {
   const {link, others, note} = isLocal ? {link: new URL(`./#k=${await packClass(cls)}`, location.href).href, others: [], note: onlyHere() ? 'tOnlyHere' : null} : invitation();
   if (no !== inviteNo) return;
   $('inviteBody').innerHTML = `<div class="invite-grid"><div>
-      ${isLocal ? `<p>${esc(t('tLinkHelp'))}</p><p class="row"><button type="button" class="btn" id="copyLink">🔗 ${esc(t('tLinkCopy'))}</button> <span class="ok" id="linkMsg" role="status"></span></p><p class="note">${esc(t('tLinkBack'))}</p>
+      ${isLocal ? `<p>${esc(t('tLinkHelp'))}</p><p class="row"><button type="button" class="btn" id="copyLink">${esc(t('tLinkCopy'))}</button> <span class="ok" id="linkMsg" role="status"></span></p><p class="note">${esc(t('tLinkBack'))}</p>
         <p><a href="./?lokal=1">${esc(t('tOneDevice'))}</a></p>` : `<p><span class="bigcode">${cls.code}</span></p><p class="muted">${esc(t('tShareHelp'))}</p>
       <p class="link"><a href="${esc(link)}">${esc(link)}</a></p>`}
       ${others.length ? `<p class="muted small">${esc(t('tOtherAddress'))} ${others.map(o => `<a href="${esc(o)}">${esc(o)}</a>`).join(', ')}</p>` : ''}
-      ${note ? `<p class="${note === 'tOnlyHere' ? 'err' : 'muted'} small">📶 ${esc(t(note))}</p>` : ''}</div>
+      ${note ? `<p class="${note === 'tOnlyHere' ? 'err' : 'muted'} small">${esc(t(note))}</p>` : ''}</div>
       <div class="qr-box">${qrSvg(link, isLocal ? 190 : 142)}<small class="muted">${esc(t('tQrScan'))}</small><button type="button" class="btn ghost small" id="showBig">${esc(t('tBig'))}</button></div></div>
     <p class="row">
-      <a class="btn sec small" href="./?${q}&probe=1" target="_blank">👀 ${esc(t('tTry'))}</a>
-      <a class="btn sec small" href="unterricht.html?${q}&blatt=fragebogen" target="_blank">🖨️ ${esc(t('tPaper'))}</a>
-      <a class="btn sec small" href="unterricht.html?${q}" target="_blank">📚 ${esc(t('tMaterial'))}</a></p>
-    ${isLocal ? '' : `<p class="muted small"><button type="button" class="btn ghost small" id="keyLink">🔑 ${esc(t('tKeyLink'))}</button> <span id="keyMsg" class="ok"></span> ${esc(t('tKeyHelp'))}</p>`}`;
+      <a class="btn sec small" href="./?${q}&probe=1" target="_blank">${esc(t('tTry'))}</a>
+      <a class="btn sec small" href="unterricht.html?${q}&blatt=fragebogen" target="_blank">${esc(t('tPaper'))}</a>
+      <a class="btn sec small" href="unterricht.html?${q}" target="_blank">${esc(t('tMaterial'))}</a></p>
+    ${isLocal ? '' : `<p class="muted small"><button type="button" class="btn ghost small" id="keyLink">${esc(t('tKeyLink'))}</button> <span id="keyMsg" class="ok"></span> ${esc(t('tKeyHelp'))}</p>`}`;
   $('showBig').onclick = () => showBig(isLocal ? `<p>${esc(cls.place?.name || '')}</p>` : `<p>${esc(new URL(link).host)}</p><p class="bigcode">${cls.code}</p>`, el => { el.innerHTML = qrSvg(link, bigSize()); });
   if (isLocal) $('copyLink').onclick = () => copied(link, $('linkMsg'));
   else $('keyLink').onclick = () => copied(teacher.keyLink(new URL('.', link).href), $('keyMsg'));
 }
 const bigSize = () => Math.round(Math.min(innerWidth * .8, innerHeight * .62));
 function showBig(head, draw) {
-  $('big').innerHTML = `<button type="button" class="btn ghost" aria-label="${esc(t('kPinClose'))}">✕</button>${head}<div class="film"></div>`;
+  $('big').innerHTML = `<button type="button" class="x" aria-label="${esc(t('kPinClose'))}">${sign('close')}</button>${head}<div class="film"></div>`;
   $('big').showModal();
   const stop = draw($('big').querySelector('.film'));
   $('big').onclick = () => $('big').close(); $('big').onclose = () => { stop?.(); $('big').replaceChildren(); };
@@ -436,6 +437,7 @@ function paint() {
 
 // ---------- reading the answers ----------
 const PIN_COLOR = {g1: '#b9791f', g2: '#2f7d55', g3: '#4b4fa8', g4: '#d9604c', today: '#2f7d55', climate: '#2f7fc4', daily: '#b9791f', together: '#d9604c', decide: '#1f8580', ai: '#4b4fa8', own: '#6d5d4b', vision: '#9c4488'};
+const kid = a => `<b class="kid">${face(a.nick)}${esc(plainName(a.nick))}</b>`;
 function paintAnswers() {
   const box = $('answers'), usable = usableAnswers(answers), demo = answers.some(a => a.demo), withMap = Boolean(cls.place?.realMap && site);
   if (answerView === 'map' && !withMap) answerView = 'pupil';
@@ -447,19 +449,19 @@ function paintAnswers() {
   if (answerView === 'council') { showCouncil(box, usable, withMap); return; }
   if (answerView === 'map') { box.innerHTML = ''; paintMap(usable); return; }
   const young = isYoung(cls), qs = answeredQuestions(cls, answers), off = (a, q) => a.off?.includes(q.id);
-  const eye = (a, q) => `<button type="button" class="eye" data-id="${esc(a.id)}" data-q="${q.id}" data-off="${off(a, q) ? 0 : 1}" title="${esc(t(off(a, q) ? 'tShow' : 'tHide'))}" aria-label="${esc(t(off(a, q) ? 'tShow' : 'tHide'))}">${off(a, q) ? '🙈' : '👁️'}</button>`;
-  const text = (a, q) => `${esc(a.answers[q.id])}${a.spots?.[q.id] ? ' <span title="' + esc(t('tByMap')) + '">📍</span>' : ''}${personal(a.answers[q.id]) ? ` <mark>${esc(t('tCheck'))}</mark>` : ''}`;
+  const eye = (a, q) => `<button type="button" class="eye" data-id="${esc(a.id)}" data-q="${q.id}" data-off="${off(a, q) ? 0 : 1}" >${esc(t(off(a, q) ? 'tShow' : 'tHide'))}</button>`;
+  const text = (a, q) => `${esc(a.answers[q.id])}${a.spots?.[q.id] ? ` <small class="muted">(${esc(t('tByMap'))})</small>` : ''}${personal(a.answers[q.id]) ? ` <mark>${esc(t('tCheck'))}</mark>` : ''}`;
   const tag = a => a.demo ? ` <span class="pill">${esc(t('tExampleTag'))}</span>` : '';
   if (answerView === 'question') {
     box.innerHTML = qs.map(q => [q, answers.filter(a => a.answers?.[q.id])]).filter(([, l]) => l.length).map(([q, list]) => `
-      <article class="ans"><header><span>${q.e} ${esc(pick(wording(q, young).q))}</span><span class="pill">${list.length}</span></header>
-      ${list.map(a => `<p class="${a.hidden || off(a, q) ? 'off' : ''}">${a.hidden ? '' : eye(a, q)}<b>${esc(a.nick)}:</b> ${text(a, q)}</p>`).join('')}</article>`).join('');
+      <article class="ans"><header><span>${esc(pick(wording(q, young).q))}</span><span class="pill">${list.length}</span></header>
+      ${list.map(a => `<p class="${a.hidden || off(a, q) ? 'off' : ''}">${a.hidden ? '' : eye(a, q)}${kid(a)} ${text(a, q)}</p>`).join('')}</article>`).join('');
     return;
   }
   box.innerHTML = [...answers].reverse().map(a => `
     <article class="ans ${a.hidden ? 'hidden' : ''}">
-      <header><span>${esc(a.nick)}${tag(a)}</span><span><button type="button" class="btn ghost small" data-id="${esc(a.id)}" data-h="${a.hidden ? 0 : 1}">${esc(t(a.hidden ? 'tShow' : 'tHide'))}</button><button type="button" class="btn ghost small" data-id="${esc(a.id)}" data-del="1">${esc(t('tDeleteAnswer'))}</button></span></header>
-      ${qs.filter(q => a.answers?.[q.id]).map(q => `<p class="${off(a, q) ? 'off' : ''}" title="${esc(pick(wording(q, young).q))}">${a.hidden ? '' : eye(a, q)}<b>${q.e}</b> ${text(a, q)}</p>`).join('')}
+      <header><span>${kid(a)}${tag(a)}</span><span><button type="button" class="btn ghost small" data-id="${esc(a.id)}" data-h="${a.hidden ? 0 : 1}">${esc(t(a.hidden ? 'tShow' : 'tHide'))}</button><button type="button" class="btn ghost small" data-id="${esc(a.id)}" data-del="1">${esc(t('tDeleteAnswer'))}</button></span></header>
+      ${qs.filter(q => a.answers?.[q.id]).map(q => `<p class="${off(a, q) ? 'off' : ''}" >${a.hidden ? '' : eye(a, q)}<b>${esc(pick(wording(q, young).q))}</b><br>${text(a, q)}</p>`).join('')}
     </article>`).join('');
 }
 async function paintMap(usable) {
@@ -471,10 +473,12 @@ async function paintMap(usable) {
     $('pinZoom').onclick = e => { const b = e.target.closest('button'); if (b) pinMap.zoom(+b.dataset.z); };
   }
   const qs = new Map(answeredQuestions(cls, answers).map(q => [q.id, q]));
-  const pins = usable.flatMap(a => Object.entries(a.spots).filter(([q]) => qs.has(q)).map(([q, s]) => ({...s, id: a.id, q, nick: a.nick, text: a.answers[q], e: qs.get(q).e, c: PIN_COLOR[qs.get(q).ch], on: pinned === a.id + q})));
+  const pins = usable.flatMap(a => Object.entries(a.spots).filter(([q]) => qs.has(q)).map(([q, s]) => ({...s, id: a.id, q, nick: a.nick, text: a.answers[q], c: PIN_COLOR[qs.get(q).ch], on: pinned === a.id + q})));
   pinMap.pins = pins.sort((a, b) => a.on - b.on || a.z - b.z); pinMap.draw();
   const p = pins.find(x => x.on);
-  $('pinText').innerHTML = p ? `<b>${p.e} ${esc(p.nick)}:</b> ${esc(p.text)}` : `<span class="muted">${esc(t(pins.length ? 'tMapTap' : 'tNoPins'))}</span>`;
+  $('pinText').innerHTML = p ? `${kid(p)} ${esc(p.text)}` : `<span class="muted">${esc(t(pins.length ? 'tMapTap' : 'tNoPins'))}</span>`;
+  const used = CHAPTERS.concat(GROUPS).filter((c, i, l) => l.findIndex(o => o.id === c.id) === i && pins.some(p => p.c === PIN_COLOR[c.id]));
+  $('pinKey').innerHTML = used.map(c => `<span><i class="sw" style="background:${PIN_COLOR[c.id]}"></i>${esc(pick(c.name))}</span>`).join('');
 }
 $('answers').addEventListener('click', async e => {
   const b = e.target.closest('button[data-id]'); if (!b) return;
@@ -502,7 +506,7 @@ $('sendFile').onclick = () => {
   const data = forTeam(cls, settings(), answers, {title: $('pubName').value.trim(), list: $('pubList').checked}), name = `klasse-${fileName()}-${cls.id}.json`;
   download(name, data);
   const {mail} = KONTAKT, subject = encodeURIComponent(`Unser Ort 2050: ${cls.place?.name || ''} (${cls.id})`);
-  $('sendMsg').innerHTML = `<p class="note"><b>✓ ${esc(t('tSendSaved', {f: name, n: data.answers.length}))}</b><br>${mail ? `${esc(t('tSendTo'))} <a href="mailto:${esc(mail)}?subject=${subject}">${esc(mail)}</a>` : esc(t('tSendBack'))}<br>${esc(t('tSendThen'))}</p>`;
+  $('sendMsg').innerHTML = `<p class="note"><b>${esc(t('tSendSaved', {f: name, n: data.answers.length}))}</b><br>${mail ? `${esc(t('tSendTo'))} <a href="mailto:${esc(mail)}?subject=${subject}">${esc(mail)}</a>` : esc(t('tSendBack'))}<br>${esc(t('tSendThen'))}</p>`;
 };
 const fileName = () => (cls.place?.name || 'ort').toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-');
 $('exportAnswers').onclick = async () => download(cls.code === 'LOCAL' ? `klasse-${fileName()}.json` : `antworten-${cls.code}.json`, await teacher.everything({place: cls.place, lang: cls.lang, questions: cls.questions, pick: cls.pick, own: cls.own, dictation: cls.dictation, age: cls.age}, await teacher.answers()));
@@ -515,7 +519,7 @@ async function take(kind, data) {
   if (kind !== 'a') return {ok: false, text: t('sForeign')};
   try { const a = await teacher.addShared(data); await refresh(); return {ok: true, name: a.nick, text: t(a.again ? 'tGotAgain' : 'tGot', {name: a.nick, n: a.n})}; } catch (e) { return {ok: false, text: t(e.other ? 'tOtherClass' : 'tNotAnswers')}; }
 }
-const sayTaken = list => { $('collectMsg').innerHTML = list.map(a => `<span class="${a.ok ? 'ok' : 'err'}">${a.ok ? '✓ ' : ''}${esc(a.text)}</span>`).join('<br>'); };
+const sayTaken = list => { $('collectMsg').innerHTML = list.map(a => `<span class="${a.ok ? 'ok' : 'err'}">${esc(a.text)}</span>`).join('<br>'); };
 $('scanIn').onclick = async () => { const {scan} = await import('./scan.js'); $('collectMsg').textContent = ''; await scan({title: t('tCollect'), help: t('tCollectHelp'), onData: take}); };
 $('pasteIn').addEventListener('input', async () => {
   const text = $('pasteIn').value.trim(), found = findShared(text); if (!text) return;
@@ -564,7 +568,7 @@ async function buildInstantWorld() {
     await teacher.savePlan(bundle);
     cls.hasWorld = true;
     paint();
-    $('genMsg').innerHTML = `<span class="ok">✨ ${esc(t('tInstantDone', {n: bundle.plan.strategies.length}))}</span>`;
+    $('genMsg').innerHTML = `<span class="ok">${esc(t('tInstantDone', {n: bundle.plan.strategies.length}))}</span>`;
     $('done').scrollIntoView({behavior: 'smooth'});
   } catch (e) {
     $('genMsg').innerHTML = `<span class="err">${esc(e.message)}</span>`;
@@ -608,7 +612,7 @@ $('dlPlan').onclick = async () => {
   download(`welt-${fileName()}.json`, bundle);
 };
 
-const paintStatus = () => { $('status').innerHTML = health?.ok ? `<span class="ok">● ${esc(t('tServerOn'))}</span>` : esc(t('tWebOn')); };
+const paintStatus = () => { $('status').innerHTML = health?.ok ? `<span class="ok">${esc(t('tServerOn'))}</span>` : esc(t('tWebOn')); };
 // --- start ---
 (async () => {
   health = await server();

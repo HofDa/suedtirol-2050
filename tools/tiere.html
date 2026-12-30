@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>img/tiere.webp</title>
+<!-- Draws the sixteen animal portraits of the questionnaire from the figures of the 3D world.
+     Open on a local web server, save the picture, convert it to img/tiere.webp (640 x 640). -->
+<p><a id="save" download="tiere.png">tiere.png</a></p>
+<script type="module">
+import * as THREE from '../vendor/three.js';
+import {Kit} from '../js/kit.js';
+import {animalKid} from '../js/figures.js';
+import {ANIMALS} from '../js/texts.js';
+const N = 160, SHIRT = ['#4f86b8', '#c8553d', '#d9a53a', '#4f9a63', '#8b6bb0', '#2f9c95'];
+const r = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true}); r.setSize(N * 4, N * 4); r.setClearColor(0, 0); r.autoClear = false; r.setScissorTest(true);
+const cam = new THREE.PerspectiveCamera(15.5, 1, .1, 50); cam.position.set(1.5, 2.05, 5.2); cam.lookAt(0, 1.58, 0);
+ANIMALS.forEach((a, i) => {
+  const k = new Kit(() => 0); k.kind = 2; animalKid(k, a.e, SHIRT[i % SHIRT.length]);
+  const g = k.geometry(), c = g.attributes.color; for (let j = 0; j < c.count; j++) c.setZ(j, c.getZ(j) % 1.999); // blue also carries the kind of surface
+  const s = new THREE.Scene(), sun = new THREE.DirectionalLight('#fff6e8', 2.1); sun.position.set(3, 5, 4);
+  s.add(new THREE.HemisphereLight('#ffffff', '#b9c4c0', 2), sun, new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors: true, side: THREE.DoubleSide})));
+  cam.fov = '🐝🦋'.includes(a.e) ? 21 : 15.5; cam.updateProjectionMatrix(); // room for the wings
+  const x = i % 4 * N, y = (3 - (i >> 2)) * N; r.setViewport(x, y, N, N); r.setScissor(x, y, N, N); r.render(s, cam);
+});
+document.body.append(r.domElement); document.getElementById('save').href = r.domElement.toDataURL('image/png'); document.title = 'fertig';
+</script>

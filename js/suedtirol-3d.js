@@ -354,7 +354,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     if (l.kind !== 'peak') continue;
     const E = dem.west + l.col * step, N = dem.north - l.row * step;
     const p = toWorld(E, N);
-    makeLabel('st3d-peak', `▲ ${l.name}`, new THREE.Vector3(p.x, p.y + 1.3, p.z), null);
+    makeLabel('st3d-peak', l.name, new THREE.Vector3(p.x, p.y + 1.3, p.z), null);
   }
 
   let activeFilter = null, selected = null, measure = true;
@@ -377,12 +377,12 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
   let flight = null, tourStops = null, tourIdx = 0, tourOnEnd = null, dirty = true, labelsDirty = true, running = true;
   controls.addEventListener('change', () => { dirty = true; labelsDirty = true; });
   const TOUR_WAYPOINTS = [
-    {E: 626000, N: 5170000, dist: 50, dx: -.35, dz: .94, label: {de: '☀️ Vinschgau & Ortler · Graun, Mals, Prad & Schlanders', it: '☀️ Val Venosta e Ortles · Curon, Malles, Prato e Silandro', en: '☀️ Vinschgau & Ortler · Graun, Mals, Prad & Schlanders'}},
-    {E: 662000, N: 5169000, dist: 46, dx: -.2, dz: .98, label: {de: '🌴 Burggrafenamt · Meran, Lana, Ulten & Passeier', it: '🌴 Burgraviato · Merano, Lana, Ultimo e Passiria', en: '🌴 Burggrafenamt · Merano, Lana, Ulten & Passeier'}},
-    {E: 675500, N: 5138000, dist: 52, dx: .28, dz: .96, label: {de: '🏙️ Etschtal & Überetsch · Bozen, Eppan, Kaltern, Leifers & Salurn', it: '🏙️ Val d’Adige e Oltradige · Bolzano, Appiano, Laives e Salorno', en: '🏙️ Adige Valley · Bolzano, Eppan, Laives, Kaltern & Salorno'}},
-    {E: 705000, N: 5157000, dist: 48, dx: -.32, dz: .95, label: {de: '⛰️ Dolomiten · Kastelruth, St. Ulrich, Welschnofen, Villnöß & Corvara', it: '⛰️ Dolomiti · Castelrotto, Ortisei, Nova Levante, Funes e Corvara', en: '⛰️ Dolomites · Kastelruth, Ortisei, Welschnofen, Villnöß & Corvara'}},
-    {E: 740000, N: 5184000, dist: 52, dx: .35, dz: .94, label: {de: '🌲 Pustertal & Drei Zinnen · Bruneck, Ahrntal, Innichen & Sexten', it: '🌲 Val Pusteria e Tre Cime · Brunico, Tures, San Candido e Sesto', en: '🌲 Puster Valley & Three Peaks · Bruneck, Taufers, Innichen & Sexten'}},
-    {E: 693000, N: 5185000, dist: 52, dx: .15, dz: .99, label: {de: '🏰 Eisacktal & Wipptal · Klausen, Brixen, Sterzing & Brenner', it: '🏰 Valle Isarco e Wipptal · Chiusa, Bressanone, Vipiteno e Brennero', en: '🏰 Eisacktal & Wipptal · Klausen, Brixen, Sterzing & Brenner'}},
+    {E: 626000, N: 5170000, dist: 50, dx: -.35, dz: .94, label: {de: 'Vinschgau und Ortler: Graun, Mals, Prad und Schlanders', it: 'Val Venosta e Ortles: Curon, Malles, Prato e Silandro', en: 'Vinschgau and Ortler: Graun, Mals, Prad and Schlanders'}},
+    {E: 662000, N: 5169000, dist: 46, dx: -.2, dz: .98, label: {de: 'Burggrafenamt: Meran, Lana, Ulten und Passeier', it: 'Burgraviato: Merano, Lana, Ultimo e Passiria', en: 'Burggrafenamt: Merano, Lana, Ulten and Passeier'}},
+    {E: 675500, N: 5138000, dist: 52, dx: .28, dz: .96, label: {de: 'Etschtal und Überetsch: Bozen, Eppan, Kaltern, Leifers und Salurn', it: 'Val d’Adige e Oltradige: Bolzano, Appiano, Laives e Salorno', en: 'Adige Valley: Bolzano, Eppan, Laives, Kaltern and Salorno'}},
+    {E: 705000, N: 5157000, dist: 48, dx: -.32, dz: .95, label: {de: 'Dolomiten: Kastelruth, St. Ulrich, Welschnofen, Villnöß und Corvara', it: 'Dolomiti: Castelrotto, Ortisei, Nova Levante, Funes e Corvara', en: 'Dolomites: Kastelruth, Ortisei, Welschnofen, Villnöß and Corvara'}},
+    {E: 740000, N: 5184000, dist: 52, dx: .35, dz: .94, label: {de: 'Pustertal und Drei Zinnen: Bruneck, Ahrntal, Innichen und Sexten', it: 'Val Pusteria e Tre Cime: Brunico, Tures, San Candido e Sesto', en: 'Puster Valley and Three Peaks: Bruneck, Taufers, Innichen and Sexten'}},
+    {E: 693000, N: 5185000, dist: 52, dx: .15, dz: .99, label: {de: 'Eisacktal und Wipptal: Klausen, Brixen, Sterzing und Brenner', it: 'Valle Isarco e Wipptal: Chiusa, Bressanone, Vipiteno e Brennero', en: 'Eisacktal and Wipptal: Klausen, Brixen, Sterzing and Brenner'}},
   ];
   function stopTour() {
     tourStops = null;
@@ -469,7 +469,7 @@ export function createSouthTyrol3D({container, dem, demos, towns, onPick, getLan
     for (const tw of towns) { const d = Math.hypot(tw.E - E, tw.N - N); if (d < nd) { nd = d; near = tw; } }
     const l = getLang?.() || 'de';
     const name = near ? (l === 'it' ? near.it : near.de) : '';
-    hud.textContent = `🏔️ ${elev.toLocaleString(l)} m${name ? ` · ${name}` : ''}`;
+    hud.textContent = `${elev.toLocaleString(l)} m${name ? `, ${name}` : ''}`;
     hud.hidden = false;
   });
   canvas.addEventListener('pointerup', e => {

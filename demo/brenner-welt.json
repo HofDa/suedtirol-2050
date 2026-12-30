@@ -41,7 +41,7 @@
    {"id": "p12", "district": "d4", "type": "wind_turbine", "shape": "none", "color": null, "name": "Brenner-Passwind-Kraftwerk", "description": "Leise Höhen-Windräder nutzen den stetigen Brennerwind für sauberen Winterstrom – gemeinsam betrieben von Nord- und Südtirol.", "why": "Der Brenner ist eine der windreichsten Alpenpforten Europas.", "theme": "energy", "wild": false, "size": "medium", "count": 2, "contributors": ["🐐 Steinbock 8"], "anchor": null},
    {"id": "p13", "district": "d5", "type": "protection_forest", "shape": "none", "color": null, "name": "Tribulaun- & Brenner-Schutzwald", "description": "Fast 900 Hektar stabiler Gebirgswald schützen Bahnlinie, Dorf und Pflerschtal vor Lawinen und Steinschlag.", "why": "Unverzichtbarer Klimaschutz auf über 1.000 Metern Höhe.", "theme": "climate", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9"], "anchor": "a3"},
    {"id": "p14", "district": "d5", "type": "farm", "shape": "none", "color": null, "name": "Pflerscher Bergbauernhöfe & Milchkammer", "description": "Frische Bergmilch, Käse, Joghurt und Kräuter von den Höfen im Pflerschtal direkt am Gossensasser Wochenmarkt.", "why": "Hält die steilen Almwiesen grün und lebendig.", "theme": "food", "wild": false, "size": "medium", "count": 2, "contributors": ["🐝 Biene 10"], "anchor": "a4"},
-   {"id": "p15", "district": "d1", "type": "custom", "shape": "bridge", "color": "#55b69c", "name": "Grüne Europa-Wildtier- & Blumenbrücke", "description": "Eine breite, mit Lärchen und Bergblumen bewachsene Himmelsbrücke schwingt sich über das ganze Tal – Rehe, Luchse und Wanderer queren den Brenner wieder ohne Hindernis.", "why": "Heilt die jahrzehntelange Zerschneidung der Alpen am Brenner.", "theme": "fantasy", "wild": true, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9", "🦅 Adler 6"], "anchor": "a12"}
+   {"id": "p15", "district": "d1", "type": "wildlife_bridge", "shape": "none", "color": null, "name": "Grünbrücke über die Brennerstraße", "description": "Eine breite, bepflanzte Brücke führt über die Straße. Rehe und Füchse kommen wieder auf die andere Talseite.", "why": "Autobahn, Straße und Bahn zerschneiden das Tal.", "theme": "nature", "wild": false, "size": "large", "count": 1, "contributors": ["🦌 Hirsch 9", "🦅 Adler 6"], "anchor": "a12"}
   ],
   "energy": [{"source": "hydro", "share": 34}, {"source": "wind", "share": 32}, {"source": "solar", "share": 22}, {"source": "biomass", "share": 12}],
   "tour": [
@@ -49,7 +49,7 @@
    {"place": "p6", "text": "Am Europa-Bahnhof rollen leise Regionalzüge im dichten Takt, während der Güterverkehr im Brenner-Basistunnel unter dem Berg verschwindet."},
    {"place": "p11", "text": "Entlang des Tals schluckt ein begrüntes Solar-Lärmschutzdach den letzten Rest Verkehrslärm und liefert sauberen Strom."},
    {"place": "p10", "text": "Der junge Eisack und der Fernerbach rauschen wieder kristallklar durch grüne Kiesbänke mitten im Dorf."},
-   {"place": "p15", "text": "Und hoch über dem Tal verbindet die grüne Wildtier- und Blumenbrücke wieder beide Bergseiten der Alpen."}
+   {"place": "p15", "text": "Und über die Brennerstraße führt eine Grünbrücke. Rehe und Füchse kommen wieder auf die andere Talseite."}
   ],
   "voices": [
    {"from": "🦅 Adler 6", "text": "Endlich alle Lkw auf die Schiene in den Basistunnel – wir wollen saubere Bergluft atmen!"},
