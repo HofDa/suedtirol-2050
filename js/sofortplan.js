@@ -255,12 +255,13 @@ export function synthesizeFromAnswers(rawAnswers = [], site = null, place = {}, 
   // ---------- who wrote what ----------
   const kids = answers.map(a => ({nick: a.nick || 'Anonym', a: a.answers, spots: a.spots || {}, credits: 0}));
   // the real place a child meant: a name in the sentence, or the mark on the map
-  const names = cat.filter(o => o.name && o.name.length > 4 && o.kind !== 'quarter').map(o => [o.name.toLowerCase(), o]);
+  // (the places to compare are called "car park" or "by the water": those words alone mean nothing)
+  const names = cat.filter(o => o.name && !o.compare && o.name.length > 4 && o.kind !== 'quarter').map(o => [o.name.toLowerCase(), o]);
   const meant = (kid, q, clause) => names.find(([n]) => clause.toLowerCase().includes(n))?.[1].id || kid.spots[q]?.at?.id || null;
   // "den Dom" is enough for the cathedral
   const PLAIN = new Set(['der', 'die', 'das', 'und', 'von', 'zum', 'san', 'sankt', 'dei', 'del', 'della', 'the', 'kirche', 'schule', 'platz', 'haus', 'chiesa', 'scuola', 'piazza', 'church', 'school']);
   const here = new Set(name.toLowerCase().match(/\p{L}{3,}/gu) || []);
-  const lovedMark = text => { const words = new Set(text.toLowerCase().match(/\p{L}{3,}/gu) || []); const hit = (o, n) => (o.name.toLowerCase().match(/\p{L}{3,}/gu) || []).some(w => w.length >= n && !PLAIN.has(w) && !(n > 3 && here.has(w)) && words.has(w)), marks = cat.filter(o => o.kind === 'landmark' && o.name); return (marks.find(o => !('spot' in o) && hit(o, 3)) || marks.find(o => 'spot' in o && hit(o, 5)))?.id || null; };
+  const lovedMark = text => { const words = new Set(text.toLowerCase().match(/\p{L}{3,}/gu) || []); const hit = (o, n) => (o.name.toLowerCase().match(/\p{L}{3,}/gu) || []).some(w => w.length >= n && !PLAIN.has(w) && !(n > 3 && here.has(w)) && words.has(w)), marks = cat.filter(o => o.kind === 'landmark' && o.name && !o.compare); return (marks.find(o => !('spot' in o) && hit(o, 3)) || marks.find(o => 'spot' in o && hit(o, 5)))?.id || null; };
   const pro = new Map(RULES.map(r => [r.type, []])), con = new Map(RULES.map(r => [r.type, []]));
   const cars = {less: [], keep: []}, greenRoofs = [];
   const note = (list, kid, q, clause) => { if (!list.some(h => h.kid === kid)) list.push({kid, q, clause, at: meant(kid, q, clause)}); };

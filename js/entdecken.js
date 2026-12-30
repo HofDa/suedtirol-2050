@@ -9,6 +9,7 @@
 // without the DOM, the server and the tools use it too.
 import {TILES} from './entdecken-kacheln.js';
 import {unpackSite} from './geo.js';
+import {comparePlaces} from './heisskuehl.js';
 
 export const MAX_SPOTS = 14;
 const HALF = 1600;
@@ -37,7 +38,7 @@ export async function officialSpots(E, N, half = HALF) {
 
 // ---------- the choice ----------
 // how much a place gives a class, and which ones are alike
-export const FAMILY = {tree: 'tree', grove: 'nature', water: 'water', wet: 'water', rock: 'rock', church: 'church', chapel: 'church', monastery: 'church', castle: 'castle', fort: 'castle', manor: 'castle', house: 'house', inn: 'house', public: 'house', garden: 'house', sight: 'house', farm: 'farm', mill: 'mill', wayside: 'sign', memorial: 'sign', fountain: 'fountain', bridge: 'bridge', station: 'station', museum: 'museum', viewpoint: 'view'};
+export const FAMILY = {hot: 'hot', cool: 'cool', tree: 'tree', grove: 'nature', water: 'water', wet: 'water', rock: 'rock', church: 'church', chapel: 'church', monastery: 'church', castle: 'castle', fort: 'castle', manor: 'castle', house: 'house', inn: 'house', public: 'house', garden: 'house', sight: 'house', farm: 'farm', mill: 'mill', wayside: 'sign', memorial: 'sign', fountain: 'fountain', bridge: 'bridge', station: 'station', museum: 'museum', viewpoint: 'view'};
 const WORTH = {tree: 3.6, castle: 3.2, monastery: 2.7, church: 2.5, water: 2.4, rock: 2.4, fort: 2.4, museum: 2.4, mill: 2.3, bridge: 2, wet: 2, grove: 2, fountain: 2, station: 1.9, viewpoint: 1.9, manor: 1.8, public: 1.7, garden: 1.6, inn: 1.6, sight: 1.6, chapel: 1.5, memorial: 1.3, house: 1.2, wayside: 1.1, farm: .7};
 export const CONIFERS = new Set(['sequoia', 'cedar', 'larch', 'stonepine', 'pine', 'spruce', 'fir', 'yew', 'cypress', 'juniper', 'araucaria']); // for the 3D model
 const FROM_MAP = {church: 'church', castle: 'castle', ruins: 'castle', tower: 'fort', city_gate: 'fort', museum: 'museum', viewpoint: 'viewpoint', attraction: 'sight', townhall: 'public', fountain: 'fountain', station: 'station', cable_car_station: 'station', monument: 'memorial'};
@@ -81,9 +82,14 @@ export function chooseSpots(official, {pois = [], rails = [], half = HALF} = {},
 // adds the places to a map (packed or not) that has none yet; without them the map still works
 export async function attachSpots(site) {
   if (!site || !Number.isFinite(site.E)) return site;
-  if (Array.isArray(site.spots) && site.spots.every(q => q.l === 's' || q.l === 'o')) return site;
+  if (Array.isArray(site.spots) && site.spots.every(q => q.l === 's' || q.l === 'o')) return addCompare(site);
   delete site.spots;
   try { site.spots = chooseSpots(await officialSpots(site.E, site.N, site.half), unpackSite(site)); } catch (e) { console.warn('entdecken', e); }
+  return addCompare(site);
+}
+// the hot and the cool place come last, so older marks and plans keep their numbers
+function addCompare(site) {
+  if (site.spots?.length && !site.spots.some(q => q.k === 'hot' || q.k === 'cool')) try { site.spots.push(...comparePlaces(unpackSite(site))); } catch (e) { console.warn('heisskuehl', e); }
   return site;
 }
 

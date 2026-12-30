@@ -3,60 +3,26 @@
 // paper is the one in the 3D world. No heights: slopes have to be checked on site.
 import {unpackSite} from './geo.js';
 import {FAMILY} from './entdecken.js';
+import {network, join, pathsFrom} from './wegenetz.js';
 
-// quiet ways first; along big roads only when there is nothing else, never on motorways and trunk roads
-const COST = {pedestrian: .9, foot: .95, living: 1, residential: 1, track: 1, cycle: 1.05, service: 1.1, minor: 1.15, tertiary: 1.5, secondary: 2.2, primary: 3};
+// what a stop takes: at the two places to compare a thermometer needs its time
+const STAY = 8, MEASURE = 10, PACE = 17; // minutes, minutes, minutes for a kilometre
 
-function graphOf(site) {
-  const X = [], Z = [], edges = [], ids = new Map(), segs = [];
-  const node = (x, z) => { const key = `${Math.round(x * 2)},${Math.round(z * 2)}`; let i = ids.get(key); if (i === undefined) { i = X.length; ids.set(key, i); X.push(x); Z.push(z); edges.push([]); } return i; };
-  for (const r of site.roads) {
-    const c = COST[r.c]; if (!c) continue;
-    for (let i = 2, a = node(r.p[0], r.p[1]); i < r.p.length; i += 2) { const b = node(r.p[i], r.p[i + 1]); if (a !== b) { const m = Math.hypot(X[a] - X[b], Z[a] - Z[b]); edges[a].push([b, m, c]); edges[b].push([a, m, c]); segs.push([a, b, c]); } a = b; }
-  }
-  return {X, Z, edges, segs};
-}
-// the pieces of the network that hang together; the walk stays on the one the school is on
-function parts(g) {
-  const part = new Int32Array(g.X.length).fill(-1), size = []; let n = 0;
-  for (let i = 0; i < part.length; i++) if (part[i] < 0) { const todo = [i]; part[i] = n; let s = 0; while (todo.length) { const a = todo.pop(); s++; for (const [b] of g.edges[a]) if (part[b] < 0) { part[b] = n; todo.push(b); } } size[n++] = s; }
-  return {part, size};
-}
-function join(g, x, z, ok) { // puts a point onto the nearest way
-  let best = null, bd = Infinity;
-  for (const [a, b, c] of g.segs) {
-    if (!ok(a)) continue;
-    const ax = g.X[a], az = g.Z[a], dx = g.X[b] - ax, dz = g.Z[b] - az, f = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(ax + dx * f - x, az + dz * f - z);
-    if (d < bd) { bd = d; best = {a, b, c, x: ax + dx * f, z: az + dz * f}; }
-  }
-  if (!best) return null;
-  const i = g.X.length; g.X.push(best.x); g.Z.push(best.z); g.edges.push([]);
-  for (const o of [best.a, best.b]) { const m = Math.hypot(g.X[o] - best.x, g.Z[o] - best.z); g.edges[i].push([o, m, best.c]); g.edges[o].push([i, m, best.c]); }
-  g.segs.push([best.a, i, best.c], [i, best.b, best.c]);
-  return {i, off: bd};
-}
-function pathsFrom(g, from, reach) { // Dijkstra
-  const n = g.X.length, cost = new Float64Array(n).fill(Infinity), len = new Float64Array(n), prev = new Int32Array(n).fill(-1), heap = [[0, from]]; cost[from] = 0;
-  const push = e => { let i = heap.push(e) - 1; while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= e[0]) break; heap[i] = heap[p]; i = p; } heap[i] = e; };
-  const pop = () => { const top = heap[0], e = heap.pop(); if (heap.length) { let i = 0; for (;;) { let c = i * 2 + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++; if (heap[c][0] >= e[0]) break; heap[i] = heap[c]; i = c; } heap[i] = e; } return top; };
-  while (heap.length) { const [c, a] = pop(); if (c > cost[a]) continue; if (len[a] > reach) continue; for (const [b, m, w] of g.edges[a]) { const k = c + m * w; if (k < cost[b]) { cost[b] = k; len[b] = len[a] + m; prev[b] = a; push([k, b]); } } }
-  return {len, prev, cost};
-}
-
-// → {stops: [index in site.spots], line: [x, z, …], legs: [metres to each stop, and back], length, minutes} or null
-export function walkFor(raw, {longest = 3400, most = 8} = {}) {
+// The walk for a morning, and a short one that fits into a lesson: the hot place, the
+// cool place and one more. Each is
+// {stops: [index in site.spots], line: [x, z, …], legs: [metres to each stop, and back], length, minutes} or null
+export function walkFor(raw, {short = false} = {}) { const w = walksFor(raw); return short && w.short || w.long; }
+export function walksFor(raw) {
+  const none = {long: null, short: null};
   const site = unpackSite(raw), spots = site?.spots || [];
-  if (spots.length < 2) return null;
-  const g = graphOf(site); if (!g.segs.length) return null;
-  const {part, size} = parts(g);
-  // the network around the school: a large piece within reach, not a lonely garden path
-  let home = -1, hb = Infinity; for (const [a] of g.segs) { const d = Math.hypot(g.X[a], g.Z[a]); if (size[part[a]] >= Math.min(150, Math.max(...size)) && d < hb) { hb = d; home = part[a]; } }
-  if (home < 0) return null;
-  const n0 = part.length, ok = i => i >= n0 || part[i] === home, start = join(g, 0, 0, ok); if (!start) return null;
+  if (spots.length < 2) return none;
+  const net = network(site); if (!net) return none;
+  const {g, ok, start} = net;
   const pts = [{i: start.i, s: -1, w: 0}];
-  // the places come best first
-  spots.forEach((s, k) => { if (Math.hypot(s.x, s.z) > 1500) return; const j = join(g, s.x, s.z, ok); if (j && j.off < 90) pts.push({i: j.i, s: k, w: (1.7 - k / spots.length) * (j.off > 45 ? .7 : 1)}); });
-  if (pts.length < 3) return null;
+  // the places come best first, the two to compare last
+  const pair = [], old = spots.filter(s => s.k !== 'hot' && s.k !== 'cool').length;
+  spots.forEach((s, k) => { if (Math.hypot(s.x, s.z) > 1500) return; const j = join(g, s.x, s.z, ok); if (!j || j.off >= 90) return; if (k >= old) pair.push(pts.length); pts.push({i: j.i, s: k, w: (k < old ? 1.7 - k / old : 1) * (j.off > 45 ? .7 : 1)}); });
+  if (pts.length < 3) return none;
   const P = pts.map(p => pathsFrom(g, p.i, 3000)), D = pts.map((_, a) => pts.map((q, b) => a === b ? 0 : P[a].cost[q.i] === Infinity ? Infinity : P[a].len[q.i]));
   const total = t => t.reduce((s, a, i) => s + D[a][t[(i + 1) % t.length]], 0);
   // turning round pieces of the walk, or moving one stop, as long as it gets shorter
@@ -68,8 +34,8 @@ export function walkFor(raw, {longest = 3400, most = 8} = {}) {
     }
     return t;
   };
-  const build = (limit, most) => {
-    let t = [0];
+  const build = (limit, most, first = []) => {
+    let t = better([0, ...first]);
     while (t.length <= most) {
       let best = null, bv = 0;
       for (let k = 1; k < pts.length; k++) if (!t.includes(k)) for (let i = 1; i <= t.length; i++) {
@@ -82,15 +48,25 @@ export function walkFor(raw, {longest = 3400, most = 8} = {}) {
     }
     return t;
   };
-  let t = build(longest, most); if (t.length < 5) { const u = build(longest * 1.5, 5); if (u.length > t.length) t = u; }
-  if (t.length < 3) return null;
-  // the direction that starts with the nearer stop
-  if (D[0][t[1]] > D[0][t.at(-1)]) t = [0, ...t.slice(1).reverse()];
-  const line = [], legs = [];
-  t.forEach((a, i) => {
-    const b = t[(i + 1) % t.length], way = []; for (let q = pts[b].i; q >= 0; q = P[a].prev[q]) way.push(q);
-    legs.push(Math.round(D[a][b])); way.reverse(); for (const q of i ? way.slice(1) : way) line.push(Math.round(g.X[q] * 10) / 10, Math.round(g.Z[q] * 10) / 10);
-  });
-  const length = Math.round(total(t) / 50) * 50;
-  return {stops: t.slice(1).map(k => pts[k].s), line, legs, length, minutes: Math.round((length / 1000 * 17 + (t.length - 1) * 8) / 5) * 5};
+  const finish = t => {
+    if (t.length < 3) return null;
+    // the direction that starts with the nearer stop
+    if (D[0][t[1]] > D[0][t.at(-1)]) t = [0, ...t.slice(1).reverse()];
+    const line = [], legs = [];
+    t.forEach((a, i) => {
+      const b = t[(i + 1) % t.length], way = []; for (let q = pts[b].i; q >= 0; q = P[a].prev[q]) way.push(q);
+      legs.push(Math.round(D[a][b])); way.reverse(); for (const q of i ? way.slice(1) : way) line.push(Math.round(g.X[q] * 10) / 10, Math.round(g.Z[q] * 10) / 10);
+    });
+    const length = Math.round(total(t) / 50) * 50;
+    const rest = t.slice(1).reduce((s, k) => s + (pair.includes(k) ? MEASURE : STAY), 0);
+    return {stops: t.slice(1).map(k => pts[k].s), line, legs, length, minutes: Math.round((length / 1000 * PACE + rest) / 5) * 5};
+  };
+  // the two places to compare come first, if they do not take up most of the way
+  const tour = pair.length === 2 ? total(better([0, ...pair])) : Infinity;
+  let long = build(3400, 8, tour <= 2000 ? pair : []); if (long.length < 5) { const u = build(5100, 5, tour <= 2600 ? pair : []); if (u.length > long.length) long = u; }
+  // 45 minutes: rather only the two to compare than three others
+  let short = tour <= 1450 ? build(1100, 3, pair) : build(1350, 3);
+  long = finish(long); short = finish(short);
+  // a second walk only where it saves time
+  return {long, short: long && short && long.minutes - short.minutes >= 15 ? short : null};
 }

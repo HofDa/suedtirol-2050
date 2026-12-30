@@ -130,12 +130,15 @@ body.intro :is(#head, #side, #toolbar, #mini, #hint, #horizon, #scrubber) { opac
 #card p { margin: 9px 0 0; }
 #card .facts { margin: 3px 0 0; color: var(--soft); font-size: .88rem; line-height: 1.35; }
 .facts span + span::before { content: ", "; }
+#card .lengths { margin: 0 32px 10px 0; }
+.lengths button { padding: 5px 11px; font-size: .9rem; }
 #card .step { margin: 0 32px 6px 0; font-weight: 600; font-size: .9rem; color: var(--trail); }
 #card .who { color: var(--soft); font-size: .9rem; }
 #card .agreed { border-top: 1px solid var(--line); margin-top: 11px; padding-top: 9px; font-size: .95rem; }
 #card .agreed ul { margin: 3px 0 0; padding-left: 18px; }
 #card .acts { display: flex; gap: 6px 16px; flex-wrap: wrap; align-items: center; position: sticky; bottom: 0; margin: 12px -16px 0; padding: 9px 16px; background: #fff; border-top: 1px solid var(--line); }
 #card .acts .btn + .btn { margin-left: -8px; }
+#card .acts .steps { margin-left: auto; display: flex; gap: 14px; } /* back and next stay together */
 #card .todo { margin: 10px 0 0; padding: 0; list-style: none; }
 #card .todo li { padding: 7px 0; border-top: 1px solid var(--line); }
 #card .todo-more summary { font-size: .92rem; padding: 7px 0; border-top: 1px solid var(--line); }

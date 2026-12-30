@@ -6,9 +6,10 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {TILES} from '../js/entdecken-kacheln.js';
 import {officialSpots, chooseSpots, attachSpots, FAMILY, MAX_SPOTS, officialPage} from '../js/entdecken.js';
-import {walkFor} from '../js/runde.js';
-import {KINDS, TASKS, EXAMPLES, X, tasksFor, exampleStrategies} from '../js/aufgaben.js';
-import {RUNDE, STRATEGIE, walkSheet, strategySheet} from '../js/arbeitsblatt.js';
+import {walkFor, walksFor} from '../js/runde.js';
+import {comparePlaces, PLACE} from '../js/heisskuehl.js';
+import {KINDS, TASKS, EXAMPLES, X, tasksFor, exampleStrategies, spotName, toCompare} from '../js/aufgaben.js';
+import {RUNDE, STRATEGIE, VERGLEICH, walkSheet, strategySheet} from '../js/arbeitsblatt.js';
 import {unpackSite, packSite, checkSite, catalog, moveSite} from '../js/geo.js';
 import {checkPlan, giveVoices} from '../js/plan.js';
 import {synthesizeFromAnswers} from '../js/sofortplan.js';
@@ -33,13 +34,13 @@ test('the lists: every square is there and every entry is usable', async () => {
 
 test('texts are complete in three languages', () => {
   let n = 0; const walk = (o, at) => { if (Array.isArray(o)) o.forEach((v, i) => walk(v, `${at}[${i}]`)); else if (o && typeof o === 'object') { if ('de' in o) { n++; LANGS.forEach(l => assert.ok(o[l]?.trim(), `${at} ${l}`)); const holes = l => (o[l].match(/\{\w+\}/g) || []).sort().join(); LANGS.forEach(l => assert.equal(holes(l), holes('de'), `${at} ${l}`)); } else for (const [k, v] of Object.entries(o)) walk(v, `${at}.${k}`); } };
-  walk({KINDS, TASKS, EXAMPLES, X, RUNDE, STRATEGIE}, ''); assert.ok(n > 150, String(n));
+  walk({KINDS, TASKS, EXAMPLES, X, RUNDE, STRATEGIE, VERGLEICH, PLACE}, ''); assert.ok(n > 150, String(n));
   for (const fam of new Set(Object.values(FAMILY))) { assert.ok(TASKS[fam]?.do.length >= 2 && TASKS[fam].ask, fam); assert.ok(EXAMPLES[fam], fam); }
 });
 
 test('the places of a town, and a walk a class can do', async () => {
   for (const f of ['kastelruth-site', 'site']) {
-    const site = await town(f), s = site.spots; assert.ok(s.length > 8 && s.length <= MAX_SPOTS, `${f}: ${s.length}`);
+    const site = await town(f), s = site.spots; assert.ok(s.length > 8 && s.filter(q => !toCompare(q)).length <= MAX_SPOTS, `${f}: ${s.length}`);
     assert.equal(new Set(s.map(q => q.n + q.k)).size, s.length, 'nothing twice'); assert.ok(s.some(q => q.l !== 'o'), 'from the official lists');
     for (const [i, q] of s.entries()) { assert.ok(Math.abs(q.x) <= site.half && Math.abs(q.z) <= site.half); const {two, ask} = tasksFor(s, i); assert.ok(two.length === 2 && two[0] !== two[1] && ask); const u = officialPage(q); assert.ok(u === null || u.startsWith('https://')); }
     const w = walkFor(site), again = walkFor(site); assert.deepEqual(w.stops, again.stops, 'always the same walk');
@@ -49,6 +50,31 @@ test('the places of a town, and a walk a class can do', async () => {
     const big = site.roads.filter(r => r.c === 'motorway' || r.c === 'trunk'), on = (px, pz) => big.some(r => { for (let i = 0; i < r.p.length; i += 2) if (Math.hypot(r.p[i] - px, r.p[i + 1] - pz) < .5) return true; return false; });
     let k = 0; for (let i = 0; i < w.line.length; i += 2) if (on(w.line[i], w.line[i + 1])) k++; assert.ok(k < 3, 'never along a motorway');
   }
+});
+
+test('a hot and a cool place to compare, and a walk that fits into a lesson', async () => {
+  for (const f of ['kastelruth-site', 'site', 'meran-site', 'aldein-site']) {
+    const site = await town(f), two = site.spots.slice(-2); assert.deepEqual(two.map(q => q.k), ['hot', 'cool'], f);
+    assert.equal(site.spots.filter(toCompare).length, 2); assert.deepEqual(comparePlaces(site), two, 'always the same places');
+    assert.ok(Math.hypot(two[0].x - two[1].x, two[0].z - two[1].z) > 55, 'not the same spot'); for (const q of two) for (const l of LANGS) assert.ok(spotName(q, l).length > 2, `${f} ${l}`);
+    // both get the same tasks, or the results cannot be compared
+    const [a, b] = [site.spots.length - 2, site.spots.length - 1].map(i => tasksFor(site.spots, i)); assert.deepEqual([a.two, a.more], [b.two, b.more]); assert.notEqual(a.ask, b.ask);
+    const {long, short} = walksFor(site); if (f === 'aldein-site') { assert.deepEqual(walkFor(site, {short: true}), short); assert.deepEqual(walkFor(site), long); }
+    assert.ok(short.minutes <= 45 && short.minutes < long.minutes, `${f}: ${short.minutes} min`); assert.ok(short.stops.length >= 2 && short.stops.length <= 3);
+    for (const w of [long, short]) assert.equal(w.stops.filter(i => toCompare(site.spots[i])).length, 2, `${f}: both on the walk`);
+    assert.ok(Math.abs(short.legs.reduce((a, b) => a + b, 0) - short.length) <= 30);
+  }
+});
+
+test('the two places to compare change nothing that was there before', async () => {
+  // a map saved before there was anything to compare gets the two at the end, once
+  const old = await town('meran-site'), before = old.spots.filter(q => !toCompare(q)); old.spots = [...before]; await attachSpots(old); await attachSpots(old);
+  assert.deepEqual(old.spots.slice(0, before.length), before); assert.equal(old.spots.length, before.length + 2);
+  // the word "car park" in an answer does not turn the hot place into a landmark, a mark on the map still counts
+  const site = await town('aldein-site'), say = spots => synthesizeFromAnswers([{nick: 'A 1', answers: {love: 'Der Parkplatz und das Wasser'}, spots}], site, {name: 'Aldein', realMap: true, E: site.E, N: site.N}, 'de').plan.places, ids = catalog(site).filter(o => o.compare).map(o => o.id);
+  assert.equal(ids.length, 2); assert.ok(!say({}).some(p => ids.includes(p.anchor))); const {x, z} = site.spots.at(-1); assert.ok(say({love: {x, z}}).some(p => p.anchor === ids[1]));
+  // nothing suitable within reach: the walk is the way it was
+  const none = await town('karneid-site'); assert.ok(!none.spots.some(toCompare)); assert.ok(walksFor(none).long);
 });
 
 test('a town without lists still works', async () => {
@@ -80,5 +106,8 @@ test('a strategy belongs to a building of the class, or a figure tells it', asyn
 test('the worksheets', async () => {
   const site = await town('kastelruth-site'), html = walkSheet({site, name: 'Kastelruth <b>', look: 'welt.html?E=1&N=2'}), w = walkFor(site);
   assert.equal(html.match(/class="stop"/g).length, w.stops.length); assert.ok(html.includes('<svg') && html.includes('&lt;b&gt;') && !/undefined|NaN|\[object/.test(html)); assert.ok(html.length < 200000, String(html.length));
+  const brief = walkSheet({site, name: 'Kastelruth', look: 'welt.html?E=1&N=2'}, undefined, true);
+  assert.equal(brief.match(/class="stop"/g).length, walkFor(site, {short: true}).stops.length); assert.equal(brief.match(/class="measure"/g).length, 2); assert.equal(brief.match(/stop versus/g).length, 1);
+  assert.ok(brief.includes('runde=kurz') && !html.includes('runde=kurz') && !/undefined|NaN|\[object/.test(brief));
   assert.ok(!/undefined|NaN/.test(strategySheet()));
 });

@@ -566,8 +566,8 @@ export function moveSite(raw, E, N, school = null) {
 }
 
 // Deterministic list of the features Claude may refer to. Same site → same ids.
-const NATURAL = new Set(['tree', 'grove', 'water', 'wet', 'rock', 'viewpoint', 'fountain', 'bridge']);
-const SPOT_LABEL = {tree: 'protected tree', grove: 'protected nature', water: 'protected water', wet: 'protected wetland', rock: 'protected rock', church: 'church', chapel: 'chapel', monastery: 'monastery', castle: 'castle', fort: 'historic gate, tower or wall', manor: 'historic manor house', house: 'historic house', inn: 'historic inn', public: 'historic public building', garden: 'historic garden',
+const NATURAL = new Set(['hot', 'cool', 'tree', 'grove', 'water', 'wet', 'rock', 'viewpoint', 'fountain', 'bridge']);
+const SPOT_LABEL = {hot: 'probably hot place, compared by the class', cool: 'probably cool place, compared by the class', tree: 'protected tree', grove: 'protected nature', water: 'protected water', wet: 'protected wetland', rock: 'protected rock', church: 'church', chapel: 'chapel', monastery: 'monastery', castle: 'castle', fort: 'historic gate, tower or wall', manor: 'historic manor house', house: 'historic house', inn: 'historic inn', public: 'historic public building', garden: 'historic garden',
   sight: 'sight', farm: 'historic farm', mill: 'old mill, workshop or factory', wayside: 'wayside shrine', memorial: 'memorial', fountain: 'fountain', bridge: 'historic bridge', station: 'station', museum: 'museum', viewpoint: 'viewpoint'};
 // the building at a point, or the closest one a few steps away (the lists and the map differ a little)
 export function buildingAt(site, x, z, reach = 9) {
@@ -617,7 +617,7 @@ export function catalog(rawSite) {
     .sort((p, q) => q.score - p.score).slice(0, 36);
   areas.forEach(({a, i, c}, j) => out.push({id: 'a' + (j + 1), kind: 'area', label: AREA_LABEL[a.k] || a.k, area: a.k, name: a.n || null, x: Math.round(c.x), z: Math.round(c.z), ai: i, m2: a.m2}));
   // what there is to discover today (entdecken.js), with numbers of its own so that all others stay as they were
-  (site.spots || []).forEach((s, i) => { if (Math.max(Math.abs(s.x), Math.abs(s.z)) <= site.half) out.push({id: 'h' + (i + 1), kind: 'landmark', label: SPOT_LABEL[s.k] || 'sight', poi: 'monument', spot: i, name: s.n, x: s.x, z: s.z, b: NATURAL.has(s.k) ? null : buildingAt(site, s.x, s.z), r: 40}); });
+  (site.spots || []).forEach((s, i) => { if (Math.max(Math.abs(s.x), Math.abs(s.z)) <= site.half) out.push({id: 'h' + (i + 1), kind: 'landmark', label: SPOT_LABEL[s.k] || 'sight', poi: 'monument', spot: i, ...(s.k === 'hot' || s.k === 'cool' ? {compare: true} : {}), name: s.n, x: s.x, z: s.z, b: NATURAL.has(s.k) ? null : buildingAt(site, s.x, s.z), r: 40}); });
   // a "next to" hint for unnamed things: nearest named street
   const named = out.filter(o => o.kind === 'street');
   for (const o of out) if (!o.name && named.length) {
@@ -643,7 +643,7 @@ export function whatIsAt(rawSite, cat, x, z) {
   const offer = (o, d, reach, weight = 1) => { if (d <= reach && d * weight < bd) { bd = d * weight; best = o; } };
   const toLine = p => { let m = Infinity; for (let i = 2; i < p.length; i += 2) { const ax = p[i - 2], az = p[i - 1], dx = p[i] - ax, dz = p[i + 1] - az, l = dx * dx + dz * dz || 1, f = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l)); m = Math.min(m, Math.hypot(ax + dx * f - x, az + dz * f - z)); } return m; };
   for (const o of cat) {
-    if (o.kind === 'landmark') { const b = o.b === null || o.b === undefined ? null : site.buildings[o.b]; offer(o, b && inRings([b.p, ...(b.holes || [])], x, z) ? 0 : Math.hypot(o.x - x, o.z - z), 45, .6); }
+    if (o.kind === 'landmark') { const b = o.b === null || o.b === undefined ? null : site.buildings[o.b]; offer(o, b && inRings([b.p, ...(b.holes || [])], x, z) ? 0 : Math.hypot(o.x - x, o.z - z), o.compare ? 12 : 45, .6); }
     else if (o.kind === 'street') offer(o, Math.min(...o.ways.map(w => toLine(site.roads[w].p))) + 3, 30);
     else if (o.kind === 'water') offer(o, Math.min(...o.ways.map(w => toLine(site.waterways[w].p))) + 2, 45);
     else if (o.kind === 'area' && inRings(site.areas[o.ai].rings, x, z)) offer(o, o.m2 > 60000 ? 12 : 4, 99);
@@ -676,8 +676,8 @@ export function describeSite(rawSite) {
   lines.push(`Today: ${site.buildings.length} buildings, ${Math.round(site.roads.filter(r => ROAD_RANK[r.c] >= 2).reduce((s, r) => s + lineLength(r.p), 0) / 1000)} km of streets, ${Math.round(count('parking') / 1000) / 10} ha of car parks, ${Math.round(count('orchard') / 10000)} ha orchards, ${Math.round(count('vineyard') / 10000)} ha vineyards, ${Math.round(count('forest') / 10000)} ha forest.`);
   if (site.school?.n) lines.push(`The school: "${site.school.n}".`);
   if (cat.centre.name) lines.push(`Town or village centre: "${cat.centre.name}", ${where(cat.centre)}.`);
-  for (const [kind, title] of [['quarter', 'Parts of the place'], ['landmark', 'Landmarks'], ['spot', 'Protected nature and historic places (the class may have visited them on a walk)'], ['street', 'Streets'], ['water', 'Rivers and streams'], ['area', 'Open spaces and land']]) {
-    const list = cat.filter(o => ('spot' in o ? 'spot' : o.kind) === kind);
+  for (const [kind, title] of [['quarter', 'Parts of the place'], ['landmark', 'Landmarks'], ['spot', 'Protected nature and historic places (the class may have visited them on a walk)'], ['compare', 'Two places the class may have compared on the walk (the map only suggests which is hot and which is cool; trust what the class measured)'], ['street', 'Streets'], ['water', 'Rivers and streams'], ['area', 'Open spaces and land']]) {
+    const list = cat.filter(o => (o.compare ? 'compare' : 'spot' in o ? 'spot' : o.kind) === kind);
     if (list.length) { lines.push(''); lines.push(`${title}:`); lines.push(...list.map(line)); }
   }
   return lines.join('\n');

@@ -3,6 +3,7 @@
 // strategies for the example worlds. Tasks only ask pupils to look, measure,
 // draw and ask around; they claim nothing about a place that nobody checked.
 import {FAMILY} from './entdecken.js';
+import {placeName} from './heisskuehl.js';
 import {pick, lang} from './texts.js';
 
 const T = (de, it, en) => ({de, it, en});
@@ -43,6 +44,8 @@ export const KINDS = {
   bridge: ['bridge', TECH, T('Brücke', 'Ponte', 'Bridge')],
   station: ['rail', TECH, T('Bahnhof oder Seilbahn', 'Stazione o funivia', 'Station or cable car')],
   museum: ['museum', OLD, T('Museum', 'Museo', 'Museum')],
+  hot: ['sun', '#b8730a', T('Zum Vergleichen, wahrscheinlich heiß', 'Da confrontare, probabilmente caldo', 'To compare, probably hot')],
+  cool: ['shade', '#23807c', T('Zum Vergleichen, wahrscheinlich kühl', 'Da confrontare, probabilmente fresco', 'To compare, probably cool')],
   viewpoint: ['view', GREEN, T('Aussichtspunkt', 'Punto panoramico', 'Viewpoint')],
 };
 export const kindOf = s => { const [e, c, name] = KINDS[s.k] || KINDS.sight; return {e, c, name}; };
@@ -57,7 +60,7 @@ const SPECIES = {
   willow: T('Weide', 'Salice', 'Willow'), birch: T('Birke', 'Betulla', 'Birch'), tulip: T('Tulpenbaum', 'Liriodendro', 'Tulip tree'), olive: T('Olivenbaum', 'Olivo', 'Olive tree'), camphor: T('Kampferbaum', 'Canforo', 'Camphor tree'), eucalyptus: T('Eukalyptus', 'Eucalipto', 'Eucalyptus'),
   paulownia: T('Blauglockenbaum', 'Paulownia', 'Paulownia'), catalpa: T('Trompetenbaum', 'Catalpa', 'Catalpa'), palm: T('Palme', 'Palma', 'Palm'),
 };
-export const spotName = (s, l = lang) => l === 'it' && s.it || s.n;
+export const spotName = (s, l = lang) => s.a ? placeName(s, l) : l === 'it' && s.it || s.n;
 export const speciesName = s => SPECIES[s.sp] ? pick(SPECIES[s.sp]) : '';
 export const LIVED_IN = new Set(['farm', 'house', 'inn', 'manor', 'mill', 'castle']);
 
@@ -153,6 +156,15 @@ export const TASKS = {
     [SPR, T('Beschreibt den Blick für jemanden, der ihn nicht sehen kann.', 'Descrivete il panorama a qualcuno che non può vederlo.', 'Describe the view for someone who cannot see it.')],
   ], ask: T('Wo ist es im Sommer wohl am heißesten, wo gibt es Schatten? Sucht drei Stellen, die sich ändern sollen.', 'Dove farà più caldo d’estate e dove c’è ombra? Cercate tre punti che dovrebbero cambiare.', 'Where is it probably hottest in summer, and where is there shade? Pick three spots that should change.')},
 };
+// the hot and the cool place get the same tasks, or their results could not be compared
+const MEASURE = [
+    [PHY, T('Messt zuerst die Luft: Haltet das Thermometer auf Brusthöhe in euren Schatten und wartet zwei Minuten. Legt es dann zwei Minuten auf den Boden.', 'Misurate prima l’aria: tenete il termometro all’altezza del petto, nella vostra ombra, e aspettate due minuti. Poi appoggiatelo a terra per due minuti.', 'Measure the air first: hold the thermometer at chest height in your own shadow and wait two minutes. Then lay it on the ground for two minutes.')],
+    [MAT, T('Schaut euch zehn Schritte weit um und schätzt: Wie viele von zehn Teilen des Bodens sind Asphalt, Beton oder Stein? Wie viele liegen im Schatten?', 'Guardatevi intorno per dieci passi e stimate: quante parti su dieci del suolo sono asfalto, cemento o pietra? Quante sono all’ombra?', 'Look around within ten steps and estimate: how many tenths of the ground are asphalt, concrete or stone? How many tenths are in the shade?')],
+    [GEM, T('Zählt die Sitzplätze im Schatten. Wo könnten kleine Kinder und ältere Menschen hier an einem heißen Tag warten?', 'Contate i posti a sedere all’ombra. Dove potrebbero aspettare qui i bambini piccoli e gli anziani in una giornata calda?', 'Count the seats in the shade. Where could small children and older people wait here on a hot day?')],
+];
+TASKS.hot = {do: MEASURE, ask: T('Was müsste sich hier ändern, damit man auch an heißen Tagen gern bleibt?', 'Che cosa dovrebbe cambiare qui perché ci si stia volentieri anche nelle giornate calde?', 'What would have to change here so that people like to stay even on hot days?')};
+TASKS.cool = {do: MEASURE, ask: T('Was hält diesen Ort kühl? Was braucht er, damit das 2050 noch so ist?', 'Che cosa mantiene fresco questo luogo? Di che cosa ha bisogno per restarlo anche nel 2050?', 'What keeps this place cool? What does it need so that this is still true in 2050?')};
+export const toCompare = s => s.k === 'hot' || s.k === 'cool';
 // two tasks for each place; two churches do not get the same ones
 export function tasksFor(spots, i) {
   const fam = FAMILY[spots[i].k], {do: all, ask} = TASKS[fam] || TASKS.house, nth = spots.slice(0, i).filter(s => FAMILY[s.k] === fam).length, n = all.length;
@@ -179,6 +191,8 @@ export const EXAMPLES = {
   museum: ['🐱', T('Reparieren statt wegwerfen', 'Riparare invece di buttare', 'Repair, don’t throw away'), T('Neue Sachen brauchen viel Energie und Material.', 'Le cose nuove richiedono molta energia e materiali.', 'New things take a lot of energy and material.'), T('Neben den alten Sachen steht jetzt eine Werkstatt. Samstags zeigen uns Ältere, wie man etwas repariert.', 'Accanto agli oggetti antichi ora c’è un’officina. Il sabato gli anziani ci insegnano a riparare le cose.', 'Next to the old things there is now a workshop. On Saturdays older people show us how to mend things.')],
   view: ['🦅', T('Schatten, wo es heiß ist', 'Ombra dove fa caldo', 'Shade where it is hot'), T('Im Ort wird es im Sommer sehr heiß.', 'D’estate in paese fa molto caldo.', 'It gets very hot in our place in summer.'), T('Von hier oben haben wir die grauen Flecken gezählt. Jedes Jahr wird einer davon grün.', 'Da quassù abbiamo contato le macchie grigie. Ogni anno una diventa verde.', 'From up here we counted the grey patches. Every year one of them turns green.')],
 };
+EXAMPLES.hot = ['🐞', T('Schatten statt Asphalt', 'Ombra al posto dell’asfalto', 'Shade instead of asphalt'), T('Asphalt und Stein werden in der Sonne sehr heiß.', 'Al sole asfalto e pietra diventano molto caldi.', 'Asphalt and stone get very hot in the sun.'), T('Wir haben gemessen und die Zahlen der Gemeinde gezeigt. Jetzt stehen hier Bäume, und darunter ist eine Bank.', 'Abbiamo misurato e mostrato i numeri al Comune. Ora qui ci sono alberi, e sotto c’è una panchina.', 'We measured and showed the numbers to the municipality. Now there are trees here, with a bench under them.')];
+EXAMPLES.cool = ['🦋', T('Ein kühler Weg', 'Una strada fresca', 'A cool way there'), T('An heißen Tagen ist der Weg in den Schatten oft weit.', 'Nelle giornate calde l’ombra è spesso lontana.', 'On hot days the shade is often far away.'), T('Hier war es am kühlsten. Darum führt jetzt ein Weg mit Bäumen von der Schule bis hierher.', 'Qui era più fresco che altrove. Per questo ora un viale alberato porta dalla scuola fin qui.', 'It was coolest here. That is why a path with trees now leads here from the school.')];
 export function exampleStrategies(spots, l = lang, max = 4) {
   const out = [], seen = new Set();
   for (const [i, s] of (spots || []).entries()) {
@@ -195,6 +209,8 @@ export const X = {
   spots: T('Orte zum Entdecken', 'Luoghi da scoprire', 'Places to discover'), found: T('entdeckt', 'scoperti', 'discovered'),
   walk: T('Runde', 'Giro', 'Walk'), walkTitle: T('Unsere Runde durch {o}', 'Il nostro giro per {o}', 'Our walk through {o}'),
   walkInfo: T('{n} Stationen, {k} km, ungefähr {m} Minuten mit Aufgaben', '{n} tappe, {k} km, circa {m} minuti con i compiti', '{n} stops, {k} km, about {m} minutes with the tasks'),
+  safe: T('Bleibt am Rand, wo keine Autos fahren, und haltet Abstand zum Wasser.', 'Restate sul bordo, dove non passano auto, e tenetevi a distanza dall’acqua.', 'Stay at the edge, away from cars, and keep your distance from the water.'),
+  short: T('Kurz, {m} min', 'Breve, {m} min', 'Short, {m} min'), long: T('Lang, {m} min', 'Lungo, {m} min', 'Long, {m} min'), which: T('Länge der Runde', 'Lunghezza del giro', 'Length of the walk'),
   walkCheck: T('Der Weg kommt vom Computer. Geht ihn als Lehrperson vorher ab: Verkehr, Steigung, private Wege.', 'Il percorso è calcolato dal computer. L’insegnante lo percorra prima: traffico, pendenza, strade private.', 'The route comes from the computer. Teachers, please walk it first: traffic, slopes, private paths.'),
   walkNone: T('Von hier aus konnte keine Runde berechnet werden. Sucht euch ein oder zwei Orte aus.', 'Da qui non è stato possibile calcolare un giro. Scegliete uno o due luoghi.', 'We could not find a circular walk from here. Pick one or two places to explore.'),
   more: T('Mehr Aufgaben', 'Altri compiti', 'More tasks'), start: T('Runde ansehen', 'Guarda il giro', 'See the walk'), end: T('Runde beenden', 'Termina il giro', 'End the walk'), sheet: T('Arbeitsblatt', 'Scheda', 'Worksheet'), stop: T('Station {i} von {n}', 'Tappa {i} di {n}', 'Stop {i} of {n}'), away: T('{m} m Luftlinie von der Schule', '{m} m in linea d’aria dalla scuola', '{m} m in a straight line from the school'), awayStart: T('{m} m Luftlinie vom Start', '{m} m in linea d’aria dalla partenza', '{m} m in a straight line from the start'), up: T('{h} m bergauf', '{h} m in salita', '{h} m uphill'),

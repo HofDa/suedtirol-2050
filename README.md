@@ -12,6 +12,8 @@ Look for the starting flag. A school symbol appears instead when the map has a n
 
 The walking worksheet uses the same numbered stops as the viewer. **Teachers should check the suggested route in person before a class outing.** Review traffic, access, slopes, works and private property. For an indoor lesson, use the map or the [sketch activity](https://hofda.github.io/suedtirol-2050/unterricht.html?blatt=runde). Each group can work on just one stop.
 
+There are two walks. The long one takes one to two hours. The short one has two or three stops and fits into 45 minutes; climbs are not included in the times. Where the map allows it, both pass a place that is probably hot, such as a car park or a square, and one that is probably cool, such as a river bank or a park. The class takes the same measurements at both and compares them. The map only suggests the two places, so check that they are suitable and open to the public.
+
 ## 2. Shape 2050
 
 Choose a site and describe an observation. What could the class do, whose needs should it consider, who decides, and what should remain a human decision if AI is used? Show the proposal as a model or let a figure explain it in a speech bubble. The public workshop stores these additions in the current browser. Its share button encodes them into a link. Use the class questionnaire for contributions the teacher will collect and moderate.
@@ -92,7 +94,7 @@ The example towns only contain measures that could really be built. Floating gar
 
 `node tools/entdecken.mjs` downloads the official lists of South Tyrol and writes one small file per 10 × 10 km square to `data/entdecken/` (about 350 KB in all, a page loads one to four of them). It leaves out natural monuments that lost their protection, buildings that no longer stand, plain houses known only by their address, stations of the cross and protection zones. Run it again now and then: the lists change, and an old tree may have fallen.
 
-`js/entdecken.js` picks up to 14 spots within walking distance, mixing the kinds, and adds them to the site file as `spots`. In the plan they have ids starting with `h`. `js/runde.js` finds a short round walk over the streets and paths of the map. It does not know about traffic, closed gates or private paths, so the worksheet asks the teacher to walk it first. `js/aufgaben.js` holds the tasks, by kind of place and subject, in three languages.
+`js/entdecken.js` picks up to 14 spots within walking distance, mixing the kinds, and adds them to the site file as `spots`. In the plan they have ids starting with `h`. `js/heisskuehl.js` adds a hot and a cool place to compare at the end of `spots`, so existing ids stay the same. It chooses them by size, trees and walking distance and leaves out places whose names suggest guests or customers. `js/runde.js` finds a long and a short round walk (`walksFor`) over the streets and paths of the map, which `js/wegenetz.js` turns into a network. `runde=kurz` in the address of the viewer or the worksheet opens the short one. It does not know about traffic, closed gates or private paths, so the worksheet asks the teacher to walk it first. `js/aufgaben.js` holds the tasks, by kind of place and subject, in three languages.
 
 ### Loading a world
 
@@ -145,7 +147,7 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 | `js/pinmap.js`, `js/minimap.js` | pin selection and the town map |
 | `unterricht.html`, `js/unterricht.js`, `css/unterricht.css` | lesson material and paper questionnaire |
 | `js/entdecken.js`, `js/entdecken-kacheln.js`, `data/entdecken/`, `tools/entdecken.mjs` | places to discover: the official lists and the choice around a school |
-| `js/runde.js`, `js/aufgaben.js` | street walks, place tasks and example strategies |
+| `js/runde.js`, `js/wegenetz.js`, `js/heisskuehl.js`, `js/aufgaben.js` | street walks, place tasks and example strategies |
 | `js/heute.js`, `js/arbeitsblatt.js` | Today markers, tasks and printable worksheets |
 | `js/ortswahl.js`, `js/leseansicht.js` | town search, cross-page links and the reading view |
 | `js/werkstatt.js`, `js/ideen.js` | proposal workshop, topic counts and local idea links |

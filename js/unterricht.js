@@ -27,7 +27,7 @@ const PLAN = {
   parts: [
     [T('Vorbereitung', 'Preparazione', 'Preparation'), [
       [null, T('Gemeinde und Alter wählen, Fragen prüfen, Geräte und Einverständnis klären. Arbeitsblätter ausdrucken. Keine Namen, Wohnadressen oder personenbezogenen Fotos sammeln.', 'Scegliete comune ed età, provate le domande, verificate dispositivi e consensi e stampate le schede. Evitate nomi, indirizzi di casa e foto di persone.', 'Choose the municipality and age, try the questions, check permissions and devices, and print the sheets. Avoid names, home addresses and photos of people.')],
-      [null, T('Optionaler Rundgang außerhalb der Unterrichtszeit unten. Geht die vorgeschlagene Strecke vorher ab. Prüft Verkehr, Barrieren, Steigung und Zugänge. Plant eine gleichwertige Aufgabe im Klassenraum.', 'Giro facoltativo oltre ai tempi qui sotto. Verificate di persona il percorso proposto, il traffico, le barriere, le pendenze e gli accessi. Preparate un’attività equivalente in aula.', 'An optional walk takes extra time. Check the suggested route in person for traffic, barriers, slopes and access. Prepare an equivalent classroom activity.')],
+      [null, T('Optionaler Rundgang außerhalb der Unterrichtszeit unten. Die kurze Runde dauert höchstens 45 Minuten, bergauf etwas länger. Geht die vorgeschlagene Strecke vorher ab. Prüft Verkehr, Barrieren, Steigung und Zugänge. Plant eine gleichwertige Aufgabe im Klassenraum.', 'Giro facoltativo oltre ai tempi qui sotto. Il giro breve dura al massimo 45 minuti, in salita un po’ di più. Verificate di persona il percorso proposto, il traffico, le barriere, le pendenze e gli accessi. Preparate un’attività equivalente in aula.', 'An optional walk takes extra time. The short walk takes 45 minutes at most, a little longer uphill. Check the suggested route in person for traffic, barriers, slopes and access. Prepare an equivalent classroom activity.')],
     ]],
     [T('Erste Stunde: Heute entdecken', 'Prima lezione: esplorare il presente', 'First lesson: explore today'), [
       [10, T('Zeigt die Heute-Karte. Findet einen alten Baum, einen historischen Ort oder einen Treffpunkt. Was ist auf der Karte nicht zu sehen?', 'Aprite la mappa di oggi. Trovate un albero antico, un luogo storico o un punto di ritrovo. Che cosa manca sulla mappa?', 'Open today’s map. Find an old tree, a historic place or a meeting point. What is missing from the map?')],
@@ -146,12 +146,12 @@ let mapRequest = null;
 const notes = [];
 const letters = new Map();
 const link = id => sheetLink(params, id);
-const walk = () => walkSheet(place, link('strategie'));
+const walk = () => walkSheet(place, link('strategie'), shortWalk);
 
 // ---------- the page ----------
 const onServer = document.documentElement.hasAttribute('data-server');
 const view = document.getElementById('view'), params = new URLSearchParams(location.search);
-let cls = {questions: 'short', place: {name: ''}}, store = null, withAi = false, only = params.get('blatt'), map = null, place = null;
+let cls = {questions: 'short', place: {name: ''}}, store = null, withAi = false, only = params.get('blatt'), map = null, place = null, shortWalk = params.get('runde') === 'kurz';
 
 const sheet = (s, name, body, cls = '') => `<section class="sheet ${cls}" id="${s.id}"><header><h2>${name}</h2><button type="button" class="link noprint" data-print="${s.id}">${p(W.print)}</button></header>${body}</section>`;
 
@@ -253,7 +253,7 @@ async function drawPlace() {
 }
 
 view.addEventListener('click', e => {
-  const print = e.target.closest('[data-print]'), set = e.target.closest('#set button'), ai = e.target.closest('#letterAi button');
+  const print = e.target.closest('[data-print]'), set = e.target.closest('#set button'), ai = e.target.closest('#letterAi button'), length = e.target.closest('#walkLength button');
   if (print) {
     document.body.dataset.only = print.dataset.print;
     const s = document.getElementById(print.dataset.print); s.classList.add('only');
@@ -261,6 +261,10 @@ view.addEventListener('click', e => {
     window.print();
   }
   if (set) { const y = scrollY; cls = {...cls, questions: set.dataset.v}; paint(); scrollTo(0, y); }
+  if (length) {
+    const y = scrollY, u = new URL(location.href); shortWalk = Boolean(length.dataset.v); shortWalk ? u.searchParams.set('runde', 'kurz') : u.searchParams.delete('runde'); history.replaceState(null, '', u);
+    document.getElementById(RUNDE.id).outerHTML = sheet(RUNDE, p(RUNDE.name), walk(), 'paper walk'); scrollTo(0, y); document.querySelector('#walkLength [aria-pressed="true"]')?.focus();
+  }
   if (ai) { const y = scrollY; withAi = Boolean(ai.dataset.v); paint(); scrollTo(0, y); }
 });
 

@@ -2,8 +2,8 @@
 // tasks for each stop, lines to write on) and the strategy sheet that turns what
 // they saw into something for 2050. Vector map, so it prints sharp.
 import {officialPage} from './entdecken.js';
-import {walkFor} from './runde.js';
-import {walkStart, kindOf, spotName, speciesName, dating, tasksFor, LIVED_IN, X, x} from './aufgaben.js';
+import {walksFor} from './runde.js';
+import {walkStart, kindOf, spotName, speciesName, dating, tasksFor, toCompare, LIVED_IN, X, x} from './aufgaben.js';
 import {pick, lang, t} from './texts.js';
 
 const T = (de, it, en) => ({de, it, en});
@@ -29,6 +29,15 @@ export const RUNDE = {
   others: T('Noch mehr Orte zum Entdecken:', 'Altri luoghi da scoprire:', 'More places to discover:'),
   missing: T('Was fehlt auf dieser Karte? Sucht unterwegs einen Ort, der euch wichtig ist, und zeichnet ihn ein.', 'Che cosa manca su questa mappa? Durante il giro cercate un luogo importante per voi e disegnatelo.', 'What is missing on this map? On the way, find a place that matters to you and draw it in.'),
   back: T('Zurück in der Klasse: Welcher Ort hat euch überrascht? Welcher braucht am dringendsten Hilfe, damit es ihn 2050 noch gibt? Macht daraus eine Strategie (nächstes Blatt).', 'Di nuovo in classe: quale luogo vi ha sorpreso? Quale ha più bisogno di aiuto per esserci ancora nel 2050? Fatene una strategia (scheda successiva).', 'Back in class: which place surprised you? Which one needs help most urgently so that it still exists in 2050? Turn that into a strategy (next sheet).'),
+};
+
+// the two places to compare: the same boxes at both, then the difference
+export const VERGLEICH = {
+  boxes: [T('Uhrzeit', 'Ora', 'Time'), T('Luft in °C', 'Aria in °C', 'Air in °C'), T('Boden in °C', 'Suolo in °C', 'Ground in °C'), T('Asphalt, Beton, Stein (von 10)', 'Asfalto, cemento, pietra (su 10)', 'Asphalt, concrete, stone (out of 10)'), T('Schatten (von 10)', 'Ombra (su 10)', 'Shade (out of 10)'), T('Sitzplätze im Schatten', 'Posti a sedere all’ombra', 'Seats in the shade')],
+  how: T('Messt an beiden Orten genau gleich und bald nacheinander, am besten an einem sonnigen Tag. Ohne Thermometer: Legt kurz den Handrücken auf den Boden und schreibt kalt, lau, warm oder heiß.', 'Misurate nei due luoghi allo stesso modo e a breve distanza di tempo, meglio in una giornata di sole. Senza termometro: toccate un attimo il suolo con il dorso della mano e scrivete freddo, tiepido, caldo o bollente.', 'Measure in exactly the same way at both places and soon after each other, best on a sunny day. No thermometer? Touch the ground briefly with the back of your hand and write cold, lukewarm, warm or hot.'),
+  title: T('Heiß und kühl im Vergleich', 'Caldo e fresco a confronto', 'Hot and cool compared'),
+  gap: T('Unterschied: Luft ________ °C, Boden ________ °C', 'Differenza: aria ________ °C, suolo ________ °C', 'Difference: air ________ °C, ground ________ °C'),
+  asks: [T('Die Karte hat nur vermutet, welcher Ort heiß ist und welcher kühl. Stimmt es? Woran liegt es?', 'La mappa ha solo ipotizzato quale luogo è caldo e quale fresco. È vero? Da che cosa dipende?', 'The map only guessed which place is hot and which is cool. Is it true? What is the reason?'), T('Was könnte der heiße Ort vom kühlen übernehmen?', 'Che cosa potrebbe prendere il luogo caldo da quello fresco?', 'What could the hot place borrow from the cool one?')],
 };
 
 export const STRATEGIE = {
@@ -99,25 +108,28 @@ function onLine(L, px, pz, d) { for (let i = 2; i < L.length; i += 2) { const ax
 
 // ---------- the walk, on paper ----------
 // place: {site, name, look} once loaded; {wait: true}, {fail: true} or null before
-export function walkSheet(place, next = 'unterricht.html?blatt=strategie') {
+export function walkSheet(place, next = 'unterricht.html?blatt=strategie', short = false) {
   const indoors = `<h3>${p(RUNDE.indoors)}</h3><p>${p(RUNDE.sketch)}</p>
     <div class="field-sketch"></div>${lines(3)}<p class="noprint"><a href="${esc(next)}">${p(STRATEGIE.name)}</a></p>`;
   if (place?.wait) return `<p class="muted" role="status">${p(RUNDE.wait)}</p>`;
   if (!place || place.fail) return `<p class="noprint" role="status">${p(place ? RUNDE.fail : RUNDE.choose)}</p>
     <p class="row noprint"><a class="btn" href="suedtirol.html">${p(RUNDE.south)}</a></p>${indoors}`;
-  const {site, name, look} = place, spots = site.spots || [], route = place.route ??= spots.length ? walkFor(site) : null;
-  const go = look ? `<p class="row noprint"><a class="btn small sec" href="${esc(look)}" target="_blank" rel="noopener">${p(RUNDE.look)}</a></p>` : '';
+  const {site, name, look} = place, spots = site.spots || [], walks = place.walks ??= walksFor(site), brief = Boolean(short && walks.short), route = brief ? walks.short : walks.long;
+  const go = look ? `<p class="row noprint"><a class="btn small sec" href="${esc(look + (brief ? '&runde=kurz' : ''))}" target="_blank" rel="noopener">${p(RUNDE.look)}</a></p>` : '';
   if (!spots.length) return `<p>${p(RUNDE.none)}</p>${go}${indoors}`;
   const about = s => [pick(kindOf(s).name), speciesName(s), ...dating(s)].filter((q, i, all) => q && all.indexOf(q) === i).map(esc).join(', ');
   const list = route ? route.stops : spots.slice(0, 6).map((_, i) => i), rest = spots.map((_, i) => i).filter(i => !list.includes(i)), from = new Set(list.map(i => spots[i].l));
+  const choice = walks.short ? `<div class="seg noprint" id="walkLength" role="group" aria-label="${esc(x('which'))}">${[[true, 'short'], [false, 'long']].map(([v, k]) => `<button type="button" data-v="${v ? 1 : ''}" aria-pressed="${brief === v}">${esc(x(k, {m: walks[k].minutes}))}</button>`).join('')}</div>` : '';
+  const boxes = `<div class="measure">${VERGLEICH.boxes.map(b => `<span>${p(b)}</span>`).join('')}</div>`, pair = list.filter(i => toCompare(spots[i])).length === 2;
   return `<div class="top-line"><span>${esc(x('walkTitle', {o: name || '…'}))}</span><span>${p(RUNDE.group)} ____________ ${p(RUNDE.date)} ________</span></div>
     ${route ? `<div class="teacher"><b>${p(RUNDE.teacher)}</b> ${p(RUNDE.check)}</div>` : ''}${go}
-    ${route ? `<p><b>${esc(x('walkInfo', {n: route.stops.length, k: km(route.length), m: route.minutes}))}</b></p>${walkMap(site, route)}<ol class="legend">${list.map(i => `<li>${esc(spotName(spots[i]))} <small>${p(kindOf(spots[i]).name)}</small></li>`).join('')}</ol>` : `<p>${esc(x('walkNone'))}</p>`}
+    ${choice}${route ? `<p><b>${esc(x('walkInfo', {n: route.stops.length, k: km(route.length), m: route.minutes}))}</b></p>${walkMap(site, route)}<ol class="legend">${list.map(i => `<li>${esc(spotName(spots[i]))} <small>${p(kindOf(spots[i]).name)}</small></li>`).join('')}</ol>` : `<p>${esc(x('walkNone'))}</p>`}
     <p class="small-print">${p(RUNDE.rules)}</p>
     <p>${p(RUNDE.missing)}</p>
-    ${list.map((i, n) => { const s = spots[i], {two, ask} = tasksFor(spots, i);
+    ${list.map((i, n) => { const s = spots[i], {two, more, ask} = tasksFor(spots, i);
       return `<div class="stop"><h3><i>${n + 1}</i> ${esc(spotName(s))} <small>${about(s)}</small></h3>${LIVED_IN.has(s.k) ? `<p class="small-print">${esc(x('lived'))}</p>` : ''}
-        ${two.map(([subject, what]) => `<p><b class="subj">${p(subject)}</b> ${p(what)}</p>${lines(2)}`).join('')}<p class="ask"><b>${esc(x('ask'))}</b> ${p(ask)}</p>${lines(2)}</div>`; }).join('')}
+        ${toCompare(s) ? `${[...two, ...more].map(([subject, what]) => `<p><b class="subj">${p(subject)}</b> ${p(what)}</p>`).join('')}${boxes}<p class="small-print">${i === list.find(j => toCompare(spots[j])) ? p(VERGLEICH.how) + ' ' : ''}${esc(x('safe'))}</p>` : two.map(([subject, what]) => `<p><b class="subj">${p(subject)}</b> ${p(what)}</p>${lines(2)}`).join('')}<p class="ask"><b>${esc(x('ask'))}</b> ${p(ask)}</p>${lines(2)}</div>`; }).join('')}
+    ${pair ? `<div class="stop versus"><h3>${p(VERGLEICH.title)}</h3><p>${p(VERGLEICH.gap)}</p>${VERGLEICH.asks.map(q => `<p>${p(q)}</p>${lines(2)}`).join('')}</div>` : ''}
     ${rest.length ? `<p class="rest"><b>${p(RUNDE.others)}</b> ${rest.map(i => `${esc(spotName(spots[i]))} (${p(kindOf(spots[i]).name)})`).join(', ')}</p>` : ''}
     <p class="back">${p(RUNDE.back)} <a class="noprint" href="${esc(next)}">${p(STRATEGIE.name)}</a></p>
     <p class="small-print">${[...from].map(l => p(X.from[l] || X.from.o)).join(', ')}, © OpenStreetMap</p>

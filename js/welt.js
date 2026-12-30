@@ -622,7 +622,7 @@ async function startToday() {
   heute = new Today({world, site, quiet}, {addMarker, toast, speak: text => speak(text, lang), setEra, painted: syncHead, overview: () => { if (rig.mode !== 'orbit') setMode('orbit'); overview(); }, confetti: () => confetti(true),
     showCard: (html, extra, about) => { card = about; showCard(html, extra); }, closeCard,
     fly: pl => { if (rig.mode === 'orbit') focusPlace(pl); else if (rig.mode === 'walk') rig.set('walk', {place: pl}); }, look: () => rig.mode === 'orbit' ? controls.target : camera.position,
-    workshop: startWorkshop, sheetHref: () => activityLinks().walk});
+    workshop: startWorkshop, sheetHref: () => activityLinks().walk, short: params.get('runde') === 'kurz'});
   if (!$('panel').hidden) paintPanel();
 }
 
@@ -1223,7 +1223,8 @@ function paintPanel() {
   $('readSummary')?.addEventListener('click', () => speak(exploreOnly ? t('wsSketchHint') : plan.summary));
   $('panelBody').onclick = e => {
     if (e.target.closest('[data-workshop]')) { togglePanel(false); startWorkshop(heute?.at); return; }
-    const s = e.target.closest('[data-strat]'), spot = e.target.closest('[data-spot]'), walk = e.target.closest('[data-walk]'); if (!s && !spot && !walk) return;
+    const s = e.target.closest('[data-strat]'), spot = e.target.closest('[data-spot]'), walk = e.target.closest('[data-walk]'), length = e.target.closest('[data-short]');
+    if (length) { heute.endWalk(); heute.useRoute(length.dataset.short); heute.paint(); paintPanel(); return; } if (!s && !spot && !walk) return;
     if (innerWidth < (s ? 1700 : 900)) togglePanel(false); // a bubble needs the room
     if (spot || walk) { if (rig.mode !== 'orbit') setMode('orbit', {ms: 300}); spot ? heute.open(+spot.dataset.spot) : heute.startWalk(); return; }
     const pl = world.places.find(q => q.p.strategy?.id === s.dataset.strat); if (!pl) return;
