@@ -667,7 +667,9 @@ export function describeSite(rawSite) {
   const cat = catalog(site);
   if (!cat.length) return '';
   const where = o => { const d = Math.hypot(o.x, o.z); return d < 60 ? 'at the school' : `${d < 1000 ? Math.round(d / 10) * 10 + ' m' : (d / 1000).toFixed(1) + ' km'} ${direction(o.x, o.z)}`; };
-  const line = o => `- ${o.id}: ${o.name ? `"${o.name}" (${o.label})` : o.label}${o.m2 ? `, ${o.m2 >= 10000 ? (o.m2 / 10000).toFixed(1) + ' ha' : o.m2.toLocaleString('en') + ' m²'}` : ''}${o.len ? `, ${o.len} m long here` : ''}, ${where(o)}${o.near ? `, by ${o.near}` : ''}`;
+  // the zone is mostly yards and car parks: say how much of it is roof, or its whole area gets quoted as solar roofs
+  const roofs = o => { const r = site.areas[o.ai].rings, m2 = site.buildings.reduce((s, b) => { const c = ringCentroid(b.p); return s + (inRings(r, c.x, c.z) ? Math.abs(ringArea(b.p)) : 0); }, 0); return m2 >= 10000 ? (m2 / 10000).toFixed(1) + ' ha' : (Math.round(m2 / 100) * 100).toLocaleString('en') + ' m²'; };
+  const line = o => `- ${o.id}: ${o.name ? `"${o.name}" (${o.label})` : o.label}${o.m2 ? `, ${o.m2 >= 10000 ? (o.m2 / 10000).toFixed(1) + ' ha' : o.m2.toLocaleString('en') + ' m²'}` : ''}${o.area === 'industrial' ? ` of land, ${roofs(o)} of it roofs` : ''}${o.len ? `, ${o.len} m long here` : ''}, ${where(o)}${o.near ? `, by ${o.near}` : ''}`;
   const count = k => site.areas.filter(a => a.k === k).reduce((s, a) => s + a.m2, 0);
   const lines = [];
   lines.push(`Real map of the ${site.half * 2 / 1000} × ${site.half * 2 / 1000} km around the school (OpenStreetMap${site.e0 ? ', heights from the province of South Tyrol' : ''}). Directions are seen from the school.`);

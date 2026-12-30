@@ -32,7 +32,7 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
   const lSchool = first(landmarks, l => l.poi === 'school');
   const lChurch = first(landmarks, l => l.poi === 'church' || l.poi === 'castle' || l.poi === 'townhall');
   const lLib = first(landmarks, l => l.poi === 'library' || l.poi === 'community_centre' || l.poi === 'arts_centre' || l.poi === 'theatre');
-  const lStation = first(landmarks, l => l.poi === 'station');
+  const lStation = first(landmarks, l => l.poi === 'station' && !/lift|seilbahn|seggiovia|funivia|cabinovia|gondel|umlaufbahn/i.test(l.name || ''));
 
   const wRiver = first(waters, w => w.label === 'river') || waters[0] || null;
   const sPed = first(streets, s => s.label === 'pedestrian street') || streets[0] || null;
@@ -57,62 +57,62 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
   const districts = [
     {
       id: 'd1',
-      name: L(lang, `Autofreies Zentrum ${name}`, `Centro senza auto di ${name}`, `Car-free centre of ${name}`),
+      name: L(lang, `Zentrum ${name}`, `Centro di ${name}`, `Centre of ${name}`),
       kind: 'center', direction: 'center', size: 'medium',
       features: ['car_free', 'street_trees', 'benches', 'water_channels'],
       description: L(lang,
-        `Im Herzen von ${name} gehören Plätze und Gassen wieder den Menschen, mit schattigen Bäumen, Trinkbrunnen und kühlen Wasserrinnen.`,
-        `Nel cuore di ${name} piazze e vicoli tornano alle persone, con alberi d’ombra, fontane e canalette rinfrescanti.`,
-        `In the heart of ${name}, squares and lanes belong to people again, cooled by shade trees, fountains and water channels.`),
+        'Hier fahren keine Autos. Es gibt Bäume, Bänke und Trinkbrunnen.',
+        'Qui non passano auto. Ci sono alberi, panchine e fontanelle.',
+        'No cars drive here. There are trees, benches and drinking fountains.'),
       anchor: qCenter?.id || aSquare?.id || null,
     },
     {
       id: 'd2',
-      name: L(lang, 'Grüner Lern- & Jugendcampus', 'Campus verde e spazio giovani', 'Green school & youth campus'),
+      name: L(lang, 'Schule und Jugend', 'Scuola e giovani', 'School and youth'),
       kind: 'school', direction: 'n', size: 'medium',
       features: ['solar_roofs', 'rain_gardens', 'bike_lanes'],
       description: L(lang,
-        'Schule, Bibliothek und Freizeitorte mit entsiegelten Höfen, Gärten und sicheren Fahrradwegen.',
-        'Scuola, biblioteca e spazi di ritrovo con cortili verdi, orti e piste ciclabili sicure.',
-        'School, library and youth spaces with green yards, gardens and safe bike paths.'),
+        'Schule, Bibliothek und Treffpunkte liegen nah beieinander.',
+        'Scuola, biblioteca e ritrovi sono vicini tra loro.',
+        'School, library and meeting places are close together.'),
       anchor: lSchool?.id || aPark?.id || null,
     },
     {
       id: 'd3',
       name: wRiver
-        ? L(lang, `Lebendiges Ufer an ${riverName}`, `Rive vive lungo ${riverName}`, `Living banks of ${riverName}`)
-        : L(lang, 'Grüne Parks & Gärten', 'Parchi e giardini verdi', 'Green parks & gardens'),
+        ? L(lang, `Am Wasser: ${riverName}`, `Lungo l’acqua: ${riverName}`, `By the water: ${riverName}`)
+        : L(lang, 'Parks und Gärten', 'Parchi e giardini', 'Parks and gardens'),
       kind: wRiver ? 'water' : 'nature', direction: 'w', size: 'large',
       features: ['flower_strips', 'benches'],
       description: wRiver
-        ? L(lang, `Entlang von ${riverName} gibt es wieder Kiesbänke, Schattenbäume, Naturbadestellen und Raum für Hochwasser.`,
-            `Lungo ${riverName} tornano ghiaieti, salici, aree fresche e spazio naturale contro le piene.`,
-            `Along ${riverName}, natural gravel banks, willows, swimming spots and flood meadows return.`)
-        : L(lang, 'Blühende Wiesen, Gemeinschaftsgärten und kühle Schattenparks für alle Generationen.',
-            'Prati fioriti, orti comunitari e parchi freschi per tutte le generazioni.',
-            'Flower meadows, community gardens and shaded parks for every generation.'),
+        ? L(lang, 'Hier gibt es Kiesbänke, Bäume und Platz für Hochwasser.',
+            'Qui ci sono ghiaia, alberi e spazio per le piene.',
+            'There are gravel banks, trees and room for floods here.')
+        : L(lang, 'Hier gibt es Wiesen, Gärten und Bäume, die Schatten geben.',
+            'Qui ci sono prati, orti e alberi che fanno ombra.',
+            'There are meadows, gardens and trees for shade here.'),
       anchor: wRiver?.id || aPark?.id || aMeadow?.id || null,
     },
     {
       id: 'd4',
-      name: L(lang, 'Holz-Wohnen & Sonnen-Dächer', 'Abitare in legno e tetti solari', 'Timber homes & solar roofs'),
+      name: L(lang, 'Wohnen', 'Abitare', 'Homes'),
       kind: 'housing', direction: 's', size: 'large',
       features: ['solar_roofs', 'green_roofs', 'wooden_buildings', 'bike_lanes'],
       description: L(lang,
-        'Bezahlbare Häuser aus Südtiroler Holz, begrünte Dächer und geteilter Sonnenstrom aus der Nachbarschaft.',
-        'Case accessibili in legno locale, tetti verdi ed energia solare condivisa tra vicini.',
-        'Affordable homes built from local timber, green roofs and shared neighbourhood solar power.'),
+        'Hier stehen Holzhäuser mit Solardächern. Die Mieten kann man sich leisten.',
+        'Qui ci sono case in legno con tetti solari. Gli affitti ce li si può permettere.',
+        'There are wooden houses with solar roofs here. People can afford the rents.'),
       anchor: qAlt?.id || aWork?.id || null,
     },
     {
       id: 'd5',
-      name: L(lang, 'Bergwald & Saubere Energie', 'Bosco di protezione ed energia pulita', 'Mountain forest & clean energy'),
+      name: L(lang, 'Hänge, Wald und Energie', 'Pendii, bosco ed energia', 'Slopes, forest and energy'),
       kind: 'energy', direction: 'e', size: 'large',
       features: ['flower_strips'],
       description: L(lang,
-        `Rund um ${name} schützt hitzefester Mischwald vor Muren, während Sonne, Wasser und Wind sauberen Strom liefern.`,
-        `Intorno a ${name} un bosco misto protegge dalle frane, mentre sole, acqua e vento producono energia pulita.`,
-        `Around ${name}, mixed protective forests guard against mudflows while sun, water and wind power the town.`),
+        'Der Wald schützt vor Muren. Strom kommt aus Sonne, Wasser und Wind.',
+        'Il bosco protegge dalle frane. L’elettricità viene da sole, acqua e vento.',
+        'The forest protects against mudflows. Power comes from sun, water and wind.'),
       anchor: aForest?.id || aOrchard?.id || aVine?.id || null,
     },
   ];
@@ -130,73 +130,73 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
     addP({
       district: 'd1', type: 'landmark', size: 'large', theme: 'culture',
       name: lChurch.name || L(lang, `Wahrzeichen von ${name}`, `Simbolo di ${name}`, `Landmark of ${name}`),
-      description: L(lang, `${lChurch.name || 'Das historische Zentrum'} bleibt das geliebte Herz von ${name} – umgeben von ruhigen, grünen Gassen.`,
-        `${lChurch.name || 'Il centro storico'} resta il cuore amato di ${name}, circondato da vie calme e verdi.`,
-        `${lChurch.name || 'The historic heart'} remains the cherished centre of ${name}, surrounded by calm green streets.`),
-      why: L(lang, 'Was wir heute lieben, bleibt 2050 lebendig erhalten.', 'Ciò che amiamo oggi continua a vivere nel 2050.', 'What we cherish today stays alive in 2050.'),
+      description: L(lang, 'Das Gebäude steht auch 2050 noch hier. Auf dem Platz davor ist es ruhiger als heute.',
+        'L’edificio nel 2050 c’è ancora. Lo spazio davanti è più tranquillo di oggi.',
+        'The building is still here in 2050. The space in front of it is quieter than today.'),
+      why: L(lang, 'Nicht alles muss neu werden.', 'Non tutto deve cambiare.', 'Not everything has to be new.'),
       contributors: [NICKS[2]], anchor: lChurch.id,
     });
   }
 
   const pCool = addP({
     district: 'd1', type: 'cooling_fountain', theme: 'climate',
-    name: L(lang, `Wasserspiele ${aSquare?.name ? `am ${aSquare.name}` : `in ${name}`}`, `Giochi d’acqua ${aSquare?.name ? `a ${aSquare.name}` : `a ${name}`}`, `Cooling fountains in ${name}`),
-    description: L(lang, 'Flache Wasserbecken, Trinkbrunnen und große Schattenbäume machen das Ortszentrum im Sommer angenehm kühl.',
-      'Fontane a raso, acqua potabile e grandi alberi mantengono il centro fresco anche d’estate.',
-      'Splash fountains, drinking water and shade trees keep the centre pleasantly cool on hot summer days.'),
-    why: L(lang, 'Schützt Kinder und Ältere bei heißen Alpensommern.', 'Protegge bambini e anziani nelle estati più calde.', 'Keeps children and elders safe during hotter Alpine summers.'),
+    name: aSquare?.name ? L(lang, `Wasserspiele: ${aSquare.name}`, `Giochi d’acqua: ${aSquare.name}`, `Water play: ${aSquare.name}`) : L(lang, 'Wasserspiele im Zentrum', 'Giochi d’acqua in centro', 'Water play in the centre'),
+    description: L(lang, 'Wasser zum Trinken, Spielen und Abkühlen, mitten im Ort.',
+      'Acqua per bere, giocare e rinfrescarsi, in mezzo al paese.',
+      'Water for drinking, playing and cooling off, right in the centre.'),
+    why: L(lang, 'Heiße Tage sind für kleine Kinder und ältere Menschen anstrengend.', 'I giorni molto caldi sono faticosi per i bambini piccoli e gli anziani.', 'Hot days are hard on small children and older people.'),
     contributors: [NICKS[0], NICKS[7]], anchor: aSquare?.id || sPed?.id || null,
   });
 
   addP({
     district: 'd1', type: 'market', theme: 'food',
     name: L(lang, `Bauernmarkt ${name}`, `Mercato contadino di ${name}`, `${name} farmers’ market`),
-    description: L(lang, 'Bäuerinnen und Bauern aus den Nachbarhöfen bringen frisches Brot, Käse, Obst und Gemüse direkt ins Zentrum.',
-      'Contadini dei masi vicini portano pane fresco, formaggio, frutta e verdura direttamente in piazza.',
-      'Farmers from neighbouring valleys bring fresh bread, cheese, fruit and vegetables right to the square.'),
-    why: L(lang, 'Kurze Wege für gutes Essen und faire Unterstützung für Bergbauern.', 'Filiera cortissima e sostegno ai masi di montagna.', 'Short supply chains and fair support for local mountain farms.'),
+    description: L(lang, 'Brot, Käse, Obst und Gemüse von den Höfen in der Nähe.',
+      'Pane, formaggio, frutta e verdura dei masi vicini.',
+      'Bread, cheese, fruit and vegetables from farms nearby.'),
+    why: L(lang, 'Die Wege sind kurz, und das Geld bleibt bei den Höfen.', 'Le distanze sono brevi e i soldi restano ai masi.', 'Distances are short and the money stays with the farms.'),
     contributors: [NICKS[3]], anchor: sPed?.id || aSquare?.id || null,
   });
 
   addP({
     district: 'd1', type: 'cargo_bike_hub', size: 'small', theme: 'mobility',
-    name: L(lang, 'Lastenrad- & Tauschstation', 'Stazione cargo-bike', 'Cargo-bike hub'),
-    description: L(lang, 'Leise Elektro-Lastenräder ersetzen Lieferwagen in den engen Gassen des Ortskerns.',
-      'Cargo-bike elettriche silenziose sostituiscono i furgoni nei vicoli del centro.',
-      'Quiet electric cargo bikes replace delivery vans in narrow village lanes.'),
-    why: L(lang, 'Mehr Sicherheit für Kinder und saubere Luft.', 'Più sicurezza per i bambini e aria pulita.', 'Safer streets for children and cleaner air.'),
+    name: L(lang, 'Lastenräder zum Ausleihen', 'Cargo-bike in prestito', 'Cargo bikes to borrow'),
+    description: L(lang, 'Mit Lastenrädern kommen Pakete und Einkäufe ins Zentrum, ohne Lieferwagen.',
+      'Pacchi e spesa arrivano in centro con le cargo-bike, senza furgoni.',
+      'Parcels and shopping reach the centre by cargo bike, without vans.'),
+    why: L(lang, 'In engen Gassen sind Lieferwagen gefährlich für Kinder.', 'Nei vicoli stretti i furgoni sono pericolosi per i bambini.', 'In narrow lanes, vans are dangerous for children.'),
     contributors: [NICKS[1]], anchor: sPed?.id || null,
   });
 
   const pSchool = addP({
     district: 'd2', type: 'school', size: 'large', theme: 'work',
-    name: lSchool?.name ? L(lang, `Grüne ${lSchool.name}`, `${lSchool.name} verde`, `Green ${lSchool.name}`) : L(lang, `Grüne Schule ${name}`, `Scuola verde di ${name}`, `Green school of ${name}`),
-    description: L(lang, 'Entsiegelter Schulhof mit Schattenbäumen, Hochbeeten, Solardach und Klassenzimmern im Freien.',
-      'Cortile scolastico verde con alberi, orti rialzati, tetto solare e lezioni all’aperto.',
-      'A green schoolyard with shade trees, raised garden beds, solar roofs and outdoor classrooms.'),
-    why: L(lang, 'Lernen im Grünen macht Spaß und hält den Hof kühl.', 'Imparare nel verde è più bello e mantiene fresco il cortile.', 'Learning outdoors feels great and cools the campus.'),
+    name: lSchool?.name || L(lang, `Schule ${name}`, `Scuola di ${name}`, `School of ${name}`),
+    description: L(lang, 'Im Schulhof stehen Bäume und Hochbeete. Bei gutem Wetter ist der Unterricht draußen.',
+      'Nel cortile ci sono alberi e orti rialzati. Con il bel tempo si fa lezione fuori.',
+      'There are trees and raised beds in the schoolyard. In good weather, lessons are outside.'),
+    why: L(lang, 'Unter Bäumen heizt sich der Hof weniger auf als auf Asphalt.', 'Sotto gli alberi il cortile si scalda meno che sull’asfalto.', 'Under trees the yard heats up less than on asphalt.'),
     contributors: [NICKS[1], NICKS[5]], anchor: lSchool?.id || null,
   });
 
   if (lLib) {
     addP({
       district: 'd2', type: 'library', theme: 'culture',
-      name: L(lang, `Offene ${lLib.name || 'Bibliothek'}`, `${lLib.name || 'Biblioteca'} aperta`, `Open ${lLib.name || 'library'}`),
-      description: L(lang, 'Ruhige Leseterrasse im Grünen, offene Werkstatt und Treffpunkt ohne Konsumzwang.',
-        'Terrazza di lettura nel verde, laboratorio aperto e ritrovo gratuito per tutti.',
-        'Quiet outdoor reading terrace, workshop and free gathering place for everyone.'),
-      why: L(lang, 'Bildung und Kultur offen für alle Generationen.', 'Cultura e incontro aperti a tutte le generazioni.', 'Culture and learning open to every generation.'),
+      name: lLib.name || L(lang, 'Bibliothek', 'Biblioteca', 'Library'),
+      description: L(lang, 'Man kann lesen, basteln oder einfach dasitzen, auch draußen im Garten.',
+        'Si può leggere, costruire qualcosa o stare seduti, anche fuori in giardino.',
+        'You can read, make things or just sit, also outside in the garden.'),
+      why: L(lang, 'Es braucht Orte, an denen man nichts kaufen muss.', 'Servono luoghi dove non si deve comprare niente.', 'People need places where they do not have to buy anything.'),
       contributors: [NICKS[5]], anchor: lLib.id,
     });
   }
 
   addP({
     district: 'd2', type: 'youth_center', theme: 'community',
-    name: L(lang, `Jugendtreff & Repair-Café ${name}`, `Spazio giovani & Repair Café`, `Youth hub & repair café`),
-    description: L(lang, 'Ein bunter Treffpunkt für Jugendliche mit Fahrradwerkstatt, Proberaum und offenem Treff.',
-      'Uno spazio colorato per ragazzi con ciclofficina, sala prove e incontri.',
-      'A lively youth space with a bike workshop, music room and hangout space.'),
-    why: L(lang, 'Jugendliche gestalten ihren eigenen Platz im Ort.', 'I giovani costruiscono il proprio spazio in paese.', 'Young people shape their own space in town.'),
+    name: L(lang, `Jugendtreff ${name}`, `Centro giovani ${name}`, `Youth centre ${name}`),
+    description: L(lang, 'Hier gibt es eine Fahrradwerkstatt, einen Raum für Musik und Platz zum Treffen.',
+      'Qui ci sono un’officina per le bici, una sala per la musica e spazio per incontrarsi.',
+      'There is a bike workshop, a music room and space to meet.'),
+    why: L(lang, 'Jugendliche brauchen einen Raum, den sie selbst einrichten.', 'I ragazzi hanno bisogno di uno spazio da sistemare da soli.', 'Young people need a room they can set up themselves.'),
     contributors: [NICKS[5], NICKS[7]], anchor: aPark?.id || null,
   });
 
@@ -215,34 +215,34 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
   if (wRiver) {
     pRiver = addP({
       district: 'd3', type: 'river_restoration', size: 'large', theme: 'nature',
-      name: L(lang, `Naturnahe Ufer an ${riverName}`, `Rive naturali di ${riverName}`, `Restored banks of ${riverName}`),
-      description: L(lang, `Statt harter Mauern bekommt ${riverName} flache Kiesbänke, Weiden und Zugänge zum Wasser.`,
-        `Al posto dei muri di cemento, ${riverName} ritrova ghiaieti, salici e accessi all’acqua.`,
-        `Instead of concrete walls, ${riverName} regains gravel banks, willows and safe access to the water.`),
-      why: L(lang, 'Bremst Hochwasser und schenkt Fischen und Vögeln neuen Lebensraum.', 'Rallenta le piene e restituisce habitat a pesci e uccelli.', 'Slows floods and brings fish and birds back.'),
+      name: L(lang, `Mehr Platz für ${wRiver.name || 'den Bach'}`, `Più spazio per ${wRiver.name || 'il torrente'}`, `More room for ${wRiver.name || 'the river'}`),
+      description: L(lang, 'Kiesbänke und Weiden statt Mauern. Kinder kommen hier ans Wasser.',
+        'Ghiaia e salici al posto dei muri. I bambini qui arrivano all’acqua.',
+        'Gravel banks and willows instead of walls. Children can get to the water here.'),
+      why: L(lang, 'Bei Hochwasser hat das Wasser hier Platz. Fische und Vögel finden Verstecke.', 'Durante le piene l’acqua qui ha spazio. Pesci e uccelli trovano rifugio.', 'In a flood, the water has room here. Fish and birds find shelter.'),
       contributors: [NICKS[4], NICKS[0]], anchor: wRiver.id,
     });
     addP({
       district: 'd3', type: 'swimming_pond', theme: 'climate',
-      name: L(lang, `Natur-Badestelle an ${riverName}`, `Area balneare naturale su ${riverName}`, `Natural swim spot on ${riverName}`),
-      description: L(lang, 'Ein ruhiger Holzsteg am klaren Bergwasser mit schattiger Liegewiese – kostenlos für alle.',
-        'Un pontile in legno sull’acqua limpida con prato ombreggiato, gratuito per tutti.',
-        'A timber deck by clear Alpine water with a shaded meadow—free for everyone.'),
-      why: L(lang, 'Kostenlose Abkühlung mitten in der Natur.', 'Refrigerio gratuito immersi nella natura.', 'Free summer cooling close to home.'),
+      name: L(lang, `Badeplatz: ${riverName}`, `Zona per il bagno: ${riverName}`, `Swimming spot: ${riverName}`),
+      description: L(lang, 'Ein Holzsteg und eine Wiese mit Schatten. Das Baden kostet nichts.',
+        'Un pontile di legno e un prato all’ombra. Fare il bagno non costa niente.',
+        'A wooden deck and a meadow with shade. Swimming costs nothing.'),
+      why: L(lang, 'An heißen Tagen kann man sich hier abkühlen, ohne weit zu fahren.', 'Nei giorni caldi ci si può rinfrescare qui senza andare lontano.', 'On hot days you can cool off here without going far.'),
       contributors: [NICKS[4]], anchor: wRiver.id,
     });
     addP({
       district: 'd3', type: 'hydro_plant', theme: 'energy',
-      name: L(lang, `Fischfreundliche Wasserkraft ${riverName}`, `Idroelettrico amico dei pesci`, `Fish-friendly hydropower`),
-      description: L(lang, 'Erzeugt leise und verlässlich erneuerbaren Strom – eine natürliche Fischtreppe lässt Forellen frei wandern.',
-        'Produce elettricità pulita giorno e notte, con una scala di risalita naturale per le trote.',
-        'Generates clean round-the-clock power with a natural fish ladder for trout.'),
-      why: L(lang, 'Stabile Grundlast auch nachts und im Winter.', 'Energia costante anche di notte e in inverno.', 'Steady renewable power day and night.'),
+      name: L(lang, 'Wasserkraft mit Fischtreppe', 'Idroelettrico con scala per i pesci', 'Hydropower with a fish ladder'),
+      description: L(lang, 'Das Wasser liefert Tag und Nacht Strom. Über die Fischtreppe kommen Fische am Kraftwerk vorbei.',
+        'L’acqua dà elettricità giorno e notte. Con la scala i pesci superano la centrale.',
+        'The water supplies power day and night. Fish get past the plant by the ladder.'),
+      why: L(lang, 'Die Sonne liefert nachts keinen Strom, das Wasser schon.', 'Di notte il sole non dà elettricità, l’acqua sì.', 'The sun gives no power at night, the water does.'),
       contributors: [NICKS[4], NICKS[6]], anchor: wRiver.id,
     });
     addP({
       district: 'd3', type: 'flower_strip', theme: 'nature',
-      name: L(lang, `Blühstreifen an ${riverName}`, `Strisce fiorite lungo ${riverName}`, `Flower strips along ${riverName}`),
+      name: L(lang, 'Blumen am Ufer', 'Fiori lungo la riva', 'Flowers on the bank'),
       description: L(lang, 'Am Ufer wird nur zweimal im Jahr gemäht. Wildbienen finden dort vom Frühling bis zum Herbst Nahrung.',
         'La riva si falcia solo due volte l’anno. Le api selvatiche vi trovano cibo dalla primavera all’autunno.',
         'The bank is mown only twice a year, so wild bees find food there from spring to autumn.'),
@@ -252,11 +252,11 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
   } else {
     addP({
       district: 'd3', type: 'community_garden', theme: 'food',
-      name: L(lang, `Gemeinschaftsgarten ${name}`, `Orto comunitario di ${name}`, `${name} community garden`),
-      description: L(lang, 'Hochbeete, Kräuter und Obststräucher, gemeinsam gepflegt von Familien, Schule und Senioren.',
-        'Orti rialzati, erbe e frutti curati insieme da famiglie, scuola e anziani.',
-        'Raised beds, herbs and berries tended together by families, pupils and elders.'),
-      why: L(lang, 'Frisches Essen und gelebte Nachbarschaft.', 'Cibo fresco e comunità viva.', 'Fresh local food and strong community ties.'),
+      name: L(lang, 'Gemeinschaftsgarten', 'Orto comunitario', 'Community garden'),
+      description: L(lang, 'Kinder, Eltern und ältere Leute bauen hier zusammen Gemüse, Beeren und Kräuter an.',
+        'Bambini, genitori e anziani coltivano insieme verdura, bacche ed erbe.',
+        'Children, parents and older people grow vegetables, berries and herbs together here.'),
+      why: L(lang, 'Beim Gärtnern lernt man sich kennen.', 'Lavorando nell’orto ci si conosce.', 'People get to know each other while gardening.'),
       contributors: [NICKS[3]], anchor: aPark?.id || aMeadow?.id || null,
     });
   }
@@ -264,11 +264,11 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
   if (aSport) {
     addP({
       district: 'd3', type: 'skate_park', theme: 'culture',
-      name: L(lang, 'Schattiger Sport- & Skatepark', 'Parco sport e skate ombreggiato', 'Shaded sport & skate park'),
-      description: L(lang, 'Offene Sportflächen, Rampen, Kletterwand und Trinkbrunnen unter großen Bäumen.',
-        'Campi aperti, rampe, parete d’arrampicata e fontanelle sotto grandi alberi.',
-        'Open pitches, ramps, climbing and drinking fountains under tall trees.'),
-      why: L(lang, 'Bewegung und Gemeinschaft für Jugendliche umsonst.', 'Sport e amicizia gratuiti per i giovani.', 'Free movement and community for young people.'),
+      name: L(lang, 'Sportplatz und Skatepark', 'Campo sportivo e skatepark', 'Sports field and skate park'),
+      description: L(lang, 'Spielfelder, Rampen und eine Kletterwand unter Bäumen, dazu ein Trinkbrunnen.',
+        'Campi, rampe e una parete d’arrampicata sotto gli alberi, e una fontanella.',
+        'Pitches, ramps and a climbing wall under trees, and a drinking fountain.'),
+      why: L(lang, 'Hier kann man Sport machen, ohne in einem Verein zu sein.', 'Qui si può fare sport senza essere in una società sportiva.', 'You can do sport here without joining a club.'),
       contributors: [NICKS[6]], anchor: aSport.id,
     });
   }
@@ -277,11 +277,11 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
   if (lStation) {
     addP({
       district: 'd4', type: 'train_station', size: 'large', theme: 'mobility',
-      name: L(lang, `Mobilitäts-Bahnhof ${lStation.name || name}`, `Stazione mobilità ${lStation.name || name}`, `${lStation.name || name} mobility hub`),
-      description: L(lang, 'Züge im dichten Takt, überdachtes Fahrradparkhaus und direkter Anschluss an leise E-Busse.',
-        'Treni frequenti, velostazione coperta e coincidenze dirette con bus elettrici.',
-        'Frequent trains, covered bike parking and seamless electric-bus connections.'),
-      why: L(lang, 'Macht Bahn und Rad schneller und entspannter als das Auto.', 'Rende treno e bici più comodi dell’auto.', 'Makes train and bike faster and calmer than driving.'),
+      name: lStation.name ? (/bahnhof|stazione|station/i.test(lStation.name) ? lStation.name : L(lang, `Bahnhof ${lStation.name}`, `Stazione di ${lStation.name}`, `${lStation.name} station`)) : L(lang, `Bahnhof ${name}`, `Stazione di ${name}`, `${name} station`),
+      description: L(lang, 'Züge fahren oft, Räder stehen im Trockenen, und die Busse warten auf den Zug.',
+        'I treni passano spesso, le bici stanno al coperto e gli autobus aspettano il treno.',
+        'Trains run often, bikes are kept dry, and the buses wait for the train.'),
+      why: L(lang, 'Wer gut umsteigen kann, lässt das Auto eher stehen.', 'Chi cambia mezzo facilmente lascia più spesso l’auto a casa.', 'If changing is easy, people leave the car at home more often.'),
       contributors: [NICKS[2], NICKS[1]], anchor: lStation.id,
     });
   }
@@ -289,42 +289,42 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
   if (useTram) {
     addP({
       district: 'd4', type: 'tram_stop', count: 3, theme: 'mobility',
-      name: L(lang, `Leise Straßenbahn ${name}`, `Tram silenzioso di ${name}`, `${name} electric tram`),
-      description: L(lang, `Gleitet alle paar Minuten über Rasengleise entlang ${sMain.name ? `der ${sMain.name}` : 'der Hauptachse'}.`,
-        `Scorre silenzioso ogni pochi minuti lungo ${sMain.name || 'l’asse principale'}.`,
-        `Glides every few minutes along ${sMain.name || 'the main corridor'}.`),
-      why: L(lang, 'Reduziert Stau und Lärm im gesamten Tal.', 'Riduce traffico e rumore in tutta la valle.', 'Cuts traffic and noise across the valley.'),
+      name: L(lang, 'Straßenbahn', 'Tram', 'Tram'),
+      description: L(lang, `Sie fährt alle paar Minuten${sMain.name ? ` durch die Straße „${sMain.name}“` : ''}.`,
+        `Passa ogni pochi minuti${sMain.name ? ` lungo ${sMain.name}` : ''}.`,
+        `It runs every few minutes${sMain.name ? ` along ${sMain.name}` : ''}.`),
+      why: L(lang, 'In eine Straßenbahn passen viel mehr Leute als in ein Auto.', 'In un tram ci stanno molte più persone che in un’auto.', 'A tram holds many more people than a car.'),
       contributors: [NICKS[2]], anchor: sMain.id,
     });
   } else {
     addP({
       district: 'd4', type: 'bike_station', size: 'small', theme: 'mobility',
-      name: L(lang, `Rad- & E-Bus-Station ${name}`, `Hub bici e bus elettrico`, `Bike & e-bus hub`),
-      description: L(lang, 'Sichere Fahrradboxen, Ladestation und enger E-Bus-Takt in alle Nachbardörfer.',
-        'Posti bici sicuri, ricarica e bus elettrici frequenti verso i paesi vicini.',
-        'Secure bike parking, charging and frequent electric buses to nearby villages.'),
-      why: L(lang, 'Verbindet Dörfer und Täler ganz ohne eigenes Auto.', 'Collega paesi e valli senza bisogno dell’auto.', 'Connects villages and valleys without needing a car.'),
+      name: L(lang, 'Fahrräder und Elektrobus', 'Bici e autobus elettrico', 'Bikes and electric bus'),
+      description: L(lang, 'Überdachte Stellplätze und Strom für E-Bikes. Der Bus fährt oft in die Nachbarorte.',
+        'Posti coperti e ricarica per le e-bike. L’autobus va spesso nei paesi vicini.',
+        'Covered parking and charging for e-bikes. The bus often runs to the villages nearby.'),
+      why: L(lang, 'So kommt man auch ohne eigenes Auto in den nächsten Ort.', 'Così si arriva nel paese vicino anche senza auto propria.', 'This way you reach the next village without your own car.'),
       contributors: [NICKS[1]], anchor: sMain?.id || sBike?.id || null,
     });
   }
 
   addP({
     district: 'd4', type: 'multigenerational_house', count: size === 'village' ? 1 : 2, theme: 'housing',
-    name: L(lang, 'Holzhäuser für Jung & Alt', 'Case in legno per giovani e anziani', 'Timber multigenerational homes'),
-    description: L(lang, 'Nachhaltige Wohnungen aus Südtiroler Holz mit fairen Mieten, begrünten Balkonen und geteiltem Garten.',
-      'Abitazioni sostenibili in legno locale con affitti equi, balconi verdi e giardino condiviso.',
-      'Sustainable local-timber homes with fair rents, green balconies and a shared garden.'),
-    why: L(lang, 'Damit junge Familien in ihrem Heimatort bleiben können.', 'Perché le giovani famiglie possano restare nel proprio paese.', 'So young families can afford to stay in their home town.'),
+    name: L(lang, 'Holzhäuser für Jung und Alt', 'Case in legno per giovani e anziani', 'Wooden houses for young and old'),
+    description: L(lang, 'Wohnungen aus Holz mit einem gemeinsamen Garten. Die Mieten kann man sich leisten.',
+      'Case in legno con un giardino comune. Gli affitti ce li si può permettere.',
+      'Wooden homes with a shared garden. People can afford the rents.'),
+    why: L(lang, 'Junge Familien sollen im Ort bleiben können.', 'Le giovani famiglie devono poter restare in paese.', 'Young families should be able to stay here.'),
     contributors: [NICKS[1], NICKS[5]], anchor: qAlt?.id || null,
   });
 
   addP({
     district: 'd4', type: 'biomass_heating', theme: 'energy',
-    name: L(lang, 'Fernwärme aus heimischem Holz', 'Teleriscaldamento a legno locale', 'Local timber district heating'),
-    description: L(lang, 'Nutzt Restholz aus der Waldpflege für saubere Wärme im Winter – ganz ohne Öl und Gas.',
-      'Utilizza legna di recupero dei boschi per riscaldare in modo pulito tutto il paese.',
-      'Uses forestry wood chips to heat homes cleanly all winter with zero oil or gas.'),
-    why: L(lang, 'Klare, rauchfreie Winterluft im Tal.', 'Aria invernale limpida e pulita in valle.', 'Crisp, clean winter air in the valley.'),
+    name: L(lang, 'Heizen mit Holz', 'Riscaldare con il legno', 'Heating with wood'),
+    description: L(lang, 'Restholz aus dem Wald heizt viele Häuser gemeinsam, ohne Öl und Gas.',
+      'Il legno di scarto del bosco riscalda molte case insieme, senza gasolio né gas.',
+      'Waste wood from the forest heats many houses together, without oil or gas.'),
+    why: L(lang, 'Eine große Heizung mit Filter macht weniger Rauch als viele kleine Öfen.', 'Un impianto grande con filtro fa meno fumo di tante piccole stufe.', 'One big heating plant with a filter makes less smoke than many small stoves.'),
     contributors: [NICKS[6]], anchor: aWork?.id || null,
   });
 
@@ -333,66 +333,65 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
     const target = aVine || aOrchard;
     addP({
       district: 'd5', type: aVine ? 'vineyard' : 'orchard', size: 'large', theme: 'food',
-      name: L(lang, aVine ? `Blühende Weinberge ${name}` : `Blühende Obstwiesen ${name}`,
-        aVine ? `Vigneti fioriti di ${name}` : `Frutteti fioriti di ${name}`,
-        aVine ? `Flowering vineyards of ${name}` : `Flowering orchards of ${name}`),
-      description: L(lang, 'Zwischen den Zeilen blühen Wildblumen für Bienen und Falter, bewässert mit sparsamer Technik.',
-        'Tra i filari crescono fiori selvatici per api e farfalle con irrigazione parsimoniosa.',
-        'Wildflowers bloom between the rows for bees and butterflies, irrigated efficiently.'),
-      why: L(lang, 'Bewahrt Kulturlandschaft und Artenvielfalt.', 'Tutela il paesaggio agricolo e la biodiversità.', 'Preserves Alpine agriculture and biodiversity.'),
+      name: aVine ? L(lang, 'Weinberg mit Blumen', 'Vigneto con fiori', 'Vineyard with flowers')
+        : L(lang, 'Obstwiese mit Blumen', 'Frutteto con fiori', 'Orchard with flowers'),
+      description: L(lang, 'Zwischen den Reihen wachsen Blumen. Bewässert wird tropfenweise, das spart Wasser.',
+        'Tra i filari crescono fiori. Si irriga a goccia, così si risparmia acqua.',
+        'Flowers grow between the rows. Drip watering saves water.'),
+      why: L(lang, 'Bienen und Schmetterlinge finden hier Nahrung.', 'Api e farfalle qui trovano cibo.', 'Bees and butterflies find food here.'),
       contributors: [NICKS[3]], anchor: target.id,
     });
     addP({
       district: 'd5', type: 'beehives', count: 2, theme: 'nature',
-      name: L(lang, 'Bienen- & Insekten-Oase', 'Oasi delle api e degli insetti', 'Bee & pollinator oasis'),
-      description: L(lang, 'Bunte Bienenstöcke und wilde Blühinseln am Rand der Kulturen.',
-        'Arnie colorate e fasce fiorite ai margini dei campi.',
-        'Colourful beehives and wildflower strips along the fields.'),
-      why: L(lang, 'Ohne Bestäuber gibt es kein Obst und keine Vielfalt.', 'Senza impollinatori non ci sono frutti né biodiversità.', 'Pollinators keep orchards and meadows thriving.'),
+      name: L(lang, 'Bienenstöcke', 'Arnie', 'Beehives'),
+      description: L(lang, 'Sie stehen am Rand der Felder, neben einem Streifen mit Blumen.',
+        'Stanno ai bordi dei campi, accanto a una striscia di fiori.',
+        'They stand at the edge of the fields, next to a strip of flowers.'),
+      why: L(lang, 'Ohne Bienen und andere Insekten gibt es kaum Obst.', 'Senza api e altri insetti c’è poca frutta.', 'Without bees and other insects there is hardly any fruit.'),
       contributors: [NICKS[3]], anchor: target.id,
     });
   }
 
   addP({
     district: 'd5', type: 'protection_forest', size: 'large', theme: 'climate',
-    name: L(lang, `Gemischter Schutzwald ${name}`, `Bosco di protezione di ${name}`, `Mixed protection forest`),
-    description: L(lang, 'Lärchen, Buchen, Eichen und Fichten wachsen gemischt und halten die Hänge sicher stabil.',
-      'Larici, faggi, querce e abeti crescono insieme rendendo i pendii più resilienti.',
-      'Larches, beeches, oaks and spruces grow mixed together to keep mountain slopes stable.'),
-    why: L(lang, 'Schützt vor Muren, Steinschlag und Borkenkäfer.', 'Protegge da frane, caduta massi e bostrico.', 'Protects against mudflows, rockfalls and pests.'),
+    name: L(lang, 'Schutzwald', 'Bosco di protezione', 'Protection forest'),
+    description: L(lang, 'Hier wachsen verschiedene Baumarten, zum Beispiel Lärchen, Buchen und Eichen.',
+      'Qui crescono alberi di specie diverse, per esempio larici, faggi e querce.',
+      'Different kinds of trees grow here, for example larches, beeches and oaks.'),
+    why: L(lang, 'Der Wald hält Steine und Muren auf. Gemischt übersteht er Hitze und Käfer besser.', 'Il bosco ferma sassi e frane. Se è misto resiste meglio a caldo e insetti.', 'The forest holds back rocks and mudflows. When mixed, it copes better with heat and beetles.'),
     contributors: [NICKS[6]], anchor: aForest?.id || null,
   });
 
   if (sFast) {
     addP({
       district: 'd5', type: 'wildlife_bridge', size: 'large', theme: 'nature',
-      name: L(lang, `Grünbrücke über ${sFast.name || 'die Autobahn'}`, `Ponte verde su ${sFast.name || 'l’autostrada'}`, `Wildlife bridge over ${sFast.name || 'the motorway'}`),
-      description: L(lang, 'Eine breite, mit Büschen und Wiesen bewachsene Brücke verbindet die Lebensräume von Rehen und Füchsen.',
-        'Un ampio ponte verde ricoperto di prati e arbusti ricollega gli habitat di caprioli e volpi.',
-        'A wide vegetated bridge reconnects habitats for deer and foxes.'),
-      why: L(lang, 'Heilt die Zerschneidung des Tals für Wildtiere.', 'Ricuce la frattura della valle per la fauna selvatica.', 'Reconnects fragmented Alpine wildlife corridors.'),
+      name: L(lang, 'Brücke für Tiere', 'Ponte per gli animali', 'Bridge for animals'),
+      description: L(lang, `Rehe und Füchse kommen hier sicher über ${sFast.name ? `die ${sFast.name}` : 'die Autobahn'}.`,
+        `Caprioli e volpi qui attraversano ${sFast.name ? `la ${sFast.name}` : 'l’autostrada'} in sicurezza.`,
+        `Deer and foxes cross ${sFast.name ? `the ${sFast.name}` : 'the motorway'} safely here.`),
+      why: L(lang, 'Die Straße teilt das Tal. Viele Tiere kommen sonst nicht auf die andere Seite.', 'La strada divide la valle. Altrimenti molti animali non passano dall’altra parte.', 'The road divides the valley. Many animals cannot get to the other side otherwise.'),
       contributors: [NICKS[6]], anchor: sFast.id,
     });
   }
 
   addP({
     district: 'd5', type: 'wind_turbine', count: 3, theme: 'energy',
-    name: L(lang, 'Höhenwindräder am Kamm', 'Pale eoliche in quota', 'Ridge wind turbines'),
-    description: L(lang, 'Leise Windräder auf den Höhen nutzen den alpinen Wind für Winterstrom.',
-      'Pale eoliche silenziose in quota producono elettricità pulita anche d’inverno.',
-      'Quiet ridge turbines harvest Alpine winds for winter electricity.'),
-    why: L(lang, 'Ergänzt Sonnen- und Wasserkraft genau in der kalten Jahreszeit.', 'Integra sole e acqua nei mesi invernali.', 'Complements solar and hydro during winter months.'),
+    name: L(lang, 'Windräder am Berg', 'Pale eoliche in montagna', 'Wind turbines on the mountain'),
+    description: L(lang, 'Sie stehen oben am Kamm, wo der Wind stärker ist.',
+      'Stanno in alto sulla cresta, dove il vento è più forte.',
+      'They stand up on the ridge, where the wind is stronger.'),
+    why: L(lang, 'Im Winter scheint die Sonne weniger. Dann hilft Strom aus Wind.', 'D’inverno c’è meno sole. Allora aiuta l’elettricità del vento.', 'There is less sun in winter. Then power from wind helps.'),
     contributors: [NICKS[2]], anchor: null,
   });
 
   if (hasCable) {
     addP({
       district: 'd5', type: 'cable_car', theme: 'mobility',
-      name: L(lang, 'Solar-Seilbahn in die Berge', 'Funivia solare verso le vette', 'Solar mountain cable car'),
-      description: L(lang, 'Die Seilbahn vor Ort fährt mit 100 % erneuerbarem Strom – autofrei hinauf in die Berge.',
-        'La funivia del luogo viaggia con energia 100% rinnovabile verso la montagna.',
-        'The local cable car runs on 100% renewable power, carrying people uphill car-free.'),
-      why: L(lang, 'Hält Bergstraßen ruhig und sauber.', 'Mantiene le strade di montagna calme e pulite.', 'Keeps mountain roads quiet and clean.'),
+      name: L(lang, 'Seilbahn', 'Funivia', 'Cable car'),
+      description: L(lang, 'Sie fährt mit Strom aus Sonne und Wasser und nimmt auch Räder mit.',
+        'Va con elettricità da sole e acqua e porta anche le bici.',
+        'It runs on power from sun and water and takes bikes too.'),
+      why: L(lang, 'Wer mit der Seilbahn fährt, braucht oben keinen Parkplatz.', 'Chi sale in funivia non ha bisogno di un parcheggio in alto.', 'If you take the cable car, you need no car park at the top.'),
       contributors: [NICKS[2]], anchor: null,
     });
   }
@@ -409,21 +408,22 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
 
   const cCenter = addC(
     qCenter?.id || aSquare?.id || sPed?.id, 'car_free',
-    L(lang, `Autofreies Zentrum ${name}`, `Centro senza auto di ${name}`, `Car-free centre of ${name}`),
-    L(lang, `Im Ortskern von ${name} fahren keine Privatwagen mehr – dafür spielen Kinder und fahren Lastenräder.`,
-      `Nel centro di ${name} non circolano più auto private: spazio a bambini, panchine e bici.`,
-      `Private cars leave the centre of ${name}, opening space for children, benches and cargo bikes.`),
+    L(lang, 'Zentrum ohne Autos', 'Centro senza auto', 'Centre without cars'),
+    L(lang, 'Hier fahren keine Autos mehr. Kinder können auf der Straße spielen.',
+      'Qui non passano più auto. I bambini possono giocare in strada.',
+      'No cars drive here any more. Children can play in the street.'),
     'mobility', [NICKS[0], NICKS[7]]
   );
 
+  const parkName = (pk, i, word) => (!pk.name ? `${word} ${i + 1}` : /park|parcheggio/i.test(pk.name) ? pk.name : `${word} ${pk.name}`);
   let cPark = null;
   aParksCar.forEach((pk, idx) => {
     const id = addC(
       pk.id, 'depave_park',
-      L(lang, `${pk.name ? pk.name : `Parkplatz ${idx + 1}`} wird Schattenpark`, `${pk.name || `Parcheggio ${idx + 1}`} diventa parco`, `${pk.name || `Car park ${idx + 1}`} becomes a park`),
-      L(lang, 'Der versiegelte Asphaltparkplatz wird aufgebrochen und schenkt mit großen Bäumen kühlen Schatten.',
-        'L’asfalto viene rimosso per lasciare spazio ad alberi d’ombra e terreno che assorbe la pioggia.',
-        'Hot asphalt is removed to make way for shade trees and sponge-city ground.'),
+      L(lang, `${parkName(pk, idx, 'Parkplatz')} wird grün`, `${parkName(pk, idx, 'Parcheggio')} diventa verde`, `${parkName(pk, idx, 'Car park')} turns green`),
+      L(lang, 'Der Asphalt kommt weg. Bäume geben Schatten, und der Boden nimmt den Regen auf.',
+        'L’asfalto sparisce. Gli alberi fanno ombra e il terreno assorbe la pioggia.',
+        'The asphalt goes. Trees give shade and the ground takes in the rain.'),
       'climate', [NICKS[0]]
     );
     if (!cPark) cPark = id;
@@ -432,10 +432,10 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
   if (useTram && sMain) {
     addC(
       sMain.id, 'tram',
-      L(lang, `Straßenbahn auf ${sMain.name || 'der Hauptstraße'}`, `Tram lungo ${sMain.name || 'la via principale'}`, `Tram along ${sMain.name || 'the main avenue'}`),
-      L(lang, 'Leise Bahnen ersetzen tausende Autofahrten und schaffen Platz für Bäume und Radwege.',
-        'Tram silenziosi sostituiscono migliaia di auto lasciando spazio a alberi e ciclabili.',
-        'Quiet trams replace daily car traffic and make room for trees and bike lanes.'),
+      L(lang, `Straßenbahn ${sMain.name || ''}`.trim(), `Tram ${sMain.name || ''}`.trim(), `Tram ${sMain.name || ''}`.trim()),
+      L(lang, 'Hier fährt jetzt eine Straßenbahn. Es bleibt Platz für Bäume und einen Radweg.',
+        'Qui ora passa un tram. Resta spazio per alberi e una ciclabile.',
+        'A tram runs here now. There is room left for trees and a bike lane.'),
       'mobility', [NICKS[2]]
     );
   }
@@ -443,10 +443,10 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
   if (wRiver) {
     addC(
       wRiver.id, 'river_restore',
-      L(lang, `Renaturierte ${riverName}`, `${riverName} rinaturalizzato`, `Restored ${riverName}`),
-      L(lang, `Flache Kiesbänke und Weiden geben ${riverName} Raum für Natur und Hochwasserschutz.`,
-        `Ghiaieti e salici restituiscono spazio naturale a ${riverName}.`,
-        `Gravel bars and willows restore nature and flood protection along ${riverName}.`),
+      L(lang, `Mehr Platz für ${wRiver.name || 'den Bach'}`, `Più spazio per ${wRiver.name || 'il torrente'}`, `More room for ${wRiver.name || 'the river'}`),
+      L(lang, 'Das Ufer ist flach. Bei Hochwasser kann sich das Wasser hier ausbreiten.',
+        'La riva è bassa. Durante le piene l’acqua può allargarsi qui.',
+        'The bank is low. In a flood, the water can spread out here.'),
       'nature', [NICKS[4]]
     );
   }
@@ -455,9 +455,9 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
     addC(
       sBike.id, 'bike_street',
       L(lang, `Fahrradstraße ${sBike.name || ''}`.trim(), `Strada ciclabile ${sBike.name || ''}`.trim(), `Bike street ${sBike.name || ''}`.trim()),
-      L(lang, 'Sicherer Schul- und Alltagsweg mit Vorrang für Fahrräder.',
-        'Percorso sicuro verso la scuola con priorità alle biciclette.',
-        'Safe everyday route to school with priority for bicycles.'),
+      L(lang, 'Hier haben Fahrräder Vorrang, auch auf dem Weg zur Schule.',
+        'Qui le bici hanno la precedenza, anche sulla strada per la scuola.',
+        'Bikes have priority here, also on the way to school.'),
       'mobility', [NICKS[1]]
     );
   }
@@ -465,10 +465,10 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
   if (aWork) {
     addC(
       aWork.id, 'solar_roofs',
-      L(lang, `Solardächer ${aWork.name ? aWork.name : 'im Gewerbegebiet'}`, `Tetti solari nella zona produttiva`, `Solar roofs on work zone`),
-      L(lang, 'Alle großen Hallendächer erzeugen sauberen Sonnenstrom für die ganze Gemeinde.',
-        'Tutti i grandi tetti producono elettricità solare pulita per il comune.',
-        'Large commercial roofs generate clean solar power for the whole municipality.'),
+      L(lang, `Solardächer ${aWork.name || 'im Gewerbegebiet'}`, 'Tetti solari nella zona produttiva', 'Solar roofs in the business area'),
+      L(lang, 'Die Dächer der Hallen sind groß. Hier entsteht viel Strom für die Gemeinde.',
+        'I tetti dei capannoni sono grandi. Qui si produce molta elettricità per il comune.',
+        'The hall roofs are big. A lot of power for the municipality is made here.'),
       'energy', [NICKS[2]]
     );
   }
@@ -477,31 +477,31 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
   if (keepArea) {
     addC(
       keepArea.id, 'keep',
-      L(lang, `${keepArea.name || (aVine ? 'Weinberge' : aOrchard ? 'Obstwiesen' : 'Wiesen')} bleiben erhalten`,
-        `${keepArea.name || 'Prati e campi'} restano verdi`,
-        `${keepArea.name || 'Green fields'} stay protected`),
-      L(lang, 'Wertvolle Grün- und Kulturflächen bleiben unverbaut und blühen für Bienen und Menschen.',
-        'Aree verdi e agricole preziose restano intatte e ricche di biodiversità.',
-        'Valuable green and agricultural land stays unbuilt and rich in biodiversity.'),
+      L(lang, keepArea.name ? `${keepArea.name} bleibt` : `${aVine ? 'Weinberge' : aOrchard ? 'Obstwiesen' : 'Wiesen'} bleiben`,
+        keepArea.name ? `${keepArea.name} resta` : 'Prati e campi restano',
+        keepArea.name ? `${keepArea.name} stays` : 'Meadows and fields stay'),
+      L(lang, 'Hier wird nicht gebaut.',
+        'Qui non si costruisce.',
+        'Nothing is built here.'),
       'food', [NICKS[3]]
     );
   }
 
   const tourStops = [
-    {place: pCool, text: L(lang, `Willkommen in der 2050-Vorschau für ${name}! Kühle Brunnen und Schattenbäume beleben den Ortskern.`, `Benvenuti nell’anteprima 2050 di ${name}! Fontane e alberi rinfrescano il centro.`, `Welcome to the 2050 preview of ${name}! Cooling fountains and trees bring the centre to life.`)},
-    ...(cCenter ? [{place: cCenter, text: L(lang, `Das Zentrum von ${name} ist autofrei – sicher für Kinder, leise und voller Leben.`, `Il centro di ${name} è libero dalle auto: sicuro, silenzioso e vivo.`, `The centre of ${name} is car-free—safe for children, quiet and lively.`)}] : []),
-    {place: pSchool, text: L(lang, `Rund um die Schule gibt es jetzt grüne Höfe, Gärten und sichere Radwege.`, `Intorno alla scuola ora ci sono cortili verdi, orti e piste ciclabili sicure.`, `Around the school, green courtyards, gardens and safe bike lanes take over.`)},
-    ...(cPark ? [{place: cPark, text: L(lang, 'Wo heute ein heißer Asphaltparkplatz liegt, spendet 2050 ein schattiger Park kühle Luft.', 'Dove oggi c’è un parcheggio asfaltato, nel 2050 cresce un parco ombreggiato.', 'Where hot asphalt sits today, a shaded park cools the neighbourhood in 2050.')}] : []),
-    ...(pRiver ? [{place: pRiver, text: L(lang, `Am Wasser von ${riverName} verbinden sich Hochwasserschutz, Natur und Abkühlung.`, `Lungo ${riverName} si uniscono natura, sicurezza dalle piene e refrigerio.`, `Along ${riverName}, flood safety, nature and cool summer spaces meet.`)}] : []),
+    {place: pCool, text: L(lang, 'Wir beginnen im Zentrum. An heißen Tagen gibt es hier Wasser und Schatten.', 'Cominciamo dal centro. Nei giorni caldi qui ci sono acqua e ombra.', 'We start in the centre. On hot days there is water and shade here.')},
+    ...(cCenter ? [{place: cCenter, text: L(lang, 'Durch das Zentrum fahren keine Autos mehr.', 'In centro non passano più auto.', 'Cars no longer drive through the centre.')}] : []),
+    {place: pSchool, text: L(lang, 'Bei der Schule stehen jetzt Bäume im Hof, und ein Radweg führt hin.', 'Nel cortile della scuola ora ci sono alberi e ci si arriva con una ciclabile.', 'The school now has trees in the yard, and a bike path leads there.')},
+    ...(cPark ? [{place: cPark, text: L(lang, 'Hier war ein Parkplatz. Jetzt stehen hier Bäume.', 'Qui c’era un parcheggio. Ora ci sono alberi.', 'This was a car park. Now there are trees.')}] : []),
+    ...(pRiver ? [{place: pRiver, text: L(lang, 'Zum Schluss ans Wasser. Bei Hochwasser hat es hier Platz.', 'Infine andiamo all’acqua. Durante le piene qui ha spazio.', 'Last, we go to the water. In a flood it has room here.')}] : []),
   ];
 
   const rawPlan = {
-    title: L(lang, `${name} 2050 – Automatische Vorschau`, `${name} 2050 – Anteprima automatica`, `${name} 2050 – Instant preview`),
-    tagline: L(lang, 'Aus echten Ortsdaten erzeugt – baut eigene Ideen dazu oder startet ein Klassenprojekt!', 'Generata dai dati reali del comune – aggiungi le tue idee o avvia un progetto di classe!', 'Built live from real town data – place your own ideas or start a class project!'),
+    title: L(lang, `${name} 2050, automatische Vorschau`, `${name} 2050, anteprima automatica`, `${name} 2050, automatic preview`),
+    tagline: L(lang, 'Von einem Programm aus Kartendaten erstellt', 'Creata da un programma con i dati delle mappe', 'Made by a program from map data'),
     summary: L(lang,
-      `Diese automatische 2050-Vorschau für ${name} nutzt echte Gebäude, Straßen, Plätze${wRiver ? `, ${riverName}` : ''} und Höhen vom Land Südtirol. Nutze „+ Idee bauen“, um direkt eigene Visionen in 3D zu platzieren, oder starte oben links ein vollständiges Klassenprojekt mit echten Schüler:innen-Antworten!`,
-      `Questa anteprima automatica 2050 per ${name} usa edifici, strade, piazze e rilievi reali dell’Alto Adige. Usa “+ Costruisci idea” per aggiungere le tue visioni in 3D oppure avvia un progetto di classe!`,
-      `This instant 2050 preview of ${name} uses real buildings, streets, squares and South Tyrol terrain. Use “+ Place idea” to add your own 3D ideas right now, or launch a full classroom project!`),
+      `Ein Programm hat diese Vorschau für ${name} aus Kartendaten erstellt. Straßen, Häuser und Berge gibt es wirklich. Die Ideen für 2050 sind Vorschläge des Programms und nicht von einer Klasse. Mit „Idee bauen“ könnt ihr eigene dazustellen.`,
+      `Un programma ha creato questa anteprima di ${name} con i dati delle mappe. Strade, case e montagne esistono davvero. Le idee per il 2050 sono proposte del programma, non di una classe. Con “Costruisci idea” potete aggiungere le vostre.`,
+      `A program made this preview of ${name} from map data. The streets, houses and mountains are real. The ideas for 2050 are suggestions by the program, not by a class. Use “Build idea” to add your own.`),
     setting: {terrain: place.terrain || 'valley', river: Boolean(wRiver), lake: false, size, season: 'summer', weather: 'sunny'},
     streets: {car_level: size === 'village' ? 'none' : 'few', car_free_center: true, tram: useTram, cable_car: hasCable, bike_paths: true, e_buses: true},
     districts,
@@ -516,21 +516,21 @@ export function synthesize2050Plan(site, place = {}, lang = 'de') {
     ],
     tour: tourStops,
     voices: [
-      {from: NICKS[0], text: L(lang, `Was wünschst du dir für ${name} im Jahr 2050? Platziere deine Idee direkt in 3D!`, `Che cosa desideri per ${name} nel 2050? Posiziona la tua idea direttamente in 3D!`, `What do you wish for ${name} in 2050? Place your own idea right in 3D!`)},
-      {from: NICKS[3], text: L(lang, 'Mehr Bäume, weniger Asphalt und bezahlbare Wohnungen für junge Leute.', 'Più alberi, meno asfalto e case accessibili per i giovani.', 'More trees, less asphalt and affordable homes for young people.')},
+      {from: NICKS[0], text: L(lang, `Was wünschst du dir für ${name} im Jahr 2050?`, `Che cosa desideri per ${name} nel 2050?`, `What do you wish for ${name} in 2050?`)},
+      {from: NICKS[3], text: L(lang, 'Ich möchte später auch hier wohnen können.', 'Da grande vorrei poter abitare ancora qui.', 'I would like to be able to live here later, too.')},
     ],
     tensions: [
       {
-        topic: L(lang, `Zukunft von ${name}`, `Il futuro di ${name}`, `Future of ${name}`),
+        topic: L(lang, 'Bauen oder Wiese lassen', 'Costruire o lasciare il prato', 'Build or keep the meadow'),
         sides: [
-          L(lang, 'Neue Wohnungen, gute Erreichbarkeit und lebendige Arbeitsplätze vor Ort.', 'Nuove abitazioni, buoni collegamenti e lavoro vicino a casa.', 'New homes, great access and thriving local jobs.'),
-          L(lang, 'Unverbaute Wiesen, ruhige Natur und Schutz vor Hitze und Starkregen.', 'Prati intatti, natura silenziosa e difesa da caldo e piene.', 'Unbuilt meadows, quiet nature and protection from heat and floods.'),
+          L(lang, 'Es braucht neue Wohnungen und Arbeit im Ort.', 'Servono nuove case e lavoro in paese.', 'New homes and jobs are needed here.'),
+          L(lang, 'Die Wiesen sollen bleiben. Sie nehmen Regen auf und kühlen.', 'I prati devono restare. Assorbono la pioggia e rinfrescano.', 'The meadows should stay. They take in rain and keep the air cooler.'),
         ],
-        question: L(lang, `Wie soll ${name} 2050 wachsen, ohne das zu verlieren, was heute besonders ist?`, `Come dovrebbe crescere ${name} fino al 2050 senza perdere ciò che lo rende speciale?`, `How should ${name} grow by 2050 without losing what makes it special today?`),
+        question: L(lang, `Wo darf in ${name} noch gebaut werden, und wo nicht?`, `Dove si può ancora costruire a ${name} e dove no?`, `Where may people still build in ${name}, and where not?`),
       },
     ],
     missing: [
-      L(lang, `Welche ganz eigenen Ideen hat eure Klasse für ${name}? Startet oben links euer eigenes Projekt!`, `Quali idee uniche ha la vostra classe per ${name}? Avviate il vostro progetto in alto a sinistra!`, `What unique ideas does your class have for ${name}? Start your own classroom project top-left!`),
+      L(lang, `Welche Ideen hat eure Klasse für ${name}?`, `Quali idee ha la vostra classe per ${name}?`, `What ideas does your class have for ${name}?`),
     ],
   };
 

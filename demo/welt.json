@@ -16,9 +16,9 @@
   "realMap": true
  },
  "plan": {
-  "title": "Brixen 2050 – Stadt am freien Fluss",
-  "tagline": "Leise Gassen, kühle Plätze und Strom von Sonne, Wasser und Wind",
-  "summary": "Im Brixen von 2050 hört man morgens Fahrräder, Vögel und das Rauschen der Eisack. Die Altstadt gehört den Menschen: Kinder spielen in den Gassen, auf dem Domplatz kühlen Wasserspiele. Der Fluss darf wieder breit und wild sein. Auf fast jedem Dach glänzen Solarzellen, und die Straßenbahn bringt dich alle fünf Minuten in jedes Viertel.",
+  "title": "Brixen 2050",
+  "tagline": "Altstadt, Am Eisack und Milland",
+  "summary": "Brixen im Jahr 2050: In der Altstadt fahren keine Autos mehr, auf dem Domplatz spielen Kinder. Der Eisack hat wieder Kiesbänke und Platz für Hochwasser. Alle fünf Minuten kommt eine Straßenbahn, und auf den meisten Dächern liegen Solarmodule.",
   "setting": {
    "terrain": "valley",
    "river": true,
@@ -38,7 +38,7 @@
   "districts": [
    {
     "id": "d1",
-    "name": "Autofreie Altstadt",
+    "name": "Altstadt",
     "kind": "center",
     "direction": "center",
     "size": "medium",
@@ -48,24 +48,24 @@
      "benches",
      "water_channels"
     ],
-    "description": "Die Lauben, der Dom und viele kleine Läden. Hier fahren keine Autos mehr, dafür Lastenräder und die Straßenbahn.",
+    "description": "Hier: Domplatz, Der Dom, Wasserspiele.",
     "anchor": "q5"
    },
    {
     "id": "d2",
-    "name": "Am freien Fluss",
+    "name": "Am Eisack",
     "kind": "water",
     "direction": "w",
     "size": "medium",
     "features": [
      "flower_strips"
     ],
-    "description": "Die Eisack hat ihren Betonkanal verlassen. Es gibt Kiesbänke, Wiesen für Hochwasser und eine Badestelle.",
+    "description": "Hier: Der Eisack ohne Mauern, Badestelle am Eisack, Hochwasserwiese.",
     "anchor": "w1"
    },
    {
     "id": "d3",
-    "name": "Holzviertel Milland",
+    "name": "Milland",
     "kind": "housing",
     "direction": "se",
     "size": "large",
@@ -76,12 +76,12 @@
      "facade_greening",
      "bike_lanes"
     ],
-    "description": "Neue und renovierte Häuser aus Holz, mit Wohnungen, die sich auch junge Leute leisten können.",
+    "description": "Hier: Haus für Jung und Alt, Holzhäuser mit fairen Mieten, Gemeinschaftsgarten.",
     "anchor": "q2"
    },
    {
     "id": "d4",
-    "name": "Grüner Schulcampus",
+    "name": "Schulen",
     "kind": "school",
     "direction": "n",
     "size": "medium",
@@ -90,12 +90,12 @@
      "street_trees",
      "rain_gardens"
     ],
-    "description": "Schulen mit Gärten statt Asphalt. Nachmittags sind Werkstatt und Küche für alle offen.",
+    "description": "Hier: Schule mit Garten, Bibliothek, Lesegarten im Schulhof.",
     "anchor": "l1"
    },
    {
     "id": "d5",
-    "name": "Sport- und Schattenpark",
+    "name": "Sportzone",
     "kind": "leisure",
     "direction": "s",
     "size": "medium",
@@ -103,29 +103,29 @@
      "street_trees",
      "benches"
     ],
-    "description": "Sport für alle und umsonst, mit viel Schatten und Trinkbrunnen.",
+    "description": "Hier: Jugendtreff mit Werkstatt, Bühne für kleine Konzerte, Fußballplatz.",
     "anchor": "a1"
    },
    {
     "id": "d6",
-    "name": "Blühende Obstwiesen",
+    "name": "Obstwiesen im Süden",
     "kind": "farm",
     "direction": "ne",
     "size": "large",
     "features": [
      "flower_strips"
     ],
-    "description": "Äpfel, Wein und Gemüse aus dem Tal, mit Blühstreifen für Bienen und Schmetterlinge.",
+    "description": "Hier: Apfelwiesen, Bienenstöcke, Weinberge.",
     "anchor": "a21"
    },
    {
     "id": "d7",
-    "name": "Energieberg",
+    "name": "Hang zur Plose",
     "kind": "energy",
     "direction": "e",
     "size": "medium",
     "features": [],
-    "description": "Am Hang Richtung Plose wird Strom gemacht und der Wald schützt die Stadt vor Muren.",
+    "description": "Hier: Windräder am Berg, Heizwerk mit Holzresten, Seilbahn zur Plose.",
     "anchor": null
    }
   ],
@@ -136,8 +136,8 @@
     "type": "plaza",
     "shape": "none",
     "color": null,
-    "name": "Domplatz für alle",
-    "description": "Ein großer Platz mit Bänken unter Bäumen. Hier darf man einfach sitzen und chillen, ohne etwas zu kaufen.",
+    "name": "Domplatz",
+    "description": "Unter Bäumen stehen Bänke. Man kann hier sitzen, ohne etwas zu kaufen.",
     "why": "Jugendliche, Familien und Ältere haben einen Treffpunkt mitten in der Stadt.",
     "theme": "community",
     "wild": false,
@@ -156,7 +156,7 @@
     "shape": "none",
     "color": null,
     "name": "Der Dom",
-    "description": "Der Dom steht noch genau da, wo er immer stand, und ist das Herz der Altstadt.",
+    "description": "Der Dom steht noch genau da, wo er immer stand.",
     "why": "Was wir heute lieben, soll es auch 2050 geben.",
     "theme": "culture",
     "wild": false,
@@ -173,8 +173,8 @@
     "type": "cooling_fountain",
     "shape": "none",
     "color": null,
-    "name": "Wasserspiele zum Abkühlen",
-    "description": "Aus dem Boden spritzen Fontänen. An heißen Tagen laufen Kinder hindurch.",
+    "name": "Wasserspiele",
+    "description": "Aus dem Boden spritzt Wasser. An heißen Tagen laufen Kinder hindurch.",
     "why": "Wasser und Schatten machen die Stadt in Hitzewellen erträglich.",
     "theme": "climate",
     "wild": false,
@@ -247,8 +247,8 @@
     "type": "tram_stop",
     "shape": "none",
     "color": null,
-    "name": "Straßenbahn im 5-Minuten-Takt",
-    "description": "Die Straßenbahn fährt vom Süden über die Mozartallee bis in die Dantestraße und hält alle paar hundert Meter.",
+    "name": "Straßenbahn",
+    "description": "Alle 5 Minuten fährt eine Bahn vom Süden über die Mozartallee bis in die Dantestraße.",
     "why": "Wer schnell und bequem ohne Auto ankommt, lässt das Auto gern stehen.",
     "theme": "mobility",
     "wild": false,
@@ -284,7 +284,7 @@
     "type": "river_restoration",
     "shape": "none",
     "color": null,
-    "name": "Die befreite Eisack",
+    "name": "Der Eisack ohne Mauern",
     "description": "Statt Betonmauern gibt es Kiesbänke, Weiden und Stufen hinunter zum Wasser.",
     "why": "Fische und Vögel kommen zurück, und bei Hochwasser hat der Fluss Platz.",
     "theme": "nature",
@@ -303,8 +303,8 @@
     "type": "swimming_pond",
     "shape": "none",
     "color": null,
-    "name": "Badestelle an der Eisack",
-    "description": "Eine Badestelle mit Holzsteg und Liegewiese, für alle und ohne Eintritt.",
+    "name": "Badestelle am Eisack",
+    "description": "Es gibt einen Holzsteg und eine Liegewiese. Der Eintritt ist frei.",
     "why": "Im heißen Sommer kann sich jede und jeder abkühlen.",
     "theme": "culture",
     "wild": false,
@@ -323,7 +323,7 @@
     "shape": "none",
     "color": null,
     "name": "Hochwasserwiese",
-    "description": "Eine tiefe Wiese, die bei Starkregen voll Wasser laufen darf. Sonst spielt man hier Fußball.",
+    "description": "Bei Starkregen darf die Wiese voll Wasser laufen. Sonst spielt man hier Fußball.",
     "why": "Das Wasser bleibt hier, statt die Keller in der Stadt zu fluten.",
     "theme": "climate",
     "wild": false,
@@ -340,8 +340,8 @@
     "type": "hydro_plant",
     "shape": "none",
     "color": null,
-    "name": "Fischfreundliches Flusskraftwerk",
-    "description": "Ein kleines Kraftwerk macht Strom aus der Eisack. Eine Fischtreppe lässt die Forellen vorbei.",
+    "name": "Kraftwerk am Eisack",
+    "description": "Das kleine Kraftwerk macht Strom. Über eine Fischtreppe kommen die Forellen vorbei.",
     "why": "Wasserkraft liefert Tag und Nacht Strom, ohne die Fische zu stören.",
     "theme": "energy",
     "wild": false,
@@ -378,8 +378,8 @@
     "type": "multigenerational_house",
     "shape": "none",
     "color": null,
-    "name": "Haus Jung & Alt",
-    "description": "Studentinnen, Familien und Seniorinnen wohnen unter einem Dach und teilen Garten und Küche.",
+    "name": "Haus für Jung und Alt",
+    "description": "Studierende, Familien und ältere Leute wohnen unter einem Dach. Garten und Küche teilen sie sich.",
     "why": "Niemand ist allein, und die Wohnungen sind günstiger.",
     "theme": "housing",
     "wild": false,
@@ -397,7 +397,7 @@
     "shape": "none",
     "color": null,
     "name": "Holzhäuser mit fairen Mieten",
-    "description": "Neue Wohnhäuser aus Holz mit Balkonen voller Pflanzen. Hier wohnen Einheimische, nicht nur Feriengäste.",
+    "description": "Hier wohnen Leute aus Brixen, nicht nur Feriengäste.",
     "why": "Junge Leute können in Brixen bleiben, und Holz speichert CO₂.",
     "theme": "housing",
     "wild": false,
@@ -415,7 +415,7 @@
     "shape": "none",
     "color": null,
     "name": "Gemeinschaftsgarten",
-    "description": "Hochbeete, eine Regentonne und ein Gartenhaus. Alt und Jung bauen zusammen Gemüse an.",
+    "description": "Es gibt Hochbeete, eine Regentonne und ein Gartenhaus. Alt und Jung bauen zusammen Gemüse an.",
     "why": "Frisches Gemüse, und man lernt die Nachbarn kennen.",
     "theme": "food",
     "wild": false,
@@ -432,8 +432,8 @@
     "type": "vertical_farm",
     "shape": "none",
     "color": null,
-    "name": "Grüner Holzturm",
-    "description": "Ein Turm aus Holz mit Gärten auf jedem Stockwerk und Solarzellen auf dem Dach.",
+    "name": "Gärten in Stockwerken",
+    "description": "In einem Turm aus Holz wächst Gemüse auf jedem Stockwerk. Auf dem Dach sind Solarmodule.",
     "why": "Auf wenig Boden wächst viel Gemüse.",
     "theme": "food",
     "wild": false,
@@ -450,7 +450,7 @@
     "type": "car_sharing",
     "shape": "none",
     "color": null,
-    "name": "Teilauto-Station",
+    "name": "Autos zum Teilen",
     "description": "Wer doch einmal ein Auto braucht, leiht sich hier ein Elektroauto.",
     "why": "Wenige geteilte Autos brauchen viel weniger Platz als viele eigene.",
     "theme": "mobility",
@@ -489,7 +489,7 @@
     "shape": "none",
     "color": null,
     "name": "Schule mit Garten",
-    "description": "Der Pausenhof ist grün, mit Bäumen, Beeten und einem Bach. Oft ist Unterricht draußen.",
+    "description": "Der Pausenhof hat Bäume, Beete und einen Bach. Oft ist Unterricht draußen.",
     "why": "Im Grünen lernt man besser, und im Sommer ist es kühler.",
     "theme": "work",
     "wild": false,
@@ -506,8 +506,8 @@
     "type": "library",
     "shape": "none",
     "color": null,
-    "name": "Offene Bibliothek",
-    "description": "Eine helle Bibliothek mit Lesebänken draußen, bis spät am Abend offen.",
+    "name": "Bibliothek",
+    "description": "Die Bibliothek hat Lesebänke im Freien und ist bis zum späten Abend offen.",
     "why": "Ein ruhiger Ort zum Lernen und Treffen, für alle umsonst.",
     "theme": "culture",
     "wild": false,
@@ -542,8 +542,8 @@
     "type": "bike_station",
     "shape": "none",
     "color": null,
-    "name": "Radstation am Campus",
-    "description": "Überdachte Radständer, eine Luftpumpe und Leihräder.",
+    "name": "Radstation bei der Schule",
+    "description": "Hier gibt es überdachte Radständer, eine Luftpumpe und Leihräder.",
     "why": "So kommen alle mit dem Rad zur Schule.",
     "theme": "mobility",
     "wild": false,
@@ -562,7 +562,7 @@
     "shape": "none",
     "color": null,
     "name": "Jugendtreff mit Werkstatt",
-    "description": "Ein bunter Treff mit Werkstatt und Proberaum, auch am Abend offen.",
+    "description": "Es gibt eine Werkstatt und einen Proberaum. Auch am Abend ist offen.",
     "why": "Jugendliche haben einen eigenen Ort, den sie selbst gestalten.",
     "theme": "community",
     "wild": false,
@@ -581,7 +581,7 @@
     "shape": "none",
     "color": null,
     "name": "Bühne für kleine Konzerte",
-    "description": "Steinstufen im Halbkreis und eine überdachte Bühne. Im Sommer gibt es hier ein Fest für alle.",
+    "description": "Man sitzt auf Steinstufen im Halbkreis. Im Sommer gibt es hier ein Fest.",
     "why": "Musik bringt Menschen zusammen, auch die neu Zugezogenen.",
     "theme": "culture",
     "wild": false,
@@ -599,8 +599,8 @@
     "type": "sports_field",
     "shape": "none",
     "color": null,
-    "name": "Sportplatz für alle",
-    "description": "Ein Fußballplatz, auf dem jede und jeder spielen darf, kostenlos.",
+    "name": "Fußballplatz",
+    "description": "Hier dürfen alle spielen, und es kostet nichts.",
     "why": "Bewegung hält gesund und macht Freunde.",
     "theme": "culture",
     "wild": false,
@@ -617,8 +617,8 @@
     "type": "shade_trees",
     "shape": "none",
     "color": null,
-    "name": "Schattenhain mit Trinkbrunnen",
-    "description": "Große Bäume rund um die Sportplätze und Trinkbrunnen mit kühlem Wasser.",
+    "name": "Bäume und Trinkbrunnen",
+    "description": "Rund um die Sportplätze stehen große Bäume. An den Brunnen gibt es kühles Wasser.",
     "why": "Auch an heißen Tagen kann man draußen Sport machen.",
     "theme": "climate",
     "wild": false,
@@ -637,7 +637,7 @@
     "shape": "none",
     "color": null,
     "name": "Skatepark",
-    "description": "Rampen und eine Bowl für Skateboards und Scooter.",
+    "description": "Hier gibt es Rampen und eine Bowl für Skateboards und Scooter.",
     "why": "Ein Platz, der den Jugendlichen gehört.",
     "theme": "culture",
     "wild": false,
@@ -655,7 +655,7 @@
     "shape": "none",
     "color": null,
     "name": "Kletterwand",
-    "description": "Eine hohe Wand mit bunten Griffen zum Üben für die Berge.",
+    "description": "An der hohen Wand kann man für die Berge üben.",
     "why": "Klettern macht mutig und ist ein Bergsport, der keinen Schnee braucht.",
     "theme": "culture",
     "wild": false,
@@ -690,7 +690,7 @@
     "type": "orchard",
     "shape": "none",
     "color": null,
-    "name": "Apfelwiesen mit Blühstreifen",
+    "name": "Apfelwiesen",
     "description": "Zwischen den Apfelbäumen blühen Wildblumen. Es wird kaum noch gespritzt.",
     "why": "Ohne Bienen gibt es keine Äpfel.",
     "theme": "food",
@@ -708,8 +708,8 @@
     "type": "beehives",
     "shape": "none",
     "color": null,
-    "name": "Bienenhotel-Dorf",
-    "description": "Bunte Bienenstöcke und Insektenhotels am Rand der Obstwiesen.",
+    "name": "Bienenstöcke",
+    "description": "Am Rand der Obstwiesen stehen Bienenstöcke und Nisthilfen für Wildbienen.",
     "why": "Bienen bestäuben die Obstbäume und machen Honig.",
     "theme": "nature",
     "wild": false,
@@ -727,7 +727,7 @@
     "shape": "none",
     "color": null,
     "name": "Weinberge",
-    "description": "Die Reben ranken an Holzgerüsten den Hang hinauf.",
+    "description": "Die Reben wachsen an Holzgerüsten den Hang hinauf.",
     "why": "Der Weinbau gehört zum Tal und hält den Hang zusammen.",
     "theme": "food",
     "wild": false,
@@ -745,7 +745,7 @@
     "shape": "none",
     "color": null,
     "name": "Solardach über dem Gemüse",
-    "description": "Hohe Solarzellen stehen über einem Gemüsefeld und geben ihm Schatten.",
+    "description": "Hohe Solarmodule stehen über einem Gemüsefeld und geben ihm Schatten.",
     "why": "Ein Feld liefert zugleich Essen und Strom.",
     "theme": "energy",
     "wild": false,
@@ -764,7 +764,7 @@
     "shape": "none",
     "color": null,
     "name": "Glashaus mit Abwärme",
-    "description": "Ein Glashaus voller Pflanzen, geheizt mit der Wärme, die beim Strommachen übrig bleibt.",
+    "description": "Im Glashaus wächst Gemüse. Geheizt wird mit Wärme, die sonst verloren ginge.",
     "why": "Nichts von der Wärme geht verloren.",
     "theme": "food",
     "wild": false,
@@ -781,8 +781,8 @@
     "type": "wind_turbine",
     "shape": "none",
     "color": null,
-    "name": "Windblumen am Berg",
-    "description": "Drei Windräder drehen sich auf den Höhen über der Stadt.",
+    "name": "Windräder am Berg",
+    "description": "Drei Windräder stehen auf den Höhen über der Stadt.",
     "why": "Wind weht auch im Winter, wenn die Sonne wenig scheint.",
     "theme": "energy",
     "wild": false,
@@ -800,8 +800,8 @@
     "type": "biomass_heating",
     "shape": "none",
     "color": null,
-    "name": "Fernwärme aus Holzresten",
-    "description": "Hier werden Holzreste aus dem Wald verbrannt. Warmes Wasser fließt in Rohren in alle Häuser.",
+    "name": "Heizwerk mit Holzresten",
+    "description": "Hier werden Holzreste aus dem Wald verbrannt. Heißes Wasser fließt in Rohren zu den Häusern.",
     "why": "Keine einzelnen Öfen mehr, darum ist die Luft im Winter sauber.",
     "theme": "energy",
     "wild": false,
@@ -819,7 +819,7 @@
     "shape": "none",
     "color": null,
     "name": "Seilbahn zur Plose",
-    "description": "Die Seilbahn fährt mit Sonnenstrom. Oben gibt es im Sommer Wanderwege und Mountainbike-Strecken.",
+    "description": "Die Seilbahn fährt mit Solarstrom. Oben gibt es im Sommer Wanderwege und Strecken für Mountainbikes.",
     "why": "Die Berge bleiben erreichbar, auch wenn es weniger Schnee gibt.",
     "theme": "mobility",
     "wild": false,
@@ -836,7 +836,7 @@
     "type": "protection_forest",
     "shape": "none",
     "color": null,
-    "name": "Bunter Schutzwald",
+    "name": "Schutzwald",
     "description": "Fichten, Lärchen, Buchen und Ahorn wachsen hier gemischt.",
     "why": "Ein gemischter Wald hält Muren und Lawinen auf und übersteht den Borkenkäfer besser.",
     "theme": "climate",
@@ -856,7 +856,7 @@
     "shape": "none",
     "color": null,
     "name": "Grünbrücke für Tiere",
-    "description": "Eine Brücke aus Wiese und Büschen führt über die Straße. Rehe und Füchse laufen darüber.",
+    "description": "Über die Straße führt eine Brücke mit Wiese und Büschen. Rehe und Füchse laufen darüber.",
     "why": "Die Tiere können wieder von einem Wald in den anderen.",
     "theme": "nature",
     "wild": false,
@@ -891,8 +891,8 @@
     "type": "council_circle",
     "shape": "none",
     "color": null,
-    "name": "Rat der Stadt, Groß und Klein",
-    "description": "Unter den Bäumen der Rappanlagen trifft sich jeden Monat der Rat. Ein Teil wird ausgelost, ein Teil sind Kinder. Ein Stuhl ist für Tiere und Fluss reserviert.",
+    "name": "Rat der Stadt",
+    "description": "Jeden Monat trifft sich der Rat unter den Bäumen. Ein Teil wird ausgelost, ein Teil sind Kinder. Ein Stuhl ist für Tiere und Fluss reserviert.",
     "why": "Die Stadt muss auf jeden Vorschlag antworten, auch wenn sie Nein sagt.",
     "theme": "democracy",
     "wild": false,
@@ -914,7 +914,7 @@
     "shape": "none",
     "color": null,
     "name": "Ideenwand am Rathaus",
-    "description": "Hier hängt jeder seine Idee hin. Abstimmen kann man mit dem Handy oder auf Papier.",
+    "description": "Hier hängt man seine Idee hin. Abstimmen kann man mit dem Handy oder auf Papier.",
     "why": "So kommen auch Leute zu Wort, die nicht gern vor allen reden.",
     "theme": "democracy",
     "wild": false,
@@ -933,7 +933,7 @@
     "shape": "none",
     "color": null,
     "name": "Nachbarschaftshaus Milland",
-    "description": "Tauschladen, kühler Raum und ein Zettelbrett: Wer braucht heute Hilfe? An heißen Tagen klingelt jemand bei den alten Nachbarn.",
+    "description": "Es gibt einen Tauschladen, einen kühlen Raum und ein Brett für Zettel: Wer braucht heute Hilfe?",
     "why": "Hitze trifft nicht alle gleich. Hier schaut man aufeinander.",
     "theme": "community",
     "wild": false,
@@ -954,7 +954,7 @@
     "shape": "none",
     "color": null,
     "name": "KI-Werkstatt",
-    "description": "Hier lernt man mit KI und findet heraus, wo sie sich irrt. Jede KI muss erklären, warum sie etwas sagt.",
+    "description": "Hier lernt man mit KI und findet heraus, wo sie sich irrt.",
     "why": "Nur wer versteht, wie KI rechnet, kann mitreden.",
     "theme": "digital",
     "wild": false,
@@ -973,8 +973,8 @@
     "type": "data_center",
     "shape": "none",
     "color": null,
-    "name": "Rechenhaus mit Glashaus",
-    "description": "Die Computer der Stadt laufen mit Sonnenstrom. Ihre Wärme heizt das Glashaus nebenan.",
+    "name": "Rechenzentrum mit Glashaus",
+    "description": "Die Computer der Stadt laufen mit Solarstrom. Ihre Wärme heizt das Glashaus nebenan.",
     "why": "KI braucht viel Strom. Darum nur mit Sonne, und die Wärme geht nicht verloren.",
     "theme": "digital",
     "wild": false,
@@ -1011,63 +1011,63 @@
   "tour": [
    {
     "place": "p1",
-    "text": "Willkommen auf dem Domplatz! Früher parkten hier Autos, heute sitzen hier Jung und Alt unter Bäumen."
+    "text": "Das ist der Domplatz im Jahr 2050. Früher parkten hier Autos, heute sitzen Leute unter Bäumen."
    },
    {
     "place": "c1",
-    "text": "Schaut euch um: kein Auto weit und breit. Die ganze Altstadt gehört den Menschen, die hier gehen, spielen und sitzen."
+    "text": "In der ganzen Altstadt fahren keine Autos. Auf der Straße wird gespielt."
    },
    {
     "place": "p3",
-    "text": "Ist euch heiß? Dann lauft durch die Wasserspiele. Brixen hat viele kühle Plätze für die Hitzewellen."
+    "text": "An heißen Tagen kann man durch die Wasserspiele laufen."
    },
    {
     "place": "p42",
-    "text": "Hier entscheidet Brixen. Der Rat sitzt im Kreis, damit niemand vorne steht. Ein Stuhl ist für alle reserviert, die nicht selbst reden können: die Tiere und der Fluss."
+    "text": "Hier trifft sich der Rat der Stadt. Ein Stuhl ist für alle da, die nicht selbst reden können: die Tiere und der Fluss."
    },
    {
     "place": "p4",
-    "text": "Unter den Lauben ist Bauernmarkt. Fast alles hier ist in unserem Tal gewachsen."
+    "text": "Unter den Lauben ist Bauernmarkt. Fast alles hier ist im Tal gewachsen."
    },
    {
     "place": "p9",
-    "text": "Das ist die Eisack. Sie hat ihr Betonbett verlassen. Seht ihr die Kiesbänke und die Weiden?"
+    "text": "Der Eisack hat kein Betonbett mehr. Man sieht Kiesbänke und Weiden."
    },
    {
     "place": "c4",
-    "text": "Hier war früher ein großer Parkplatz. Jetzt ist es ein schattiger Park, und die Sportler finden Abkühlung."
+    "text": "Hier war ein großer Parkplatz. Jetzt ist es ein Park, und nach dem Sport kann man sich im Schatten ausruhen."
    },
    {
     "place": "p12",
-    "text": "Dieses kleine Kraftwerk macht Strom aus dem Fluss, und die Forellen schwimmen über die Fischtreppe vorbei."
+    "text": "Das kleine Kraftwerk macht Strom aus dem Fluss. Die Forellen schwimmen über die Fischtreppe vorbei."
    },
    {
     "place": "p44",
-    "text": "Im Nachbarschaftshaus ist es auch im heißesten Sommer kühl. Wer etwas braucht, schreibt es ans Brett. Wer Zeit hat, nimmt einen Zettel mit."
+    "text": "Im Nachbarschaftshaus ist es auch im Sommer kühl. Wer etwas braucht, schreibt es ans Brett. Wer Zeit hat, nimmt einen Zettel mit."
    },
    {
     "place": "p20",
-    "text": "Unsere Schule hat jetzt einen Garten statt Asphalt. Heute ist Unterricht draußen!"
+    "text": "Die Schule hat jetzt einen Garten statt Asphalt. Oft ist Unterricht draußen."
    },
    {
     "place": "p45",
-    "text": "In der KI-Werkstatt sucht ihr Fehler. Die KI hilft beim Lernen, aber Noten gibt hier nur ein Mensch."
+    "text": "In der KI-Werkstatt sucht man Fehler. Die KI hilft beim Lernen, aber Noten gibt nur ein Mensch."
    },
    {
     "place": "p14",
-    "text": "Im Haus Jung & Alt wohnen Studentinnen und Großeltern zusammen und helfen sich gegenseitig."
+    "text": "In diesem Haus wohnen Studierende und Großeltern zusammen und helfen sich."
    },
    {
     "place": "p31",
-    "text": "In den Apfelwiesen summt es. Die Blühstreifen sind für die Bienen da."
+    "text": "Zwischen den Apfelbäumen blühen Wildblumen für die Bienen."
    },
    {
     "place": "p36",
-    "text": "Schaut hinauf: Die Windblumen drehen sich. Zusammen mit Sonne und Wasser liefern sie den Strom für die Stadt."
+    "text": "Auf den Höhen stehen drei Windräder. Zusammen mit Sonne und Wasser liefern sie Strom für die Stadt."
    },
    {
     "place": "p38",
-    "text": "Zum Schluss fahren wir mit der Seilbahn hinauf. Oben wartet der Wald, der uns vor Muren schützt."
+    "text": "Die Seilbahn fährt zur Plose. Der Wald am Hang schützt die Stadt vor Muren."
    }
   ],
   "voices": [
@@ -1085,7 +1085,7 @@
    },
    {
     "from": "🐝 Biene 7",
-    "text": "Rettet die Bienen, ohne sie gibt es keine Äpfel."
+    "text": "Ohne Bienen gibt es keine Äpfel."
    },
    {
     "from": "🦉 Uhu 4",
@@ -1097,7 +1097,7 @@
    },
    {
     "from": "🐟 Forelle 9",
-    "text": "Macht euch nicht so viele Sorgen, wir haben Ideen!"
+    "text": "Macht euch nicht so viele Sorgen, wir haben Ideen."
    },
    {
     "from": "🦅 Adler 5",
@@ -1122,12 +1122,12 @@
     "question": "Wer braucht 2050 noch ein Auto, und wie viele Autos verträgt unsere Stadt?"
    },
    {
-    "topic": "Touristen",
+    "topic": "Viele Touristen",
     "sides": [
      "Im Sommer sind zu viele Touristen in der Altstadt.",
      "Gäste bringen Arbeit und Geld in die Stadt."
     ],
-    "question": "Wie kann Brixen eine gute Gastgeberin sein, ohne dass die Einheimischen verdrängt werden?"
+    "question": "Wie viele Gäste passen zu Brixen?"
    },
    {
     "topic": "KI im Wald?",
@@ -1135,7 +1135,7 @@
      "Eine KI kann Tiere zählen und vor Muren warnen.",
      "Im Wald braucht es keine KI und keine Kameras."
     ],
-    "question": "Wo hilft euch Technik, und wo soll es einfach still sein?"
+    "question": "Wo hilft euch Technik, und wo soll es still sein?"
    }
   ],
   "missing": [
@@ -1149,7 +1149,7 @@
     "feature": "q5",
     "change": "car_free",
     "title": "Autofreie Altstadt",
-    "text": "In den Gassen rund um den Dom fahren keine Autos mehr. Lieferungen kommen mit dem Lastenrad, und auf der Straße wird gespielt.",
+    "text": "In den Gassen rund um den Dom fahren keine Autos mehr. Pakete kommen mit dem Lastenrad.",
     "theme": "mobility",
     "contributors": [
      "🐿️ Eichhörnchen 5",
@@ -1161,8 +1161,8 @@
     "id": "c2",
     "feature": "s4",
     "change": "tram",
-    "title": "Straßenbahn durch die Mozartallee",
-    "text": "Wo heute Autos stehen, fährt die Straßenbahn. Von der Schule bist du in fünf Minuten in der Altstadt.",
+    "title": "Straßenbahn Mozartallee",
+    "text": "Wo früher Autos standen, fährt die Straßenbahn. Von der Schule in die Altstadt braucht man fünf Minuten.",
     "theme": "mobility",
     "contributors": [
      "🦊 Fuchs 3",
@@ -1173,8 +1173,8 @@
     "id": "c3",
     "feature": "s7",
     "change": "tram",
-    "title": "Straßenbahn in der Dantestraße",
-    "text": "Die Straßenbahn fährt weiter bis in den Norden der Stadt. Die Straße hat dafür eine Autospur weniger.",
+    "title": "Straßenbahn Dantestraße",
+    "text": "Die Bahn fährt bis in den Norden der Stadt. Autos haben dafür eine Spur weniger.",
     "theme": "mobility",
     "contributors": [
      "🦊 Fuchs 3"
@@ -1184,8 +1184,8 @@
     "id": "c4",
     "feature": "a4",
     "change": "depave_park",
-    "title": "Vom Parkplatz zum Schattenpark",
-    "text": "Der große Parkplatz an der Sportzone wird aufgebrochen. Jetzt wachsen hier Bäume, und im Sommer ist es viel kühler.",
+    "title": "Park an der Sportzone",
+    "text": "Hier war ein großer Parkplatz. Jetzt wachsen hier Bäume, und im Sommer ist es kühler.",
     "theme": "climate",
     "contributors": [
      "🐻 Bär 8",
@@ -1196,8 +1196,8 @@
     "id": "c5",
     "feature": "w1",
     "change": "river_restore",
-    "title": "Die Eisack bekommt Platz",
-    "text": "Am Ufer gibt es Kiesbänke und Weiden statt Mauern. Bei Hochwasser darf der Fluss sich ausbreiten.",
+    "title": "Der Eisack hat mehr Platz",
+    "text": "Am Ufer gibt es Kiesbänke und Weiden statt Mauern. Bei Hochwasser darf sich der Fluss ausbreiten.",
     "theme": "nature",
     "contributors": [
      "🦎 Salamander 1",
@@ -1208,8 +1208,8 @@
     "id": "c6",
     "feature": "q2",
     "change": "solar_roofs",
-    "title": "Milland unter Solardächern",
-    "text": "Fast jedes Dach in Milland macht Strom. Was übrig bleibt, teilen die Nachbarn miteinander.",
+    "title": "Solardächer in Milland",
+    "text": "Fast jedes Dach in Milland macht Strom. Was übrig bleibt, teilen sich die Nachbarn.",
     "theme": "energy",
     "contributors": [
      "🐐 Steinbock 2",
@@ -1221,7 +1221,7 @@
     "feature": "s3",
     "change": "tree_avenue",
     "title": "Allee in der Venetostraße",
-    "text": "Auf beiden Seiten der Venetostraße stehen große Bäume. Sie spenden Schatten und machen die Luft sauberer.",
+    "text": "Auf beiden Seiten der Venetostraße stehen große Bäume. Im Sommer geht man im Schatten.",
     "theme": "climate",
     "contributors": [
      "🐻 Bär 8"
@@ -1232,7 +1232,7 @@
     "feature": "s11",
     "change": "bike_street",
     "title": "Fahrradstraße zur Schule",
-    "text": "Der Fischzuchtweg ist eine Fahrradstraße. Hier fahren Kinder sicher zur Schule, Autos sind nur zu Gast.",
+    "text": "Im Fischzuchtweg haben Räder Vorrang. Kinder fahren hier sicher zur Schule.",
     "theme": "mobility",
     "contributors": [
      "🦌 Hirsch 6",
@@ -1244,7 +1244,7 @@
     "feature": "a5",
     "change": "flower_meadow",
     "title": "Blumenwiese statt Rasen",
-    "text": "Im Park neben der Schule wird weniger gemäht. Es blüht, und Bienen und Schmetterlinge sind zurück.",
+    "text": "Im Park neben der Schule wird weniger gemäht. So blühen Blumen für Bienen.",
     "theme": "nature",
     "contributors": [
      "🐝 Biene 7"
@@ -1255,7 +1255,7 @@
     "feature": "a21",
     "change": "keep",
     "title": "Die Apfelwiesen bleiben",
-    "text": "Die Obstwiesen im Süden werden nicht verbaut. Hier wachsen weiter Äpfel für die ganze Stadt.",
+    "text": "Die Obstwiesen im Süden werden nicht verbaut.",
     "theme": "food",
     "contributors": [
      "🐝 Biene 7",
@@ -1266,8 +1266,8 @@
     "id": "c11",
     "feature": "a2",
     "change": "green_roofs",
-    "title": "Grüne Dächer in der Industriezone",
-    "text": "Die großen flachen Dächer der Hallen sind grün oder voller Solarzellen. Das kühlt und speichert Regen.",
+    "title": "Grüne Dächer Industriezone",
+    "text": "Auf den großen Hallendächern wachsen Pflanzen oder liegen Solarmodule. Das kühlt und speichert Regen.",
     "theme": "climate",
     "contributors": [
      "🐐 Steinbock 2"

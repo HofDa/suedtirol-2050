@@ -233,7 +233,7 @@ ol.plain { list-style: decimal; padding-left: 20px; }
   #head { left: 8px; right: 8px; top: max(8px, env(safe-area-inset-top)); width: auto; max-width: none; }
   .titlebox { display: contents; }
   .titlebox .home { margin: 7px 10px 0; }
-  .titlebox h1 { font-size: 1.12rem; grid-column: 1; margin: 0 10px 8px; }
+  .titlebox h1 { font-size: 1.12rem; grid-column: 1; margin: 0 10px 8px; white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .titlebox p { grid-column: 1 / -1; margin: -3px 10px 7px; order: 1; }
   .bar, #themes, #impactPop { order: 2; }
   #era { margin: 8px 8px 8px 0; align-self: center; grid-area: 1 / 2 / 3 / 3; }
