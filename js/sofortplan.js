@@ -2,6 +2,7 @@
 // AI, by looking for words (German, Italian, English). It credits a child only
 // with what that child wrote, notices "no wind turbines", and says so when it
 // adds something nobody asked for. Claude (prompt.js) understands far more.
+import {splitAnswer} from './messwerte.js';
 import {catalog, nameSpots} from './geo.js';
 import {checkPlan} from './plan.js';
 import {usableAnswers} from './questions.js';
@@ -253,7 +254,12 @@ export function synthesizeFromAnswers(rawAnswers = [], site = null, place = {}, 
   };
 
   // ---------- who wrote what ----------
-  const kids = answers.map(a => ({nick: a.nick || 'Anonym', a: a.answers, spots: a.spots || {}, credits: 0}));
+  // What was measured or noted on the walk is a fact about today, not a wish: it is kept apart.
+  const kids = answers.map(a => {
+    const own = {}, took = {};
+    for (const [q, v] of Object.entries(a.answers)) { const {text, found} = splitAnswer(v); if (text) own[q] = text; if (found.length) took[q] = found; }
+    return {nick: a.nick || 'Anonym', a: own, took, spots: a.spots || {}, credits: 0};
+  });
   // the real place a child meant: a name in the sentence, or the mark on the map
   // (the places to compare are called "car park" or "by the water": those words alone mean nothing)
   const names = cat.filter(o => o.name && !o.compare && o.name.length > 4 && o.kind !== 'quarter').map(o => [o.name.toLowerCase(), o]);
@@ -337,7 +343,8 @@ export function synthesizeFromAnswers(rawAnswers = [], site = null, place = {}, 
     const mark = kid.spots.strategy, observed = kid.spots.bother;
     const same = mark && observed && ((mark.at?.id && mark.at.id === observed.at?.id)
       || Math.hypot(mark.x - observed.x, mark.z - observed.z) <= 3);
-    const problem = same && kid.a.bother ? clip(kid.a.bother, 200) : l3(TROUBLE.find(([rx]) => rx.test(text))[1]);
+    const took = kid.took.strategy || same && kid.took.bother, facts = took ? clip(took.map(m => `${m.word}${took.length > 1 ? `, ${m.n}` : ''}: ${m.what}`).join(' '), 200) : '';
+    const problem = [facts, same && kid.a.bother ? clip(kid.a.bother, 200) : facts ? '' : l3(TROUBLE.find(([rx]) => rx.test(text))[1])].filter(Boolean).join(' ');
     strategies.push({id: `s${strategies.length + 1}`, title: clip(text.split(/[.!?\n]/)[0], 60), problem, text: clip(text, 260), place: host?.id || null, anchor: at, contributors: [kid.nick]});
     kid.credits++;
   }

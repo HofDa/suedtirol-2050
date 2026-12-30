@@ -3,6 +3,7 @@
 import {pick, t} from './texts.js';
 import {sign} from './zeichen.js';
 import {x, kindOf, spotName, tasksFor} from './aufgaben.js';
+import {noteAt, inWords} from './messwerte.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
@@ -42,7 +43,10 @@ export function openWorkshop({site, selected, links, example, showFuture, build,
   const choice = el('wsPlace');
   if (selected != null && spots[selected]) choice.value = String(selected);
   const point = () => choice.value === '' ? null : spots[Number(choice.value)];
+  let filled = ''; // what the group noted at this place; their own words are never replaced
   const question = () => {
+    const note = point() && noteAt(site, point()), box = el('wsProblem');
+    if (!box.value.trim() || box.value === filled) box.value = filled = note ? inWords(note).slice(0, 160) : '';
     el('wsQuestion').textContent = point() ? pick(tasksFor(spots, Number(choice.value)).ask) : t('wsAsk');
   };
   question();

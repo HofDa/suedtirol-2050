@@ -96,6 +96,8 @@ The example towns only contain measures that could really be built. Floating gar
 
 `js/entdecken.js` picks up to 14 spots within walking distance, mixing the kinds, and adds them to the site file as `spots`. In the plan they have ids starting with `h`. `js/heisskuehl.js` adds a hot and a cool place to compare at the end of `spots`, so existing ids stay the same. It chooses them by size, trees and walking distance and leaves out places whose names suggest guests or customers. `js/runde.js` finds a long and a short round walk (`walksFor`) over the streets and paths of the map, which `js/wegenetz.js` turns into a network. `runde=kurz` in the address of the viewer or the worksheet opens the short one. It does not know about traffic, closed gates or private paths, so the worksheet asks the teacher to walk it first. `js/aufgaben.js` holds the tasks, by kind of place and subject, in three languages.
 
+`js/messwerte.js` keeps what a group measures or notices at a stop. It is typed in on the card of the place in the viewer and stays on that device (`zk-messung` in the browser's storage). The sign on the map shows the ground temperature, and the card compares the hot with the cool place. The workshop starts from these values. In the questionnaire a pupil can take them into an answer, where they stand in square brackets: `[Gemessen, Parkplatz: Luft 31 °C, Boden 48 °C.]`. They reach the teacher only this way. The automatic plan and the instructions for Claude treat the brackets as facts about today, not as wishes.
+
 ### Loading a world
 
 The classroom server supplies the two elevation grids for a registered town in one request to `api/terrain/<id>`. The server shares concurrent requests for the same town and quality setting. It keeps up to 24 results in memory for up to a day. The first request still needs two provincial WCS downloads. A static host, a custom location or a failed server request uses the browser's direct WCS path. The existing browser cache stores elevations at decimetre precision for up to 30 days.
@@ -147,7 +149,7 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 | `js/pinmap.js`, `js/minimap.js` | pin selection and the town map |
 | `unterricht.html`, `js/unterricht.js`, `css/unterricht.css` | lesson material and paper questionnaire |
 | `js/entdecken.js`, `js/entdecken-kacheln.js`, `data/entdecken/`, `tools/entdecken.mjs` | places to discover: the official lists and the choice around a school |
-| `js/runde.js`, `js/wegenetz.js`, `js/heisskuehl.js`, `js/aufgaben.js` | street walks, place tasks and example strategies |
+| `js/runde.js`, `js/wegenetz.js`, `js/heisskuehl.js`, `js/aufgaben.js`, `js/messwerte.js` | street walks, place tasks, measurements and example strategies |
 | `js/heute.js`, `js/arbeitsblatt.js` | Today markers, tasks and printable worksheets |
 | `js/ortswahl.js`, `js/leseansicht.js` | town search, cross-page links and the reading view |
 | `js/werkstatt.js`, `js/ideen.js` | proposal workshop, topic counts and local idea links |

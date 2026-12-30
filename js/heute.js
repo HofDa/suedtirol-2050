@@ -8,6 +8,7 @@ import {walksFor} from './runde.js';
 import {walkStart, kindOf, spotName, speciesName, dating, tasksFor, toCompare, LIVED_IN, X, x} from './aufgaben.js';
 import {t, pick, lang} from './texts.js';
 import {sign} from './zeichen.js';
+import {FIELDS, NOTE_MAX, noteAt, keepNote, measured, headline, inWords, typed, parse, gaps, reversed, inside, show, day} from './messwerte.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const visitId = s => `${s.k}:${s.x},${s.z}`;
@@ -57,7 +58,7 @@ export class Today {
       const ring = band(line, ground, {color: '#ffffff', width: .8, closed: true, behind: .16}); if (ring) this.group.add(ring);
       const it = {s, i, k, b, visitId: visitId(s), pl: {p: {}, copies: [{x: px, z: pz, upgrade: true}], foot, top: y + high}, x: px, z: pz};
       it.m = ui.addMarker('spot' + (this.seen.has(visitId(s)) ? ' seen' : ''), k.e, spotName(s), k.c, () => this.open(i), {today: true, spot: i, pl: it.pl, pos: new THREE.Vector3(px, y + high + 3, pz)});
-      return it;
+      this.tag(it); return it;
     });
     this.box = document.getElementById('heute'); this.paint();
     setTimeout(() => this.findRoute(), quiet ? 0 : 900);
@@ -89,7 +90,7 @@ export class Today {
     if (this.group.visible !== shown) this.group.visible = shown;
     if (shown && this.trail && !this.quiet) for (const m of this.trail.children) m.material.uniforms.uTime.value = now / 1000;
   }
-  relabel() { for (const it of this.items) { const n = spotName(it.s), m = it.m; m.label = n; m.labelLen = n.length; m.el.querySelector('.lb').textContent = n; m.el.setAttribute('aria-label', n); } this.paint(); }
+  relabel() { for (const it of this.items) { const n = spotName(it.s), m = it.m; m.label = n; m.labelLen = n.length; m.el.querySelector('.lb').textContent = n; this.tag(it); } this.paint(); }
 
   // ---------- the buttons on top ----------
   paint() {
@@ -111,7 +112,7 @@ export class Today {
 
   // ---------- one place ----------
   open(i, {fly = true} = {}) {
-    const it = this.items[i]; if (!it) return; const {s, k} = it, {two, more, ask} = tasksFor(this.spots, i), stop = this.walk ? this.route.stops.indexOf(i) : -1, page = officialPage(s), sp = speciesName(s), name = spotName(s), done = this.seen.has(visitId(s));
+    const it = this.items[i]; if (!it) return; const {s, k} = it, {two, more, ask} = tasksFor(this.spots, i), stop = this.walk ? this.route.stops.indexOf(i) : -1, page = officialPage(s), sp = speciesName(s), name = spotName(s), done = this.seen.has(visitId(s)), mine = noteAt(this.site, s); // results first, the empty form after the tasks
     if (this.walk && stop >= 0) this.walk.i = stop; else if (this.walk) this.walk = null;
     this.at = i; const n = this.route?.stops.length, d = Math.round(Math.hypot(s.x, s.z) / 10) * 10, li = q => `<li><b>${esc(pick(q[0]))}</b> ${esc(pick(q[1]))}</li>`;
     const facts = [pick(k.name), sp && !name.toLowerCase().includes(sp.toLowerCase().split(' ')[0]) ? sp : '', ...dating(s), d >= 30 ? x(walkStart(this.site).distance, {m: d}) : ''].filter(Boolean);
@@ -119,11 +120,14 @@ export class Today {
       ${this.walk && !stop ? this.choice() : ''}${this.walk ? `<p class="step">${esc(x('stop', {i: stop + 1, n}))}</p>` : ''}
       <div class="ch"><span class="disc" style="--ring:${k.c}">${sign(k.e)}</span><div><h2>${esc(name)}</h2><p class="facts">${facts.map(f => `<span>${esc(f)}</span>`).join('')}</p></div></div>
       ${stop === 0 ? `<p class="route-warning">${esc(x('walkCheck'))}</p>` : ''}
+      ${mine ? this.notes(s) : ''}
       <ul class="todo">${two.map(li).join('')}</ul>${more.length ? `<details class="todo-more"><summary>${esc(x('more'))}</summary><ul class="todo">${more.map(li).join('')}</ul></details>` : ''}
+      ${mine ? '' : this.notes(s)}
       <p class="ask"><b>${esc(x('ask'))}</b> ${esc(pick(ask))} <button class="link" data-a="workshop">${esc(t('wsMake'))}</button></p>
       <p class="src">${LIVED_IN.has(s.k) ? esc(x('lived')) + ' ' : toCompare(s) ? esc(x('safe')) + ' ' : ''}${esc(pick(X.from[s.l] || X.from.o))}${page ? `. <a href="${esc(page)}" target="_blank" rel="noopener">${esc(x('page'))}</a>` : ''}</p>
       <div class="acts"><button class="link" data-a="read">${esc(t('wRead'))}</button><button class="check" data-a="here" aria-pressed="${done}"><i>${done ? sign('tick') : ''}</i>${esc(x('here'))}</button><span class="steps">${this.walk && stop ? `<button class="btn small sec" data-a="prev">${esc(t('wTourBack'))}</button>` : ''}<button class="btn small" data-a="next">${esc(this.walk && stop === n - 1 ? x('end') : t('wTourNext'))}</button></span></div>`, el => {
       el.querySelectorAll('[data-short]').forEach(b => b.onclick = () => { this.useRoute(b.dataset.short); this.go(0); this.paint(); });
+      this.useNotes(el, i);
       el.querySelector('[data-a="read"]').onclick = () => this.ui.speak([name + '.', ...two.map(q => `${pick(q[0])}: ${pick(q[1])}`), pick(ask)].join(' '));
       el.querySelector('[data-a="workshop"]').onclick = () => this.ui.workshop(i);
       el.querySelector('[data-a="here"]').onclick = () => this.mark(i);
@@ -131,6 +135,43 @@ export class Today {
       el.querySelector('[data-a="next"]').onclick = () => this.walk ? stop < n - 1 ? this.go(stop + 1) : this.endWalk() : this.next();
     }, {place: it.pl, spot: i, refresh: () => this.open(i, {fly: false})});
     if (fly) this.ui.fly(it.pl);
+  }
+  // ---------- what the group measured or noticed ----------
+  tag({s, m}) {
+    const v = headline(noteAt(this.site, s)); m.el.setAttribute('aria-label', spotName(s) + (v ? ', ' + v : ''));
+    if (v) m.el.dataset.v = v; else delete m.el.dataset.v;
+  }
+  versus(s) {
+    if (!toCompare(s)) return ''; const other = this.spots.find(q => q !== s && toCompare(q)), mine = noteAt(this.site, s), its = other && noteAt(this.site, other), list = gaps(mine, its); if (!list.length) return '';
+    const said = list.map(({f, d}) => x(d > 0 ? 'warmer' : d < 0 ? 'cooler' : 'equal', {f: inside(f), d: show(Math.abs(d))})).join(', ');
+    return `<p><b>${esc(x('versus', {o: spotName(other)}))}</b> ${esc(said)}. ${esc(x(s.k === 'hot' ? reversed(mine, its) ? 'otherWay' : 'why' : reversed(its, mine) ? 'otherWay' : 'why'))}</p>${mine.at !== its.at ? `<p class="muted small">${esc(x('otherDay'))}</p>` : ''}`;
+  }
+  notes(s) {
+    const e = noteAt(this.site, s), both = toCompare(s), field = f => `<label><span>${esc(pick(FIELDS[f].ask))}</span><input class="t" name="${f}" maxlength="12" autocomplete="off"${FIELDS[f].unit ? '' : ' inputmode="numeric"'} value="${esc(typed(e?.[f]))}"></label>`;
+    return `<section class="mine">${e ? `<p><b>${esc(x(measured(e) ? 'notes' : 'noteHere'))}</b> (${esc(day(e))}): ${esc(inWords(e))}</p>${this.versus(s)}` : ''}
+      <details><summary>${esc(x(e ? 'change' : both ? 'enter' : 'enterNote'))}</summary><form novalidate>
+        ${both ? `<div class="fields">${Object.keys(FIELDS).map(field).join('')}</div>` : ''}
+        <label><span>${esc(x('noticed'))}</span><input class="t" name="note" maxlength="${NOTE_MAX}" autocomplete="off" value="${esc(e?.note || '')}"></label>
+        <p class="muted small">${esc(x('onlyHere'))}</p>
+        <div class="row"><button class="btn small">${esc(x('keep'))}</button>${e ? `<button type="button" class="link" data-a="drop">${esc(x('drop'))}</button>` : ''}</div>
+      </form></details></section>`;
+  }
+  useNotes(el, i) {
+    const s = this.items[i].s, form = el.querySelector('.mine form'), after = ok => {
+      if (!ok) { this.ui.toast(x('notKept'), 7000); return; }
+      this.tag(this.items[i]); if (noteAt(this.site, s) && !this.seen.has(visitId(s))) this.mark(i); else this.open(i, {fly: false});
+    };
+    form.oninput = e => e.target.setCustomValidity('');
+    form.onsubmit = e => {
+      e.preventDefault(); const values = {note: form.elements.note.value};
+      for (const f of Object.keys(FIELDS)) {
+        const box = form.elements[f]; if (!box) continue; const v = parse(f, box.value);
+        if (v === undefined) { box.setCustomValidity(x(f === 'ground' ? 'rangeWord' : 'range', {a: FIELDS[f].min, b: FIELDS[f].max})); box.reportValidity(); return; }
+        if (v !== null) values[f] = v;
+      }
+      after(keepNote(this.site, s, spotName(s), values));
+    };
+    el.querySelector('[data-a="drop"]')?.addEventListener('click', () => after(keepNote(this.site, s, spotName(s), {})));
   }
   mark(i) {
     const s = this.items[i].s, on = !this.seen.has(visitId(s)); on ? this.seen.add(visitId(s)) : this.seen.delete(visitId(s));

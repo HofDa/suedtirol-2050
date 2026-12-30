@@ -157,6 +157,9 @@ textarea.answer { min-height: 170px; padding: 12px 14px; font-size: 1.1rem; resi
 .field-notes q { white-space: pre-wrap; }
 .field-notes p { max-height: 7em; overflow-y: auto; }
 .field-notes button { margin: 4px 5px 4px 0; white-space: normal; max-width: 100%; flex-wrap: wrap; }
+.walk-notes summary { font-weight: 600; }
+.walk-notes div { max-height: 40vh; overflow-y: auto; }
+.walk-notes p { max-height: none; }
 .field-notes button[aria-pressed=true] { color: #fff; background: var(--ink); }
 
 /* pointing at the map */

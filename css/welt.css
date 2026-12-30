@@ -24,6 +24,7 @@ body.world { overflow: hidden; background: #cfe3ec; height: 100vh; height: 100dv
 .mk.spot .ic { background: #fff; color: var(--ring); border-color: var(--ring); }
 .mk.stop::before { content: attr(data-n); position: absolute; left: -5px; top: -6px; z-index: 1; min-width: 19px; height: 19px; padding: 0 3px; border-radius: 2px; background: var(--trail); color: #fff; font-size: 12.5px; font-weight: 700; line-height: 19px; text-align: center; }
 .mk.seen .ic::after { content: ""; position: absolute; right: -4px; bottom: -3px; width: 15px; height: 15px; border-radius: 50%; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M4 7.7l2.4 2.4L11 5.4'/%3E%3C/svg%3E"); }
+.mk[data-v]::after { content: attr(data-v); position: absolute; left: 41px; top: 7px; padding: 1px 6px; border: 1.5px solid var(--ink); border-radius: 2px; background: #fff; color: var(--ink); font-size: .8rem; font-weight: 700; white-space: nowrap; }
 .mk.origin .ic { background: var(--ink); }
 .mk.origin .lb { background: var(--ink); color: #fff; }
 body.talking #markers { opacity: .3; }
@@ -143,6 +144,17 @@ body.intro :is(#head, #side, #toolbar, #mini, #hint, #horizon, #scrubber) { opac
 #card .todo li { padding: 7px 0; border-top: 1px solid var(--line); }
 #card .todo-more summary { font-size: .92rem; padding: 7px 0; border-top: 1px solid var(--line); }
 #card .todo-more .todo { margin: 0; }
+#card { scroll-padding-bottom: 80px; }
+#card .mine { border-top: 1px solid var(--line); margin-top: 10px; padding: 8px 0; }
+#card .mine + .todo { margin-top: 0; }
+#card .todo ~ .mine { margin-top: 0; }
+#card .mine p { margin: 0 0 6px; }
+#card .mine summary { font-size: .92rem; font-weight: 600; }
+#card .mine .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; align-items: end; }
+#card .mine label { display: block; margin: 9px 0 0; font-size: .88rem; }
+#card .mine input { padding: 7px 10px; font-size: 1rem; }
+#card .mine .small { margin: 8px 0; }
+#card .mine .row { gap: 6px 18px; }
 #card .ask { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; }
 #card .src { color: var(--soft); font-size: .82rem; }
 #card .src a { color: inherit; }

@@ -7,6 +7,7 @@ import {GROUPS} from './gruppen.js';
 import {flowFor, questionsFor, minutesFor, factsFor, wording, isYoung} from './questions.js';
 import {loadGemeinden} from './orte.js';
 import {townPicker, placeLinks} from './ortswahl.js';
+import {notesAround, forAnswer, inWords, day} from './messwerte.js';
 
 let pupil = null, server = null, download = null;
 const loadStore = async () => {
@@ -240,7 +241,7 @@ function station(step) {
 
 // The choice belongs to the draft. Only pins explicitly attached to a
 // written answer cross over to the teacher, never a browsing history.
-const samePoint = (a, b) => a && b && a.x === b.x && a.z === b.z;
+const samePoint = (a, b) => a && b && Math.hypot(a.x - b.x, a.z - b.z) < 1;
 async function discover(box) {
   if (!box) return;
   try {
@@ -292,16 +293,26 @@ function fieldNotes(q, canPin) {
   return {html, points};
 }
 
+// What was measured on the walk, if this is the device it was typed in on.
+// Nothing of it goes into an answer unless the pupil takes it over.
+const ABOUT_PLACES = new Set(['love', 'bother', 'climate', 'strategy', 'nature']);
+function walkNotes(q) {
+  const place = cls.place, list = place?.realMap && (q.age || ABOUT_PLACES.has(q.id)) ? notesAround(place) : [];
+  if (!list.length) return {html: '', list};
+  const row = (e, i) => `<p><b>${esc(e.n)}</b> (${esc(day(e))}): ${esc(inWords(e))} <button type="button" class="btn small sec" data-take="${i}">${esc(t('kTake'))}</button></p>`;
+  return {list, html: `<details class="field-notes walk-notes" ${q.age ? '' : 'open'}><summary>${esc(t('kWalkNotes'))}</summary><div>${list.map(row).join('')}</div></details>`};
+}
+
 let stopMic = () => {};
 function ask(step) {
   const raw = step.q, q = wording(raw, isYoung(cls)), i = flow.indexOf(step), qs = flow.filter(s => s.q), nr = qs.indexOf(step) + 1;
   const sparks = pick(q.sparks), canPin = raw.pin && cls.place?.realMap, canSpeak = cls.dictation && SpeechRec && isSecureContext;
-  const notes = fieldNotes(q, canPin);
+  const notes = fieldNotes(q, canPin), walked = walkNotes(q);
   view.innerHTML = `${way(step)}
     <p class="muted">${face(state.nick)}${esc(t('question', {n: nr, total: qs.length}))}</p>
     <h1 class="qtext" id="qtext" tabindex="-1">${esc(pick(q.q))}</h1>
     ${q.help ? `<p class="muted" id="qhelp">${esc(pick(q.help))}</p>` : ''}
-    ${notes.html}
+    ${notes.html}${walked.html}
     <textarea class="answer" id="answer" aria-labelledby="qtext" ${q.help ? 'aria-describedby="qhelp"' : ''} placeholder="${esc(t('writeHere'))}" maxlength="2000">${esc(state.answers[q.id] || '')}</textarea>
     <div class="row tools">
       ${canPin ? `<button type="button" class="mic" id="pin">${sign('pin')}<span>${esc(t('kPin'))}</span></button>` : ''}
@@ -323,6 +334,7 @@ function ask(step) {
       button.setAttribute('aria-pressed', on);
       button.querySelector('span').textContent = t(on ? 'kPinRemove' : 'kUseSpot');
     });
+    view.querySelectorAll('[data-take]').forEach(b => { const on = ta.value.includes(forAnswer(walked.list[b.dataset.take])); b.disabled = on; b.textContent = t(on ? 'kTaken' : 'kTake'); });
     next.textContent = t(has ? 'next' : 'skip'); next.classList.toggle('sec', !has);
     view.querySelector('#pinned').innerHTML = s ? `${esc(t('kPinHere', {n: s.n || t('kPinSpot')}))}${has ? '' : ` <b>${esc(t('kPinWrite'))}</b>`}` : '';
   };
@@ -336,6 +348,12 @@ function ask(step) {
     if (samePoint(state.spots[q.id], point)) delete state.spots[q.id];
     else state.spots[q.id] = {...point};
     save(); paint();
+  });
+  view.querySelectorAll('[data-take]').forEach(b => b.onclick = () => {
+    const e = walked.list[b.dataset.take], v = ta.value.trim(), more = [v, forAnswer(e)].filter(Boolean).join(v.includes('\n') ? '\n' : ' ');
+    if (more.length > ta.maxLength) return;
+    ta.value = more; if (canPin && !state.spots[q.id]) state.spots[q.id] = {x: e.x, z: e.z, n: e.n};
+    keep();
   });
   view.querySelector('#pin')?.addEventListener('click', () => pointAt(raw, paint));
   const mic = view.querySelector('#mic');
