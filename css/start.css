@@ -9,7 +9,7 @@
 .town-find .muni-ac { top: 5rem; }
 .town-find p { margin: 8px 0 0; }
 .compare { margin: 26px 0 0; }
-.compare .views { position: relative; aspect-ratio: 1680 / 760; container-type: size; overflow: hidden; border: 1px solid #7d8a8c; border-radius: 4px; background: #cfe0e6; --cut: 50%; }
+.compare .views { position: relative; aspect-ratio: 1680 / 760; container-type: size; overflow: hidden; border: 1px solid #7d8a8c; border-radius: 4px; background: #cfe0e6; --cut: 34%; }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .compare img + img { clip-path: inset(0 0 0 var(--cut)); }
 .compare b { position: absolute; left: 10px; top: 10px; background: #fff; border-radius: 2px; padding: 2px 9px; font-weight: 600; pointer-events: none; }
@@ -37,4 +37,5 @@
   .landing .wrap { max-width: 640px; }
   .welcome, .columns { grid-template-columns: minmax(0, 1fr); }
   .compare .views { aspect-ratio: 4 / 3; }
+  .compare img { object-position: 72% 50%; }
 }
