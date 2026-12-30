@@ -10,6 +10,8 @@
 // Local coordinates: metres from the school, x to the east, z to the south
 // (three.js: y is up). Projection: ETRS89 / UTM 32N (EPSG:25832).
 
+import {packHeights, goodHeights} from './hoehen.js';
+
 export const SITE_HALF = 1600;   // the detailed square reaches this far from the school
 export const WCS = 'https://geoservices9.civis.bz.it/geoserver/ows';
 export const WMS = 'https://geoservices.buergernetz.bz.it/mapproxy/ows';
@@ -301,6 +303,7 @@ export function buildSite({E, N, osm, dtm, dsm, half = SITE_HALF, school = null}
         const r = {p, c};
         if (t.name) r.n = shortName(t.name); else if (t.ref && (c === 'motorway' || c === 'trunk')) r.n = t.ref;
         if (t.bridge && t.bridge !== 'no') r.b = 1;
+        if (t.highway === 'steps') r.s = 1;
         if (t.layer) r.l = +t.layer || 0;
         site.roads.push(r);
       }
@@ -337,6 +340,8 @@ export function buildSite({E, N, osm, dtm, dsm, half = SITE_HALF, school = null}
   // the biggest areas first, so smaller ones are drawn over them
   site.areas.sort((a, b) => b.m2 - a.m2);
 
+  // the ground, for walks that avoid climbs
+  if (dtm) { const hm = packHeights((x, z) => heightAt(dtm, E + x, N - z), half); if (hm) site.hm = hm; }
   // real heights from surface minus terrain
   if (dtm && dsm) {
     site.e0 = r1(heightAt(dtm, E, N));
@@ -465,7 +470,7 @@ export function packSite(raw, {sc = 4, areaTol = 1.0} = {}) {
       b.lv || 0, b.ht ? Math.round(b.ht * 10) : 0,
       b.n || 0, b.holes ? b.holes.map(h => encDelta(h, true, sc)) : 0,
     ], 2)),
-    roads: site.roads.map(r => trim([encDelta(r.p, false, sc), intern(r.c), intern(r.n), r.b ? 1 : 0], 2)),
+    roads: site.roads.map(r => trim([encDelta(r.p, false, sc), intern(r.c), intern(r.n), r.b ? 1 : 0, r.s ? 1 : 0], 2)),
     rails: (site.rails || []).map(r => trim([encDelta(r.p, false, sc), intern(r.k), r.b ? 1 : 0], 2)),
     waterways: (site.waterways || []).map(w => trim([encDelta(w.p, false, sc), intern(w.k), intern(w.n)], 2)),
     water: (site.water || []).map(w => trim([w.rings.map(r => encDelta(r, true, sc)), intern(w.n)], 1)),
@@ -499,6 +504,7 @@ export function unpackSite(site) {
         const o = {p: decDelta(r[0], sc), c: str(r[1]) || 'minor'};
         if (r[2]) o.n = str(r[2]);
         if (r[3]) o.b = 1;
+        if (r[4]) o.s = 1;
         return o;
       }),
       rails: (site.rails || []).map(r => {
@@ -562,6 +568,7 @@ export function moveSite(raw, E, N, school = null) {
     water: areas(site.water), areas: areas(site.areas), quarters: spots(site.quarters),
     pois: spots(site.pois).map(({b, ...p}) => index.has(b) ? {...p, b: index.get(b)} : p),
     ...(site.spots ? {spots: spots(site.spots)} : {}),
+    ...(site.hm ? {hm: {...site.hm, x: site.hm.x + dx, z: site.hm.z + dz}} : {}),
     school: school || Math.hypot(dx, dz) >= 1 ? {n: school, x: 0, z: 0} : site.school};
 }
 
@@ -694,6 +701,7 @@ export function checkSite(raw) {
   const nums = a => Array.isArray(a) && a.every(Number.isFinite);
   if (!s.buildings.every(b => nums(b.p))) return 'Karte: Gebäude kaputt';
   if (!s.roads.every(r => nums(r.p) && typeof r.c === 'string')) return 'Karte: Straßen kaputt';
+  if (s.hm !== undefined && !goodHeights(s.hm)) return 'Karte: Höhen kaputt';
   if (!s.areas.every(a => Array.isArray(a.rings) && a.rings.every(nums))) return 'Karte: Flächen kaputt';
   if (s.spots !== undefined && !(Array.isArray(s.spots) && s.spots.length <= 40 && s.spots.every(o => o && ['s', 'o'].includes(o.l) && nums([o.x, o.z]) && [o.k, o.n, o.it ?? '', o.sp ?? '', o.d ?? '', o.l ?? ''].every(v => typeof v === 'string' && v.length <= 80) && [o.y ?? 0, o.u ?? 0].every(Number.isFinite)))) return 'Karte: besondere Orte kaputt';
   for (const k of lists) for (const o of s[k]) if (o && typeof o === 'object' && 'n' in o && (typeof o.n !== 'string' || o.n.length > 80)) return 'Karte: Name zu lang';

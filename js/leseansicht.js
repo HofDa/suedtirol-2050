@@ -1,7 +1,7 @@
 // A classroom can still investigate its own place on a device without WebGL.
 // Use the same points and street graph as the 3D walk and the printed sheets.
 import {t, lang, langSwitch, pick} from './texts.js';
-import {x, kindOf, tasksFor, spotName} from './aufgaben.js';
+import {x, kindOf, tasksFor, spotName, walkInfo} from './aufgaben.js';
 import {walkMap} from './arbeitsblatt.js';
 import {walkFor} from './runde.js';
 import {sourcesHtml} from './quellen.js';
@@ -39,10 +39,10 @@ export function readTown({site, plan, name, links, example, today, sketch, noMap
       </nav>
       ${now ? `
         <section class="sheet walk" style="margin-top:18px">
-          ${walk ? `<h2>${esc(x('walkTitle', {o: name}))}</h2><p>${esc(x('walkInfo', {n: marked.length, k: (walk.length / 1000).toLocaleString(lang, {maximumFractionDigits: 1}), m: walk.minutes}))}</p>
+          ${walk ? `<h2>${esc(x('walkTitle', {o: name}))}</h2><p>${esc(walkInfo(walk))}</p>
             <p class="note">${esc(x('walkCheck'))}</p>${walkMap(site, walk)}` : ''}
           <h2>${esc(x('spots'))}</h2>
-          ${order.map((i, j) => { const s = spots[i], {two, ask} = tasksFor(spots, i);
+          ${order.map((i, j) => { const s = spots[i], {two, ask} = tasksFor(spots, i, marked);
             return `<details id="spot${i}" ${seen.has('spot' + i) ? 'open' : ''}><summary>${j < marked.length ? j + 1 + '. ' : ''}${esc(spotName(s))} <small>${esc(pick(kindOf(s).name))}</small></summary>
             ${two.map(([sub, task]) => `<p><b>${esc(pick(sub))}</b> ${esc(pick(task))}</p>`).join('')}
             <p class="note">${esc(pick(ask))}</p></details>`;

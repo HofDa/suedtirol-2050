@@ -3,13 +3,12 @@
 // they saw into something for 2050. Vector map, so it prints sharp.
 import {officialPage} from './entdecken.js';
 import {walksFor} from './runde.js';
-import {walkStart, kindOf, spotName, speciesName, dating, tasksFor, toCompare, LIVED_IN, X, x} from './aufgaben.js';
+import {walkStart, kindOf, spotName, speciesName, dating, tasksFor, toCompare, LIVED_IN, X, x, walkInfo} from './aufgaben.js';
 import {pick, lang, t} from './texts.js';
 
 const T = (de, it, en) => ({de, it, en});
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const p = o => esc(pick(o));
-const km = m => (m / 1000).toLocaleString(lang, {minimumFractionDigits: 1, maximumFractionDigits: 1});
 const lines = n => '<div class="line"></div>'.repeat(n);
 
 export const RUNDE = {
@@ -124,10 +123,10 @@ export function walkSheet(place, next = 'unterricht.html?blatt=strategie', short
   const boxes = `<div class="measure">${VERGLEICH.boxes.map(b => `<span>${p(b)}</span>`).join('')}</div>`, pair = list.filter(i => toCompare(spots[i])).length === 2;
   return `<div class="top-line"><span>${esc(x('walkTitle', {o: name || '…'}))}</span><span>${p(RUNDE.group)} ____________ ${p(RUNDE.date)} ________</span></div>
     ${route ? `<div class="teacher"><b>${p(RUNDE.teacher)}</b> ${p(RUNDE.check)}</div>` : ''}${go}
-    ${choice}${route ? `<p><b>${esc(x('walkInfo', {n: route.stops.length, k: km(route.length), m: route.minutes}))}</b></p>${walkMap(site, route)}<ol class="legend">${list.map(i => `<li>${esc(spotName(spots[i]))} <small>${p(kindOf(spots[i]).name)}</small></li>`).join('')}</ol>` : `<p>${esc(x('walkNone'))}</p>`}
+    ${choice}${route ? `<p><b>${esc(walkInfo(route))}</b></p>${walkMap(site, route)}<ol class="legend">${list.map(i => `<li>${esc(spotName(spots[i]))} <small>${p(kindOf(spots[i]).name)}</small></li>`).join('')}</ol>` : `<p>${esc(x('walkNone'))}</p>`}
     <p class="small-print">${p(RUNDE.rules)}</p>
     <p>${p(RUNDE.missing)}</p>
-    ${list.map((i, n) => { const s = spots[i], {two, more, ask} = tasksFor(spots, i);
+    ${list.map((i, n) => { const s = spots[i], {two, more, ask} = tasksFor(spots, i, route?.stops);
       return `<div class="stop"><h3><i>${n + 1}</i> ${esc(spotName(s))} <small>${about(s)}</small></h3>${LIVED_IN.has(s.k) ? `<p class="small-print">${esc(x('lived'))}</p>` : ''}
         ${toCompare(s) ? `${[...two, ...more].map(([subject, what]) => `<p><b class="subj">${p(subject)}</b> ${p(what)}</p>`).join('')}${boxes}<p class="small-print">${i === list.find(j => toCompare(spots[j])) ? p(VERGLEICH.how) + ' ' : ''}${esc(x('safe'))}</p>` : two.map(([subject, what]) => `<p><b class="subj">${p(subject)}</b> ${p(what)}</p>${lines(2)}`).join('')}<p class="ask"><b>${esc(x('ask'))}</b> ${p(ask)}</p>${lines(2)}</div>`; }).join('')}
     ${pair ? `<div class="stop versus"><h3>${p(VERGLEICH.title)}</h3><p>${p(VERGLEICH.gap)} <small>${p(VERGLEICH.type)}</small></p>${VERGLEICH.asks.map(q => `<p>${p(q)}</p>${lines(2)}`).join('')}</div>` : ''}

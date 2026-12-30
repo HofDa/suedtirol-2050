@@ -165,10 +165,31 @@ const MEASURE = [
 TASKS.hot = {do: MEASURE, ask: T('Was müsste sich hier ändern, damit man auch an heißen Tagen gern bleibt?', 'Che cosa dovrebbe cambiare qui perché ci si stia volentieri anche nelle giornate calde?', 'What would have to change here so that people like to stay even on hot days?')};
 TASKS.cool = {do: MEASURE, ask: T('Was hält diesen Ort kühl? Was braucht er, damit das 2050 noch so ist?', 'Che cosa mantiene fresco questo luogo? Di che cosa ha bisogno per restarlo anche nel 2050?', 'What keeps this place cool? What does it need so that this is still true in 2050?')};
 export const toCompare = s => s.k === 'hot' || s.k === 'cool';
-// two tasks for each place; two churches do not get the same ones
-export function tasksFor(spots, i) {
-  const fam = FAMILY[spots[i].k], {do: all, ask} = TASKS[fam] || TASKS.house, nth = spots.slice(0, i).filter(s => FAMILY[s.k] === fam).length, n = all.length;
-  const first = nth * 2 % n, two = [all[first], all[(first + 1) % n]];
+// for a second or third church, when its own tasks have all been given on this walk
+const like = o => [SPR, T('Vergleicht mit der Station „{o}“: Was ist gleich, was ist anders? Sucht für einen Unterschied den Grund.', 'Confrontate con la tappa «{o}»: che cosa è uguale, che cosa è diverso? Cercate il motivo di una differenza.', 'Compare with the stop “{o}”: what is the same, what is different? Find the reason for one difference.')].map((q, i) => i ? Object.fromEntries(Object.entries(q).map(([l, text]) => [l, text.replace('{o}', spotName(o, l))])) : q);
+export const ANYWHERE = [
+  [KUN, T('Schließt eine Minute lang die Augen. Was hört ihr? Zeichnet die Geräusche als Karte, mit euch in der Mitte.', 'Chiudete gli occhi per un minuto. Che cosa sentite? Disegnate i suoni come una mappa, con voi al centro.', 'Close your eyes for a minute. What do you hear? Draw the sounds as a map with yourselves in the middle.')],
+  [BIO, T('Wie viele verschiedene Pflanzen wachsen hier zwischen Stein und Asphalt? Zählt sie, ohne sie abzureißen.', 'Quante piante diverse crescono qui tra pietra e asfalto? Contatele senza strapparle.', 'How many different plants grow here between stone and asphalt? Count them without picking them.')],
+  [MAT, T('Wer kommt in fünf Minuten vorbei: zu Fuß, mit dem Rad, mit dem Auto? Zählt vom sicheren Rand aus und zeichnet ein Diagramm.', 'Chi passa in cinque minuti: a piedi, in bici, in auto? Contate da un punto sicuro e disegnate un grafico.', 'Who passes in five minutes: on foot, by bike, by car? Count from a safe spot and draw a chart.')],
+  [GEM, T('Könnte jemand mit Rollstuhl oder Kinderwagen hierher kommen? Sucht, was im Weg ist.', 'Qualcuno in sedia a rotelle o con un passeggino potrebbe arrivare qui? Cercate gli ostacoli.', 'Could someone with a wheelchair or a pram get here? Look for what is in the way.')],
+];
+// Two tasks for each place. stops: the places of the walk in order; along a walk no
+// task comes twice, only the hot and the cool place share theirs.
+export function tasksFor(spots, i, stops = null) {
+  const fam = FAMILY[spots[i].k], {do: all, ask} = TASKS[fam] || TASKS.house;
+  let two;
+  if (stops?.includes(i) && !toCompare(spots[i])) {
+    const used = new Set();
+    for (const k of stops) {
+      if (toCompare(spots[k])) continue; const its = TASKS[FAMILY[spots[k].k]] || TASKS.house, twin = stops.slice(0, stops.indexOf(k)).find(o => (TASKS[FAMILY[spots[o].k]] || TASKS.house) === its);
+      two = its.do.filter(q => !used.has(q)).slice(0, 2);
+      if (two.length < 2 && twin !== undefined && !used.has(like)) { two.push(like(spots[twin])); used.add(like); }
+      for (const q of ANYWHERE) if (two.length < 2 && !used.has(q)) two.push(q);
+      for (const q of two) used.add(q); if (k === i) break;
+    }
+  } else {
+    const nth = spots.slice(0, i).filter(s => FAMILY[s.k] === fam).length, n = all.length, first = nth * 2 % n; two = [all[first], all[(first + 1) % n]];
+  }
   return {two, more: all.filter(q => !two.includes(q)), ask};
 }
 
@@ -213,7 +234,7 @@ export const X = {
   short: T('Kurz, {m} min', 'Breve, {m} min', 'Short, {m} min'), long: T('Lang, {m} min', 'Lungo, {m} min', 'Long, {m} min'), which: T('Länge der Runde', 'Lunghezza del giro', 'Length of the walk'),
   walkCheck: T('Der Weg kommt vom Computer. Geht ihn als Lehrperson vorher ab: Verkehr, Steigung, private Wege.', 'Il percorso è calcolato dal computer. L’insegnante lo percorra prima: traffico, pendenza, strade private.', 'The route comes from the computer. Teachers, please walk it first: traffic, slopes, private paths.'),
   walkNone: T('Von hier aus konnte keine Runde berechnet werden. Sucht euch ein oder zwei Orte aus.', 'Da qui non è stato possibile calcolare un giro. Scegliete uno o due luoghi.', 'We could not find a circular walk from here. Pick one or two places to explore.'),
-  more: T('Mehr Aufgaben', 'Altri compiti', 'More tasks'), start: T('Runde ansehen', 'Guarda il giro', 'See the walk'), end: T('Runde beenden', 'Termina il giro', 'End the walk'), sheet: T('Arbeitsblatt', 'Scheda', 'Worksheet'), stop: T('Station {i} von {n}', 'Tappa {i} di {n}', 'Stop {i} of {n}'), away: T('{m} m Luftlinie von der Schule', '{m} m in linea d’aria dalla scuola', '{m} m in a straight line from the school'), awayStart: T('{m} m Luftlinie vom Start', '{m} m in linea d’aria dalla partenza', '{m} m in a straight line from the start'), up: T('{h} m bergauf', '{h} m in salita', '{h} m uphill'),
+  more: T('Mehr Aufgaben', 'Altri compiti', 'More tasks'), start: T('Runde ansehen', 'Guarda il giro', 'See the walk'), end: T('Runde beenden', 'Termina il giro', 'End the walk'), sheet: T('Arbeitsblatt', 'Scheda', 'Worksheet'), stop: T('Station {i} von {n}', 'Tappa {i} di {n}', 'Stop {i} of {n}'), away: T('{m} m Luftlinie von der Schule', '{m} m in linea d’aria dalla scuola', '{m} m in a straight line from the school'), awayStart: T('{m} m Luftlinie vom Start', '{m} m in linea d’aria dalla partenza', '{m} m in a straight line from the start'), up: T('{h} m bergauf', '{h} m in salita', '{h} m uphill'), stairs: T('mit Treppen', 'con scale', 'with stairs'),
   here: T('Wir waren hier', 'Ci siamo stati', 'We were here'), wasHere: T('Wir waren hier', 'Ci siamo stati', 'We were here'), tasks: T('Aufgaben', 'Compiti', 'Tasks'), ask: T('Und 2050?', 'E nel 2050?', 'And in 2050?'),
   page: T('Amtliche Seite', 'Pagina ufficiale', 'Official page'), lived: T('Bitte nur von außen ansehen, hier wohnen oder arbeiten Menschen.', 'Guardate solo da fuori: qui vivono o lavorano persone.', 'Please look from the outside only, people live or work here.'),
   from: {s: T('Quelle: Autonome Provinz Bozen – Südtirol', 'Fonte: Provincia autonoma di Bolzano – Alto Adige', 'Source: Autonomous Province of Bolzano – South Tyrol'), o: T('Quelle: OpenStreetMap', 'Fonte: OpenStreetMap', 'Source: OpenStreetMap')},
@@ -231,3 +252,5 @@ export const X = {
   strategies: T('Unsere Strategien', 'Le nostre strategie', 'Our strategies'), strategy: T('Strategie', 'Strategia', 'Strategy'), problem: T('Was macht dem Ort zu schaffen?', 'Che cosa mette in difficoltà il luogo?', 'What troubles this place?'), example: T('Beispiel', 'Esempio', 'Example'), today: T('So ist es heute', 'Com’è oggi', 'What it is today'),
 };
 export const x = (key, vars) => { let s = pick(X[key]); if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v); return s; };
+// '7 Stationen, 1,9 km, ungefähr 100 Minuten mit Aufgaben, 60 m bergauf, mit Treppen'
+export const walkInfo = r => [x('walkInfo', {n: r.stops.length, k: (r.length / 1000).toLocaleString(lang, {minimumFractionDigits: 1, maximumFractionDigits: 1}), m: r.minutes}), r.up ? x('up', {h: r.up}) : '', r.stairs > 3 ? x('stairs') : ''].filter(Boolean).join(', ');

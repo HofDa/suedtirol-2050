@@ -6,7 +6,7 @@
 // of the places before them stay the same:
 //   {k: 'hot' | 'cool', a: what it is, n: name, it: Italian name, r: street or water, x, z, l: 'o'}
 import {inRings, ringCentroid} from './geo.js';
-import {network, join, pathsFrom} from './wegenetz.js';
+import {network, join, pathsFrom, effort, trouble} from './wegenetz.js';
 
 const T = (de, it, en) => ({de, it, en});
 export const PLACE = {
@@ -18,6 +18,7 @@ export const PLACE = {
 export const placeName = (s, l) => { const what = PLACE[s.a]?.[l] || ''; return s.own || !what ? s.n : s.r ? `${what} (${s.r})` : what; };
 
 const REACH = 900, APART = 60, CELL = 60, STEP = 42; // metres; STEP: how far from a quiet way a place may lie
+const SHORT = 1400; // a pair within this distance fits into the walk of 45 minutes
 const QUIET = new Set(['pedestrian', 'foot', 'living', 'residential', 'track', 'cycle', 'service', 'minor']);
 // what belongs to guests, customers, the fire service or a works is no place for a class
 const PRIVATE = /hotel|gasthof|gasthaus|garni|residence|albergo|pension|camping|privat|kunden|clienti|friedhof|cimitero|speicher|stausee|becken|bacino|serbatoio|kläranlage|depuratore|feuerwehr|vigili|mpreis|spar\b|lidl|aldi\b|coop\b|conad|eurospin|poli\b|supermarkt|supermercato|market\b/i;
@@ -96,7 +97,7 @@ export function comparePlaces(site) {
     if (home.cost[h.i] === Infinity) continue; const from = pathsFrom(g, h.i, 1500);
     for (const c of cool) {
       if (home.cost[c.i] === Infinity || from.cost[c.i] === Infinity || far(h.x - c.x, h.z - c.z) < APART) continue;
-      const v = h.w * c.w / (1 + ((home.len[h.i] + from.len[c.i] + home.len[c.i]) / 800) ** 2); if (v > most) { most = v; pair = [h, c]; }
+      const v = h.w * c.w / (1 + ((trouble(home, h.i) + trouble(from, c.i) + trouble(home, c.i)) / 900) ** 2) * (effort(home, h.i) + effort(from, c.i) + effort(home, c.i) <= SHORT ? 1 : .5); if (v > most) { most = v; pair = [h, c]; }
     }
   }
   if (!pair) return []; // one alone cannot be compared
