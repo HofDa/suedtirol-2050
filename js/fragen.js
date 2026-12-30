@@ -87,6 +87,7 @@ function start() {
   });
   // one view, today and 2050: the line between them can be dragged
   const cut = view.querySelector('#cut'), slide = () => cut.parentElement.style.setProperty('--cut', cut.value + 'cqw');
+  if (matchMedia('(max-width: 860px)').matches) cut.value = 24; // the phone shows less of the picture
   cut.setAttribute('aria-label', t('homeCompare')); cut.oninput = slide; slide(); sweep(cut);
   const shared = view.querySelector('#classWorlds');
   fetch('welten/index.json').then(r => r.ok ? r.json() : []).then(list => {

@@ -228,6 +228,72 @@ function dome(k, shell, trees, H, x, z, r, seed) {
   for (let i = 0; i < 9; i++) { const a = i * 2.4, q = r * .72 * Math.sqrt(i / 9); trees.push({x: x + cos(a) * q, z: z + sin(a) * q, y: y + r * .12, kind: 'leaf', s: r / 26 * (.8 + R() * .5), color: LEAF[i % 5]}); }
 }
 
+// ---------- houses that are not built but grown ----------
+const BARK = ['#9b6a43', '#b47f52', '#87583a'], ROOM = ['#fff4de', '#f8e3bd', '#fbead0'];
+// a living stem through points [[x, y, z], …], thick at the foot and thin at the end
+function limb(k, pts, r0, r1, color, steps = 26, seg = 9) {
+  const P = new THREE.CatmullRomCurve3(pts.map(p => V(...p)), false, 'centripetal').getSpacedPoints(steps), rows = []; let u = V(1, 0, 0);
+  P.forEach((p, i) => {
+    const d = V().subVectors(P[min(steps, i + 1)], P[max(0, i - 1)]).normalize(); u = u.clone().addScaledVector(d, -u.dot(d)); if (u.lengthSq() < .01) u = V(0, 0, 1).addScaledVector(d, -d.z); u.normalize();
+    const w = V().crossVectors(d, u), q = mix(r0, r1, (i / steps) ** .8); rows.push(Array.from({length: seg}, (_, j) => { const a = j / seg * TAU; return p.clone().addScaledVector(u, cos(a) * q).addScaledVector(w, sin(a) * q); }));
+  });
+  const skin = new Skin(); for (let i = 0; i < steps; i++) { const c = P[i]; skin.band(rows[i], rows[i + 1], m => V(m.x - c.x, m.y - (P[i].y + P[i + 1].y) / 2, m.z - c.z), true); }
+  skin.fan(P[steps], rows[steps], V().subVectors(P[steps], P[steps - 1])); skin.to(k, color, KIND.plain, 70);
+}
+// one window that runs round a curved wall: rad(v) is the wall's radius at height v
+function panorama(k, c, rad, v0, v1, a0, half, frame, seed = 0) {
+  const n = 14, m = 5, at = (i, j, o = 0) => { const a = a0 + (i / n * 2 - 1) * half, v = mix(v0, v1, j / m); return V(c.x + cos(a) * (rad(v) + o), c.y + v, c.z + sin(a) * (rad(v) + o)); }, out = q => V(q.x - c.x, 0, q.z - c.z), dark = new Skin(), pale = new Skin();
+  for (let i = 0; i < n; i++) (((i + seed) / 2 | 0) % 3 ? dark : pale).band(Array.from({length: m + 1}, (_, j) => at(i, j, frame * .5)), Array.from({length: m + 1}, (_, j) => at(i + 1, j, frame * .5)), out);
+  dark.to(k, '#45b3c1', KIND.plain, 60); pale.to(k, '#c4f0ec', KIND.plain, 60);
+  const row = j => Array.from({length: n + 1}, (_, i) => at(i, j, frame * .4).toArray()), col = i => Array.from({length: m + 1}, (_, j) => at(i, j, frame * .4).toArray());
+  for (const q of [row(0), row(m)]) limb(k, q, frame, frame, BARK[1], 22, 7); for (const i of [0, n]) limb(k, col(i), frame, frame, BARK[1], 8, 7); for (const i of [4, 7, 10]) limb(k, col(i), frame * .45, frame * .45, SHELL, 8, 6);
+}
+// `cam` is the angle towards the viewer; rooms and balconies turn that way
+function grownHouse(k, trees, H, x, z, {s = 1, seed = 1, cam = 0}) {
+  const R = rnd(seed * 7127 + 19), y0 = H(x, z) - .4, at = (a, r, h) => [x + cos(a) * r * s, y0 + h * s, z + sin(a) * r * s], tw = seed % 2 ? 1 : -1, n = 8;
+  // the living frame: stems rise from the roots, wind round the rooms and open into the crown
+  for (let i = 0; i < n; i++) {
+    const a = i / n * TAU + R() * .2, t = h => a + tw * h * .062, out = 5.4 + R() * 1.4;
+    limb(k, [[0, out + 1.6], [.7, out - .6], [3, 2.9], [6, 2.7], [9.5, 4.5], [13.5, 4.9], [17.5, 3.6], [20.5, 2.3], [23, 3.2], [26, 6 + R() * 2]].map(([h, q]) => at(t(h), q, h)), .82 * s, .34 * s, BARK[i % 3], 34, 8);
+  }
+  k.as(KIND.plain, () => {
+    const L = (pts, c) => k.lathe(pts.map(([q, h]) => [q * s, h * s]), c, x, y0, z, 30);
+    L([[2.5, 0], [2.1, 3], [2, 7]], BARK[2]); L([[0, 5.6], [2.3, 6.2], [3.9, 8.8], [4.45, 12], [3.9, 15.2], [2.3, 18], [0, 18.8]], ROOM[seed % 2 ? 0 : 2]); L([[1.6, 17], [1.5, 22], [2.6, 25]], BARK[1]);
+  });
+  const wall = v => (v < 3.2 ? mix(3.9, 4.45, v / 3.2) : mix(4.45, 3.9, (v - 3.2) / 3.2)) * s, room = V(x, y0 + 8.8 * s, z), wallAt = v => wall(v / s);
+  panorama(k, room, wallAt, -.3 * s, 1.9 * s, cam - .1, 1.45, .2 * s, seed); panorama(k, room, wallAt, 3.7 * s, 5.9 * s, cam + .15, 1.45, .2 * s, seed + 1);
+  // balconies like bracket fungi
+  for (const [h, da, w] of [[7.2, -.35, 3.1], [11.3, .8, 2.7], [11.6, -1.05, 2.5], [16.4, .1, 2.2]]) {
+    const [X, Y, Z] = at(cam + da, 4.6 - max(0, h - 13) * .3, h);
+    k.as(KIND.plain, () => { k.lathe([[0, -.95 * s], [w * .55 * s, -.6 * s], [w * s, .02 * s], [w * .97 * s, .26 * s], [0, .34 * s]], CORAL, X, Y, Z, 26); k.lathe([[0, -1 * s], [w * .55 * s, -.66 * s], [w * .96 * s, -.05 * s]], '#ffeccb', X, Y, Z, 26); });
+    const p = at(cam + da, 5.9 - max(0, h - 13) * .3, h + .34); k.in(p[0], p[2], PI / 2 - cam - da + (R() - .5), () => human(k, {shirt: [SUN, AQUA, '#ffffff', LILAC][R() * 4 | 0], h: R() * 80 | 0, kid: R() < .5, arms: R() < .5 ? 'wave' : 'down'}), p[1]);
+    for (let j = 0; j < 3; j++) { const e = at(cam + da + (j - 1) * .36, 4.7 + w * .72, h - .1); trail(k, ...e, (1.3 + R() * 1.6) * s, .42 * s, LEAF[R() * 5 | 0], j + seed); }
+  }
+  // rooms that hang in the branches like fruit
+  const pods = [];
+  for (const [i, [da, q, h, w]] of [[1.42, 10, 19.4, 3], [-1.4, 10.4, 15.6, 3.2], [-.42, 8.8, 21.6, 2.6], [.62, 9.4, 14.2, 2.5]].entries()) {
+    const a = cam + da + (R() - .5) * .3, c = at(a, q, h), top = at(a, q * .93, h + w * 1.35);
+    limb(k, [at(a - tw * .5, 2.6, h - 1), at(a - tw * .2, 4.8, h + w * 1.2), at(a, q * .72, h + w * 1.75), top], .62 * s, .26 * s, BARK[i % 3], 16, 8);
+    k.as(KIND.plain, () => { k.lathe([[0, -1.12], [.5, -.98], [.86, -.55], [1, 0], [.86, .5], [.5, .86], [0, 1.02]].map(([a, b]) => [a * w * s, b * w * s]), ROOM[(i + seed) % 3], ...c, 30); k.lathe([[1.0, -.06], [1.09, -.02], [1.0, .04]].map(([a, b]) => [a * w * s, (b - .42) * w * s]), CORAL, ...c, 30); });
+    for (let j = 0; j < 7; j++) { const b = j / 7 * TAU, e = [V(0, 1.22, 0), V(cos(b - .5) * .74, .74, sin(b - .5) * .74), V(cos(b) * 1.22, .2, sin(b) * 1.22), V(cos(b + .5) * .74, .74, sin(b + .5) * .74)].map(v => v.multiplyScalar(w * s).add(V(...c))), m = V(cos(b) * .78, .84, sin(b) * .78).multiplyScalar(w * s).add(V(...c)); new Skin().fan(m, e, UPW).to(k, j % 2 ? '#2f86a0' : LEAF[1], KIND.plain, 0); }
+    panorama(k, V(...c), v => w * s * Math.sqrt(max(.05, 1 - (v / (w * s)) ** 2)) * 1.01, -.3 * w * s, .3 * w * s, cam + (i % 2 ? .2 : -.2), 1.12, .075 * w * s, i + seed);
+    pods.push(V(...c));
+  }
+  // the crown is alive and keeps growing
+  for (let i = 0; i < 34; i++) { const a = i * 2.4, t = i / 34, q = 7.6 * Math.sqrt(t), [X, Y, Z] = at(a, q, 30.6 - t * 4.4 + R() * 1.6); k.lump((2.5 - t * .8 + R() * .5) * s, LEAF[[0, 1, 0, 2, 0, 1, 4, 0, 3][i % 9]], X, Y, Z, .84, i + seed, 3); }
+  for (let i = 0; i < 16; i++) { const h = 1 + R() * 20, a = R() * TAU; k.lump((.5 + R() * .5) * s, R() < .2 ? BLOOM[R() * 5 | 0] : LEAF[R() * 5 | 0], ...at(a, h < 5 ? 4.6 - h * .4 : 5, h), .8, i, 1); }
+  return {pods, at: (a, h, q = 5.2) => V(...at(a, q, h))};
+}
+// a bridge of living roots, plaited from both ends
+function rootBridge(k, a, b, sag = 2.4) {
+  const L = a.distanceTo(b), n = Math.round(L / 1.6), d = V().subVectors(b, a), u = V(-d.z, 0, d.x).normalize(), p = t => V().lerpVectors(a, b, t).add(V(0, -sag * 4 * t * (1 - t), 0)), T = Array.from({length: 13}, (_, i) => i / 12);
+  for (let j = 0; j < 4; j++) limb(k, T.map(t => { const w = t * L * .5 + j * TAU / 4; return p(t).addScaledVector(u, cos(w) * 1.15).add(V(0, sin(w) * .5 - .35, 0)).toArray(); }), .34, .34, BARK[j % 3], 40, 7);
+  for (const q of [-1, 1]) limb(k, T.map(t => p(t).addScaledVector(u, q * 1.5).add(V(0, 1.25 + abs(t - .5) * 1.4, 0)).toArray()), .2, .2, BARK[1], 30, 6);
+  k.as(KIND.plain, () => { for (let i = 0; i <= n; i++) { const c = p(i / n), t = i / n; k.box(2.3, .14, 1.25, i % 2 ? TIMBER : '#e4b27c', c.x, c.y + .12, c.z, Math.atan2(d.x, d.z)); for (const q of [-1, 1]) k.bar(c.x + u.x * q * 1.1, c.y, c.z + u.z * q * 1.1, c.x + u.x * q * 1.5, c.y + 1.25 + abs(t - .5) * 1.4, c.z + u.z * q * 1.5, .08, BARK[2], 5); } });
+  for (let i = 1; i < n; i += 2) { const c = p(i / n).addScaledVector(u, i % 4 === 1 ? 1.3 : -1.3); trail(k, c.x, c.y - .2, c.z, 1 + (i * 7 % 5) * .35, .36, LEAF[i % 5], i); }
+  for (const [t, c, kid] of [[.36, SUN, true], [.44, AQUA, false], [.68, CORAL, true]]) { const q = p(t); k.in(q.x, q.z, Math.atan2(d.x, d.z), () => human(k, {shirt: c, h: t * 90 | 0, kid, stride: .3}), q.y + .26); }
+}
+
 // ---------- the terrace in front: children look at what they came up with ----------
 function terrace(k, trees, eye, dir) {
   const ry = Math.atan2(-dir.x, -dir.z); // local -z looks into the picture, +x to the right
@@ -321,6 +387,12 @@ export function build(world) {
   boat(k, -6, 174, wl(-6, 174), -1.2, CORAL, .9); boat(k, 46, 158, wl(46, 158), 1.9, SUN, 1); boat(k, 122, 146, wl(122, 146), -1.4, AQUA, 1.1);
 
   for (const [x, z, r, s] of [[222, -556, 40, 1], [282, -520, 27, 2], [172, -590, 25, 3], [430, 330, 44, 4], [505, 372, 32, 5]]) dome(k, shell, trees, H, x, z, r, s);
+
+  // grown houses between the old ones: one group in the middle, one on the left, one by the path
+  const cam = (x, z) => Math.atan2(VIEW.z + VIEW.dz - z, VIEW.x + VIEW.dx - x), grow = (x, z, o) => Object.assign(grownHouse(k, trees, H, x, z, {cam: cam(x, z), ...o}), {x, z});
+  const link = (P, hp, Q, hq) => { const a = Math.atan2(Q.z - P.z, Q.x - P.x); rootBridge(k, P.at(a, hp), Q.at(a + PI, hq)); };
+  const g1 = grow(-90, 124, {s: 1.5, seed: 1}), g2 = grow(-66, 92, {s: 1.15, seed: 2}), g3 = grow(-2, 86, {s: 1.5, seed: 3}), g4 = grow(-24, 64, {s: 1.2, seed: 4}), g5 = grow(-133, 40, {s: 1.3, seed: 5}), g6 = grow(-103, 44, {s: 1.12, seed: 6});
+  link(g1, 11.5, g2, 14.2); link(g3, 11.5, g4, 14); link(g5, 11.5, g6, 13);
 
   const roofs = greenRoofs(k, trees, world, H, [-190, 330, -260, 330]);
   const eye = V(VIEW.x + VIEW.dx, H(VIEW.x, VIEW.z) + VIEW.dy, VIEW.z + VIEW.dz);

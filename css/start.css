@@ -37,6 +37,6 @@
 @media (max-width: 860px) {
   .landing .wrap { max-width: 640px; }
   .welcome, .columns { grid-template-columns: minmax(0, 1fr); }
-  .compare .views { aspect-ratio: 4 / 3; }
-  .compare img { object-position: 72% 50%; }
+  .compare .views { aspect-ratio: 4 / 3; --cut: 24cqw; } /* the same 24 is in js/fragen.js */
+  .compare img { object-position: 62% 50%; }
 }
