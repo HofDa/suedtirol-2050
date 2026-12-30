@@ -44,6 +44,31 @@ function useLang(l) {
   document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
 }
 
+// When the page opens, the line comes in from the right: first the place today, then 2050
+// opens up to where the slider rests. It runs once, and anyone who takes the slider stops it.
+let swept = false;
+function sweep(cut) {
+  if (swept || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = cut.parentElement, rest = Number(cut.value), hold = 700, run = 2200;
+  let at = 100, going = true;
+  const show = v => { at = v; box.style.setProperty('--cut', v + 'cqw'); };
+  const stop = () => { if (going) { going = false; swept = true; cut.value = at; } };
+  cut.value = 100; show(100);
+  for (const e of ['pointerdown', 'keydown', 'input']) cut.addEventListener(e, stop, {once: true});
+  const seen = new Promise(done => { const eye = new IntersectionObserver(l => { if (l.some(q => q.isIntersecting)) { eye.disconnect(); done(); } }, {threshold: .5}); eye.observe(box); });
+  Promise.all([seen, ...[...box.querySelectorAll('img')].map(i => i.decode().catch(() => {}))]).then(() => {
+    let t0 = 0;
+    const step = now => {
+      if (!going || !cut.isConnected) return;
+      swept = true; t0 ||= now;
+      const k = Math.min(1, Math.max(0, now - t0 - hold) / run), e = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+      show(100 + (rest - 100) * e);
+      if (k < 1) requestAnimationFrame(step); else stop();
+    };
+    requestAnimationFrame(step);
+  });
+}
+
 function start() {
   render = start;
   view.replaceChildren(document.getElementById('tpl-start').content.cloneNode(true));
@@ -61,8 +86,8 @@ function start() {
     field.form.onsubmit = e => { e.preventDefault(); location.href = 'suedtirol.html'; };
   });
   // one view, today and 2050: the line between them can be dragged
-  const cut = view.querySelector('#cut'), slide = () => cut.parentElement.style.setProperty('--cut', cut.value + '%');
-  cut.setAttribute('aria-label', t('homeCompare')); cut.oninput = slide; slide();
+  const cut = view.querySelector('#cut'), slide = () => cut.parentElement.style.setProperty('--cut', cut.value + 'cqw');
+  cut.setAttribute('aria-label', t('homeCompare')); cut.oninput = slide; slide(); sweep(cut);
   const shared = view.querySelector('#classWorlds');
   fetch('welten/index.json').then(r => r.ok ? r.json() : []).then(list => {
     if (!list.length || !shared.isConnected) return;

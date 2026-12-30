@@ -13,7 +13,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..'), out = resolve(process.argv[2] || join(root, 'img'));
 const {chromium} = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
-const site = 'https://ort.test/', tmp = mkdtempSync(join(out, '.titelbild-'));
+const views = {}, site = 'https://ort.test/', tmp = mkdtempSync(join(out, '.titelbild-'));
 // name, era, size of the finished picture, quality, field of view (the share image is less wide, so it needs
 // a larger one to show the same width); everything is drawn at double size
 const SHOTS = [['meran-heute.webp', 'today', 1680, 760, 82, 55], ['meran-2050.webp', 'future', 1680, 760, 82, 55], ['vorschau.jpg', 'future', 1200, 630, 86, 62.3]]
@@ -30,8 +30,14 @@ try {
   await page.addStyleTag({content: 'body > :not(#c) {visibility: hidden !important} #c {visibility: visible !important}'});
   for (const [name, era, w, h, quality, fov] of SHOTS) {
     await page.setViewportSize({width: w * 2, height: h * 2});
+    // the viewer sets its own lens when the window changes, so wait until it has done that
+    await page.waitForFunction(([W, H]) => innerWidth === W && innerHeight === H && Math.abs(window.zukunft.camera.aspect - W / H) < 1e-6, [w * 2, h * 2]);
+    await page.waitForTimeout(400);
     const info = await page.evaluate(async ([e, f]) => (await import('/tools/titelbild.js')).pose(window.zukunft, e, f), [era, fov]);
     await page.waitForTimeout(2500); // trees, shadows and the change of era settle
+    // both halves of the slider must show exactly the same view
+    const seen = await page.evaluate(() => { const {camera: c, controls} = window.zukunft; return [...c.position, ...controls.target, c.fov, c.aspect].map(n => n.toFixed(3)).join(' '); });
+    const key = `${w}x${h}`; if (!seen.includes(` ${fov.toFixed(3)} `) || (views[key] ??= seen) !== seen) throw Error(`${name}: the camera moved: ${seen} instead of ${views[key]}, lens ${fov}`);
     const raw = join(tmp, 'raw.png'); await page.screenshot({path: raw, timeout: 60000});
     execFileSync('magick', [raw, '-filter', 'Lanczos', '-resize', `${w}x${h}!`, '-strip', '-quality', String(quality), ...(name.endsWith('webp') ? ['-define', 'webp:method=6'] : []), join(out, name)]);
     console.log(name, era, JSON.stringify(info));
