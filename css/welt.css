@@ -196,6 +196,7 @@ body.building #c { cursor: crosshair; }
 #panel h2 { font-size: 1.15rem; margin: 26px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
 #panel h3 { font-size: 1rem; margin: 14px 0 4px; }
 #panel p { margin: 6px 0; }
+#panel .stops .now { bottom: -40px; margin: 0 0 10px; }
 .plain { margin: 0; padding: 0; list-style: none; }
 ol.plain { list-style: decimal; padding-left: 20px; }
 .plain > li { padding: 6px 0; }

@@ -3,7 +3,7 @@
 import {t, lang, langSwitch, pick} from './texts.js';
 import {x, kindOf, tasksFor, spotName, walkInfo} from './aufgaben.js';
 import {walkMap} from './arbeitsblatt.js';
-import {walkFor} from './runde.js';
+import {Walks, withWish} from './stationen.js';
 import {sourcesHtml} from './quellen.js';
 import {focusedSpot} from './ortswahl.js';
 import {TOPICS} from './werkstatt.js';
@@ -19,7 +19,7 @@ export function readTown({site, plan, name, links, example, today, sketch, noMap
   document.querySelector('link[href="css/welt.css"]')?.remove();
   document.body.className = '';
   document.body.replaceChildren(root);
-  const spots = site?.spots || [], walk = site ? walkFor(site) : null;
+  const spots = site?.spots || [], walks = site ? new Walks(site, new URLSearchParams(location.search).get('runde')) : null, walk = walks?.route;
   const marked = walk?.stops || [];
   const order = [...marked, ...spots.map((_, i) => i).filter(i => !marked.includes(i))];
   const ideas = [...plan.places, ...plan.changes, ...proposals];
@@ -33,7 +33,7 @@ export function readTown({site, plan, name, links, example, today, sketch, noMap
       ${site || noMap ? `<div class="seg noprint"><button type="button" aria-pressed="${now}" data-today>${esc(t('wToday'))}</button><button type="button" aria-pressed="${!now}" data-future>2050</button></div>` : ''}
       <h1>${esc(now ? t('wBrixenToday', {o: name}) : sketch ? t('wsSketch') : plan.title)}</h1>
       <nav class="row noprint">
-        ${site ? `<a class="btn" href="${esc(links.walk)}">${esc(t('stWalk'))}</a>` : ''}
+        ${site ? `<a class="btn" href="${esc(withWish(links.walk, walks.wish))}">${esc(t('stWalk'))}</a>` : ''}
         <a class="btn ${now ? 'sec' : ''}" href="${esc(links.strategy)}">${esc(t('wsPrint'))}</a>
         ${links.project ? `<a class="btn sec" href="${esc(links.project)}">${esc(t('stPlan2050'))}</a>` : ''}
       </nav>

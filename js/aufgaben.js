@@ -185,6 +185,7 @@ export function tasksFor(spots, i, stops = null) {
       two = its.do.filter(q => !used.has(q)).slice(0, 2);
       if (two.length < 2 && twin !== undefined && !used.has(like)) { two.push(like(spots[twin])); used.add(like); }
       for (const q of ANYWHERE) if (two.length < 2 && !used.has(q)) two.push(q);
+      for (const q of its.do) if (two.length < 2 && !two.includes(q)) two.push(q); // a teacher may choose ten old houses
       for (const q of two) used.add(q); if (k === i) break;
     }
   } else {
@@ -229,9 +230,17 @@ export const X = {
   todaySub: T('Erst entdecken, dann klimafit machen', 'Prima scoprire, poi rendere a prova di clima', 'First discover, then make it climate-fit'),
   spots: T('Orte zum Entdecken', 'Luoghi da scoprire', 'Places to discover'), found: T('entdeckt', 'scoperti', 'discovered'),
   walk: T('Runde', 'Giro', 'Walk'), walkTitle: T('Unsere Runde durch {o}', 'Il nostro giro per {o}', 'Our walk through {o}'),
+  walkInfo1: T('1 Station, {k} km, ungefähr {m} Minuten mit Aufgaben', '1 tappa, {k} km, circa {m} minuti con i compiti', '1 stop, {k} km, about {m} minutes with the tasks'),
   walkInfo: T('{n} Stationen, {k} km, ungefähr {m} Minuten mit Aufgaben', '{n} tappe, {k} km, circa {m} minuti con i compiti', '{n} stops, {k} km, about {m} minutes with the tasks'),
   safe: T('Bleibt am Rand, wo keine Autos fahren, und haltet Abstand zum Wasser.', 'Restate sul bordo, dove non passano auto, e tenetevi a distanza dall’acqua.', 'Stay at the edge, away from cars, and keep your distance from the water.'),
-  short: T('Kurz, {m} min', 'Breve, {m} min', 'Short, {m} min'), long: T('Lang, {m} min', 'Lungo, {m} min', 'Long, {m} min'), which: T('Länge der Runde', 'Lunghezza del giro', 'Length of the walk'),
+  short: T('Kurz, {m} min', 'Breve, {m} min', 'Short, {m} min'), long: T('Lang, {m} min', 'Lungo, {m} min', 'Long, {m} min'), own: T('Eigene, {m} min', 'Personale, {m} min', 'Your own, {m} min'), which: T('Welche Runde?', 'Quale giro?', 'Which walk?'),
+  stopsEdit: T('Stationen ändern', 'Modificare le tappe', 'Change the stops'),
+  stopsHow: T('Für Lehrpersonen: Hakt die Orte an, die ihr besuchen wollt. Reihenfolge, Weg und Zeit werden neu berechnet.', 'Per gli insegnanti: selezionate i luoghi da visitare. Ordine, percorso e durata vengono ricalcolati.', 'For teachers: tick the places you want to visit. The order, the route and the time are worked out again.'),
+  stopNo: T('Station {i}', 'tappa {i}', 'stop {i}'), stopsNoWay: T('kein Weg gefunden', 'nessun percorso trovato', 'no route found'),
+  stopsLink: T('Link zur 3D-Karte kopieren', 'Copia il link alla mappa 3D', 'Copy the link to the 3D map'), stopsCopied: T('Link kopiert', 'Link copiato', 'Link copied'),
+  stopsReset: T('Vorschlag wiederherstellen', 'Ripristina la proposta', 'Go back to the suggested walk'),
+  stopsKept: T('Die eigene Runde bleibt auf diesem Gerät. Mit dem Link öffnet sie sich auch auf den Geräten der Klasse.', 'Il giro personale resta su questo dispositivo. Con il link si apre anche sui dispositivi della classe.', 'Your own walk stays on this device. The link opens it on the class’s devices too.'),
+  stopsLost: T('Orte aus dem Link, die es auf dieser Karte nicht gibt: {n}. Prüft die Stationen.', 'Luoghi del link che non esistono su questa mappa: {n}. Controllate le tappe.', 'Places from the link that are not on this map: {n}. Check the stops.'),
   walkCheck: T('Der Weg kommt vom Computer. Geht ihn als Lehrperson vorher ab: Verkehr, Steigung, private Wege.', 'Il percorso è calcolato dal computer. L’insegnante lo percorra prima: traffico, pendenza, strade private.', 'The route comes from the computer. Teachers, please walk it first: traffic, slopes, private paths.'),
   walkNone: T('Von hier aus konnte keine Runde berechnet werden. Sucht euch ein oder zwei Orte aus.', 'Da qui non è stato possibile calcolare un giro. Scegliete uno o due luoghi.', 'We could not find a circular walk from here. Pick one or two places to explore.'),
   more: T('Mehr Aufgaben', 'Altri compiti', 'More tasks'), start: T('Runde ansehen', 'Guarda il giro', 'See the walk'), end: T('Runde beenden', 'Termina il giro', 'End the walk'), sheet: T('Arbeitsblatt', 'Scheda', 'Worksheet'), stop: T('Station {i} von {n}', 'Tappa {i} di {n}', 'Stop {i} of {n}'), away: T('{m} m Luftlinie von der Schule', '{m} m in linea d’aria dalla scuola', '{m} m in a straight line from the school'), awayStart: T('{m} m Luftlinie vom Start', '{m} m in linea d’aria dalla partenza', '{m} m in a straight line from the start'), up: T('{h} m bergauf', '{h} m in salita', '{h} m uphill'), stairs: T('mit Treppen', 'con scale', 'with stairs'),
@@ -253,4 +262,4 @@ export const X = {
 };
 export const x = (key, vars) => { let s = pick(X[key]); if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v); return s; };
 // '7 Stationen, 1,9 km, ungefähr 100 Minuten mit Aufgaben, 60 m bergauf, mit Treppen'
-export const walkInfo = r => [x('walkInfo', {n: r.stops.length, k: (r.length / 1000).toLocaleString(lang, {minimumFractionDigits: 1, maximumFractionDigits: 1}), m: r.minutes}), r.up ? x('up', {h: r.up}) : '', r.stairs > 3 ? x('stairs') : ''].filter(Boolean).join(', ');
+export const walkInfo = r => [x(r.stops.length === 1 ? 'walkInfo1' : 'walkInfo', {n: r.stops.length, k: (r.length / 1000).toLocaleString(lang, {minimumFractionDigits: 1, maximumFractionDigits: 1}), m: r.minutes}), r.up ? x('up', {h: r.up}) : '', r.stairs > 3 ? x('stairs') : ''].filter(Boolean).join(', ');

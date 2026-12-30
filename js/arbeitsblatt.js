@@ -2,7 +2,7 @@
 // tasks for each stop, lines to write on) and the strategy sheet that turns what
 // they saw into something for 2050. Vector map, so it prints sharp.
 import {officialPage} from './entdecken.js';
-import {walksFor} from './runde.js';
+import {Walks, withWish} from './stationen.js';
 import {walkStart, kindOf, spotName, speciesName, dating, tasksFor, toCompare, LIVED_IN, X, x, walkInfo} from './aufgaben.js';
 import {pick, lang, t} from './texts.js';
 
@@ -107,23 +107,22 @@ function inside(q, px, pz) { let on = false; for (let i = 0, j = q.length - 2; i
 function onLine(L, px, pz, d) { for (let i = 2; i < L.length; i += 2) { const ax = L[i - 2], az = L[i - 1], dx = L[i] - ax, dz = L[i + 1] - az, f = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(ax + dx * f - px, az + dz * f - pz) < d) return true; } return false; }
 
 // ---------- the walk, on paper ----------
-// place: {site, name, look} once loaded; {wait: true}, {fail: true} or null before
-export function walkSheet(place, next = 'unterricht.html?blatt=strategie', short = false) {
+// place: {site, name, look, wish: 'kurz' or the chosen stops} once loaded; {wait: true}, {fail: true} or null before
+export function walkSheet(place, next = 'unterricht.html?blatt=strategie') {
   const indoors = `<h3>${p(RUNDE.indoors)}</h3><p>${p(RUNDE.sketch)}</p>
     <div class="field-sketch"></div>${lines(3)}<p class="noprint"><a href="${esc(next)}">${p(STRATEGIE.name)}</a></p>`;
   if (place?.wait) return `<p class="muted" role="status">${p(RUNDE.wait)}</p>`;
   if (!place || place.fail) return `<p class="noprint" role="status">${p(place ? RUNDE.fail : RUNDE.choose)}</p>
     <p class="row noprint"><a class="btn" href="suedtirol.html">${p(RUNDE.south)}</a></p>${indoors}`;
-  const {site, name, look} = place, spots = site.spots || [], walks = place.walks ??= walksFor(site), brief = Boolean(short && walks.short), route = brief ? walks.short : walks.long;
-  const go = look ? `<p class="row noprint"><a class="btn small sec" href="${esc(look + (brief ? '&runde=kurz' : ''))}" target="_blank" rel="noopener">${p(RUNDE.look)}</a></p>` : '';
+  const {site, name, look} = place, spots = site.spots || [], walks = place.walks ??= new Walks(site, place.wish), route = walks.route;
+  const go = look ? `<p class="row noprint"><a class="btn small sec" href="${esc(withWish(look, walks.wish))}" target="_blank" rel="noopener">${p(RUNDE.look)}</a></p>` : '';
   if (!spots.length) return `<p>${p(RUNDE.none)}</p>${go}${indoors}`;
   const about = s => [pick(kindOf(s).name), speciesName(s), ...dating(s)].filter((q, i, all) => q && all.indexOf(q) === i).map(esc).join(', ');
   const list = route ? route.stops : spots.slice(0, 6).map((_, i) => i), rest = spots.map((_, i) => i).filter(i => !list.includes(i)), from = new Set(list.map(i => spots[i].l));
-  const choice = walks.short ? `<div class="seg noprint" id="walkLength" role="group" aria-label="${esc(x('which'))}">${[[true, 'short'], [false, 'long']].map(([v, k]) => `<button type="button" data-v="${v ? 1 : ''}" aria-pressed="${brief === v}">${esc(x(k, {m: walks[k].minutes}))}</button>`).join('')}</div>` : '';
   const boxes = `<div class="measure">${VERGLEICH.boxes.map(b => `<span>${p(b)}</span>`).join('')}</div>`, pair = list.filter(i => toCompare(spots[i])).length === 2;
   return `<div class="top-line"><span>${esc(x('walkTitle', {o: name || '…'}))}</span><span>${p(RUNDE.group)} ____________ ${p(RUNDE.date)} ________</span></div>
     ${route ? `<div class="teacher"><b>${p(RUNDE.teacher)}</b> ${p(RUNDE.check)}</div>` : ''}${go}
-    ${choice}${route ? `<p><b>${esc(walkInfo(route))}</b></p>${walkMap(site, route)}<ol class="legend">${list.map(i => `<li>${esc(spotName(spots[i]))} <small>${p(kindOf(spots[i]).name)}</small></li>`).join('')}</ol>` : `<p>${esc(x('walkNone'))}</p>`}
+    ${walks.choice('noprint')}${walks.editor('noprint')}${route ? `<p><b>${esc(walkInfo(route))}</b></p>${walkMap(site, route)}<ol class="legend">${list.map(i => `<li>${esc(spotName(spots[i]))} <small>${p(kindOf(spots[i]).name)}</small></li>`).join('')}</ol>` : `<p>${esc(x('walkNone'))}</p>`}
     <p class="small-print">${p(RUNDE.rules)}</p>
     <p>${p(RUNDE.missing)}</p>
     ${list.map((i, n) => { const s = spots[i], {two, more, ask} = tasksFor(spots, i, route?.stops);

@@ -570,6 +570,13 @@ function view0() {
   return view0.v = {a, p: new THREE.Vector3(c.x + Math.sin(a) * far, y + high + up, c.z + Math.cos(a) * far), t};
 }
 function overview(now) { const v = view0(); if (now) { camera.position.copy(v.p); controls.target.copy(v.t); controls.update(); } else rig.flyTo(v.p, v.t, 1800); }
+// the whole walk from above, in the part of the picture that the panel leaves free
+function frameRoute(line) {
+  if (rig.mode !== 'orbit') return; let x0 = 0, x1 = 0, z0 = 0, z1 = 0; for (let i = 0; i < line.length; i += 2) { x0 = Math.min(x0, line[i]); x1 = Math.max(x1, line[i]); z0 = Math.min(z0, line[i + 1]); z1 = Math.max(z1, line[i + 1]); }
+  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, r = Math.max(70, Math.hypot(x1 - x0, z1 - z0) / 2), a = view0().a, y = world.H(cx, cz), taken = innerWidth > 900 && !$('panel').hidden ? $('panel').offsetWidth / innerWidth : 0;
+  const up = Math.tan(camera.fov * Math.PI / 360), wide = up * camera.aspect, d = r * 1.12 / Math.min(up * .95, wide * (1 - taken)), side = d * wide * taken, tx = cx + Math.cos(a) * side, tz = cz - Math.sin(a) * side;
+  rig.flyTo(new THREE.Vector3(tx + Math.sin(a) * d * .62, y + d * .78, tz + Math.cos(a) * d * .62), new THREE.Vector3(tx, y, tz), 900);
+}
 function setMode(m, opts = {}) {
   if (m === rig.mode && m !== 'ride') return;
   bubble(null); if (tour && m !== 'orbit') endTour(true);
@@ -622,7 +629,7 @@ async function startToday() {
   heute = new Today({world, site, quiet}, {addMarker, toast, speak: text => speak(text, lang), setEra, painted: syncHead, overview: () => { if (rig.mode !== 'orbit') setMode('orbit'); overview(); }, confetti: () => confetti(true),
     showCard: (html, extra, about) => { card = about; showCard(html, extra); }, closeCard,
     fly: pl => { if (rig.mode === 'orbit') focusPlace(pl); else if (rig.mode === 'walk') rig.set('walk', {place: pl}); }, look: () => rig.mode === 'orbit' ? controls.target : camera.position,
-    workshop: startWorkshop, sheetHref: () => activityLinks().walk, short: params.get('runde') === 'kurz'});
+    workshop: startWorkshop, frame: frameRoute, sheetHref: () => activityLinks().walk, todayHref: () => activityLinks().today, wish: params.get('runde')});
   if (!$('panel').hidden) paintPanel();
 }
 
@@ -1223,13 +1230,14 @@ function paintPanel() {
   $('readSummary')?.addEventListener('click', () => speak(exploreOnly ? t('wsSketchHint') : plan.summary));
   $('panelBody').onclick = e => {
     if (e.target.closest('[data-workshop]')) { togglePanel(false); startWorkshop(heute?.at); return; }
-    const s = e.target.closest('[data-strat]'), spot = e.target.closest('[data-spot]'), walk = e.target.closest('[data-walk]'), length = e.target.closest('[data-short]');
-    if (length) { heute.endWalk(); heute.useRoute(length.dataset.short); heute.paint(); paintPanel(); return; } if (!s && !spot && !walk) return;
+    const s = e.target.closest('[data-strat]'), spot = e.target.closest('[data-spot]'), walk = e.target.closest('[data-walk]');
+    if (heute?.usePanel(e, () => $('panelBody'), paintPanel) || !s && !spot && !walk) return;
     if (innerWidth < (s ? 1700 : 900)) togglePanel(false); // a bubble needs the room
     if (spot || walk) { if (rig.mode !== 'orbit') setMode('orbit', {ms: 300}); spot ? heute.open(+spot.dataset.spot) : heute.startWalk(); return; }
     const pl = world.places.find(q => q.p.strategy?.id === s.dataset.strat); if (!pl) return;
     if (era === 'today') setEra('future', true); if (rig.mode !== 'orbit') setMode('orbit', {ms: 300}); openPlace(pl);
   };
+  $('panelBody').onchange = e => heute?.usePanel(e, () => $('panelBody'), paintPanel);
   const ideaList = $('panelBody').querySelector('.idea-list:not(.spots)');
   if (ideaList) ideaList.onclick = e => {
     const b = e.target.closest('button[data-id]'); if (!b) return;

@@ -5,6 +5,7 @@
 import {placeLinks, sheetLink} from './ortswahl.js';
 import {t, pick, lang, setLang, applyTexts, langSwitch} from './texts.js';
 import './texts-klasse.js';
+import {handle, redraw, toAddress, withWish, copyLink} from './stationen.js';
 import {RUNDE, STRATEGIE, DECISION, walkSheet, strategySheet, decisionSheet} from './arbeitsblatt.js';
 import {GROUPS, LEVELS, levelFor} from './gruppen.js';
 import {CHAPTERS, flowFor, minutesFor, factsFor, wording, isYoung} from './questions.js';
@@ -146,12 +147,12 @@ let mapRequest = null;
 const notes = [];
 const letters = new Map();
 const link = id => sheetLink(params, id);
-const walk = () => walkSheet(place, link('strategie'), shortWalk);
+const walk = () => walkSheet(place, link('strategie'));
 
 // ---------- the page ----------
 const onServer = document.documentElement.hasAttribute('data-server');
 const view = document.getElementById('view'), params = new URLSearchParams(location.search);
-let cls = {questions: 'short', place: {name: ''}}, store = null, withAi = false, only = params.get('blatt'), map = null, place = null, shortWalk = params.get('runde') === 'kurz';
+let cls = {questions: 'short', place: {name: ''}}, store = null, withAi = false, only = params.get('blatt'), map = null, place = null;
 
 const sheet = (s, name, body, cls = '') => `<section class="sheet ${cls}" id="${s.id}"><header><h2>${name}</h2><button type="button" class="link noprint" data-print="${s.id}">${p(W.print)}</button></header>${body}</section>`;
 
@@ -235,7 +236,7 @@ async function loadPlace(at) {
   const site = at ? inProvince(at.E, at.N) ? await orte.loadLiveSite(at.E, at.N, {schoolName: cls.place.school || null}) : null : await store.pupil.site(cls);
   if (!site) throw Error('no map');
   const origin = {...cls.place, E: site.E, N: site.N, name: cls.place?.name || site.name || ''};
-  return {site, name: origin.name, look: placeLinks(origin).today};
+  return {site, name: origin.name, look: placeLinks(origin).today, wish: params.get('runde')};
 }
 
 // the class's own map as the last page of the paper version
@@ -253,7 +254,7 @@ async function drawPlace() {
 }
 
 view.addEventListener('click', e => {
-  const print = e.target.closest('[data-print]'), set = e.target.closest('#set button'), ai = e.target.closest('#letterAi button'), length = e.target.closest('#walkLength button');
+  const print = e.target.closest('[data-print]'), set = e.target.closest('#set button'), ai = e.target.closest('#letterAi button');
   if (print) {
     document.body.dataset.only = print.dataset.print;
     const s = document.getElementById(print.dataset.print); s.classList.add('only');
@@ -261,12 +262,17 @@ view.addEventListener('click', e => {
     window.print();
   }
   if (set) { const y = scrollY; cls = {...cls, questions: set.dataset.v}; paint(); scrollTo(0, y); }
-  if (length) {
-    const y = scrollY, u = new URL(location.href); shortWalk = Boolean(length.dataset.v); shortWalk ? u.searchParams.set('runde', 'kurz') : u.searchParams.delete('runde'); history.replaceState(null, '', u);
-    document.getElementById(RUNDE.id).outerHTML = sheet(RUNDE, p(RUNDE.name), walk(), 'paper walk'); scrollTo(0, y); document.querySelector('#walkLength [aria-pressed="true"]')?.focus();
-  }
+  if (e.target.closest('[data-stops-link]')) copyLink(withWish(place.look, place.walks.wish), view.querySelector('.stops .said'));
+  newWalk(e);
   if (ai) { const y = scrollY; withAi = Boolean(ai.dataset.v); paint(); scrollTo(0, y); }
 });
+
+// another length, or a place more or less
+function newWalk(e) {
+  if (!handle(place?.walks, e)) return; const y = scrollY, root = () => document.getElementById(RUNDE.id);
+  toAddress(place.walks.wish); redraw(root, () => { root().outerHTML = sheet(RUNDE, p(RUNDE.name), walk(), 'paper walk'); }); scrollTo(0, y);
+}
+view.addEventListener('change', newWalk);
 
 langSwitch(document.getElementById('langs'), () => paint());
 applyTexts();

@@ -82,6 +82,14 @@ select { appearance: none; padding-right: 34px; text-overflow: ellipsis; backgro
 .seg button:hover { background: var(--wash); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 details summary { cursor: pointer; font-weight: 600; }
+.stops { margin: 10px 0 14px; }
+details.stops ul { list-style: none; padding: 0; margin: 8px 0 0; columns: 300px; column-gap: 28px; }
+details.stops li { margin: 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.stops .now { position: sticky; bottom: 0; margin: 0 0 10px; padding: 9px 0; background: #fff; border-top: 1px solid var(--ink); font-weight: 600; }
+.stops label { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; cursor: pointer; line-height: 1.3; }
+.stops input { width: 18px; height: 18px; flex: none; accent-color: var(--ink); margin: 1px 0 0; }
+.stops input:disabled + span { color: var(--soft); }
+.stops li small { display: block; color: var(--soft); }
 .spinner { width: 22px; height: 22px; border: 3px solid var(--line); border-top-color: var(--ink); border-radius: 50%; animation: spin 1s linear infinite; display: inline-block; vertical-align: middle; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }

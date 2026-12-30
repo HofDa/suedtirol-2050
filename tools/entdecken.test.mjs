@@ -106,7 +106,7 @@ test('a strategy belongs to a building of the class, or a figure tells it', asyn
 test('the worksheets', async () => {
   const site = await town('kastelruth-site'), html = walkSheet({site, name: 'Kastelruth <b>', look: 'welt.html?E=1&N=2'}), w = walkFor(site);
   assert.equal(html.match(/class="stop"/g).length, w.stops.length); assert.ok(html.includes('<svg') && html.includes('&lt;b&gt;') && !/undefined|NaN|\[object/.test(html)); assert.ok(html.length < 200000, String(html.length));
-  const brief = walkSheet({site, name: 'Kastelruth', look: 'welt.html?E=1&N=2'}, undefined, true);
+  const brief = walkSheet({site, name: 'Kastelruth', look: 'welt.html?E=1&N=2', wish: 'kurz'});
   assert.equal(brief.match(/class="stop"/g).length, walkFor(site, {short: true}).stops.length); assert.equal(brief.match(/class="measure"/g).length, 2); assert.equal(brief.match(/stop versus/g).length, 1);
   assert.ok(brief.includes('runde=kurz') && !html.includes('runde=kurz') && !/undefined|NaN|\[object/.test(brief));
   assert.ok(!/undefined|NaN/.test(strategySheet()));

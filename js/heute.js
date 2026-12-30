@@ -4,7 +4,7 @@
 // Loaded by welt.js once the world stands.
 import * as THREE from '../vendor/three.js';
 import {officialPage} from './entdecken.js';
-import {walksFor} from './runde.js';
+import {Walks, withWish, handle, redraw, toAddress, copyLink} from './stationen.js';
 import {walkStart, kindOf, spotName, speciesName, dating, tasksFor, toCompare, LIVED_IN, X, x, walkInfo} from './aufgaben.js';
 import {t, pick, lang} from './texts.js';
 import {sign} from './zeichen.js';
@@ -18,8 +18,8 @@ const km = m => (m / 1000).toLocaleString(lang, {minimumFractionDigits: 1, maxim
 const VERT = `attribute vec2 aSide; attribute float aLen; uniform float uW; varying float vL; varying float vD;
   void main(){ vec4 w = modelMatrix * vec4(position, 1.); vD = distance(w.xyz, cameraPosition); float k = clamp(vD * .0042, .55, 7.) * uW; w.xz += aSide * k; w.y += clamp(vD * .003, .05, 4.); vL = aLen; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const FRAG = `uniform vec3 uCol; uniform float uA; uniform float uDash; uniform float uTime; varying float vL; varying float vD;
-  void main(){ if (uDash > 0.) { float p = max(uDash, vD * .03); p = uDash * exp2(floor(log2(p / uDash) + .5)); if (fract((vL - uTime * 5.) / p) > .62) discard; } gl_FragColor = vec4(uCol, uA < 1. ? uA * smoothstep(90., 260., vD) : uA); }`;
-function band(line, ground, {color, width = 1, dash = 0, closed = false, behind = .3}) {
+  void main(){ if (uDash > 0.) { float p = max(uDash, vD * .03); p = uDash * exp2(floor(log2(p / uDash) + .5)); if (fract((vL - uTime * 5.) / p) > .62) discard; } gl_FragColor = vec4(uCol, uA < 1. ? uA * smoothstep(90., 260., vD) * (1. + 1.2 * smoothstep(300., 800., vD)) : uA); }`;
+function band(line, ground, {color, width = 1, dash = 0, closed = false, behind = .3, under = 0}) {
   const pts = [], n = line.length / 2;
   for (let i = 0; i < n - (closed ? 0 : 1); i++) {
     const ax = line[i * 2], az = line[i * 2 + 1], j = (i + 1) % n, bx = line[j * 2], bz = line[j * 2 + 1], m = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 7));
@@ -37,15 +37,15 @@ function band(line, ground, {color, width = 1, dash = 0, closed = false, behind 
   const out = new THREE.Group();
   for (const [depthTest, a] of [[false, behind], [true, 1]]) { // faint where houses are in front of it
     const m = new THREE.Mesh(g, new THREE.ShaderMaterial({vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, depthTest, side: THREE.DoubleSide, uniforms: {uW: {value: width}, uCol: {value: new THREE.Color(color).convertLinearToSRGB()}, uA: {value: a}, uDash: {value: dash}, uTime: {value: 0}}}));
-    m.renderOrder = depthTest ? 5 : 4; m.frustumCulled = false; out.add(m);
+    m.renderOrder = (depthTest ? 5 : 4) - under; m.frustumCulled = false; out.add(m);
   }
   return out;
 }
 
 export class Today {
-  // ui: what welt.js lends: {addMarker, showCard, closeCard, toast, speak, fly, look, rig, setEra, confetti, workshop, sheetHref}
+  // ui: what welt.js lends: {addMarker, showCard, closeCard, toast, speak, fly, look, rig, setEra, confetti, workshop, frame, sheetHref, todayHref, wish}
   constructor({world, site, quiet}, ui) {
-    Object.assign(this, {world, site, quiet, ui}); this.spots = site.spots || []; this.walk = null; this.at = null; this.walks = {}; this.short = Boolean(ui.short); this.route = null; this.routeReady = false;
+    Object.assign(this, {world, site, quiet, ui}); this.spots = site.spots || []; this.walk = null; this.at = null; this.walks = null; this.route = null; this.routeReady = false;
     this.key = `zk-da:${Math.round(site.E)},${Math.round(site.N)}`;
     try { this.seen = new Set(JSON.parse(localStorage.getItem(this.key) || '[]')); } catch { this.seen = new Set(); }
     this.group = new THREE.Group(); this.group.visible = false; world.root.add(this.group);
@@ -64,26 +64,23 @@ export class Today {
     setTimeout(() => this.findRoute(), quiet ? 0 : 900);
   }
   findRoute() {
-    try { this.walks = walksFor(this.site); } catch (e) { console.warn('runde', e); }
-    this.routeReady = true; this.useRoute(this.short);
+    try { this.walks = new Walks(this.site, this.ui.wish); } catch (e) { console.warn('runde', e); }
+    this.routeReady = true; this.useRoute();
   }
-  // the long walk or the short one: its line on the ground, its numbers on the signs
-  useRoute(short) {
-    this.short = Boolean(short && this.walks.short); this.route = (this.short ? this.walks.short : this.walks.long) || null;
-    if (this.trail) { this.group.remove(this.trail); this.trail.children[0].geometry.dispose(); for (const m of this.trail.children) m.material.dispose(); this.trail = null; }
+  // the long walk, the short one or the teacher's: its line on the ground, its numbers on the signs
+  useRoute() {
+    this.route = this.walks?.route || null;
+    if (this.trail) { this.group.remove(this.trail); for (const m of this.trail.children) { m.geometry.dispose(); m.material.dispose(); } this.trail = null; }
     for (const {m} of this.items) { m.el.classList.remove('stop'); delete m.el.dataset.n; }
     if (this.route) {
-      const l = band(this.route.line, this.ground, {color: '#c8321f', width: 1.15, dash: 10, behind: .32}); if (l) { this.trail = l; this.group.add(l); }
+      // red on white, as on the worksheet, or it is lost between red roofs
+      const parts = [{color: '#ffffff', width: 1.75, behind: .3, under: 2}, {color: '#c8321f', width: 1.15, dash: 10, behind: .32}].map(o => band(this.route.line, this.ground, o)).filter(Boolean);
+      if (parts.length) { this.trail = new THREE.Group(); this.trail.add(...parts.flatMap(q => [...q.children])); this.group.add(this.trail); }
       this.route.stops.forEach((i, n) => { const el = this.items[i].m.el; el.classList.add('stop'); el.dataset.n = n + 1; });
     }
     this.paint();
   }
-  sheet() { const h = this.ui.sheetHref(); return h + (this.short ? (h.includes('?') ? '&' : '?') + 'runde=kurz' : ''); }
-  // short or long, where there is a choice
-  choice() {
-    const {long, short} = this.walks; if (!short) return '';
-    return `<div class="seg lengths" role="group" aria-label="${esc(x('which'))}">${[[true, short, 'short'], [false, long, 'long']].map(([v, w, k]) => `<button type="button" data-short="${v ? 1 : ''}" aria-pressed="${this.short === v}">${esc(x(k, {m: w.minutes}))}</button>`).join('')}</div>`;
-  }
+  sheet() { return withWish(this.ui.sheetHref(), this.walks?.wish); }
   // every frame
   step(now, shown) {
     if (this.group.visible !== shown) this.group.visible = shown;
@@ -116,7 +113,7 @@ export class Today {
     this.at = i; const n = this.route?.stops.length, d = Math.round(Math.hypot(s.x, s.z) / 10) * 10, li = q => `<li><b>${esc(pick(q[0]))}</b> ${esc(pick(q[1]))}</li>`;
     const facts = [pick(k.name), sp && !name.toLowerCase().includes(sp.toLowerCase().split(' ')[0]) ? sp : '', ...dating(s), d >= 30 ? x(walkStart(this.site).distance, {m: d}) : ''].filter(Boolean);
     this.ui.showCard(`<button type="button" class="x" aria-label="${esc(t('wClose'))}">${sign('close')}</button>
-      ${this.walk && !stop ? this.choice() : ''}${this.walk ? `<p class="step">${esc(x('stop', {i: stop + 1, n}))}</p>` : ''}
+      ${this.walk && !stop ? this.walks.choice() : ''}${this.walk ? `<p class="step">${esc(x('stop', {i: stop + 1, n}))}</p>` : ''}
       <div class="ch"><span class="disc" style="--ring:${k.c}">${sign(k.e)}</span><div><h2>${esc(name)}</h2><p class="facts">${facts.map(f => `<span>${esc(f)}</span>`).join('')}</p></div></div>
       ${stop === 0 ? `<p class="route-warning">${esc(x('walkCheck'))}</p>` : ''}
       ${mine ? this.notes(s) : ''}
@@ -125,7 +122,7 @@ export class Today {
       <p class="ask"><b>${esc(x('ask'))}</b> ${esc(pick(ask))} <button class="link" data-a="workshop">${esc(t('wsMake'))}</button></p>
       <p class="src">${LIVED_IN.has(s.k) ? esc(x('lived')) + ' ' : toCompare(s) ? esc(x('safe')) + ' ' : ''}${esc(pick(X.from[s.l] || X.from.o))}${page ? `. <a href="${esc(page)}" target="_blank" rel="noopener">${esc(x('page'))}</a>` : ''}</p>
       <div class="acts"><button class="link" data-a="read">${esc(t('wRead'))}</button><button class="check" data-a="here" aria-pressed="${done}"><i>${done ? sign('tick') : ''}</i>${esc(x('here'))}</button><span class="steps">${this.walk && stop ? `<button class="btn small sec" data-a="prev">${esc(t('wTourBack'))}</button>` : ''}<button class="btn small" data-a="next">${esc(this.walk && stop === n - 1 ? x('end') : t('wTourNext'))}</button></span></div>`, el => {
-      el.querySelectorAll('[data-short]').forEach(b => b.onclick = () => { this.useRoute(b.dataset.short); this.go(0); this.paint(); });
+      el.querySelectorAll('[data-walk-kind]').forEach(b => b.onclick = () => { this.walks.use(b.dataset.walkKind); this.useRoute(); toAddress(this.walks.wish); this.go(0); this.paint(); });
       this.useNotes(el, i);
       el.querySelector('[data-a="read"]').onclick = () => this.ui.speak([name + '.', ...two.map(q => `${pick(q[0])}: ${pick(q[1])}`), pick(ask)].join(' '));
       el.querySelector('[data-a="workshop"]').onclick = () => this.ui.workshop(i);
@@ -188,10 +185,17 @@ export class Today {
   closed() { if (this.walk) { this.walk = null; this.paint(); } }
 
   // ---------- list in the side panel ----------
+  // another walk, a place more or less, or the link for the class; true if it was one of these
+  usePanel(e, root, draw) {
+    if (e.type === 'click' && e.target.closest('[data-stops-link]')) { copyLink(withWish(this.ui.todayHref(), this.walks.wish), root().querySelector('.stops .said')); return true; }
+    if (!handle(this.walks, e)) return false; if (this.walk) this.endWalk();
+    this.useRoute(); if (this.route) this.ui.frame(this.route.line); toAddress(this.walks.wish); redraw(root, draw); return true;
+  }
   panel() {
     if (!this.items.length) return ''; const r = this.route;
-    return `<h2>${esc(x('walk'))}</h2>${r ? this.choice() : ''}${r ? `<p>${esc(walkInfo(r))}.</p><p class="muted">${esc(x('walkCheck'))}</p>` : this.routeReady ? `<p class="muted">${esc(x('walkNone'))}</p>` : ''}
+    return `<h2>${esc(x('walk'))}</h2>${this.walks?.choice() || ''}${r ? `<p>${esc(walkInfo(r))}.</p><p class="muted">${esc(x('walkCheck'))}</p>` : this.routeReady ? `<p class="muted">${esc(x('walkNone'))}</p>` : ''}
       <div class="row">${r ? `<button type="button" class="btn sec" data-walk>${esc(x('start'))}</button>` : ''}<a class="btn sec" href="${esc(this.sheet())}" target="_blank" rel="noopener">${esc(x('sheet'))}</a></div>
+      ${this.walks?.editor() || ''}
       <h2>${esc(x('spots'))}</h2>
       <div class="idea-list spots">${this.items.map(it => `<button type="button" data-spot="${it.i}"${this.seen.has(visitId(it.s)) ? ' class="seen"' : ''}><span class="disc" style="--ring:${it.k.c}">${sign(it.k.e)}</span><span>${esc(spotName(it.s))}<small>${esc(pick(it.k.name))}</small></span>${this.seen.has(visitId(it.s)) ? sign('tick') : ''}</button>`).join('')}</div>`;
   }
