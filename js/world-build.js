@@ -4,6 +4,7 @@
 // place from open data (world-real.js). Shared here: placing the children's
 // ideas, cable car, lamps, trees and everything that moves. No coordinates
 // come from the plan; layout is derived deterministically from its ids.
+import {buildInvention} from './invention.js';
 import {MAX_IDEAS} from './ideen.js';
 import * as THREE from '../vendor/three.js';
 import {Kit, BUILD, FOOT, signOf, C, alpineHouse, flatBuilding, bike, car, human, animalKid, kidArm} from './prefabs.js';
@@ -139,7 +140,8 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
   for (const p of ordered) {
     const d = districts.find(x => x.id === p.district) || centerD;
     const s = SIZE_K[p.size] * (p.type === 'house' ? 1 : Math.min(1.3, sizeK ** .25));
-    const foot = (FOOT[p.type] || 15) * SIZE_K[p.size];
+    const design = p.parts?.length ? buildInvention(p.parts, s) : null;
+    const foot = design?.radius ?? (FOOT[p.type] || 15) * SIZE_K[p.size];
     const copies = [];
     let top = -Infinity;
     const pl = {p, d, copies, foot, icon: signOf(p), top: 0};
@@ -163,6 +165,15 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
       taken.push({x: at.x, z: at.z, r: foot, soft: SOFT.has(p.type), own: OWN_GROUND.has(p.type), wet: WATERY.has(p.type)});
       copies.push({x: at.x, z: at.z, group, ry});
       const copyIdx = c;
+      if (design) {
+        top = Math.max(top, group.position.y + design.kit.maxY);
+        futureTasks.push(() => {
+          const mesh = toMesh(design.kit, F(matMain), 'main');
+          mesh.userData.place = p;
+          group.add(mesh);
+        });
+        continue;
+      }
       futureTasks.push(() => {
         const kit = new Kit((lx, lz) => H(at.x + lx * cos + lz * sin, at.z - lx * sin + lz * cos) - baseY);
         const make = q => { (BUILD[p.type] || BUILD.custom)(q, rng(hash(p.id + '#' + copyIdx)), s, p, featuresOf(d)); return q; };

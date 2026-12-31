@@ -188,7 +188,16 @@ test('the example towns only propose what could really be built', async () => {
     const {plan} = JSON.parse(await readFile(new URL('../' + worldUrl, import.meta.url), 'utf8'));
     for (const p of plan.places) {
       assert.ok(!p.wild && p.theme !== 'fantasy', `${id}: ${p.name}`);
-      if (p.type === 'custom') assert.equal(p.shape, 'bridge', `${id}: ${p.name}`);
+      if (id === 'meran' && p.id === 'p2') {
+        assert.equal(p.type, 'custom');
+        assert.equal(p.shape, 'dome');
+        assert.equal(p.anchor, 'a2');
+        assert.ok(p.parts.some(part => part.material === 'water'));
+        assert.ok(p.parts.some(part => part.form === 'ellipsoid' && part.repeat === 12));
+      } else if (p.type === 'custom') {
+        assert.equal(p.shape, 'bridge', `${id}: ${p.name}`);
+        assert.ok(!p.parts?.length, `${id}: ${p.name}`);
+      }
     }
   }
 });

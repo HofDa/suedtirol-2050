@@ -55,6 +55,17 @@ const obj = (properties, description) => ({
   properties, required: Object.keys(properties), additionalProperties: false,
 });
 
+const numbers = description => arr({type: 'number'}, description);
+const part = obj({
+  form: enm(['box', 'cylinder', 'cone', 'ellipsoid', 'dome', 'ring', 'arch', 'facets']),
+  geometry: numbers('Full width, height, depth in metres. Only for facets: flat list of triangles, 9 numbers per triangle.'),
+  center: numbers('Local [x,y,z] in metres, y up'),
+  rotation: numbers('Degrees [x,y,z] about the part centre'),
+  material: enm(['plain', 'wood', 'glass', 'light', 'water', 'natural', 'masonry']),
+  color: {...str, description: '#rrggbb'},
+  repeat: {...int, description: '1 for a single part, 2 to 24 for a radial array around the local y axis'},
+});
+
 export const PLAN_SCHEMA = obj({
   title: {...str, description: 'Titel der Welt, z. B. "Klausen 2050 – Ort der kurzen Wege"'},
   tagline: {...str, description: 'Ein kurzer Satz unter dem Titel'},
@@ -89,6 +100,7 @@ export const PLAN_SCHEMA = obj({
     id: {...str, description: 'kurze Kennung, z. B. "p1"'},
     district: {...str, description: 'id des Viertels, in dem der Ort liegt'},
     type: enm(PLACE_TYPES),
+    parts: arr(part, 'Original 3D design for a custom place, otherwise []'),
     shape: {...enm(SHAPES), description: 'nur für type "custom": die Grundform der Erfindung, sonst "none"'},
     color: {...nstr, description: 'nur für type "custom": Farbe als #rrggbb, sonst null'},
     name: str,
@@ -170,6 +182,29 @@ export function validate(schema, value, path = 'plan', errors = []) {
   return errors;
 }
 
+// Keep AI output declarative and limit the amount of geometry a world can request.
+function checkDesigns(places, errors) {
+  let total = 0;
+  const vector = (v, max) => v.length === 3 && v.every(n => Math.abs(n) <= max);
+  for (const [i, place] of places.entries()) {
+    if (!place.parts.length) continue;
+    const at = `plan.places[${i}].parts`;
+    if (place.type !== 'custom' || place.parts.length > 64) errors.push(at + ': nur für custom, höchstens 64 Teile');
+    for (const [j, part] of place.parts.entries()) {
+      const key = at + '[' + j + ']';
+      if (!vector(part.center, 60) || !vector(part.rotation, 360)) errors.push(key + ': Position oder Drehung ungültig');
+      if (!/^#[a-f0-9]{6}$/i.test(part.color)) errors.push(key + ': Farbe als #rrggbb angeben');
+      if (part.repeat < 1 || part.repeat > 24) errors.push(key + ': 1 bis 24 Wiederholungen');
+      const g = part.geometry;
+      if (part.form === 'facets') {
+        if (!g.length || g.length > 288 || g.length % 9 || g.some(n => Math.abs(n) > 40)) errors.push(key + ': 1 bis 32 Dreiecke mit je 9 Koordinaten');
+      } else if (!vector(g, 80) || g.some(n => n < .02)) errors.push(key + ': Breite, Höhe und Tiefe von 0,02 bis 80 Metern');
+      total += part.repeat * Math.max(1, Math.min(6, place.count));
+    }
+  }
+  if (total > 1200) errors.push('Mehr als 1200 Modellteile einschließlich Wiederholungen');
+}
+
 // Checks a plan and repairs what the world builder can repair on its own.
 // Returns {plan, errors, warnings}; errors mean the plan cannot be shown.
 export function checkPlan(input) {
@@ -182,10 +217,12 @@ export function checkPlan(input) {
   if (plan && typeof plan === 'object' && !Array.isArray(plan)) {
     plan = {...plan};
     for (const k of ['changes', 'agreements', 'first_steps', 'strategies']) if (!(k in plan)) plan[k] = [];
-    if (Array.isArray(plan.places)) plan.places = plan.places.map(p => p && typeof p === 'object' && !('anchor' in p) ? {...p, anchor: null} : p);
+    if (Array.isArray(plan.places)) plan.places = plan.places.map(p =>
+      p && typeof p === 'object' && !Array.isArray(p) ? {anchor: null, parts: [], ...p} : p);
     if (Array.isArray(plan.districts)) plan.districts = plan.districts.map(d => d && typeof d === 'object' && !('anchor' in d) ? {...d, anchor: null} : d);
   }
   const errors = validate(PLAN_SCHEMA, plan);
+  if (!errors.length) checkDesigns(plan.places, errors);
   if (errors.length) return {plan: null, errors: errors.slice(0, 12), warnings: []};
   const warnings = [];
   plan = structuredClone(plan);

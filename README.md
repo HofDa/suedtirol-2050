@@ -24,6 +24,14 @@ Choose a site and describe an observation. What could the class do, whose needs 
 
 A ready-made 2050 example is available for each municipality. Examples are starting points for discussion. The idea check counts proposals and suggested rules by topic. The energy mix is a scenario. Neither is a measured climate outcome. Compare the model with the original observations, record disagreements and fill in the [class decision sheet](https://hofda.github.io/suedtirol-2050/unterricht.html?blatt=beschluss). Set a date to check what changed.
 
+### Turning a wish into a 3D invention
+
+For an idea that needs its own shape, the project team or the AI can design a custom place directly in the plan. Look at place `p2` in `demo/meran-welt.json` for the rain flower at Thermenplatz. Its petals repeat around the stem, and its basin and benches are part of the same model. Open Meran in 2050 and start the guided tour to see it.
+
+The generated brief and the server use the same schema. Keep the child's contributors and map anchor. Use `type: "custom"`, a fallback shape and a `parts` array. Boxes, cylinders, cones, ellipsoids, domes, rings, arches and freeform triangles can be combined. Each part has a centre in local metres, dimensions or triangle coordinates, rotation in degrees, material, colour and radial repeat count. Plans allow 64 definitions per invention, 24 repeats per part and 1,200 pieces per world including copies. Models are static. Earlier plans still use their original shapes.
+
+Preview the world before publishing. Check that the invention is recognisable, its supports meet the ground, its location fits the wish and the names on its card are right. The instant keyword-based preview still uses standard models. Original designs come from the AI or a team-edited plan.
+
 ### Post from 2050
 
 Frame a view in the 3D world and choose **More → Post from 2050**. The editor shows the future at the same camera position. Address a school, mayor or the South Tyrolean Parliament, or type another recipient. Write from 15 June 2050 and sign with the class. A teacher checks the picture and message before export. Editing clears the check.
@@ -189,6 +197,7 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 | `js/world-build.js` | layout, moving things, invented worlds |
 | `js/prefabs.js`, `js/parts.js`, `js/figures.js` | models of the places, people, vehicles, furniture and the pupils' animals |
 | `css/app.css`, `js/zeichen.js`, `js/zeichen-pfade.js` | shared look of all pages, map symbols |
+| `js/invention.js` | custom designs from the class plan |
 | `js/kit.js` | basic shapes, palette, kinds of surface |
 | `js/warm.js` | compiles the graphics programs early |
 | `js/geo.js` | real place: OpenStreetMap and province data, site file, list of features for Claude |

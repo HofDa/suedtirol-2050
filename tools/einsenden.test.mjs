@@ -35,11 +35,15 @@ test('from the file to the website and off again', async () => {
     let r = await run('neu', at('klasse.json')); assert.equal(r.code, 0, r.out); assert.match(r.out, /Kontaktdaten\? 🐸 Frosch 9/); assert.match(r.out, /Karte: \d{3,} Gebäude/);
     const order = await readFile(at(`eingang/${id}/auftrag.md`), 'utf8'); assert.ok(order.includes(`[${sample[0].nick}]`) && order.includes('additionalProperties'));
     const plan = synthesizeFromAnswers(sample, unpackSite(await json(at(`eingang/${id}/karte.json`))), place, 'de').plan;
+    assert.match(order, /"parts"/);
+    const flower = (await json(path.join(ROOT, 'demo/meran-welt.json'))).plan.places.find(p => p.id === 'p2');
+    plan.places.push({...flower, id: 'rainflower', anchor: null, contributors: [sample[0].nick]});
     const put = p => writeFile(at(`eingang/${id}/plan.json`), JSON.stringify(p));
     await put({...plan, summary: 'Schreib an kind@example.org', places: plan.places.map((p, i) => i ? p : {...p, contributors: ['👻 Niemand 1'], anchor: 'l999'})});
     r = await run('online', id); assert.equal(r.code, 1); for (const x of [/Niemand 1, das Kind gibt es nicht/, /l999, das gibt es auf der Karte nicht/, /Kontaktdaten in summary/]) assert.match(r.out, x); assert.ok(!await there(`welten/${id}.json`), 'nothing published');
     await put(plan); r = await run('online', id); assert.equal(r.code, 0, r.out); assert.match(r.out, /Ohne eigene Idee.*Frosch 9/);
     const world = await json(at(`welten/${id}.json`)); assert.equal(world.revision, revision); assert.equal(world.siteUrl, `welten/${id}-karte.json`); assert.ok(!('answers' in world) && !JSON.stringify(world).includes('Ruf mich an'));
+    assert.deepEqual(world.plan.places.find(p => p.id === 'rainflower').parts, flower.parts);
     assert.deepEqual(await json(at('welten/index.json')), [{id, name: 'Klausen: 2B'}]);
     const lookup = file => json(at(file)).then(data => Response.json(data));
     assert.equal(await publicationStatus({id, revision}, lookup), 'ready');
