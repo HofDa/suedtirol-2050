@@ -33,6 +33,12 @@ export async function readCard(token) {
   if (!card.message || !card.town) throw new Error('no card');
   return {...card, re: re?.message ? re : null};
 }
+// The card inside a link. The project team collects the links that a class
+// passed on for its exhibition (tools/klasse.mjs).
+export async function cardFromLink(href) {
+  const url = new URL(href), {re, ...card} = await readCard(/[#&]post=([jz][\w-]+)/.exec(url.hash)?.[1] || ''), view = url.searchParams.get('bild');
+  return {card, klasse: url.searchParams.get('klasse'), view: readView(view) ? view : null};
+}
 // a visiting class writes from a world that is not its own
 export const signature = c => c.visit && c.from ? c.from : !c.from ? c.town : c.from.toLowerCase().includes(c.town.toLowerCase()) ? c.from : `${c.from}, ${c.town}`;
 

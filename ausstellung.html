@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unser Ort 2050 · Ausstellung</title>
+<meta name="description" content="Die Ideen einer Schulklasse für ihren Ort im Jahr 2050: Bilder von heute und morgen, Texte und Postkarten.">
+<meta property="og:title" content="Unser Ort 2050 · Ausstellung einer Schulklasse">
+<meta property="og:description" content="Die Ideen einer Schulklasse für ihren Ort im Jahr 2050: Bilder von heute und morgen, Texte und Postkarten.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hofda.github.io/suedtirol-2050/img/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/zeichen.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/ausstellung.css">
+<link rel="preload" href="vendor/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/ausstellung.js">
+<link rel="modulepreload" href="js/klassenwelten.js">
+<link rel="modulepreload" href="js/plan.js">
+<link rel="modulepreload" href="js/texts.js">
+<link rel="modulepreload" href="js/texts-klasse.js">
+</head>
+<body class="exhibition">
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="./" data-t="appName"></a>
+    <nav class="start-nav">
+      <a href="galerie.html" data-t="wClassWorlds"></a>
+      <a href="suedtirol.html" data-t="openAtlas"></a>
+    </nav>
+    <div class="langs" id="langs"></div>
+  </div>
+  <main id="rooms" aria-busy="true"></main>
+  <p class="muted small foot" id="foot"></p>
+</div>
+<div id="stage" aria-hidden="true"></div>
+<div id="showBar" role="toolbar" hidden>
+  <button type="button" id="showBack" data-t="xBack"></button>
+  <span id="showAt"></span>
+  <button type="button" id="showNext" data-t="xNext"></button>
+  <button type="button" id="showRun"></button>
+  <button type="button" id="showEnd" data-t="xEnd"></button>
+</div>
+<script type="module" src="js/ausstellung.js"></script>
+</body>
+</html>

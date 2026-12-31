@@ -76,8 +76,8 @@ body.today #quest { display: none; }
 #side > [aria-expanded="true"] { background: var(--ink); color: #fff; }
 :is(#side, #more, #toolbar) .sg { width: 19px; height: 19px; }
 #more { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 178px); right: 10px; width: 238px; display: grid; z-index: 4; }
-#more > button { display: flex; align-items: center; gap: 11px; border: 0; background: none; padding: 9px 12px; font-size: .92rem; text-align: left; }
-#more > button + button { border-top: 1px solid var(--line); }
+#more > :is(button, a) { display: flex; color: inherit; text-decoration: none; align-items: center; gap: 11px; border: 0; background: none; padding: 9px 12px; font-size: .92rem; text-align: left; }
+#more > * + * { border-top: 1px solid var(--line); }
 #more small { margin-left: auto; color: var(--soft); }
 #more > [aria-pressed]::after { content: ""; margin-left: auto; width: 16px; height: 16px; border: 1.5px solid var(--ink); border-radius: 2px; }
 #more > [aria-pressed="true"]::after { background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M2.5 6.8l2.7 2.7L10.5 4'/%3E%3C/svg%3E"); }

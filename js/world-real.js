@@ -682,6 +682,8 @@ export function realGround({plan, site: rawSite, terrain, coarse, seed, root, to
     roadY: (x, z) => H(x, z) + .35, districtMeshes: [], solids: [], lamps: [], trees: [], futureTrees, bushes: [], routes: [],
     school: {x: 0, z: 0, name: site.school?.n || null}, changes: changeOut, catalog: cat,
     view: firstView(),
+    // the height of the ridge over this point, for a clear line of sight
+    roofAt: (x, z) => { const c = cellOf(x, z), i = c >= 0 ? bid[c] - 1 : -1; return i >= 0 && (occ[c] & OCC.building) && !replacedSoFar.has(i) ? bld[i].g0 + bld[i].eave + bld[i].ridge : -Infinity; },
     solidAt: (x, z) => { const c = cellOf(x, z); return c >= 0 && (occ[c] & OCC.building) && !replacedSoFar.has(bid[c] - 1); },
   };
   // makes the ground level under a place (a pond, a pitch), with soft edges; rivers keep their bed

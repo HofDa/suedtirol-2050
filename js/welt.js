@@ -190,6 +190,12 @@ async function main() {
   setup();
   if (exploreOnly) { $('foundBtn').hidden = true; $('themeBtn').hidden = true; }
   if (exploreOnly || !plan.tour.length) $('tourBtn').hidden = true;
+  if (!isLiveSpot) {
+    // the same world as an exhibition: only what names it goes along
+    const q = new URLSearchParams(), own = ['k', 'lokal', 'datei'].find(k => params.has(k));
+    if (!linked) klasse ? q.set('klasse', klasse) : own ? q.set(own, params.get(own)) : q.set('ort', demo?.id || 'brixen');
+    $('exhibition').href = 'ausstellung.html' + (linked ? '#plan=' + linked : '?' + q); $('exhibition').hidden = false;
+  }
   paintThemes(); paintFound(); paintTitles(); makeMarkers();
   restoreCustomIdeas();
   const discoveries = world.site && startToday();
@@ -205,7 +211,7 @@ async function main() {
   if (seen) showView(seen);
   paintEra();
   if (beginToday && wideReady) await Promise.race([wideReady, sleep(1200)]);
-  window.zukunft = {world, plan, camera, controls, rig, picture, focus: p => openPlace(world.places.find(q => q.p.id === p)), setTime: h => setTime(h, true), setCycle, setMode, setEra: e => setEra(e, true), wave: setEra, setWeather, setScrub, writeCard, toggleBuilder, startRecording, galleryPicture, stopRecording: () => recorder.stop(), renderer: picture.renderer};
+  window.zukunft = {world, plan, camera, controls, rig, picture, focus: p => openPlace(world.places.find(q => q.p.id === p)), setTime: h => setTime(h, true), setCycle, setMode, setEra: e => setEra(e, true), wave: setEra, setWeather, setScrub, writeCard, exhibit, toggleBuilder, startRecording, galleryPicture, stopRecording: () => recorder.stop(), renderer: picture.renderer};
   window.zukunft.heute = () => heute;
   requestAnimationFrame(loop);
   await new Promise(r => requestAnimationFrame(r));
@@ -213,7 +219,8 @@ async function main() {
   if (world.site) setTimeout(ensureMiniMap, 0);
   // Stream wide aerial backdrop after launch; load high-res 4-tile core ortho only when Today/Compare is active
   if (real) {
-    if (!photoWide) setTimeout(() => { orthoWide(site).then(w => { if (w) world.setOrtho({wide: orthoTex(w)}); }).catch(e => console.warn('ortho wide', e)); }, 200);
+    orthoWideDone = wideReady;
+    if (!photoWide) setTimeout(() => { orthoWideDone = orthoWide(site).then(w => { if (w) world.setOrtho({wide: orthoTex(w)}); }).catch(e => console.warn('ortho wide', e)); }, 200);
     if (beginToday) ensureOrthoCore();
     nearbyTowns(site.E, site.N, 14).then(list => { neighbors = list; makeHorizon(); if (!$('panel').hidden) paintPanel(); }).catch(() => {});
   }
@@ -298,11 +305,10 @@ async function orthoSquare(site, half, tiles, px) {
 }
 const orthoWide = site => orthoSquare(site, 9000, 1, lite ? 1024 : 1280).catch(() => null);
 const orthoCore = site => orthoSquare(site, site.half, lite ? 1 : 2, lite ? 1280 : 1024).catch(() => null);
-let orthoCoreStarted = false;
+let orthoCoreDone = null, orthoWideDone = null;
 function ensureOrthoCore() {
-  if (orthoCoreStarted || !site || !inProvince(site.E, site.N)) return;
-  orthoCoreStarted = true;
-  orthoCore(site).then(c => { if (c) world.setOrtho({core: orthoTex(c)}); }).catch(e => console.warn('ortho core', e));
+  if (!site || !inProvince(site.E, site.N)) return;
+  return orthoCoreDone ??= orthoCore(site).then(c => { if (c) world.setOrtho({core: orthoTex(c)}); }).catch(e => console.warn('ortho core', e));
 }
 function orthoTex(q) {
   const x = q.img ? new THREE.Texture(q.img) : new THREE.CanvasTexture(q.cv);
@@ -1149,15 +1155,52 @@ function openPlace(pl, opts = {}) {
 }
 function focusPlace(pl) {
   if (pl.p.type === 'voice') { const k = world.kids.find(q => q.pl === pl); if (k) { focusKid(k, pl.copies[0]); return; } }
+  // the card covers the lower left, so aim a little to the side
+  const v = placeView(pl, camera.position.clone().sub(controls.target), innerWidth > 760 ? .16 : 0);
+  rig.flyTo(v.p, v.t);
+}
+// where to stand for a good look at a place, coming from the direction `from`
+function placeView(pl, from, aside) {
   const c = pl.copies[0], y = world.H(c.x, c.z), dist = Math.max(48, pl.foot * 2.5 + (pl.top - y) * 1.5);
-  const from = camera.position.clone().sub(controls.target); from.y = 0; if (from.lengthSq() < 1) from.set(1, 0, 1); from.normalize();
+  from.y = 0; if (from.lengthSq() < 1) from.set(1, 0, 1); from.normalize();
   // look from the side the pupils stand on, if there is one, and never through a taller house
   const kid = world.kids.find(k => k.pl === pl); if (kid) { const d = new THREE.Vector3(kid.x - c.x, 0, kid.z - c.z); if (d.lengthSq() > 4) from.lerp(d.normalize(), .65).normalize(); }
   let best = from.clone(), bs = Infinity; for (let i = 0; i < 9; i++) { const a = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .45, v = from.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), a); let s = Math.abs(a) * 1.6; for (let k = 2; k < 9; k++) { const r = pl.foot * .8 + dist * k / 9 * .8; if (world.solidAt?.(c.x + v.x * r, c.z + v.z * r)) s += k < 6 ? 1 : .4; } s += Math.max(0, world.H(c.x + v.x * dist, c.z + v.z * dist) - y - dist * .4) * .2; if (s < bs) { bs = s; best = v; } }
   let shut = 0; for (let k = 2; k < 8; k++) { const r = pl.foot * .8 + dist * k / 9 * .8; if (world.solidAt?.(c.x + best.x * r, c.z + best.z * r)) shut += .3; } shut = Math.min(1, shut); best.multiplyScalar(1 - .45 * shut);
-  // the card covers the lower left, so aim a little to the side
-  const side = innerWidth > 760 ? dist * .16 : 0, tx = c.x - best.z * side, tz = c.z + best.x * side;
-  rig.flyTo(new THREE.Vector3(tx + best.x * dist, y + dist * (.52 + .5 * shut) + (pl.top - y) * .5, tz + best.z * dist), new THREE.Vector3(tx, y + (pl.top - y) * .32, tz));
+  const side = dist * aside, tx = c.x - best.z * side, tz = c.z + best.x * side;
+  return {p: new THREE.Vector3(tx + best.x * dist, y + dist * (.52 + .5 * shut) + (pl.top - y) * .5, tz + best.z * dist), t: new THREE.Vector3(tx, y + (pl.top - y) * .32, tz)};
+}
+// The same for a picture on a wall: any side will do, so take the one from which
+// neither a house nor a crown stands in front of the place.
+function clearView(pl) {
+  const c = pl.copies[0], y = world.H(c.x, c.z), high = pl.top - y, dist = Math.max(46, pl.foot * 2.3 + high * 1.5), main = view0().a;
+  let best = null, bs = Infinity;
+  for (const steep of [.5, .72, 1]) for (let i = 0; i < 16; i++) {
+    const a = main + i * Math.PI / 8, flat = dist * (1.12 - steep * .42), eye = new THREE.Vector3(c.x + Math.sin(a) * flat, y + dist * steep + high * .5, c.z + Math.cos(a) * flat);
+    let s = (steep - .5) * 1.1 + (1 - Math.cos(a - main)) * .35 + Math.max(0, world.H(eye.x, eye.z) + 12 - eye.y) * .5;
+    for (const off of [-.55, 0, .55]) {
+      const from = new THREE.Vector3(c.x + Math.cos(a) * pl.foot * off, y + Math.max(2, high * .35), c.z - Math.sin(a) * pl.foot * off), d = eye.clone().sub(from), n = Math.ceil(d.length() / 3);
+      let hit = 0;
+      for (let k = 1; k < n; k++) {
+        const x = from.x + d.x * k / n, h = from.y + d.y * k / n, z = from.z + d.z * k / n; if (Math.hypot(x - c.x, z - c.z) < pl.foot * .8) continue;
+        if (world.roofAt(x, z) > h || world.H(x, z) > h) hit = 1;
+        else if (h - world.H(x, z) < 9 && world.treesNear(x, z).some(o => Math.hypot(o.x - x, o.z - z) < 3)) hit = Math.max(hit, .35);
+      }
+      s += hit * (off ? .8 : 1.3);
+    }
+    if (s < bs) { bs = s; best = eye; }
+  }
+  return {p: best, t: new THREE.Vector3(c.x, y + high * .32, c.z)};
+}
+// The whole town, near enough that the numbered places just fit in.
+function townView(spots) {
+  const start = view0(), away = start.p.clone().sub(start.t), cam = camera.clone(); let best = null, most = -1;
+  for (let k = .6; k < 1.45; k += .08) {
+    cam.position.copy(start.t).addScaledVector(away, k); cam.lookAt(start.t); cam.updateMatrixWorld();
+    const n = spots.filter(q => { const c = q.copies[0], v = new THREE.Vector3(c.x, world.H(c.x, c.z), c.z).project(cam); return v.z < 1 && Math.abs(v.x) < .94 && Math.abs(v.y) < .9; }).length;
+    if (n > most) { most = n; best = cam.position.clone(); }
+  }
+  return {p: best, t: start.t};
 }
 // a strategy that is told, not built: close enough to the figure to see who is talking, with the place behind it
 function focusKid(k, c) {
@@ -1396,6 +1439,46 @@ function paintPost() {
   if (sideRect) syncHead();
 }
 
+// Pictures for the exhibition (ausstellung.js): a place, the view of a postcard
+// or, with neither, the whole town. Today and 2050 from exactly the same spot.
+async function exhibit({place = null, view = null, both = true, width, height, spots = []}) {
+  const [{postcardFov}, {writeView}] = await Promise.all([import('./postkarte.js'), import('./post.js')]);
+  const pl = place && world.places.find(q => q.p.id === place);
+  await setEra('future', true);
+  if (view) showView(view);
+  else {
+    if (rig.mode !== 'orbit') setMode('orbit', {ms: 0});
+    rig.flight = rig.blend = null; controls.autoRotate = false;
+    const v = pl ? clearView(pl) : townView(spots.map(id => world.places.find(q => q.p.id === id)).filter(Boolean));
+    camera.position.copy(v.p); controls.target.copy(v.t);
+    // an invention that waits for something is shown while it happens
+    const waits = pl?.p.motions?.find(m => m.when !== 'always' && pl.p.parts.some(q => q.moves.includes(m.id)))?.when;
+    setWeather(['rain', 'snow'].includes(waits) ? waits : plan.setting.weather || 'sunny'); setTime(waits === 'night' ? 21.5 : 10.5, true);
+  }
+  const frames = async n => { sh.at = 0; shadowDirty = true; for (let i = 0; i < n; i++) await new Promise(r => requestAnimationFrame(r)); };
+  const shoot = async () => {
+    await frames(4);
+    const copy = document.createElement('canvas'); copy.width = width; copy.height = height;
+    still(width, height, view ? () => view.fov : postcardFov, canvas => copy.getContext('2d').drawImage(canvas, 0, 0));
+    return new Promise(done => copy.toBlob(done, 'image/webp', .86));
+  };
+  const out = {future: await shoot(), today: null};
+  out.view = writeView({eye: camera.position, at: controls.target, fov: view?.fov || postcardFov(camera.fov, camera.aspect, width / height), hour: hour % 24, weather: curWeather});
+  // where the numbered places are in this picture, in parts of its width and height
+  out.spots = spots.map(id => {
+    const q = world.places.find(o => o.p.id === id), c = q?.copies[0]; if (!c) return null;
+    const v = new THREE.Vector3(c.x, Math.min(q.top, world.H(c.x, c.z) + 14), c.z).project(camera);
+    return v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1 ? {id, x: (v.x + 1) / 2, y: (1 - v.y) / 2} : null;
+  }).filter(Boolean);
+  if (both && world.site) {
+    await setEra('today', true);
+    // the ground colours of today come from the aerial photo, if it answers in time
+    await Promise.race([Promise.all([ensureOrthoCore(), orthoWideDone]), sleep(9000)]);
+    out.today = await shoot();
+    await setEra('future', true);
+  }
+  return out;
+}
 // the picture of a class world for the gallery, taken by the project team
 async function galleryPicture() {
   const {postcardFov} = await import('./postkarte.js'), copy = document.createElement('canvas'); copy.width = 960; copy.height = 540;

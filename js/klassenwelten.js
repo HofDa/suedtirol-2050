@@ -12,6 +12,18 @@ export function bestIdeas(plan, n = 3) {
   return [...new Set([...own].sort((a, b) => rank(a) - rank(b)).map(p => p.name))].slice(0, n);
 }
 
+// What the exhibition of a class shows, in this order: its inventions, what its
+// strategies built, the stops of the tour, the rest. Every child finds an own
+// idea on the walls as long as there is room.
+export function stations(plan, n = 8) {
+  const built = new Set(plan.strategies.map(s => s.place)), stops = plan.tour.map(s => s.place), seen = new Set();
+  const rank = p => (p.parts?.length ? 0 : p.type === 'custom' ? 1 : built.has(p.id) ? 2 : stops.includes(p.id) ? 3 : 4);
+  const all = [...plan.places.filter(p => !['landmark', 'voice'].includes(p.type)), ...plan.changes].filter(p => p.contributors.length).sort((a, b) => rank(a) - rank(b));
+  const pick = all.filter(p => { const fresh = rank(p) < 2 || p.contributors.some(c => !seen.has(c)); if (fresh) p.contributors.forEach(c => seen.add(c)); return fresh; }).slice(0, n);
+  for (const p of all) if (pick.length < n && !pick.includes(p)) pick.push(p);
+  return {rooms: pick.sort((a, b) => rank(a) - rank(b)), rest: all.filter(p => !pick.includes(p))};
+}
+
 // The position is rounded to 100 metres, more than enough for a map of the province.
 export function galleryEntry(id, cls, plan, {image = false, date}) {
   const {name, E, N} = cls.place, near = v => Math.round(v / 100) * 100;
@@ -58,6 +70,7 @@ export function worldCard(w, t, {level = 3} = {}) {
     ${facts ? `<p class="muted small">${esc(facts)}</p>` : ''}
     ${w.tagline ? `<p lang="${esc(w.lang || 'de')}">${esc(w.tagline)}</p>` : ''}
     ${w.best?.length ? `<p class="small">${esc(t('gBest'))} <span lang="${esc(w.lang || 'de')}">${esc(w.best.join(', '))}</span></p>` : ''}
+    <p class="small"><a href="ausstellung.html?klasse=${encodeURIComponent(w.id)}">${esc(t('wExhibition'))}</a></p>
   </article>`;
 }
 

@@ -55,6 +55,16 @@ The 3D picture is rendered at 1720 × 925 pixels on both phones and computers. T
 
 There is no mailbox. The text of a card sits behind the `#` of the link (`js/post.js`), so the website never receives it, and anyone with the link can read it. Published class worlds and examples give short links of about 400 to 700 characters. A class model that exists only on one device travels in the link as a whole, usually several thousand characters, too long for an email draft but fine to paste. Text from a link is cleaned, cut to the limits of the editor and marked as not checked by the project team.
 
+### Exhibition
+
+Every world is also an exhibition (`ausstellung.html`), for a school event, a corridor or the municipal council. Open it from the gallery, the teacher page or **More → Exhibition** in the 3D world. It shows the town with numbered places, up to eight ideas as Today and 2050 from the same spot with a slider, then what the class looks after, first steps, proposed rules, messages to adults and open questions, and at the end its postcards. The eight ideas start with the class's own inventions and give as many children as possible a place; the others are listed by name.
+
+**Present** shows one room after the other on the full screen and moves from today to 2050 by itself. Arrow keys go back and forward, the space bar pauses, Escape ends it. `?vorfuehren` opens the page this way. **Print the panels** makes A4 pages in landscape format, one per room, to print or save as PDF and enlarge. Panels of published worlds and examples carry a QR code that opens the 3D world at the place of the picture.
+
+The browser takes the pictures itself from the 3D world in a hidden frame (`exhibit` in `js/welt.js`), so they always match the model and nothing has to be stored. That takes about half a minute on a laptop; the texts are there at once. A device without WebGL shows the texts only. An exhibition opened from a class model that exists only on one device stays on that device.
+
+A class can show cards it wrote or received. It sends the project team the links; the class that wrote a card has to agree. The team saves them in `eingang/<id>/post.txt`, one link per line, up to 12, and `klasse.mjs online` checks them and stores the text in the published world.
+
 ## Running a lesson
 
 Allow 50 minutes for observation, 50 to develop ideas and fill in the short questionnaire, and 50 to discuss and decide. A walk takes extra time. The lesson pack includes interdisciplinary fieldwork, a [strategy sheet](https://hofda.github.io/suedtirol-2050/unterricht.html?blatt=strategie), a printable questionnaire, role play, discussion cards, an editable parent letter and prompts about AI and climate concerns.
@@ -188,6 +198,7 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 |---|---|
 | `index.html`, `js/fragen.js` | start page and questionnaire |
 | `galerie.html`, `js/galerie.js`, `js/klassenwelten.js` | gallery of class worlds on the map |
+| `ausstellung.html`, `js/ausstellung.js`, `css/ausstellung.css` | exhibition of a class world: page, full screen, printed panels |
 | `js/questions.js` | stations, facts with sources, questions, question sets, cleaning of answers |
 | `js/gruppen.js` | group work: topics and questions for three school levels |
 | `js/texts-klasse.js` | texts of the questionnaire and the teacher page |

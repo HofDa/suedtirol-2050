@@ -785,7 +785,7 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
     stale: () => { const s = stale; stale = false; return s; },
     root, H, R, wet, places: placesOut, districts, districtMeshes: G.districtMeshes, solids, update, setLight, setGrassRatio, kids, movers, cabins, birds, cable, get grass() { return grass; }, wave: U.uWave.value,
     real: G.real, e0: G.e0, lake: G.lake, river: G.river, centre: G.view || centerD, site: Boolean(site),
-    setEra: G.setEra || (() => {}), showBoth: G.showBoth || (() => {}), hasPhoto: () => Boolean(G.hasPhoto), setOrtho: G.setOrtho || (() => {}), school: G.school || null, solidAt: G.solidAt || null,
+    setEra: G.setEra || (() => {}), showBoth: G.showBoth || (() => {}), hasPhoto: () => Boolean(G.hasPhoto), setOrtho: G.setOrtho || (() => {}), school: G.school || null, solidAt: G.solidAt || null, roofAt: G.roofAt || (() => -Infinity),
     deckAt: G.deckAt || (() => -Infinity), treesNear,
     pickBuilding: G.pickBuilding || null, buildingMesh: G.buildingMesh || null, catalog: G.catalog || [],
     stepFuture, finishFuture, placeCustom, removeCustom,

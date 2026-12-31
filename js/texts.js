@@ -227,6 +227,7 @@ const UI = {
   wThemes: {de: 'Themen', it: 'Temi', en: 'Themes'},
   wWritePost: {de: 'Post aus 2050', it: 'Posta dal 2050', en: 'Post from 2050'},
   wPostcard: {de: 'Foto speichern', it: 'Salva foto', en: 'Save photo'},
+  wExhibition: {de: 'Ausstellung', it: 'Mostra', en: 'Exhibition'},
   poFrom: {de: 'Karte von {o}', it: 'Cartolina da {o}', en: 'Card from {o}'},
   poTo: {de: 'Antwort an {o}', it: 'Risposta a {o}', en: 'Answer to {o}'},
   poRead: {de: 'Lesen', it: 'Leggi', en: 'Read'},

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {linesFor, postcardLink, postcardFov, photoWidth, photoHeight} from '../js/postkarte.js';
 import {qrMatrix} from '../js/qr.js';
-import {MAX, writeView, readView, packCard, readCard, signature, cardHref} from '../js/post.js';
+import {MAX, writeView, readView, packCard, readCard, signature, cardHref, cardFromLink} from '../js/post.js';
 import {pack} from '../js/teilen.js';
 
 test('postcard QR codes contain only a public world address', () => {
@@ -84,4 +84,13 @@ test('card links carry a private world only behind the #', () => {
   assert.equal(/^#plan=([jz][\w-]+)/.exec(hash)[1], 'zW');
   assert.equal(/[#&]ideen=([^&]*)/.exec(hash)[1], 'jI');
   assert.equal(/[#&]post=([jz][\w-]+)/.exec(hash)[1], 'zP');
+});
+
+test('the project team reads a card back out of its link', async () => {
+  const base = 'https://example.org/2050/welt.html', view = writeView({eye: [1, 2, 3], at: [4, 5, 6], fov: 40, hour: 10.5, weather: 'sun'});
+  const post = await packCard({to: 'Klasse 2A', from: 'Klasse 3B', town: 'Meran', message: 'Heute regnet es.', lang: 'de', re: {from: 'x', town: 'y'}});
+  const got = await cardFromLink(cardHref({klasse: 'abcd1234', view, post}, base));
+  assert.deepEqual([got.klasse, got.view, got.card.message, 're' in got.card], ['abcd1234', view, 'Heute regnet es.', false]);
+  assert.equal((await cardFromLink(cardHref({klasse: 'abcd1234', view: 'kaputt', post}, base))).view, null);
+  for (const bad of ['Meran', base, base + '#post=zP', cardHref({klasse: 'abcd1234', view, post}, base).slice(0, -20)]) await assert.rejects(cardFromLink(bad));
 });

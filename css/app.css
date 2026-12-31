@@ -315,6 +315,23 @@ textarea.plan { min-height: 120px; font-family: ui-monospace, monospace; font-si
 #landmarks .disc .sg { width: 15px; height: 15px; }
 #adjust { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 16px; }
 
+/* the same view today and in 2050, with a line to drag */
+.compare .views { position: relative; aspect-ratio: 16 / 9; container-type: size; overflow: hidden; border: 1px solid #7d8a8c; border-radius: 4px; background: #cfe0e6; --cut: 50cqw; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare img + img { clip-path: inset(0 0 0 var(--cut)); }
+.compare b { position: absolute; left: 10px; top: 10px; background: #fff; border-radius: 2px; padding: 2px 9px; font-weight: 600; pointer-events: none; }
+.compare b { clip-path: inset(0 max(0px, 100% + 10px - var(--cut)) 0 0); } /* each name belongs to its side of the line */
+.compare b + b { left: auto; right: 10px; clip-path: inset(0 0 0 max(0px, 100% + 10px + var(--cut) - 100cqw)); }
+.compare input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; cursor: ew-resize; touch-action: pan-y; }
+.compare input::-webkit-slider-runnable-track { height: 100%; background: none; }
+.compare input::-webkit-slider-thumb { appearance: none; width: 44px; height: 100cqh; background: none; }
+.compare input::-moz-range-track { background: none; }
+.compare input::-moz-range-thumb { width: 44px; height: 100cqh; border: 0; background: none; }
+.compare input:focus-visible { outline-offset: -4px; }
+.compare i { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+.compare i::after { content: ""; position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' fill='%231b2a2b'%3E%3Cpath d='M15 12v14l-7-7zM23 12v14l7-7z'/%3E%3C/svg%3E"); }
+.compare figcaption { color: var(--soft); font-size: .9rem; margin-top: 7px; }
+
 @media (max-width: 840px) {
   .atlas-grid, .pick-summary { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .directory { grid-row: 1; }

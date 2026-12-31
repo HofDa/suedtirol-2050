@@ -14,6 +14,7 @@ import {checkPlan} from '../js/plan.js';
 import {fetchSite, moveSite, packSite, unpackSite, catalog, inProvince} from '../js/geo.js';
 import {DEMOS} from '../js/orte.js';
 import {galleryEntry} from '../js/klassenwelten.js';
+import {cardFromLink} from '../js/post.js';
 
 const ROOT = process.env.ZK_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), CODE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const IN = id => path.join(ROOT, 'eingang', id), OUT = path.join(ROOT, 'welten'), INDEX = path.join(OUT, 'index.json');
@@ -65,7 +66,19 @@ function gallery(id, from, listed) {
   fs.mkdirSync(OUT, {recursive: true}); fs.writeFileSync(to, pic); return true;
 }
 
-function online(id) {
+// Cards for the exhibition are optional too: one link per line in post.txt. A
+// picture can only be taken again for cards from this world.
+async function cards(id, from) {
+  const links = fs.existsSync(from) ? fs.readFileSync(from, 'utf8').split(/\s+/).filter(Boolean) : [], out = [];
+  if (links.length > 12) stop('post.txt: höchstens 12 Karten');
+  for (const [i, href] of links.entries()) {
+    const {card, klasse, view} = await cardFromLink(href).catch(() => stop(`post.txt, Karte ${i + 1}: Der Link ist unvollständig.`));
+    out.push({...card, ...(klasse === id && view ? {view} : {})});
+  }
+  return out;
+}
+
+async function online(id) {
   const f = n => path.join(IN(goodId(id)), n); if (!fs.existsSync(f('klasse.json'))) stop(`eingang/${id}/ fehlt. Zuerst: node tools/klasse.mjs neu <Datei>`);
   if (!fs.existsSync(f('plan.json'))) stop(`eingang/${id}/plan.json fehlt. Das ist die Antwort von Claude auf auftrag.md.`);
   const cls = read(f('klasse.json')), site = fs.existsSync(f('karte.json')) ? read(f('karte.json')) : null, {plan, errors, warnings} = checkPlan(fs.readFileSync(f('plan.json'), 'utf8'));
@@ -76,16 +89,17 @@ function online(id) {
   for (const x of from) for (const n of x.contributors || []) if (!nicks.has(n)) bad.push(`„${x.name || x.title}“ nennt ${n}, das Kind gibt es nicht`);
   for (const v of plan.voices) if (!nicks.has(v.from)) bad.push(`Botschaft von ${v.from}, das Kind gibt es nicht`);
   for (const [what, a] of [...plan.places.map(x => [x.name, x.anchor]), ...plan.districts.map(x => [x.name, x.anchor]), ...plan.changes.map(x => [x.title, x.feature]), ...plan.strategies.map(x => [x.title, x.anchor])]) if (a && !ids.has(a)) bad.push(`„${what}“ steht bei ${a}, das gibt es auf der Karte nicht`);
-  (function look(o, at) { if (typeof o === 'string') { if (personal(o)) bad.push(`Kontaktdaten in ${at}: ${o.slice(0, 100)}`); } else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) look(v, at ? `${at}.${k}` : k); })(plan, '');
+  const posts = await cards(id, f('post.txt')), look = (o, at) => { if (typeof o === 'string') { if (personal(o)) bad.push(`Kontaktdaten in ${at}: ${o.slice(0, 100)}`); } else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) look(v, at ? `${at}.${k}` : k); };
+  look(plan, ''); look(posts.map(({view, ...card}) => card), 'post.txt');
   if (bad.length) stop('Bitte im Plan ändern:\n  ' + bad.join('\n  '));
   const told = new Set([...from.flatMap(x => x.contributors || []), ...plan.voices.map(v => v.from)]), missing = [...nicks].filter(n => !told.has(n));
   const {terrainHint, ...place} = cls.place, world = path.join(OUT, `${id}.json`), again = fs.existsSync(world);
-  write(world, {revision: cls.revision, lang: cls.lang, place, ...(site ? {siteUrl: `welten/${id}-karte.json`} : {}), generatedAt: new Date().toISOString(), answerCount: cls.answers.length, plan});
+  write(world, {revision: cls.revision, lang: cls.lang, place, ...(site ? {siteUrl: `welten/${id}-karte.json`} : {}), generatedAt: new Date().toISOString(), answerCount: cls.answers.length, plan, ...(posts.length ? {posts} : {})});
   if (site) write(path.join(OUT, `${id}-karte.json`), site);
   const image = gallery(id, f('bild.webp'), cls.list), rest = index().filter(w => w.id !== id);
   if (cls.list) rest.push(galleryEntry(id, cls, plan, {image, date: new Date().toISOString()}));
   write(INDEX, JSON.stringify(rest.sort((a, b) => a.name.localeCompare(b.name)), null, 1) + '\n');
-  console.log(`✓ ${again ? 'Neu gebaut' : 'Fertig'}: „${plan.title}“, ${plan.places.length} Ideen, ${plan.changes.length} Veränderungen, ${plan.strategies.length} Strategien, ${cls.list ? `in der Galerie${image ? '' : ' (ohne Bild)'}` : 'nur über den Link zu finden'}`);
+  console.log(`✓ ${again ? 'Neu gebaut' : 'Fertig'}: „${plan.title}“, ${plan.places.length} Ideen, ${plan.changes.length} Veränderungen, ${plan.strategies.length} Strategien, ${posts.length ? `${posts.length} Postkarten, ` : ''}${cls.list ? `in der Galerie${image ? '' : ' (ohne Bild)'}` : 'nur über den Link zu finden'}`);
   for (const w of warnings) console.log('  ' + w);
   if (missing.length) console.log(`  ⚠ Ohne eigene Idee in der Welt: ${missing.join(', ')}`);
   if (cls.revision) console.log('  Nach dem Veröffentlichen Antwort vorbereiten: node tools/klasse.mjs antwort ' + id);
@@ -113,5 +127,5 @@ function weg(id) {
 }
 
 const [what, arg] = process.argv.slice(2);
-if (what === 'neu' && arg) await neu(arg); else if (what === 'online' && arg) online(arg); else if (what === 'antwort' && arg) await antwort(arg); else if (what === 'weg' && arg) weg(arg);
+if (what === 'neu' && arg) await neu(arg); else if (what === 'online' && arg) await online(arg); else if (what === 'antwort' && arg) await antwort(arg); else if (what === 'weg' && arg) weg(arg);
 else { console.log('node tools/klasse.mjs neu <Klassendatei> | online <Kennung> | antwort <Kennung> | weg <Kennung>'); process.exit(what ? 1 : 0); }

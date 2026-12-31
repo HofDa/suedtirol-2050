@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {galleryEntry, bestIdeas, byPlace, apart, worldCard} from '../js/klassenwelten.js';
+import {galleryEntry, bestIdeas, byPlace, apart, worldCard, stations} from '../js/klassenwelten.js';
 import {checkPlan} from '../js/plan.js';
 
 const {plan} = checkPlan(JSON.parse(await readFile(new URL('../demo/meran-welt.json', import.meta.url))).plan);
@@ -19,6 +19,16 @@ test('the public list names place, class, title and ideas, never answers or an e
   assert.ok(!('E' in free) && !('image' in free) && free.name === 'Irgendwo');
 });
 
+test('the exhibition gives every child a room before anyone gets a second one', () => {
+  const {rooms, rest} = stations(plan), all = [...rooms, ...rest];
+  assert.ok(rooms.length === 8 && new Set(all).size === all.length);
+  assert.equal(rooms[0].id, 'p2', 'an invention of their own comes first');
+  assert.ok(all.every(p => p.contributors.length && !['landmark', 'voice'].includes(p.type)));
+  const idea = (id, ...contributors) => ({id, type: 'park', contributors}), few = {places: [idea('a', 'x'), idea('b', 'x'), idea('c', 'y')], changes: [idea('d', 'z')], strategies: [], tour: []};
+  assert.deepEqual([stations(few, 3).rooms.map(p => p.id), stations(few, 3).rest.map(p => p.id)], [['a', 'c', 'd'], ['b']]);
+  assert.deepEqual(stations({places: [], changes: [], strategies: [], tour: []}), {rooms: [], rest: []});
+});
+
 test('classes of one place share a number, neighbours stay tappable', () => {
   const at = (id, town, E, N, date) => ({id, town, name: town, E, N, date});
   const groups = byPlace([at('a', 'Meran', 665000, 5170000, '2027-01'), at('b', 'Algund', 662500, 5171500, '2027-02'), at('c', 'Meran', 665400, 5170300, '2027-03'), {id: 'd', name: 'Ohne Karte'}]);
@@ -31,7 +41,7 @@ test('classes of one place share a number, neighbours stay tappable', () => {
 
 test('a card escapes what a class wrote and leaves out what is missing', () => {
   const html = worldCard({id: 'abcd12', name: 'X', title: '<img src=x onerror=1>', lang: 'it', best: ['a & b'], children: 3}, t);
-  assert.ok(html.includes('&lt;img') && html.includes('a &amp; b') && html.includes('welt.html?klasse=abcd12') && html.includes('lang="it"'));
+  assert.ok(html.includes('&lt;img') && html.includes('a &amp; b') && html.includes('welt.html?klasse=abcd12') && html.includes('lang="it"') && html.includes('ausstellung.html?klasse=abcd12'));
   assert.ok(!html.includes('<img') && !html.includes('gIdeas'));
   assert.match(worldCard({id: 'abcd12', title: 'X', image: true, date: '2027-01-02T10:00:00.000Z'}, t), /<img src="welten\/abcd12\.webp\?v=2027/);
 });

@@ -11,6 +11,7 @@ import {forTeam} from '../js/questions.js';
 import {synthesizeFromAnswers} from '../js/sofortplan.js';
 import {unpackSite} from '../js/geo.js';
 import {DEMOS} from '../js/orte.js';
+import {writeView, packCard, cardHref} from '../js/post.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = async f => JSON.parse(await readFile(f, 'utf8'));
@@ -51,6 +52,14 @@ test('from the file to the website and off again', async () => {
     await writeFile(at(`eingang/${id}/bild.webp`), 'kein Bild'); r = await run('online', id); assert.equal(r.code, 1); assert.match(r.out, /WebP/);
     await writeFile(at(`eingang/${id}/bild.webp`), Buffer.from('RIFF0000WEBPVP8 ')); r = await run('online', id); assert.equal(r.code, 0, r.out);
     assert.ok(await there(`welten/${id}.webp`) && (await json(at('welten/index.json')))[0].image);
+    // postcards for the exhibition: only complete links, and the picture only from this world
+    const base = 'https://example.org/welt.html', view = writeView({eye: [1, 2, 3], at: [4, 5, 6], fov: 40, hour: 10.5, weather: 'sun'});
+    const link = async (message, klasse) => cardHref({klasse, view, post: await packCard({to: 'Klasse 2A', from: '2B', town: 'Klausen', message, lang: 'de'})}, base), posts = (...links) => writeFile(at(`eingang/${id}/post.txt`), links.join('\n') + '\n');
+    const good = await link('Bei uns blüht es.', id);
+    await posts(good, good.slice(0, -30)); r = await run('online', id); assert.equal(r.code, 1); assert.match(r.out, /Karte 2: Der Link ist unvollständig/);
+    await posts(await link('Schreib an kind@example.org', id)); r = await run('online', id); assert.equal(r.code, 1); assert.match(r.out, /Kontaktdaten in post\.txt/);
+    await posts(good, await link('Hallo Klausen', 'other123')); r = await run('online', id); assert.equal(r.code, 0, r.out); assert.match(r.out, /2 Postkarten/);
+    assert.deepEqual((await json(at(`welten/${id}.json`))).posts.map(p => [p.message, p.view]), [['Bei uns blüht es.', view], ['Hallo Klausen', undefined]]);
     const lookup = file => json(at(file)).then(data => Response.json(data));
     assert.equal(await publicationStatus({id, revision}, lookup), 'ready');
     await writeFile(at('klasse.json'), JSON.stringify({...submission, agreed: false}));
