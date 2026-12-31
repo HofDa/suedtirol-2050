@@ -24,6 +24,12 @@ Choose a site and describe an observation. What could the class do, whose needs 
 
 A ready-made 2050 example is available for each municipality. Examples are starting points for discussion. The idea check counts proposals and suggested rules by topic. The energy mix is a scenario. Neither is a measured climate outcome. Compare the model with the original observations, record disagreements and fill in the [class decision sheet](https://hofda.github.io/suedtirol-2050/unterricht.html?blatt=beschluss). Set a date to check what changed.
 
+### Post from 2050
+
+Frame a view in the 3D world and choose **More → Post from 2050**. The editor shows the future at the same camera position. Address a school, mayor or the South Tyrolean Parliament, or type another recipient. Write from 15 June 2050 and sign with the class. A teacher checks the picture and message before export. Editing clears the check.
+
+The 3D picture is rendered at 1720 × 925 pixels on both phones and computers. The two sides together measure 1800 × 2400 pixels, about 305 pixels per inch at 15 × 10 cm per side. Save a PNG to attach to an email or use **Print / PDF** in portrait orientation and fold along the line. On supported devices **Share** opens the system share sheet. Recipient text is printed on the card. Delivery is up to the teacher. The message stays in the editor until it closes. QR codes open published class worlds or public examples. Local additions and private drafts have no QR code.
+
 ## Running a lesson
 
 Allow 50 minutes for observation, 50 to develop ideas and fill in the short questionnaire, and 50 to discuss and decide. A walk takes extra time. The lesson pack includes interdisciplinary fieldwork, a [strategy sheet](https://hofda.github.io/suedtirol-2050/unterricht.html?blatt=strategie), a printable questionnaire, role play, discussion cards, an editable parent letter and prompts about AI and climate concerns.

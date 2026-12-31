@@ -116,9 +116,9 @@ export class Picture {
     this.onTier(this.T);
   }
 
-  resize(w, h) {
+  resize(w, h, T = this.T, pixelRatio = null) {
     this.w = w; this.h = h;
-    const T = this.T, pr = Math.min(T.pr, Math.max(1, devicePixelRatio || 1) * Math.min(1, T.pr)), r = this.renderer;
+    const pr = pixelRatio ?? Math.min(T.pr, Math.max(1, devicePixelRatio || 1) * Math.min(1, T.pr)), r = this.renderer;
     r.setPixelRatio(pr); r.setSize(w, h, false);
     const W = Math.max(2, Math.floor(w * pr)), Hh = Math.max(2, Math.floor(h * pr));
     for (const t of [this.rt, this.ao, ...(this.chain || []), ...(this.ups || [])]) t?.dispose();

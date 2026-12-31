@@ -438,6 +438,30 @@ function setup() {
   $('cycleBtn').onclick = () => setCycle(!dayCycle);
   $('weatherBtn').onclick = () => setWeather(WEATHERS[(WEATHERS.indexOf(curWeather) + 1) % WEATHERS.length]);
   $('moreBtn').onclick = () => openMore($('more').hidden);
+  $('writePost').onclick = async () => {
+    openMore(false);
+    const {compose, postcardLink, postcardFov, photoWidth, photoHeight} = await import('./postkarte.js');
+    if (tour) endTour(true);
+    if (buildMode) toggleBuilder(false);
+    await setEra('future', true);
+    const url = postcardLink({klasse, demo: isDemo && (demo?.id || 'brixen'), edited: linked || savedCustom.length}, location.href);
+    // Render the visible crop directly at print resolution, even on a phone.
+    const printCamera = camera.clone(), quality = TIERS[lite ? 1 : 3];
+    printCamera.fov = postcardFov(camera.fov, camera.aspect);
+    printCamera.aspect = photoWidth / photoHeight;
+    printCamera.updateProjectionMatrix();
+    const {w, h} = picture;
+    try {
+      picture.resize(photoWidth, photoHeight, quality, 1);
+      world.update(0, last / 1000, camera.position, quality.detail);
+      picture.renderer.shadowMap.needsUpdate = true;
+      picture.render(scene, printCamera);
+      compose(picture.renderer.domElement, {town: townName(), url, lang, greeting: t('wGreetings')});
+    } finally {
+      picture.resize(w, h);
+      shadowDirty = true;
+    }
+  };
   $('photo').onclick = () => { openMore(false); photo(); };
   $('recBtn').onclick = () => {
     if (recorder.active) { recorder.stop(); return; }
@@ -1283,12 +1307,18 @@ function paintPanel() {
 let hintTimer;
 function toast(msg, ms = 7000) { const el = $('hint'); el.textContent = msg; el.classList.add('on'); clearTimeout(hintTimer); hintTimer = setTimeout(() => el.classList.remove('on'), ms); }
 function hint() { if (rig && !card) toast(t({walk: touch ? 'wWalkTouch' : 'wWalkHelp', fly: touch ? 'wFlyTouch' : 'wFlyHelp', ride: 'wRideHelp'}[rig.mode] || 'wOverviewHelp')); }
-function photo() {
+function capture(draw) {
   const old = picture.tier, n = lite ? old : Math.max(old, 3), keep = picture.onTier;
   if (n !== old) { picture.onTier = () => {}; picture.setTier(n); }
-  renderView(); // the picture has to be read in the same moment it is drawn
-  const card2 = postcard(picture.renderer.domElement, {title: `${t('wGreetings')} ${site?.name || bundle.place?.name || plan.title}`, line: plan.title, stamp: new Date().toLocaleDateString(lang)});
-  if (n !== old) { picture.setTier(old); picture.onTier = keep; }
+  try {
+    renderView();
+    return draw(picture.renderer.domElement);
+  } finally {
+    if (n !== old) { picture.setTier(old); picture.onTier = keep; }
+  }
+}
+function photo() {
+  const card2 = capture(src => postcard(src, {title: `${t('wGreetings')} ${site?.name || bundle.place?.name || plan.title}`, line: plan.title, stamp: new Date().toLocaleDateString(lang)}));
   card2.toBlob(b => {
     const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(b), download: `${plan.title.replace(/[^\p{L}\p{N}]+/gu, '-')}.png`});
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
