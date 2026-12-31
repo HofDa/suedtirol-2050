@@ -49,6 +49,9 @@ body.talking #markers { opacity: .3; }
 .bar > [aria-pressed="true"], .bar > [aria-expanded="true"] { background: var(--wash); }
 .bar > .go[aria-pressed="true"] { background: var(--ink); }
 #heute { display: none; }
+#post > span { flex: 1; min-width: 0; padding: 8px 14px; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#post > button { flex: none !important; }
+#post[hidden] { display: none; }
 body.today #heute { display: flex; }
 body.today #quest { display: none; }
 #themes { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: 6px; display: flex; flex-wrap: wrap; gap: 2px; }
@@ -275,6 +278,7 @@ ol.plain { list-style: decimal; padding-left: 20px; }
   #card { max-height: 46vh; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 66px); }
   #stick { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 80px); }
 }
+@media (max-width: 720px) { #post > span { padding: 8px 10px; } #post > button { padding: 9px 11px; } }
 @media (max-width: 380px) { .bar > :is(button, a) { padding: 9px 3px; } #era button { padding: 7px 8px; } }
 @media (max-width: 720px), (max-height: 640px) { #builder input.t { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { #flash.on { animation: none; } }
@@ -292,15 +296,25 @@ dialog.postcard { width: min(940px, 96vw); max-height: 94dvh; overflow-y: auto; 
 .postbody .t { margin: 5px 0 12px; font-size: 1rem; width: 100%; }
 .postbody textarea { resize: vertical; }
 .postbody p { margin: 8px 0; }
+.postbody form .row { margin-top: 10px; }
+/* a card that came in: only the picture side, the text stands next to it */
+.postbody .pic { aspect-ratio: 3 / 2; overflow: hidden; align-self: start; box-shadow: 0 2px 12px #16323026; }
+.postbody .pic canvas { box-shadow: none; }
+.letter .message { font-size: 1.12rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; margin: 12px 0; }
+.letter > p:first-child { margin-top: 0; }
+.earlier { margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 3px; }
+.earlier summary { cursor: pointer; font-weight: 600; font-size: .94rem; }
+.earlier p { white-space: pre-line; overflow-wrap: anywhere; }
 @media (max-width: 700px) {
   .postbody { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .postbody canvas { max-width: 270px; margin: auto; }
+  .postbody > div:first-child:not(.pic) canvas { max-width: 270px; margin: auto; }
 }
 @media print {
   body.world:has(.postcard[open]) { height: auto; overflow: visible; background: white; }
-  body.world:has(.postcard[open]) > :not(.postcard), .postcard header, .postcard form { display: none !important; }
+  body.world:has(.postcard[open]) > :not(.postcard), .postcard header, .postcard form, .letter { display: none !important; }
   dialog.postcard[open] { position: static; display: block; width: 150mm; max-width: 100%; height: auto; max-height: none; padding: 0; border: 0; overflow: visible; margin: 10mm auto 0; }
   .postcard::backdrop { background: transparent; }
   .postbody { display: block; }
+  .postbody .pic { aspect-ratio: auto; overflow: visible; box-shadow: none; }
   .postbody canvas { max-width: 100%; width: 150mm; box-shadow: none; }
 }

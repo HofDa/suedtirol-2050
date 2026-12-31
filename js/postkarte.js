@@ -1,4 +1,5 @@
 import {qrMatrix} from './qr.js';
+import {MAX, cardHref, signature} from './post.js';
 
 export const photoWidth = 1720, photoHeight = 925;
 
@@ -9,15 +10,10 @@ export function postcardFov(fov, aspect, picture = photoWidth / photoHeight) {
 }
 
 // A shared link must never inherit search parameters or a private plan hash.
-export function postcardLink({klasse, demo, edited}, base) {
+export function postcardLink({klasse, demo, edited, view}, base) {
   if (edited) return '';
-  const url = new URL('welt.html', base);
-  if (/^[a-z0-9]{4,20}$/.test(klasse || '')) url.searchParams.set('klasse', klasse);
-  else if (demo) {
-    url.searchParams.set('ort', demo);
-    url.searchParams.set('zukunft', '1');
-  } else return '';
-  return url.href;
+  if (!/^[a-z0-9]{4,20}$/.test(klasse || '')) klasse = null;
+  return klasse || demo ? cardHref({klasse, demo, view}, base) : '';
 }
 
 const ink = '#103f43', orange = '#c44726', paper = '#fff9e9';
@@ -119,49 +115,100 @@ function back(g, {town, to, from, message, matrix, scan, date}) {
   return fits;
 }
 
-export function compose(src, {town, url, lang, greeting}) {
-  const tr = (de,it,en) => ({de,it,en})[lang] || en;
-  const title = tr('Post aus 2050','Posta dal 2050','Post from 2050');
-  const matrix = url ? qrMatrix(url) : null;
+const words = lang => {
+  const tr = (de, it, en) => ({de, it, en})[lang] || en;
+  return {tr, title: tr('Post aus 2050', 'Posta dal 2050', 'Post from 2050'), scan: visit => visit ? tr('Diese Welt entdecken', 'Esplora questo mondo', 'Explore this world') : tr('Unsere Welt entdecken', 'Esplora il nostro mondo', 'Explore our world'),
+    greeting: visit => visit ? tr('Zu Besuch in', 'In visita a', 'Visiting') : tr('Grüße aus', 'Saluti da', 'Greetings from'),
+    date: new Intl.DateTimeFormat(lang, {dateStyle: 'long'}).format(new Date(2050, 5, 15))};
+};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+function open(title, tr, body, done) {
   const dialog = document.createElement('dialog');
-  dialog.className = 'postcard'; dialog.setAttribute('aria-labelledby','postTitle');
+  dialog.className = 'postcard'; dialog.setAttribute('aria-labelledby', 'postTitle');
   dialog.innerHTML = `
-    <header><h2 id="postTitle">${title}</h2><button class="btn ghost" type="button" aria-label="${tr('Schließen','Chiudi','Close')}">×</button></header>
-    <div class="postbody">
-      <canvas width="1800" height="2400" aria-label="${tr('Vorschau','Anteprima','Preview')}"></canvas>
+    <header><h2 id="postTitle">${esc(title)}</h2><button class="btn ghost" type="button" aria-label="${tr('Schließen', 'Chiudi', 'Close')}">×</button></header>
+    <div class="postbody">${body}</div>`;
+  document.body.append(dialog);
+  dialog.onkeydown = e => e.stopPropagation();
+  dialog.querySelector('header button').onclick = () => dialog.close();
+  dialog.onclose = () => { dialog.remove(); done?.(); };
+  return dialog;
+}
+const quote = (card, tr, heading) => `<details class="earlier"><summary>${esc(heading)}</summary><p lang="${card.lang}">${esc(card.message)}</p><p>${esc(signature(card))}</p></details>`;
+
+// Read a card that came with the link. `src` is its picture, drawn again here.
+export function received(src, card, {lang, url, onClose}) {
+  const {tr} = words(lang), theirs = words(card.lang), from = signature(card);
+  const dialog = open(tr('Post aus 2050', 'Posta dal 2050', 'Post from 2050'), tr, `
+      <div class="pic"><canvas width="1800" height="2400" role="img" aria-label="${esc(theirs.greeting(card.visit) + ' ' + card.town)}"></canvas></div>
+      <div class="letter">
+        ${card.to ? `<p class="muted">${tr('An', 'A', 'To')}: ${esc(card.to)}</p>` : ''}
+        <p class="message" lang="${card.lang}">${esc(card.message)}</p>
+        <p><b>${esc(from)}</b><br>${esc(theirs.date)}</p>
+        ${card.re ? quote(card.re, tr, tr('Die Karte davor', 'La cartolina precedente', 'The card before')) : ''}
+        <p class="note">${tr('Schaut euch in dieser Welt um. Zum Antworten sucht ihr eine Stelle für euer Bild und drückt oben auf «Antworten».', 'Esplorate questo mondo. Per rispondere, cercate un punto per la vostra immagine e premete «Rispondi» in alto.', 'Look around this world. To answer, find a spot for your picture and press “Answer” at the top.')}</p>
+        <div class="row"><button class="btn" type="button" value="look">${tr('Welt ansehen', 'Esplora il mondo', 'Explore the world')}</button>
+        <button class="btn sec" type="button" value="print">${tr('Karte drucken', 'Stampa la cartolina', 'Print the card')}</button></div>
+        <p class="muted small">${tr('Der Text kommt aus dem Link. Das Projektteam hat ihn nicht geprüft.', 'Il testo arriva dal link. Il team del progetto non lo ha controllato.', 'The text comes from the link. The project team has not checked it.')}</p>
+      </div>`, onClose);
+  const g = dialog.querySelector('canvas').getContext('2d');
+  front(g, src, card.town, theirs.greeting(card.visit));
+  back(g, {town: card.town, to: card.to, from: card.from, message: card.message, matrix: url ? qrMatrix(url) : null, date: theirs.date, scan: theirs.scan(card.visit)});
+  dialog.querySelector('[value=look]').onclick = () => dialog.close();
+  dialog.querySelector('[value=print]').onclick = () => window.print();
+  dialog.showModal();
+  dialog.querySelector('[value=look]').focus({preventScroll: true}); dialog.scrollTop = 0;
+}
+
+// Write a card. `link(card)` gives the address that carries it, `whole` says
+// that this address holds a complete class model, `reply` is the card answered.
+export function compose(src, {town, url, lang, link, whole, reply, visit, onSent}) {
+  const {tr, title, scan, date, greeting} = words(lang);
+  const matrix = url ? qrMatrix(url) : null;
+  const dialog = open(reply ? tr('Antwort an ', 'Risposta a ', 'Answer to ') + signature(reply) : title, tr, `
+      <div><canvas width="1800" height="2400" aria-label="${tr('Vorschau','Anteprima','Preview')}"></canvas>
+        ${visit ? `<p class="note">${tr('Lieber ein Bild aus eurer Welt? Öffnet eure Klassenwelt oder <a href="suedtirol.html">eure Gemeinde</a> in diesem Browser. Die Antwort wartet dort 30 Tage.', 'Preferite un’immagine del vostro mondo? Aprite il mondo della classe o <a href="suedtirol.html">il vostro comune</a> in questo browser. La risposta vi aspetta lì per 30 giorni.', 'Prefer a picture of your own world? Open your class world or <a href="suedtirol.html">your municipality</a> in this browser. The answer waits there for 30 days.')}</p>` : ''}</div>
       <form>
-        <label>${tr('An','A','To')}<input class="t" name="recipient" list="addresses" maxlength="64" required></label>
+        ${reply ? quote(reply, tr, tr('Karte lesen', 'Leggi la cartolina', 'Read the card')) : ''}
+        <label>${tr('An','A','To')}<input class="t" name="recipient" list="addresses" maxlength="${MAX.to}" required></label>
         <datalist id="addresses"></datalist>
-        <label>${tr('Was ist heute anders als früher?','Cosa è cambiato rispetto al passato?','What is different in 2050?')}<textarea class="t" rows="5" name="message" maxlength="420" required></textarea></label>
-        <label>${tr('Klasse oder Schule','Classe o scuola','Class or school')}<input class="t" name="sender" maxlength="68"></label>
+        <label>${visit ? tr('Was gefällt euch hier? Was wollt ihr wissen?', 'Che cosa vi piace qui? Che cosa volete sapere?', 'What do you like here? What do you want to know?') : tr('Was ist heute anders als früher?','Cosa è cambiato rispetto al passato?','What is different in 2050?')}<textarea class="t" rows="5" name="message" maxlength="${MAX.message}" required></textarea></label>
+        <label>${tr('Klasse oder Schule','Classe o scuola','Class or school')}<input class="t" name="sender" maxlength="${MAX.from}"></label>
         <p class="err" role="alert" hidden>${tr('Bitte kürze die Nachricht oder entferne Leerzeilen.','Accorcia il testo o elimina le righe vuote.','Shorten the message or remove blank lines.')}</p>
         <p class="muted small">${matrix ? tr('Der QR-Code öffnet die öffentliche Welt.','Il codice QR apre il mondo pubblico.','The QR code opens the public world.') : tr('Ohne QR-Code für diesen Entwurf.','Questa bozza non ha un codice QR.','This draft has no QR code.')}</p>
         <label class="row"><input type="checkbox" required> ${tr('Die Lehrperson hat Bild und Text geprüft. Keine privaten Angaben.','L’insegnante ha controllato immagine e testo. Nessun dato privato.','A teacher has checked the picture and message for private details.')}</label>
-        <div class="row"><button class="btn" value="png">PNG</button>
+        <div class="row"><button class="btn" value="copy">${tr('Link kopieren', 'Copia il link', 'Copy link')}</button>
+        <button class="btn sec" value="mail">${tr('E-Mail vorbereiten', 'Prepara un’e-mail', 'Prepare email')}</button></div>
+        <p class="muted small">${tr('Der Link öffnet die Welt an dieser Stelle und zeigt die Karte. Wer ihn hat, kann sie lesen.', 'Il link apre il mondo in questo punto e mostra la cartolina. Chi ha il link può leggerla.', 'The link opens the world at this spot and shows the card. Anyone who has it can read the card.')}${whole ? ' ' + tr('Er enthält auch eure ganze Welt und ist deshalb lang.', 'Contiene anche tutto il vostro mondo, perciò è lungo.', 'It also holds your whole world, so it is long.') : ''}</p>
+        <div class="row"><button class="btn sec" value="png">PNG</button>
         <button class="btn sec" value="print">${tr('Drucken / PDF','Stampa / PDF','Print / PDF')}</button>
         <button class="btn sec" value="share" hidden>${tr('Teilen','Condividi','Share')}</button></div>
-        <p class="muted small">${tr('PNG an eine E-Mail anhängen oder ausdrucken und an der Linie falten.','Allega il PNG a un’e-mail oppure stampa e piega lungo la linea.','Attach the PNG to an email or print and fold along the line.')}</p>
+        <p class="muted small">${tr('Den Ausdruck faltet ihr an der Linie.', 'Piegate la stampa lungo la linea.', 'Fold the printout along the line.')}</p>
         <p role="status"></p>
-      </form>
-    </div>`;
-  document.body.append(dialog);
+      </form>`);
   const find = sel => dialog.querySelector(sel);
   const cv = find('canvas'), g = cv.getContext('2d'), form = find('form');
   const {recipient, sender, message} = form.elements;
   const addresses = [tr('An unsere Partnerschule','Alla scuola partner','To our partner school'), tr('An das Bürgermeisteramt','Al sindaco o alla sindaca','To the mayor'), tr('An den Südtiroler Landtag','Al Consiglio della Provincia autonoma di Bolzano','To the South Tyrolean Parliament')];
   for (const address of addresses) find('datalist').append(new Option(address, address));
   recipient.placeholder = addresses[0];
-  message.placeholder = tr('Heute auf dem Schulweg …','Oggi, andando a scuola…','On my way to school today…');
-  const date = new Intl.DateTimeFormat(lang, {dateStyle:'long'}).format(new Date(2050, 5, 15));
-  front(g, src, town, greeting);
+  if (reply) recipient.value = signature(reply).slice(0, MAX.to);
+  message.placeholder = visit ? tr('Bei euch gefällt uns …', 'Da voi ci piace…', 'In your world we like …') : tr('Heute auf dem Schulweg …','Oggi, andando a scuola…','On my way to school today…');
+  if (visit) sender.placeholder = tr('Klasse 2A, Brixen', 'Classe 2A, Bressanone', 'Class 2A, Bressanone');
+  front(g, src, town, greeting(visit));
+  let address = null; // the finished link, made as soon as the card is approved
   const approved = find('[type=checkbox]'), error = find('[role=alert]'), status = find('[role=status]');
   function paint() {
     approved.checked = false;
     status.textContent = '';
-    error.hidden = back(g, {town, to:recipient.value, from:sender.value, message:message.value, matrix, date, scan:tr('Unsere Welt entdecken','Esplora il nostro mondo','Explore our world')});
+    error.hidden = back(g, {town, to:recipient.value, from:sender.value, message:message.value, matrix, date, scan: scan(visit)});
     for (const button of form.querySelectorAll('button')) button.disabled = !error.hidden || !message.value.trim() || !recipient.value.trim();
   }
-  form.oninput = e => { if (e.target !== approved) paint(); };
+  form.oninput = e => {
+    if (e.target !== approved) { paint(); return; }
+    address = approved.checked ? link({to: recipient.value, from: sender.value, town, message: message.value, lang, visit, re: reply}) : null;
+    address?.catch(() => {});
+  };
   paint();
   const filename = '2050-' + town.replace(/[^\p{L}\p{N}]+/gu,'-') + '.png';
   if (navigator.canShare?.({files:[new File([''],filename,{type:'image/png'})]})) find('[value=share]').hidden = false;
@@ -169,12 +216,31 @@ export function compose(src, {town, url, lang, greeting}) {
     e.preventDefault();
     const action = e.submitter?.value;
     if (!approved.checked || !error.hidden || !message.value.trim() || !recipient.value.trim()) return;
-    if (action === 'print') { window.print(); return; }
+    if (action === 'print') { window.print(); onSent?.(); return; }
     try {
+      if (action === 'copy' || action === 'mail') {
+        const href = await address;
+        if (action === 'mail' && href.length < 1800) {
+          const text = tr('Guten Tag\n\nHier ist eine Postkarte aus dem Jahr 2050. Der Link öffnet sie im Browser, zusammen mit der Welt, aus der sie kommt.', 'Buongiorno\n\nEcco una cartolina dal 2050. Il link la apre nel browser, insieme al mondo da cui arriva.', 'Hello\n\nHere is a postcard from the year 2050. The link opens it in the browser, together with the world it comes from.');
+          const a = document.createElement('a');
+          a.href = `mailto:?subject=${encodeURIComponent(title + ': ' + greeting(visit) + ' ' + town)}&body=${encodeURIComponent(text + '\n\n' + href + '\n\n' + sender.value.trim())}`;
+          a.click();
+          status.textContent = tr('Die E-Mail ist vorbereitet. Adresse eintragen und senden.', 'L’e-mail è pronta. Inserite l’indirizzo e inviatela.', 'The email is ready. Add the address and send it.');
+        } else {
+          try {
+            await navigator.clipboard.writeText(href);
+            status.textContent = action === 'mail' ? tr('Der Link ist für einen E-Mail-Entwurf zu lang. Er ist jetzt kopiert: Fügt ihn in eure E-Mail ein.', 'Il link è troppo lungo per una bozza. Ora è copiato: incollatelo nella vostra e-mail.', 'The link is too long for an email draft. It has been copied: paste it into your email.')
+              : tr('Der Link ist kopiert. Ihr könnt ihn zum Beispiel per E-Mail schicken.', 'Il link è copiato. Potete mandarlo per esempio per e-mail.', 'The link has been copied. You can send it by email, for example.');
+          } catch { window.prompt(tr('Link kopieren', 'Copia il link', 'Copy link'), href); }
+        }
+        onSent?.();
+        return;
+      }
       const blob = await new Promise(resolve => cv.toBlob(resolve));
       if (!blob) throw Error();
       if (action === 'share') {
         await navigator.share({title, files:[new File([blob],filename,{type:'image/png'})]});
+        onSent?.();
       } else {
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob); a.download = filename; a.click();
@@ -184,8 +250,5 @@ export function compose(src, {town, url, lang, greeting}) {
       if (err.name !== 'AbortError') status.textContent = tr('Bitte mit PDF versuchen.','Prova con il PDF.','Try saving as PDF instead.');
     }
   };
-  dialog.onkeydown = e => e.stopPropagation();
-  find('header button').onclick = () => dialog.close();
-  dialog.onclose = () => dialog.remove();
   dialog.showModal();
 }

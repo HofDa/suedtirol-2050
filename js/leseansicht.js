@@ -10,7 +10,7 @@ import {TOPICS} from './werkstatt.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
-export function readTown({site, plan, name, links, example, today, sketch, noMap = false, proposals = []}) {
+export function readTown({site, plan, name, links, example, today, sketch, noMap = false, proposals = [], post = null}) {
   const root = document.createElement('main');
   root.className = 'wrap';
   const style = document.createElement('link');
@@ -31,6 +31,8 @@ export function readTown({site, plan, name, links, example, today, sketch, noMap
     root.innerHTML = `<header class="top noprint"><a class="brand" href="./">${esc(t('appName'))}</a><div class="langs"></div></header>
       <p class="note noprint">${esc(t(noMap ? 'wMapMissing' : 'wNoWebgl'))}</p>
       ${site || noMap ? `<div class="seg noprint"><button type="button" aria-pressed="${now}" data-today>${esc(t('wToday'))}</button><button type="button" aria-pressed="${!now}" data-future>2050</button></div>` : ''}
+      ${post === 'broken' ? `<p class="note">${esc(t('poBroken'))}</p>` : post ? `<article class="card" id="post"><h2>${esc(t('poFrom', {o: post.from || post.town}))}</h2>
+        <p lang="${post.lang}" style="white-space:pre-line">${esc(post.message)}</p></article>` : ''}
       <h1>${esc(now ? t('wBrixenToday', {o: name}) : sketch ? t('wsSketch') : plan.title)}</h1>
       <nav class="row noprint">
         ${site ? `<a class="btn" href="${esc(withWish(links.walk, walks.wish))}">${esc(t('stWalk'))}</a>` : ''}

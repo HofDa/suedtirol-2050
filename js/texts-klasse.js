@@ -219,6 +219,7 @@ addTexts({
   pubChecking: {"de": "Wir prüfen, ob eure Welt online ist …", "it": "Verifica della pubblicazione in corso…", "en": "Checking for your world…"},
   pubWaiting: {"de": "Diese Version ist noch nicht online.", "it": "Questa versione non è ancora online.", "en": "This version is not online yet."},
   pubOffline: {"de": "Status gerade nicht verfügbar. Bitte später erneut prüfen.", "it": "Stato non disponibile. Riprova più tardi.", "en": "Status unavailable. Please try again later."},
+  pubPost: {"de": "Schreibt aus eurer Welt eine Karte: an eine andere Klasse, an das Bürgermeisteramt oder an den Landtag. In der Welt oben rechts auf die drei Punkte tippen, dann auf «Post aus 2050».", "it": "Scrivete una cartolina dal vostro mondo: a un’altra classe, al Comune o al Consiglio provinciale. Nel mondo toccate i tre puntini in alto a destra, poi «Posta dal 2050».", "en": "Write a card from your world: to another class, the mayor or the provincial council. In the world, tap the three dots at the top right, then “Post from 2050”."},
   pubReady: {"de": "Grüße aus dem Jahr 2050! Eure Welt ist online.", "it": "Saluti dal 2050! Il vostro mondo è online.", "en": "Greetings from 2050! Your world is online."},
   tSendSaved: {de: 'Gespeichert: {f} mit den Antworten von {n} Kindern', it: 'Salvato: {f} con le risposte di {n} ragazzi', en: 'Saved: {f} with the answers of {n} pupils'},
 });

@@ -49,6 +49,8 @@ const klasse = /^[a-z0-9]{4,20}$/.exec(params.get('klasse') || '')?.[0] || null;
 const isLiveSpot = !linked && !klasse && !params.has('datei') && inProvince(liveE, liveN);
 const incomingIdeas = /[#&]ideen=([^&]*)/.exec(location.hash);
 const isAuto2050 = isLiveSpot && params.get('auto') === '1';
+const postToken = /[#&]post=([jz][\w-]+)/.exec(location.hash)?.[1] || null; // a card from another class (post.js)
+let post = null, pending = null; // the card that came with the link; the card this class still wants to answer
 
 const BUILD_PALETTE = [
   {type: 'cooling_fountain', theme: 'climate', de: 'Wasserspiel', it: 'Fontana fresca', en: 'Cooling fountain'},
@@ -75,7 +77,9 @@ const isDemo = !isLiveSpot && !params.get('k') && !params.has('lokal') && !param
 const lite = params.has('lite') || (touch && Math.min(screen.width, screen.height) < 820) || (navigator.deviceMemory && navigator.deviceMemory < 4);
 
 applyTexts(); placeSigns();
-langSwitch($('langs'), () => { applyTexts(); heute?.relabel(); relabelStart(); paintEra(); if (!$('panel').hidden) paintPanel(); paintThemes(); paintFound(); paintImpact(); paintTitles(); makeHorizon(); if (buildMode) paintBuilder(); if (card) card.refresh(); hint(); });
+// a second card pasted into the same tab only changes the part after '#'
+addEventListener('hashchange', () => { if (/[#&](plan|ideen|post)=/.test(location.hash)) location.reload(); });
+langSwitch($('langs'), () => { applyTexts(); paintPost(); heute?.relabel(); relabelStart(); paintEra(); if (!$('panel').hidden) paintPanel(); paintThemes(); paintFound(); paintImpact(); paintTitles(); makeHorizon(); if (buildMode) paintBuilder(); if (card) card.refresh(); hint(); });
 
 // ---------- load ----------
 async function loadBundle() {
@@ -120,6 +124,7 @@ async function main() {
   const checked = checkPlan(bundle.plan);
   if (!checked.plan) { $('loading').innerHTML = `<p class="err">${checked.errors.map(esc).join('<br>')}</p>`; return; }
   plan = checked.plan;
+  if (postToken) post = await import('./post.js').then(m => m.readCard(postToken)).catch(() => 'broken');
   bundle.plan = plan; // Only the validated fields may travel in a class-model link.
   document.title = `${plan.title} · ${t('appName')}`;
   $('title').textContent = plan.title;
@@ -161,7 +166,7 @@ async function main() {
   if (!canRender || missingMap) {
     const {readTown} = await import('./leseansicht.js');
     return readTown({site, plan, name: townName(), links: activityLinks(), example: isDemo || isAuto2050,
-      today: openToday, sketch: exploreOnly, noMap: missingMap, proposals: customIdeas()});
+      today: openToday, sketch: exploreOnly, noMap: missingMap, proposals: customIdeas(), post});
   }
   const real = Boolean(site && inProvince(site.E, site.N));
   const winter = plan.setting.season === 'winter';
@@ -196,9 +201,11 @@ async function main() {
     era = 'today'; world.wave.z = 0; world.setEra('today');
     if (play) { document.body.classList.add('intro'); intro = true; }
   }
+  const seen = params.has('bild') && !beginToday ? (await import('./post.js')).readView(params.get('bild')) : null;
+  if (seen) showView(seen);
   paintEra();
   if (beginToday && wideReady) await Promise.race([wideReady, sleep(1200)]);
-  window.zukunft = {world, plan, camera, controls, rig, picture, focus: p => openPlace(world.places.find(q => q.p.id === p)), setTime: h => setTime(h, true), setCycle, setMode, setEra: e => setEra(e, true), wave: setEra, setWeather, setScrub, toggleBuilder, startRecording, galleryPicture, stopRecording: () => recorder.stop(), renderer: picture.renderer};
+  window.zukunft = {world, plan, camera, controls, rig, picture, focus: p => openPlace(world.places.find(q => q.p.id === p)), setTime: h => setTime(h, true), setCycle, setMode, setEra: e => setEra(e, true), wave: setEra, setWeather, setScrub, writeCard, toggleBuilder, startRecording, galleryPicture, stopRecording: () => recorder.stop(), renderer: picture.renderer};
   window.zukunft.heute = () => heute;
   requestAnimationFrame(loop);
   await new Promise(r => requestAnimationFrame(r));
@@ -211,13 +218,14 @@ async function main() {
     nearbyTowns(site.E, site.N, 14).then(list => { neighbors = list; makeHorizon(); if (!$('panel').hidden) paintPanel(); }).catch(() => {});
   }
   setTimeout(() => { warmed.push(warmFuture(picture, {winter, real})); }, 150);
+  if (!play) await startPost(seen);
   if (play) playIntro();
   else if (beginToday) {
     const focus = focusedSpot(site.spots, params);
     if (focus < 0) todayHint();
     else { await discoveries; if (era === 'today') heute?.open(focus); }
   }
-  else { hint(); if (!quiet) controls.autoRotate = true; }
+  else { if (post !== 'broken') hint(); if (!quiet && !seen) controls.autoRotate = true; }
 }
 
 function townName() {
@@ -439,16 +447,7 @@ function setup() {
   $('cycleBtn').onclick = () => setCycle(!dayCycle);
   $('weatherBtn').onclick = () => setWeather(WEATHERS[(WEATHERS.indexOf(curWeather) + 1) % WEATHERS.length]);
   $('moreBtn').onclick = () => openMore($('more').hidden);
-  $('writePost').onclick = async () => {
-    openMore(false);
-    const {compose, postcardLink, postcardFov, photoWidth, photoHeight} = await import('./postkarte.js');
-    if (tour) endTour(true);
-    if (buildMode) toggleBuilder(false);
-    await setEra('future', true);
-    const url = postcardLink({klasse, demo: isDemo && (demo?.id || 'brixen'), edited: linked || savedCustom.length}, location.href);
-    // Render the visible crop directly at print resolution, even on a phone.
-    still(photoWidth, photoHeight, postcardFov, canvas => compose(canvas, {town: townName(), url, lang, greeting: t('wGreetings')}));
-  };
+  $('writePost').onclick = () => writeCard();
   $('photo').onclick = () => { openMore(false); photo(); };
   $('recBtn').onclick = () => {
     if (recorder.active) { recorder.stop(); return; }
@@ -1333,6 +1332,70 @@ function still(width, height, fov, use) {
     return use(picture.renderer.domElement);
   } finally { picture.resize(w, h); shadowDirty = true; }
 }
+
+// ---------- post between classes (post.js, postkarte.js) ----------
+const homeKey = () => customKey() || 'other';
+// Stand where a card was written: in the air as from above, near the ground on foot.
+function showView({eye, at, hour: h, weather: w}) {
+  setTime(h, true); if (w !== curWeather) setWeather(w);
+  const ground = rig.ground(eye[0], eye[2]), p = camera.position.set(eye[0], Math.max(eye[1], ground + 1.5), eye[2]), to = controls.target.set(...at);
+  if (p.y - ground < 3) {
+    const d = to.clone().sub(p).normalize();
+    setMode('walk', {at: {x: p.x, z: p.z}, ms: 0});
+    rig.blend = null; rig.pos.set(p.x, ground, p.z); rig.yaw = Math.atan2(-d.x, -d.z); rig.pitch = Math.asin(d.y);
+  }
+  camera.lookAt(to); camera.updateMatrixWorld(); shadowDirty = true;
+}
+async function writeCard(reply = pending) {
+  openMore(false);
+  const [{compose, postcardLink, postcardFov, photoWidth, photoHeight}, {writeView, packCard, cardHref, keepForAnswer, answered}] = await Promise.all([import('./postkarte.js'), import('./post.js')]);
+  if (tour) endTour(true);
+  if (buildMode) toggleBuilder(false);
+  await setEra('future', true);
+  const visit = Boolean(reply && reply === post), ahead = rig.mode === 'orbit' ? camera.position.distanceTo(controls.target) : 30;
+  const view = writeView({eye: camera.position, at: camera.position.clone().addScaledVector(camera.getWorldDirection(new THREE.Vector3()), ahead),
+    fov: postcardFov(camera.fov, camera.aspect), hour: hour % 24, weather: curWeather});
+  const open = !linked && {klasse, demo: isDemo && (demo?.id || 'brixen')}, live = isLiveSpot && {E: liveE, N: liveN, name: params.get('name'), auto: isAuto2050};
+  const whole = !(open && (open.klasse || open.demo)) && !live, ideas = savedCustom.length ? encodeCustom(savedCustom) : '';
+  // the finished plan travels, never the answers it was made from
+  const link = async card => cardHref({...open, live, plan: whole && (linked || await import('./teilen.js').then(m => m.packWorld(bundle, world.catalog))),
+    ideas, view, post: await packCard(card)}, location.href);
+  if (visit) keepForAnswer(reply, homeKey());
+  // Render the visible crop directly at print resolution, even on a phone.
+  still(photoWidth, photoHeight, postcardFov, canvas => compose(canvas, {town: townName(), lang, link, whole, reply, visit,
+    url: postcardLink({...open, edited: linked || savedCustom.length, view}, location.href),
+    onSent() { if (reply && reply === pending) { answered(); pending = null; paintPost(); } }}));
+}
+// The card that came with the link, with its picture taken again in this world.
+async function readPost() {
+  const {received, postcardLink, photoWidth, photoHeight} = await import('./postkarte.js');
+  if (!post.picture) {
+    const copy = post.picture = document.createElement('canvas'); copy.width = photoWidth; copy.height = photoHeight;
+    still(photoWidth, photoHeight, fov => post.fov || fov, canvas => copy.getContext('2d').drawImage(canvas, 0, 0));
+  }
+  received(post.picture, post, {lang, onClose: hint,
+    url: postcardLink({klasse: !linked && klasse, demo: isDemo && (demo?.id || 'brixen'), edited: linked || savedCustom.length, view: params.get('bild')}, location.href)});
+}
+async function startPost(view) {
+  if (post === 'broken') { toast(t('poBroken'), 12000); return; }
+  if (post) { post.fov = view?.fov; paintPost(); await readPost(); return; }
+  if (!localStorage.getItem('zk-post')) return;
+  pending = (await import('./post.js')).waitingAnswer(homeKey()); paintPost();
+}
+function paintPost() {
+  const card = post && post !== 'broken' ? post : pending, el = $('post');
+  el.hidden = !card;
+  if (card) {
+    const from = card.from || card.town;
+    el.innerHTML = post ? `<span>${esc(t('poFrom', {o: from}))}</span><button type="button" data-read>${esc(t('poRead'))}</button><button type="button" class="go" data-answer>${esc(t('poAnswer'))}</button>`
+      : `<span>${esc(t('poTo', {o: from}))}</span><button type="button" data-drop>${esc(t('poDrop'))}</button><button type="button" class="go" data-answer>${esc(t('poWrite'))}</button>`;
+    el.querySelector('[data-read]')?.addEventListener('click', readPost);
+    el.querySelector('[data-answer]').onclick = () => writeCard(card);
+    el.querySelector('[data-drop]')?.addEventListener('click', async () => { (await import('./post.js')).answered(); pending = null; paintPost(); });
+  }
+  if (sideRect) syncHead();
+}
+
 // the picture of a class world for the gallery, taken by the project team
 async function galleryPicture() {
   const {postcardFov} = await import('./postkarte.js'), copy = document.createElement('canvas'); copy.width = 960; copy.height = 540;

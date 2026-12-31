@@ -526,7 +526,7 @@ function paintPublication() {
   $('publicationState').textContent = t('pub' + state);
   $('publicationHint').hidden = $('checkPublication').hidden = state === 'Ready';
   $('checkPublication').disabled = state === 'Checking';
-  $('futureLink').hidden = state !== 'Ready';
+  $('futureLink').hidden = $('publicationPost').hidden = state !== 'Ready';
   $('futureLink').href = 'welt.html?klasse=' + tracking.id;
 }
 async function checkPublication() {

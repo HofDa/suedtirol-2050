@@ -49,7 +49,11 @@ Preview the world before publishing. Check that the invention is recognisable, i
 
 Frame a view in the 3D world and choose **More → Post from 2050**. The editor shows the future at the same camera position. Address a school, mayor or the South Tyrolean Parliament, or type another recipient. Write from 15 June 2050 and sign with the class. A teacher checks the picture and message before export. Editing clears the check.
 
-The 3D picture is rendered at 1720 × 925 pixels on both phones and computers. The two sides together measure 1800 × 2400 pixels, about 305 pixels per inch at 15 × 10 cm per side. Save a PNG to attach to an email or use **Print / PDF** in portrait orientation and fold along the line. On supported devices **Share** opens the system share sheet. Recipient text is printed on the card. Delivery is up to the teacher. The message stays in the editor until it closes. QR codes open published class worlds or public examples. Local additions and private drafts have no QR code.
+The 3D picture is rendered at 1720 × 925 pixels on both phones and computers. The two sides together measure 1800 × 2400 pixels, about 305 pixels per inch at 15 × 10 cm per side. Save a PNG to attach to an email or use **Print / PDF** in portrait orientation and fold along the line. On supported devices **Share** opens the system share sheet. Recipient text is printed on the card. Delivery is up to the teacher. The message stays in the editor until it closes. QR codes open published class worlds or public examples at the place of the picture. Local additions and private drafts have no QR code.
+
+**Copy link** and **Prepare email** send the card as a link instead. The link opens the world where the picture was taken, at the same hour and in the same weather, and shows the card. The class that receives it looks around, finds a spot and chooses **Answer**. The answer shows a picture of the visited world, or of its own: once a class has started an answer, its own world offers to finish it for 30 days in the same browser. An answer carries the text of the card before it.
+
+There is no mailbox. The text of a card sits behind the `#` of the link (`js/post.js`), so the website never receives it, and anyone with the link can read it. Published class worlds and examples give short links of about 400 to 700 characters. A class model that exists only on one device travels in the link as a whole, usually several thousand characters, too long for an email draft but fine to paste. Text from a link is cleaned, cut to the limits of the editor and marked as not checked by the project team.
 
 ## Running a lesson
 
@@ -165,11 +169,14 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 | `?E=…&N=…&name=…` | Start at a point in South Tyrol, in EPSG:25832 |
 | `?klasse=…`, `?k=…`, `?lokal=1` or `#plan=…` | Open a finished project |
 | `&heute=1` | Return to today's map from a project |
+| `&bild=…` | Start where a postcard was written: camera, hour and weather |
+| `#post=…` | Show the postcard that came with the link |
 
 ## Classroom privacy
 
 - Use animal nicknames and avoid private addresses, photos or names in free text. Mark public places only. Browser dictation is optional and may use a remote service.
 - Invitations contain class settings and a map centre. Response and project links and QR codes carry content. Treat them like the corresponding files. A recipient can read them. Share them only with the intended group.
+- A postcard link carries the message, the names on the card and, for unpublished worlds, the whole class model. The teacher checks it before the link is made.
 - The idea link opens a separate copy. Editing an incoming link updates that copy in the address bar and leaves the device’s existing draft alone. When sharing an idea from a local or imported class model, check the full model first. The link needs to include that model so another device can open it.
 - The public site stores classroom data in the browser. The optional school server stores it on the host. The site host and mapping services can see network requests. Map requests may include the selected area.
 - An optional external AI request includes visible answers, nicknames and place information. Review the content, school permissions and service settings first. Adapt the parent letter to the actual lesson.
@@ -195,6 +202,7 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 | `suedtirol.html`, `js/suedtirol.js`, `js/suedtirol-3d.js`, `js/orte.js`, `data/gemeinden.json` | 3D atlas, aerial photography, elevation bands, illustrative sunlight, 116 municipalities with local names, example models and map cache |
 | `js/autoplan.js` | deterministic 2050 vision synthesizer for all 116 municipalities (`synthesize2050Plan`) |
 | `js/teilen.js` | a class, answers or a world as a link or a row of QR codes, and back |
+| `js/postkarte.js`, `js/post.js` | the postcard editor and the received card; cards, views and answers in links |
 | `js/scan.js` | shows QR codes in turn and reads them with the camera |
 | `js/qr.js` | QR code generator (ISO/IEC 18004, all 40 sizes, no dependencies) |
 | `lehrer.html`, `js/lehrer.js` | teacher page |
