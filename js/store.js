@@ -38,7 +38,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 
 // --- teacher side ---
 const remember = c => local.set('zk-classes', [c, ...local.get('zk-classes', []).filter(x => x.code !== c.code)].slice(0, 60));
-const LOCAL_KEYS = ['zk-class', 'zk-answers', 'zk-world', 'zk-site'];
+const LOCAL_KEYS = ['zk-class', 'zk-answers', 'zk-world', 'zk-site', 'zk-publication'];
 export const teacher = {
   saved: () => local.get('zk-teacher'),          // {code, key} of the class shown on this device
   forget: () => localStorage.removeItem('zk-teacher'),

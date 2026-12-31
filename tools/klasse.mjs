@@ -1,3 +1,4 @@
+import {publicationStatus, validRevision} from '../js/publication.js';
 import {attachSpots} from '../js/entdecken.js';
 // From a class file to a world on the website. For the project team.
 //   node tools/klasse.mjs neu <klasse-….json>   read the file, get the map, write the request for Claude
@@ -36,10 +37,15 @@ async function neu(file) {
   const answers = usableAnswers((j.answers || []).filter(a => !a.demo).map(a => { const nick = freeNick(str(a.nick, 40), nicks); nicks.push(nick); return {...cleanEntry(a), nick, hidden: a.hidden, off: a.off}; }));
   if (!answers.length) stop('In der Datei sind keine Antworten.');
   const real = p.realMap !== false && Number.isFinite(p.E) && Number.isFinite(p.N) && inProvince(p.E, p.N);
-  const cls = {id, title: str(j.title, 60), list: j.list === true, agreed: j.agreed === true, lang: ['de', 'it', 'en'].includes(s.lang) ? s.lang : 'de', age: str(s.age, 20), questions: s.questions, pick: s.pick, own: (s.own || []).map(q => str(q, 240)).filter(Boolean).slice(0, 3),
+  if (j.revision !== undefined && !validRevision(j.revision)) stop('Ungültige Version.');
+  const cls = {id, revision: j.revision, title: str(j.title, 60), list: j.list === true, agreed: j.agreed === true, lang: ['de', 'it', 'en'].includes(s.lang) ? s.lang : 'de', age: str(s.age, 20), questions: s.questions, pick: s.pick, own: (s.own || []).map(q => str(q, 240)).filter(Boolean).slice(0, 3),
     place: {name: str(p.name, 80), region: str(p.region, 80), terrain: str(p.terrain, 20) || null, terrainHint: str(p.terrainHint, 300), ...Object.fromEntries(['E', 'N', 'col', 'row', 'elevation'].filter(k => Number.isFinite(p[k])).map(k => [k, p[k]])), realMap: real}};
   const site = real ? await attachSpots(await mapFor(p)) : null;
+  // A new submission must never reuse the previous AI response or map.
+  const oldPlan = path.join(IN(id), 'plan.json');
+  if (fs.existsSync(oldPlan)) fs.renameSync(oldPlan, path.join(IN(id), 'plan-' + Date.now() + '.json'));
   if (site) write(path.join(IN(id), 'karte.json'), packSite(site));
+  else if (fs.existsSync(path.join(IN(id), 'karte.json'))) fs.renameSync(path.join(IN(id), 'karte.json'), path.join(IN(id), 'karte-' + Date.now() + '.json'));
   write(path.join(IN(id), 'klasse.json'), {...cls, answers});
   write(path.join(IN(id), 'auftrag.md'), buildManualPrompt(cls, answers, site));
   console.log(`✓ ${cls.place.name}${cls.title ? ` (${cls.title})` : ''}: ${answers.length} Kinder, ${answers.reduce((n, a) => n + Object.keys(a.answers).length, 0)} Antworten auf ${answeredQuestions(cls, answers).length} Fragen, Sprache ${cls.lang}`);
@@ -54,6 +60,7 @@ function online(id) {
   if (!fs.existsSync(f('plan.json'))) stop(`eingang/${id}/plan.json fehlt. Das ist die Antwort von Claude auf auftrag.md.`);
   const cls = read(f('klasse.json')), site = fs.existsSync(f('karte.json')) ? read(f('karte.json')) : null, {plan, errors, warnings} = checkPlan(fs.readFileSync(f('plan.json'), 'utf8'));
   if (!plan) stop('Der Plan passt nicht:\n  ' + errors.join('\n  '));
+  if (!cls.agreed) stop('Das Einverständnis der Schule fehlt. Bitte eine bestätigte Datei anfordern.');
   const bad = [], nicks = new Set(cls.answers.map(a => a.nick)), ids = new Set(site ? catalog(unpackSite(site)).map(o => o.id) : []);
   const from = [...plan.places, ...plan.changes, ...plan.agreements, ...plan.first_steps, ...plan.strategies];
   for (const x of from) for (const n of x.contributors || []) if (!nicks.has(n)) bad.push(`„${x.name || x.title}“ nennt ${n}, das Kind gibt es nicht`);
@@ -63,15 +70,29 @@ function online(id) {
   if (bad.length) stop('Bitte im Plan ändern:\n  ' + bad.join('\n  '));
   const told = new Set([...from.flatMap(x => x.contributors || []), ...plan.voices.map(v => v.from)]), missing = [...nicks].filter(n => !told.has(n));
   const {terrainHint, ...place} = cls.place, world = path.join(OUT, `${id}.json`), again = fs.existsSync(world);
-  write(world, {lang: cls.lang, place, ...(site ? {siteUrl: `welten/${id}-karte.json`} : {}), generatedAt: new Date().toISOString(), answerCount: cls.answers.length, plan});
+  write(world, {revision: cls.revision, lang: cls.lang, place, ...(site ? {siteUrl: `welten/${id}-karte.json`} : {}), generatedAt: new Date().toISOString(), answerCount: cls.answers.length, plan});
   if (site) write(path.join(OUT, `${id}-karte.json`), site);
   const rest = index().filter(w => w.id !== id); if (cls.list) rest.push({id, name: cls.title ? `${cls.place.name}: ${cls.title}` : cls.place.name});
   write(INDEX, JSON.stringify(rest.sort((a, b) => a.name.localeCompare(b.name)), null, 1) + '\n');
   console.log(`✓ ${again ? 'Neu gebaut' : 'Fertig'}: „${plan.title}“, ${plan.places.length} Ideen, ${plan.changes.length} Veränderungen, ${plan.strategies.length} Strategien, ${cls.list ? 'auf der Startseite genannt' : 'nur über den Link zu finden'}`);
   for (const w of warnings) console.log('  ' + w);
   if (missing.length) console.log(`  ⚠ Ohne eigene Idee in der Welt: ${missing.join(', ')}`);
-  if (!cls.agreed) console.log('  ⚠ Das Einverständnis der Schule fehlt noch.');
+  if (cls.revision) console.log('  Nach dem Veröffentlichen Antwort vorbereiten: node tools/klasse.mjs antwort ' + id);
   console.log(`\n  Ansehen:  npm run mock, dann http://localhost:8790/welt.html?klasse=${id}\n  Nach dem Veröffentlichen: https://hofda.github.io/suedtirol-2050/welt.html?klasse=${id}`);
+}
+
+async function antwort(id) {
+  const cls = read(path.join(IN(goodId(id)), 'klasse.json'));
+  if (!cls.agreed || !validRevision(cls.revision)) stop('Keine bestätigte Version.');
+  const base = 'https://hofda.github.io/suedtirol-2050/';
+  const status = await publicationStatus({id, revision: cls.revision}, (file, options) => fetch(base + file, options));
+  if (status !== 'ready') stop('Diese Version konnte online nicht bestätigt werden. Bitte später erneut versuchen.');
+  const greeting = {
+    de: 'Grüße aus dem Jahr 2050! Eure Welt ist online. Öffnet sie und wählt „Vergleichen“. Welche eurer Ideen erkennt ihr wieder?',
+    it: 'Saluti dal 2050! Il vostro mondo è online. Apritelo e scegliete “Confronta”. Quali delle vostre idee riconoscete?',
+    en: 'Greetings from 2050! Your world is online. Open it and choose “Compare”. Which of your ideas can you spot?'
+  };
+  console.log(greeting[cls.lang] + '\n\n' + base + 'welt.html?klasse=' + id);
 }
 
 function weg(id) {
@@ -81,5 +102,5 @@ function weg(id) {
 }
 
 const [what, arg] = process.argv.slice(2);
-if (what === 'neu' && arg) await neu(arg); else if (what === 'online' && arg) online(arg); else if (what === 'weg' && arg) weg(arg);
-else { console.log('node tools/klasse.mjs neu <Klassendatei> | online <Kennung> | weg <Kennung>'); process.exit(what ? 1 : 0); }
+if (what === 'neu' && arg) await neu(arg); else if (what === 'online' && arg) online(arg); else if (what === 'antwort' && arg) await antwort(arg); else if (what === 'weg' && arg) weg(arg);
+else { console.log('node tools/klasse.mjs neu <Klassendatei> | online <Kennung> | antwort <Kennung> | weg <Kennung>'); process.exit(what ? 1 : 0); }

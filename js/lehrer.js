@@ -4,6 +4,7 @@ import {t, pick, lang, applyTexts, langSwitch} from './texts.js';
 import './texts-klasse.js';
 import {GROUPS, LEVELS, LEGACY_AGES} from './gruppen.js';
 import {CHAPTERS, QUESTIONS, questionsFor, SETS, flowFor, minutesFor, answeredQuestions, usableAnswers, wording, isYoung, personal, forTeam} from './questions.js';
+import {publicationStatus, validRevision} from './publication.js';
 import {KONTAKT} from './kontakt.js';
 import {buildManualPrompt} from './prompt.js';
 import {checkPlan} from './plan.js';
@@ -309,7 +310,14 @@ function paintGuide() {
     ${action('guidePlan', sheet('plan'), 'tLesson')}</div></section>
     <section><h2>${esc(t('homeStepTwo'))}</h2><p>${esc(t('tDeliberate'))}</p>
     <div>${action('guideStrategy', !cls && links ? links.strategy : sheet('strategie'), 'tGroupSheet')}
-    ${action('guideDecision', sheet('beschluss'), 'tRecord')}</div></section>`;
+    ${action('guideDecision', sheet('beschluss'), 'tRecord')}
+    ${cls?.code === 'LOCAL' ? `<a id="guideSend" href="#send">${esc(t('pubShortcut'))}</a>` : ''}</div></section>`;
+  if ($('guideSend')) $('guideSend').onclick = e => {
+    e.preventDefault();
+    $('send').open = true;
+    $('send').querySelector('summary').focus();
+    $('send').scrollIntoView();
+  };
   const different = cls && !$('answersCard').hidden && requestedPlace && (!links || Math.hypot(p.E - requestedPlace.E, p.N - requestedPlace.N) > 2);
   const notice = $('switchPlace');
   notice.hidden = !different;
@@ -419,7 +427,7 @@ function paint() {
   $('collect').hidden = $('shareWorld').hidden = !isLocal; $('refresh').hidden = isLocal;
   $('exportAnswers').textContent = t(isLocal ? 'tSaveClass' : 'tExportAnswers');
   $('sendFile').disabled = !$('pubOk').checked || !usableAnswers(answers).some(a => !a.demo);
-  $('futureLink').href = $('futureLink').textContent = new URL(`welt.html?klasse=${cls.id}`, location.href).href;
+  paintPublication();
   $('genHelp').textContent = t(isLocal ? 'tGenerateWeb' : 'tGenerateHelp'); $('manualTitle').textContent = t(isLocal ? 'tManualWeb' : 'tManual'); $('privacy').textContent = t(isLocal ? 'tPrivacyWeb' : 'tPrivacy');
   $('genBtn').hidden = !canClaude;
   $('genBtn').disabled = !usable || Boolean(poll);
@@ -496,17 +504,76 @@ $('exampleIn').onclick = async () => {
 $('exampleOut').onclick = async () => { await teacher.removeAnswers(answers.filter(a => a.demo).map(a => a.id)); await refresh(); };
 
 async function refresh() {
+  prepared = null;
+  $('pubOk').checked = false;
   try { answers = await teacher.answers(); } catch (e) { console.warn(e); }
   paint();
 }
 $('refresh').onclick = refresh;
 // ---------- the website: sending the class in ----------
-$('pubOk').onchange = paint;
+let prepared = null, tracking = null, state = 'Checking';
+function paintPublication() {
+  $('sendMsg').hidden = !prepared;
+  if (prepared) {
+    $('savedFile').textContent = t('tSendSaved', prepared);
+    const mail = KONTAKT.mail;
+    $('recipient').textContent = mail ? t('pubRecipient', {mail}) : t('pubManual');
+    const subject = encodeURIComponent('Unser Ort 2050 · ' + cls.id);
+    $('emailDraft').href = `mailto:${mail}?subject=${subject}&body=${encodeURIComponent(t('pubBody'))}`;
+  }
+  $('publication').hidden = !tracking;
+  if (!tracking) return;
+  $('publicationState').textContent = t('pub' + state);
+  $('publicationHint').hidden = $('checkPublication').hidden = state === 'Ready';
+  $('checkPublication').disabled = state === 'Checking';
+  $('futureLink').hidden = state !== 'Ready';
+  $('futureLink').href = 'welt.html?klasse=' + tracking.id;
+}
+async function checkPublication() {
+  const active = tracking;
+  if (!active || active.busy) return;
+  active.busy = true;
+  state = 'Checking';
+  paintPublication();
+  const result = await publicationStatus(active);
+  active.busy = false;
+  if (active !== tracking) return;
+  state = {ready: 'Ready', waiting: 'Waiting', offline: 'Offline'}[result];
+  paintPublication();
+}
+function autoCheck() {
+  if (!document.hidden && state !== 'Ready') checkPublication();
+}
+document.addEventListener('visibilitychange', autoCheck);
+setInterval(autoCheck, 300000);
+$('checkPublication').onclick = checkPublication;
+$('stopPublication').onclick = () => {
+  localStorage.removeItem('zk-publication');
+  tracking = null;
+  paintPublication();
+};
+$('trackPublication').onclick = () => {
+  if (!prepared) return;
+  tracking = {id: cls.id, revision: prepared.revision};
+  localStorage.setItem('zk-publication', JSON.stringify(tracking));
+  prepared = null;
+  checkPublication();
+  $('publication').scrollIntoView({block: 'center'});
+};
+for (const field of ['pubList', 'pubName']) $(field).oninput = () => {
+  prepared = null;
+  paintPublication();
+};
+$('pubOk').onchange = () => { prepared = null; paint(); };
 $('sendFile').onclick = () => {
-  const data = forTeam(cls, settings(), answers, {title: $('pubName').value.trim(), list: $('pubList').checked}), name = `klasse-${fileName()}-${cls.id}.json`;
+  if (!$('pubOk').checked) return;
+  const data = forTeam(cls, settings(), answers, {title: $('pubName').value.trim(), list: $('pubList').checked});
+  if (!data.answers.length) return;
+  data.revision = Array.from(crypto.getRandomValues(new Uint8Array(8)), n => n.toString(16).padStart(2, '0')).join('');
+  const name = `klasse-${fileName()}-${cls.id}-${data.revision}.json`;
   download(name, data);
-  const {mail} = KONTAKT, subject = encodeURIComponent(`Unser Ort 2050: ${cls.place?.name || ''} (${cls.id})`);
-  $('sendMsg').innerHTML = `<p class="note"><b>${esc(t('tSendSaved', {f: name, n: data.answers.length}))}</b><br>${mail ? `${esc(t('tSendTo'))} <a href="mailto:${esc(mail)}?subject=${subject}">${esc(mail)}</a>` : esc(t('tSendBack'))}<br>${esc(t('tSendThen'))}</p>`;
+  prepared = {f: name, n: data.answers.length, revision: data.revision};
+  paintPublication();
 };
 const fileName = () => (cls.place?.name || 'ort').toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-');
 $('exportAnswers').onclick = async () => download(cls.code === 'LOCAL' ? `klasse-${fileName()}.json` : `antworten-${cls.code}.json`, await teacher.everything({place: cls.place, lang: cls.lang, questions: cls.questions, pick: cls.pick, own: cls.own, dictation: cls.dictation, age: cls.age}, await teacher.answers()));
@@ -620,6 +687,14 @@ const paintStatus = () => { $('status').innerHTML = health?.ok ? `<span class="o
   paintStatus();
   const mapReady = initMap();
   cls = await teacher.load();
+  if (cls?.code === 'LOCAL') {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem('zk-publication')); } catch { /* ignore damaged local data */ }
+    if (saved?.id === cls.id && validRevision(saved.revision)) {
+      tracking = {id: cls.id, revision: saved.revision};
+      checkPublication();
+    }
+  }
   if (requested.has('E') && requested.has('N')) {
     await mapReady;
     const E = Number(requested.get('E')), N = Number(requested.get('N'));

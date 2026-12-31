@@ -26,6 +26,15 @@
     <div class="langs" id="langs"></div>
   </div>
   <h1 data-t="tTitle"></h1>
+  <section class="note" id="publication" hidden>
+    <strong role="status" id="publicationState"></strong>
+    <p id="publicationHint" data-t="pubHint"></p>
+    <div class="row">
+      <a class="btn" id="futureLink" data-t="pubOpen" hidden></a>
+      <button type="button" class="btn sec small" id="checkPublication" data-t="pubCheck"></button>
+      <button type="button" class="btn ghost small" id="stopPublication" data-t="pubStop"></button>
+    </div>
+  </section>
   <div id="switchPlace" class="note" hidden></div>
   <div class="teacher-guide" id="guide"></div>
   <p class="muted" id="status"><span class="spinner"></span></p>
@@ -151,8 +160,14 @@
     <label class="row check"><input type="checkbox" id="pubList"> <span data-t="tSendList"></span></label>
     <label class="row check"><input type="checkbox" id="pubOk"> <span data-t="tSendOk"></span></label>
     <p class="row"><button type="button" class="btn big" id="sendFile" disabled><span data-t="tSendFile"></span></button></p>
-    <div id="sendMsg" role="status"></div>
-    <p class="muted"><span data-t="tSendWhere"></span> <a id="futureLink" target="_blank"></a></p>
+    <div class="note" id="sendMsg" hidden>
+      <strong style="overflow-wrap:anywhere" id="savedFile" role="status"></strong>
+      <p data-t="pubAttach"></p>
+      <p id="recipient"></p>
+      <p><a id="emailDraft" class="btn sec" data-t="pubDraft"></a></p>
+      <p data-t="pubConfirm"></p>
+      <button type="button" class="btn" id="trackPublication" data-t="pubTrack"></button>
+    </div>
   </details>
 
   <p class="muted small foot" id="sources"></p>

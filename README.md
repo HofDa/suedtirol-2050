@@ -56,9 +56,13 @@ Every push to `main` runs the tests, builds `_site/` and publishes it to GitHub 
 
 ### Optional public class projects
 
-The teaching workflow works entirely without publication. If the school wants a public project, use the separate publication export after moderation and permission checks. That file excludes hidden answers, examples and the school name. The teacher sends it separately. The browser does not deliver it automatically. Set `js/kontakt.js` to supply a contact address.
+The teaching workflow works entirely without publication. If the school wants a public project, use the separate publication export after moderation and permission checks. That file excludes hidden answers, examples and the school name. Set the public project inbox in `js/kontakt.js` or give the teacher a recipient separately. The teacher saves the moderated file, opens the email draft, attaches that exact file and sends it. The draft contains no answers. Never attach a private backup.
 
-For the project team, `node tools/klasse.mjs neu <file>` checks the submitted file and writes private input and a request under `eingang/<id>/`. Prepare the plan as `plan.json` in the same directory. Check consent, contributor credits, anchors and the text. Run `node tools/klasse.mjs online <id>` to validate and write the public world under `welten/`. Test it at `welt.html?klasse=<id>` before committing the intended public files. Only opted-in entries go into `welten/index.json`. Unlisted worlds still have public URLs. `node tools/klasse.mjs weg <id>` removes the published files on the next deployment. Past Git commits remain accessible.
+After sending, choose **Email sent · Track publication**. The teacher page stores the class ID and a random reference for this export locally. It checks on reopening, on returning to the tab and every five minutes while visible. A matching published world and any required map unlock **Explore our world**. This tracks one submission in the current browser. It cannot confirm email delivery or notify a closed browser.
+
+For the project team, `node tools/klasse.mjs neu <file>` checks the submitted file and writes private input and a request under `eingang/<id>/`. Prepare the plan as `plan.json` in the same directory. Check consent, contributor credits, anchors and the text. Run `node tools/klasse.mjs online <id>` to validate and write the public world under `welten/`. Test it at `welt.html?klasse=<id>` before committing the intended public files. A new import archives the previous plan locally. Publication requires confirmed consent. After deployment, run `node tools/klasse.mjs antwort <id>` to verify the live revision and map, then paste the generated message into a reply to the teacher’s original email. No teacher address is stored on the site and the command sends no mail.
+
+Only opted-in entries go into `welten/index.json`. Unlisted worlds still have public URLs. `node tools/klasse.mjs weg <id>` removes the published files on the next deployment. Past Git commits remain accessible.
 
 ## The real place
 

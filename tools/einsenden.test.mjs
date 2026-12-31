@@ -6,6 +6,7 @@ import {execFile} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {publicationStatus} from '../js/publication.js';
 import {forTeam} from '../js/questions.js';
 import {synthesizeFromAnswers} from '../js/sofortplan.js';
 import {unpackSite} from '../js/geo.js';
@@ -13,6 +14,7 @@ import {DEMOS} from '../js/orte.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = async f => JSON.parse(await readFile(f, 'utf8'));
+const revision = '1234567890abcdef';
 const sample = (await json(path.join(ROOT, 'demo/beispiel-antworten.json'))).sets.de;
 
 test('the file for the team holds only what may go out', () => {
@@ -28,6 +30,8 @@ test('from the file to the website and off again', async () => {
   try {
     const {E, N} = DEMOS.klausen, place = {name: 'Klausen', E, N, realMap: true, region: 'South Tyrol (Alps)'};
     await writeFile(at('klasse.json'), JSON.stringify(forTeam({id}, {place, lang: 'de', age: '10-12', questions: 'long'}, [...sample, {nick: '🐸 Frosch 9', answers: {love: 'Ruf mich an: 0472 123 45 67'}}], {title: '2B', list: true})));
+    const submission = {...await json(at('klasse.json')), revision};
+    await writeFile(at('klasse.json'), JSON.stringify(submission));
     let r = await run('neu', at('klasse.json')); assert.equal(r.code, 0, r.out); assert.match(r.out, /Kontaktdaten\? 🐸 Frosch 9/); assert.match(r.out, /Karte: \d{3,} Gebäude/);
     const order = await readFile(at(`eingang/${id}/auftrag.md`), 'utf8'); assert.ok(order.includes(`[${sample[0].nick}]`) && order.includes('additionalProperties'));
     const plan = synthesizeFromAnswers(sample, unpackSite(await json(at(`eingang/${id}/karte.json`))), place, 'de').plan;
@@ -35,8 +39,15 @@ test('from the file to the website and off again', async () => {
     await put({...plan, summary: 'Schreib an kind@example.org', places: plan.places.map((p, i) => i ? p : {...p, contributors: ['👻 Niemand 1'], anchor: 'l999'})});
     r = await run('online', id); assert.equal(r.code, 1); for (const x of [/Niemand 1, das Kind gibt es nicht/, /l999, das gibt es auf der Karte nicht/, /Kontaktdaten in summary/]) assert.match(r.out, x); assert.ok(!await there(`welten/${id}.json`), 'nothing published');
     await put(plan); r = await run('online', id); assert.equal(r.code, 0, r.out); assert.match(r.out, /Ohne eigene Idee.*Frosch 9/);
-    const world = await json(at(`welten/${id}.json`)); assert.equal(world.siteUrl, `welten/${id}-karte.json`); assert.ok(!('answers' in world) && !JSON.stringify(world).includes('Ruf mich an'));
+    const world = await json(at(`welten/${id}.json`)); assert.equal(world.revision, revision); assert.equal(world.siteUrl, `welten/${id}-karte.json`); assert.ok(!('answers' in world) && !JSON.stringify(world).includes('Ruf mich an'));
     assert.deepEqual(await json(at('welten/index.json')), [{id, name: 'Klausen: 2B'}]);
+    const lookup = file => json(at(file)).then(data => Response.json(data));
+    assert.equal(await publicationStatus({id, revision}, lookup), 'ready');
+    await writeFile(at('klasse.json'), JSON.stringify({...submission, agreed: false}));
+    r = await run('neu', at('klasse.json')); assert.equal(r.code, 0, r.out);
+    assert.ok(!await there(`eingang/${id}/plan.json`), 'a new submission needs a fresh plan');
+    await put(plan);
+    r = await run('online', id); assert.equal(r.code, 1); assert.match(r.out, /Einverständnis/);
     r = await run('weg', id); assert.equal(r.code, 0); assert.ok(!await there(`welten/${id}.json`) && !await there(`welten/${id}-karte.json`)); assert.deepEqual(await json(at('welten/index.json')), []);
     r = await run('neu', at('../nix.json')); assert.notEqual(r.code, 0);
   } finally { await rm(dir, {recursive: true, force: true}); }
@@ -44,4 +55,17 @@ test('from the file to the website and off again', async () => {
 
 test('only listed worlds are named on the start page, and each one is complete', async () => {
   for (const w of await json(path.join(ROOT, 'welten/index.json'))) { const b = await json(path.join(ROOT, `welten/${w.id}.json`)); assert.ok(b.plan && w.name, w.id); if (b.siteUrl) await access(path.join(ROOT, b.siteUrl)); }
+});
+
+test('publication checks distinguish missing, stale, unavailable and ready worlds', async () => {
+  const request = {id: 'myclass', revision};
+  const world = {revision, plan: {title: 'Meran'}};
+  const status = fn => publicationStatus(request, fn);
+  assert.equal(await status(() => new Response(null, {status: 404})), 'waiting');
+  assert.equal(await status(() => Response.json({...world, revision: 'old'})), 'waiting');
+  assert.equal(await status(() => { throw Error('offline'); }), 'offline');
+  assert.equal(await status(() => new Response(null, {status: 503})), 'offline');
+  assert.equal(await status(() => Response.json({...world, siteUrl: 'welten/myclass-karte.json'})), 'offline');
+  assert.equal(await status(() => Response.json(world)), 'ready');
+  assert.equal(await publicationStatus({...request, id: '../bad'}, () => Response.json(world)), 'offline');
 });
