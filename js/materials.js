@@ -64,16 +64,17 @@ const ERA_VERT = `
     }`;
 
 // adds world position, shared uniforms and custom code to a built-in material
-export function patch(m, name, {vHead = '', vBegin = '', fHead = '', fColor = '', fEmissive = '', uniforms = {}, era = null, lift = 'scale', rim = true} = {}) {
+export function patch(m, name, {vHead = '', vNormal = '', vBegin = '', fHead = '', fColor = '', fEmissive = '', uniforms = {}, era = null, lift = 'scale', rim = true} = {}) {
   const eraSign = era === 'future' ? 1 : era === 'today' ? -1 : 0;
   const eraLift = lift === 'scale' ? 0 : Number(lift);
   const uEra = {value: new THREE.Vector2(eraSign, eraLift)};
   m.customProgramCacheKey = () => name;
-  m.userData.patch = {name, opts: {vHead, vBegin, fHead, fColor, fEmissive, uniforms, lift, rim}};
+  m.userData.patch = {name, opts: {vHead, vNormal, vBegin, fHead, fColor, fEmissive, uniforms, lift, rim}};
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U, uniforms, {uEra});
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', `#include <common>\n${HEAD}uniform vec2 uEra;\n${vHead}`)
+      .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${vNormal}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n${vBegin}${ERA_VERT}
         { vec4 wq = vec4(transformed, 1.);
           #ifdef USE_INSTANCING
@@ -101,6 +102,33 @@ export function eraMat(m, era, lift = 'scale') {
   }
   return variants.get(key);
 }
+
+// ---------- moving parts of an invention ----------
+// One mesh holds all parts. Every corner knows its two motions and how far its
+// copy is turned; the viewer only sets one angle or distance per motion.
+const MOVE = `
+  attribute vec3 aMove; uniform vec4 uMovePivot[8], uMoveAxis[8];
+  vec3 moveOne(vec3 p, float n, float solid) {
+    if (n < .5) return p;
+    vec4 P = uMovePivot[int(n - .5)], A = uMoveAxis[int(n - .5)];
+    float c = cos(aMove.z), s = sin(aMove.z);
+    vec3 pivot = vec3(P.x * c + P.z * s, P.y, P.z * c - P.x * s) * solid, axis = vec3(A.x * c + A.z * s, A.y, A.z * c - A.x * s);
+    if (P.w > 1.5) return p + axis * A.w * solid;
+    float a = A.w - (P.w > .5 ? aMove.z : 0.);
+    p -= pivot;
+    return pivot + p * cos(a) + cross(axis, p) * sin(a) + axis * dot(axis, p) * (1. - cos(a));
+  }
+  vec3 moveAll(vec3 p, float solid) { return moveOne(moveOne(p, aMove.x, solid), aMove.y, solid); }
+`;
+export function moveMat(m, uniforms) {
+  const c = m.clone(), {name, opts} = m.userData.patch;
+  return patch(c, name + '-move', {...opts, uniforms: {...opts.uniforms, ...uniforms}, vHead: opts.vHead + MOVE,
+    vNormal: 'objectNormal = moveAll(objectNormal, 0.);', vBegin: opts.vBegin + ' transformed = moveAll(transformed, 1.);'});
+}
+// the same movement for the shadow
+export const moveShadow = uniforms => new THREE.ShaderMaterial({uniforms,
+  vertexShader: `${MOVE} void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(moveAll(position, 1.), 1.); }`,
+  fragmentShader: '#include <packing>\nvoid main() { gl_FragColor = packDepthToRGBA(gl_FragCoord.z); }'});
 
 // ---------- walls, roofs, wood, everything solid ----------
 // The colour tags are shared with Kit and the batched real buildings.

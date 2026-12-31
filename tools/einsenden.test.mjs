@@ -43,7 +43,8 @@ test('from the file to the website and off again', async () => {
     r = await run('online', id); assert.equal(r.code, 1); for (const x of [/Niemand 1, das Kind gibt es nicht/, /l999, das gibt es auf der Karte nicht/, /Kontaktdaten in summary/]) assert.match(r.out, x); assert.ok(!await there(`welten/${id}.json`), 'nothing published');
     await put(plan); r = await run('online', id); assert.equal(r.code, 0, r.out); assert.match(r.out, /Ohne eigene Idee.*Frosch 9/);
     const world = await json(at(`welten/${id}.json`)); assert.equal(world.revision, revision); assert.equal(world.siteUrl, `welten/${id}-karte.json`); assert.ok(!('answers' in world) && !JSON.stringify(world).includes('Ruf mich an'));
-    assert.deepEqual(world.plan.places.find(p => p.id === 'rainflower').parts, flower.parts);
+    assert.deepEqual(world.plan.places.find(p => p.id === 'rainflower').parts, flower.parts.map(q => ({moves: [], ...q})));
+    assert.deepEqual(world.plan.places.find(p => p.id === 'rainflower').motions, flower.motions);
     assert.deepEqual(await json(at('welten/index.json')), [{id, name: 'Klausen: 2B'}]);
     const lookup = file => json(at(file)).then(data => Response.json(data));
     assert.equal(await publicationStatus({id, revision}, lookup), 'ready');

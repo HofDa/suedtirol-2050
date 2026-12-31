@@ -26,9 +26,22 @@ A ready-made 2050 example is available for each municipality. Examples are start
 
 ### Turning a wish into a 3D invention
 
-For an idea that needs its own shape, the project team or the AI can design a custom place directly in the plan. Look at place `p2` in `demo/meran-welt.json` for the rain flower at Thermenplatz. Its petals repeat around the stem, and its basin and benches are part of the same model. Open Meran in 2050 and start the guided tour to see it.
+For an idea that needs its own shape, the project team or the AI can design a custom place directly in the plan. Look at place `p2` in `demo/meran-welt.json` for the rain flower at Thermenplatz. Its petals repeat around the stem, and its basin and benches are part of the same model. Open Meran in 2050, tap the flower and choose **Regnen lassen** to see it open.
 
-The generated brief and the server use the same schema. Keep the child's contributors and map anchor. Use `type: "custom"`, a fallback shape and a `parts` array. Boxes, cylinders, cones, ellipsoids, domes, rings, arches and freeform triangles can be combined. Each part has a centre in local metres, dimensions or triangle coordinates, rotation in degrees, material, colour and radial repeat count. Plans allow 64 definitions per invention, 24 repeats per part and 1,200 pieces per world including copies. Models are static. Earlier plans still use their original shapes.
+The generated brief and the server use the same schema. Keep the child's contributors and map anchor. Use `type: "custom"`, a fallback shape and a `parts` array. Boxes, cylinders, cones, ellipsoids, domes, rings, arches and freeform triangles can be combined. Each part has a centre in local metres, dimensions or triangle coordinates, rotation in degrees, material, colour and radial repeat count. Plans allow 64 definitions per invention, 24 repeats per part and 1,200 pieces per world including copies. Earlier plans still use their original shapes.
+
+Parts can move. A place lists up to eight `motions`, and each part names the ones it follows in `moves` (up to two: the second carries the first).
+
+| `kind` | what happens |
+| --- | --- |
+| `turn` | turns by `amount` degrees every `seconds`, on and on |
+| `swing` | to and fro by `amount` degrees |
+| `float` | up and down by `amount` metres along `axis` |
+| `fold` | turns by `amount` degrees around the hinge at `pivot` while `when` holds, then back |
+| `slide` | moves `amount` metres along `axis` while `when` holds, then back |
+| `follow_sun` | turns upright so that the front (+Z) faces the sun |
+
+`when` is `always`, `rain`, `snow`, `sun`, `day`, `night` or `near` (somebody stands within 25 metres). Draw the resting state. `pivot` and `axis` belong to the part before it is repeated, copies carry them along. The place reserves the space its parts need while moving. The card says what sets an invention going and offers a link that starts the rain or the night. With reduced motion switched on in the device, lasting movement stops and changes happen at once.
 
 Preview the world before publishing. Check that the invention is recognisable, its supports meet the ground, its location fits the wish and the names on its card are right. The instant keyword-based preview still uses standard models. Original designs come from the AI or a team-edited plan.
 
@@ -197,7 +210,7 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 | `js/world-build.js` | layout, moving things, invented worlds |
 | `js/prefabs.js`, `js/parts.js`, `js/figures.js` | models of the places, people, vehicles, furniture and the pupils' animals |
 | `css/app.css`, `js/zeichen.js`, `js/zeichen-pfade.js` | shared look of all pages, map symbols |
-| `js/invention.js` | custom designs from the class plan |
+| `js/invention.js` | custom designs from the class plan and how their parts move |
 | `js/kit.js` | basic shapes, palette, kinds of surface |
 | `js/warm.js` | compiles the graphics programs early |
 | `js/geo.js` | real place: OpenStreetMap and province data, site file, list of features for Claude |

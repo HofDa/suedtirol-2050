@@ -44,6 +44,10 @@ export const ENERGY_SOURCES = ['solar', 'wind', 'hydro', 'biomass', 'geothermal'
 // what can happen to a real street, area or river (only with a real map)
 export const CHANGE_KINDS = ['car_free', 'tram', 'bike_street', 'tree_avenue', 'depave_park', 'flower_meadow', 'new_housing', 'solar_roofs', 'green_roofs', 'river_restore', 'keep'];
 
+// how the parts of an invention can move, and what sets them going
+export const MOTIONS = ['turn', 'swing', 'float', 'fold', 'slide', 'follow_sun'];
+export const MOTION_WHEN = ['always', 'rain', 'snow', 'sun', 'day', 'night', 'near'];
+
 const str = {type: 'string'};
 const nstr = {type: ['string', 'null']};
 const bool = {type: 'boolean'};
@@ -64,6 +68,16 @@ const part = obj({
   material: enm(['plain', 'wood', 'glass', 'light', 'water', 'natural', 'masonry']),
   color: {...str, description: '#rrggbb'},
   repeat: {...int, description: '1 for a single part, 2 to 24 for a radial array around the local y axis'},
+  moves: arr(str, 'ids from the motions of this place, [] for a fixed part. With two ids the first moves the part and the second carries both'),
+});
+const motion = obj({
+  id: {...str, description: 'short id, e.g. "petals"'},
+  kind: enm(MOTIONS),
+  when: {...enm(MOTION_WHEN), description: 'what sets it going'},
+  pivot: numbers('Local [x,y,z] of the hinge or the axle in metres'),
+  axis: numbers('Direction [x,y,z] of the hinge or axle, for float and slide the direction of travel'),
+  amount: {type: 'number', description: 'Degrees for turn, swing and fold, metres for float and slide, 0 for follow_sun'},
+  seconds: {type: 'number', description: 'Duration of one round, one swing or one opening'},
 });
 
 export const PLAN_SCHEMA = obj({
@@ -101,6 +115,7 @@ export const PLAN_SCHEMA = obj({
     district: {...str, description: 'id des Viertels, in dem der Ort liegt'},
     type: enm(PLACE_TYPES),
     parts: arr(part, 'Original 3D design for a custom place, otherwise []'),
+    motions: arr(motion, 'How parts of the design move, otherwise []'),
     shape: {...enm(SHAPES), description: 'nur für type "custom": die Grundform der Erfindung, sonst "none"'},
     color: {...nstr, description: 'nur für type "custom": Farbe als #rrggbb, sonst null'},
     name: str,
@@ -187,14 +202,23 @@ function checkDesigns(places, errors) {
   let total = 0;
   const vector = (v, max) => v.length === 3 && v.every(n => Math.abs(n) <= max);
   for (const [i, place] of places.entries()) {
-    if (!place.parts.length) continue;
-    const at = `plan.places[${i}].parts`;
+    if (!place.parts.length) { place.motions = []; continue; }
+    const at = `plan.places[${i}].parts`, known = new Set();
+    if (place.motions.length > 8) errors.push(`plan.places[${i}].motions: höchstens 8 Bewegungen`);
+    for (const [j, m] of place.motions.entries()) {
+      const key = `plan.places[${i}].motions[${j}]`, metres = m.kind === 'float' || m.kind === 'slide';
+      if (!m.id || known.has(m.id)) errors.push(key + ': Kennung fehlt oder kommt doppelt vor');
+      known.add(m.id);
+      if (!vector(m.pivot, 60) || !vector(m.axis, 100) || Math.hypot(...m.axis) < .01) errors.push(key + ': Drehpunkt oder Achse ungültig');
+      if (!(Math.abs(m.amount) <= (metres ? 40 : 360)) || !(m.seconds >= 1 && m.seconds <= 600)) errors.push(key + ': höchstens 360 Grad oder 40 Meter, 1 bis 600 Sekunden');
+    }
     if (place.type !== 'custom' || place.parts.length > 64) errors.push(at + ': nur für custom, höchstens 64 Teile');
     for (const [j, part] of place.parts.entries()) {
       const key = at + '[' + j + ']';
       if (!vector(part.center, 60) || !vector(part.rotation, 360)) errors.push(key + ': Position oder Drehung ungültig');
       if (!/^#[a-f0-9]{6}$/i.test(part.color)) errors.push(key + ': Farbe als #rrggbb angeben');
       if (part.repeat < 1 || part.repeat > 24) errors.push(key + ': 1 bis 24 Wiederholungen');
+      if (part.moves.length > 2 || part.moves.some(id => !known.has(id))) errors.push(key + ': höchstens zwei Bewegungen, die es in motions gibt');
       const g = part.geometry;
       if (part.form === 'facets') {
         if (!g.length || g.length > 288 || g.length % 9 || g.some(n => Math.abs(n) > 40)) errors.push(key + ': 1 bis 32 Dreiecke mit je 9 Koordinaten');
@@ -217,8 +241,12 @@ export function checkPlan(input) {
   if (plan && typeof plan === 'object' && !Array.isArray(plan)) {
     plan = {...plan};
     for (const k of ['changes', 'agreements', 'first_steps', 'strategies']) if (!(k in plan)) plan[k] = [];
-    if (Array.isArray(plan.places)) plan.places = plan.places.map(p =>
-      p && typeof p === 'object' && !Array.isArray(p) ? {anchor: null, parts: [], ...p} : p);
+    const thing = o => o && typeof o === 'object' && !Array.isArray(o);
+    if (Array.isArray(plan.places)) plan.places = plan.places.map(p => {
+      if (!thing(p)) return p;
+      p = {anchor: null, parts: [], motions: [], ...p};
+      return Array.isArray(p.parts) ? {...p, parts: p.parts.map(q => thing(q) ? {moves: [], ...q} : q)} : p;
+    });
     if (Array.isArray(plan.districts)) plan.districts = plan.districts.map(d => d && typeof d === 'object' && !('anchor' in d) ? {...d, anchor: null} : d);
   }
   const errors = validate(PLAN_SCHEMA, plan);

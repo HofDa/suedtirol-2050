@@ -30,9 +30,9 @@
   ],
   "places": [
    {"id": "p1", "district": "d1", "type": "landmark", "shape": "none", "color": null, "name": "Pfarrkirche St. Nikolaus", "description": "Der gotische Turm steht am Ende der Lauben. In der Altstadt fahren keine Autos.", "why": "Was uns heute wichtig ist, soll es auch 2050 geben.", "theme": "culture", "wild": false, "size": "large", "count": 1, "contributors": ["🦎 Salamander 2"], "anchor": "l14"},
-   {"id": "p2", "district": "d1", "type": "custom", "shape": "dome", "color": "#42cec3", "name": "Regenblume am Thermenplatz", "description": "Zwölf Blütenblätter fangen Regen auf. Durch den hohlen Stiel fließt er in ein flaches Becken. Am Rand sitzen wir im Schatten der Blüte.", "why": "Ältere Menschen und kleine Kinder leiden bei Hitze am meisten.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 2", "🐿️ Eichhörnchen 4"], "anchor": "a2", "parts": [
+   {"id": "p2", "district": "d1", "type": "custom", "shape": "dome", "color": "#42cec3", "name": "Regenblume am Thermenplatz", "description": "Wenn es regnet, öffnen sich die Blütenblätter und fangen das Wasser auf. Durch den hohlen Stiel fließt es in ein flaches Becken. Am Rand sitzen wir im Schatten der Blüte.", "why": "Ältere Menschen und kleine Kinder leiden bei Hitze am meisten.", "theme": "climate", "wild": false, "size": "medium", "count": 1, "contributors": ["🦎 Salamander 2", "🐿️ Eichhörnchen 4"], "anchor": "a2", "parts": [
     {"form": "cylinder", "geometry": [12.2, 0.65, 12.2], "center": [0, 0.12, 0], "rotation": [0, 0, 0], "material": "masonry", "color": "#e7d4b8", "repeat": 1},
-    {"form": "cylinder", "geometry": [10.8, 0.14, 10.8], "center": [0, 0.48, 0], "rotation": [0, 0, 0], "material": "water", "color": "#52bccc", "repeat": 1},
+    {"form": "cylinder", "geometry": [10.8, 0.14, 10.8], "center": [0, 0.48, 0], "rotation": [0, 0, 0], "material": "water", "color": "#52bccc", "repeat": 1, "moves": ["water"]},
     {"form": "ring", "geometry": [11.6, 0.38, 11.6], "center": [0, 0.55, 0], "rotation": [0, 0, 0], "material": "plain", "color": "#f7ede1", "repeat": 1},
     {"form": "box", "geometry": [2.3, 0.28, 0.8], "center": [0, 0.66, 6.45], "rotation": [0, 0, 0], "material": "wood", "color": "#a96436", "repeat": 8},
     {"form": "box", "geometry": [0.28, 1, 0.48], "center": [0.85, 0.05, 6.45], "rotation": [0, 0, 0], "material": "plain", "color": "#275957", "repeat": 8},
@@ -40,13 +40,17 @@
     {"form": "cylinder", "geometry": [1.5, 8, 1.5], "center": [0, 4, 0], "rotation": [0, 0, 0], "material": "plain", "color": "#237069", "repeat": 1},
     {"form": "cylinder", "geometry": [0.18, 7.6, 0.18], "center": [0, 4, 0.78], "rotation": [0, 0, 0], "material": "glass", "color": "#89e5ed", "repeat": 12},
     {"form": "ellipsoid", "geometry": [1.7, 0.26, 4.3], "center": [0, 4.4, 1.75], "rotation": [-31, 0, 0], "material": "natural", "color": "#449b70", "repeat": 3},
-    {"form": "ellipsoid", "geometry": [3.6, 0.56, 8.5], "center": [0, 8.6, 4.1], "rotation": [-21, 0, 0], "material": "plain", "color": "#147d89", "repeat": 12},
-    {"form": "ellipsoid", "geometry": [3.35, 0.49, 8.22], "center": [0, 8.77, 4.12], "rotation": [-21, 0, 0], "material": "glass", "color": "#42cec3", "repeat": 12},
-    {"form": "box", "geometry": [0.09, 0.12, 7.9], "center": [0, 8.98, 4.1], "rotation": [-21, 0, 0], "material": "light", "color": "#fff5c3", "repeat": 12},
-    {"form": "ellipsoid", "geometry": [2.6, 0.6, 5.1], "center": [0, 9.1, 2.1], "rotation": [-37, 0, 0], "material": "plain", "color": "#ff9756", "repeat": 8},
+    {"form": "ellipsoid", "geometry": [3.6, 0.56, 8.5], "center": [0, 10.28, 3.38], "rotation": [-51, 0, 0], "material": "plain", "color": "#147d89", "repeat": 12, "moves": ["petals"]},
+    {"form": "ellipsoid", "geometry": [3.35, 0.49, 8.22], "center": [0, 10.44, 3.31], "rotation": [-51, 0, 0], "material": "glass", "color": "#42cec3", "repeat": 12, "moves": ["petals"]},
+    {"form": "box", "geometry": [0.09, 0.12, 7.9], "center": [0, 10.61, 3.19], "rotation": [-51, 0, 0], "material": "light", "color": "#fff5c3", "repeat": 12, "moves": ["petals"]},
+    {"form": "ellipsoid", "geometry": [2.6, 0.6, 5.1], "center": [0, 9.59, 1.62], "rotation": [-59, 0, 0], "material": "plain", "color": "#ff9756", "repeat": 8, "moves": ["inner"]},
     {"form": "dome", "geometry": [3.7, 1.8, 3.7], "center": [0, 9.28, 0], "rotation": [0, 0, 0], "material": "plain", "color": "#ffcc45", "repeat": 1},
     {"form": "ring", "geometry": [3.9, 0.26, 3.9], "center": [0, 9.36, 0], "rotation": [0, 0, 0], "material": "light", "color": "#fff4ab", "repeat": 1},
     {"form": "ellipsoid", "geometry": [0.34, 0.73, 0.34], "center": [0, 10.52, 1.22], "rotation": [0, 0, 0], "material": "light", "color": "#ffe171", "repeat": 12}
+   ], "motions": [
+    {"id": "petals", "kind": "fold", "when": "rain", "pivot": [0, 8.1, 0.6], "axis": [1, 0, 0], "amount": 30, "seconds": 7},
+    {"id": "inner", "kind": "fold", "when": "rain", "pivot": [0, 8.1, 0.6], "axis": [1, 0, 0], "amount": 22, "seconds": 5},
+    {"id": "water", "kind": "slide", "when": "rain", "pivot": [0, 0.5, 0], "axis": [0, 1, 0], "amount": 0.12, "seconds": 14}
    ]},
    {"id": "p3", "district": "d1", "type": "market", "shape": "none", "color": null, "name": "Bauernmarkt am Kornplatz", "description": "Höfe aus dem Passeier und dem Vinschgau verkaufen Obst, Gemüse, Käse und Brot.", "why": "Auf dem Markt trifft man Leute.", "theme": "food", "wild": false, "size": "medium", "count": 1, "contributors": ["🐝 Biene 3"], "anchor": "a11"},
    {"id": "p4", "district": "d1", "type": "cargo_bike_hub", "shape": "none", "color": null, "name": "Lastenräder am Theaterplatz", "description": "Von hier bringen Lastenräder die Waren in die Läden unter den Lauben und am Sandplatz.", "why": "So brauchen die Gassen keine Lieferwagen.", "theme": "mobility", "wild": false, "size": "small", "count": 1, "contributors": ["🦊 Fuchs 6"], "anchor": "a6"},

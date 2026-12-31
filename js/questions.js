@@ -167,7 +167,7 @@ export const QUESTIONS = [
     sparks: S('Vogelgezwitscher | Kinder spielen auf der Straße | frisches Brot | Solardächer glänzen | leise Elektrobusse | Nachbarn grüßen', 'uccellini che cantano | bambini che giocano in strada | pane fresco | tetti solari che brillano | autobus elettrici silenziosi | i vicini salutano', 'birdsong | children playing in the street | fresh bread | shiny solar roofs | quiet electric buses | neighbours saying hello')},
   {id: 'wild', ch: 'vision', short: true, pin: true,
     q: T('Deine verrückteste Idee: Was gibt es 2050, das heute noch niemand gebaut hat?', 'La tua idea più pazza: che cosa c’è nel 2050 che oggi nessuno ha ancora costruito?', 'Your wildest idea: what exists in 2050 that nobody has built yet?'),
-    help: T('Hier ist alles erlaubt!', 'Qui tutto è permesso!', 'Anything goes here!'),
+    help: T('Hier ist alles erlaubt. Wie sieht es aus? Was tut es, wenn es regnet oder dunkel wird?', 'Qui tutto è permesso. Che aspetto ha? Che cosa fa quando piove o fa buio?', 'Anything goes here. What does it look like? What does it do when it rains or gets dark?'),
     sparks: S('schwebender Garten | Rutsche vom Berg ins Dorf | Baum, der Strom macht | Haus, das mitwächst', 'giardino volante | scivolo dalla montagna al paese | albero che produce elettricità | casa che cresce', 'floating garden | slide from the mountain to the village | a tree that makes electricity | a house that grows')},
   {id: 'start', ch: 'vision',
     q: T('Was könnte schon in diesem Schuljahr anfangen? Wer müsste was tun, und was machst du?', 'Che cosa potrebbe iniziare già quest’anno scolastico? Chi dovrebbe fare che cosa, e tu che cosa fai?', 'What could start as early as this school year? Who would have to do what, and what will you do?'),

@@ -409,6 +409,7 @@ function setup() {
   if (innerWidth < innerHeight) { camera.fov = 62; camera.updateProjectionMatrix(); }
   // dynamic weather particles (switches seamlessly between rain streaks, snowflakes, and off)
   curWeather = plan.setting.weather || 'sunny';
+  world.setMood({weather: curWeather, calm: quiet});
   snowTarget = snowCur = plan.setting.season === 'winter' || curWeather === 'snow' ? 1 : 0;
   if (curWeather === 'rain' || curWeather === 'snow') applyWeatherParticles(curWeather);
   paintWeather();
@@ -537,10 +538,11 @@ function setWeather(w) {
   snowTarget = w === 'snow' || plan.setting.season === 'winter' ? 1 : 0;
   if (w === 'rain' || w === 'snow') applyWeatherParticles(w);
   else if (weather) weather.visible = false;
+  world.setMood({weather: w});
   paintWeather();
   applyTime(hour);
 }
-function paintWeather() { putSign($('weatherBtn'), W_ICON[curWeather] || 'sun'); $('weatherBtn').querySelector('small').textContent = t(W_TEXT[curWeather] || 'wWeatherSunny'); }
+function paintWeather() { putSign($('weatherBtn'), W_ICON[curWeather] || 'sun'); $('weatherBtn').querySelector('small').textContent = t(W_TEXT[curWeather] || 'wWeatherSunny'); paintMoves(); }
 
 // ---------- classroom WebM video exporter ----------
 function startRecording({autoFilm = false} = {}) {
@@ -1099,17 +1101,33 @@ function closeCard() { $('card').hidden = true; card = null; window.speechSynthe
 function showCard(html, extra) {
   $('hint').classList.remove('on'); const el = $('card'); el.innerHTML = html; el.hidden = false; el.scrollTop = 0; bubble(null);
   el.querySelector('.x')?.addEventListener('click', () => { if (tour) endTour(); else { closeCard(); bubble(null); heute?.closed(); } });
-  extra?.(el);
+  extra?.(el); paintMoves();
+}
+// an invention that waits for rain or night: say so, and let the class try it
+const STARTS = {
+  rain: [() => curWeather === 'rain', on => setWeather(on ? 'rain' : 'sunny')],
+  snow: [() => curWeather === 'snow', on => setWeather(on ? 'snow' : 'sunny')],
+  sun: [() => curWeather === 'sunny', on => setWeather(on ? 'sunny' : 'cloudy')],
+  day: [() => L.day > .5, on => setTime(on ? 11 : 22)],
+  night: [() => L.day <= .5, on => setTime(on ? 22 : 11)],
+};
+function paintMoves() {
+  const el = $('card').querySelector('[data-moves]'); if (!el) return;
+  const k = el.dataset.moves, on = STARTS[k]?.[0]();
+  el.innerHTML = `${esc(t('wMoves_' + k))}${STARTS[k] ? ` <button class="link">${esc(t(`wStart_${k}_${on ? 'off' : 'on'}`))}</button>` : ''}`;
+  el.querySelector('button')?.addEventListener('click', () => { if (dayCycle) setCycle(false); STARTS[k][1](!on); setTimeout(paintMoves, 1800); });
 }
 // what the class agreed on is also told where it happens
 const AGREED_AT = {council_circle: 'decisions', idea_wall: 'decisions', neighbour_help: 'together', digital_lab: 'ai', data_center: 'ai'};
 function placeHtml(pl, step) {
   const p = pl.p, th = THEME_INFO[p.theme], rules = pl.customUser ? [] : (plan?.agreements || []).filter(a => a.topic === AGREED_AT[p.type]).slice(0, 3);
   const facts = [`${swatch(p.theme)}${esc(pick(th))}`, p.count > 1 ? `${p.count} ×` : '', p.change ? esc(pick(CHANGE_INFO[p.change])) : '', esc(realName(pl) || pl.d.name)].filter(Boolean);
+  const waits = p.motions?.find(m => m.when !== 'always' && p.parts.some(q => q.moves.includes(m.id)))?.when;
   return `${closeX()}
     ${step || ''}
     <div class="ch"><span class="disc" style="--ring:${THEME_COLOR[p.theme]}">${sign(pl.icon)}</span><div><h2>${esc(p.name)}</h2><p class="facts">${facts.map(f => `<span>${f}</span>`).join('')}</p></div></div>
     ${p.type === 'voice' || p.strategy?.local ? '' : `<p>${esc(p.description)}</p>${p.why ? `<p><b>${esc(t('wWhy'))}</b> ${esc(p.why)}</p>` : ''}`}
+    ${waits ? `<p data-moves="${waits}"></p>` : ''}
     ${p.strategy ? strategyHtml(p.strategy, p.type !== 'voice') : ''}
     ${p.contributors.length ? `<p class="who">${esc(t('wFrom'))} ${people(p.contributors)}</p>` : ''}
     ${rules.length ? `<div class="agreed"><b>${esc(t('wAgreed'))}</b><ul>${rules.map(a => `<li>${esc(a.title)}</li>`).join('')}</ul></div>` : ''}`;

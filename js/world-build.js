@@ -4,12 +4,12 @@
 // place from open data (world-real.js). Shared here: placing the children's
 // ideas, cable car, lamps, trees and everything that moves. No coordinates
 // come from the plan; layout is derived deterministically from its ids.
-import {buildInvention} from './invention.js';
+import {buildInvention, motionPose} from './invention.js';
 import {MAX_IDEAS} from './ideen.js';
 import * as THREE from '../vendor/three.js';
 import {Kit, BUILD, FOOT, signOf, C, alpineHouse, flatBuilding, bike, car, human, animalKid, kidArm} from './prefabs.js';
 import {KIND, windowGeometry} from './kit.js';
-import {mainMaterial, windowMaterial, waterMaterial, roadMaterial, patch, eraMat, U} from './materials.js';
+import {mainMaterial, windowMaterial, waterMaterial, roadMaterial, patch, eraMat, moveMat, moveShadow, U} from './materials.js';
 import {makeForest, makeShrubs, makeGrass} from './nature.js';
 import {sampleSmooth, describe} from './terrain.js';
 import {hash, rng, smooth, lerp, noise2, fbm, SegIndex, DIR, SIZE_R, cutLine} from './wutil.js';
@@ -135,12 +135,12 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
   const placesOut = [];
   const typeOrder = p => (p.anchor ? -1 : 0) + ({plaza: 0, school: 1, landmark: 1, train_station: 1, wind_turbine: 2, hydro_plant: 2, cable_car: 2, protection_forest: 2, mudflow_barrier: 2, tram_stop: 2}[p.type] ?? (FOOT[p.type] > 25 ? 3 : 4));
   const ordered = [...plan.places].sort((p, q) => typeOrder(p) - typeOrder(q));
-  const trees = [], spinners = [], bobbers = [], solids = [], far = [], details = [], futureTasks = []; // details = small things, only drawn near the viewer
+  const trees = [], spinners = [], bobbers = [], moving = [], solids = [], far = [], details = [], futureTasks = []; // details = small things, only drawn near the viewer
   const featuresOf = d => ({solar: d.features.includes('solar_roofs'), green: d.features.includes('green_roofs'), wood: d.features.includes('wooden_buildings'), carFree: d.features.includes('car_free') || (d === centerD && plan.streets.car_free_center)});
   for (const p of ordered) {
     const d = districts.find(x => x.id === p.district) || centerD;
     const s = SIZE_K[p.size] * (p.type === 'house' ? 1 : Math.min(1.3, sizeK ** .25));
-    const design = p.parts?.length ? buildInvention(p.parts, s) : null;
+    const design = p.parts?.length ? buildInvention(p.parts, s, p.motions) : null;
     const foot = design?.radius ?? (FOOT[p.type] || 15) * SIZE_K[p.size];
     const copies = [];
     let top = -Infinity;
@@ -166,10 +166,18 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
       copies.push({x: at.x, z: at.z, group, ry});
       const copyIdx = c;
       if (design) {
-        top = Math.max(top, group.position.y + design.kit.maxY);
+        top = Math.max(top, group.position.y + design.top);
         futureTasks.push(() => {
-          const mesh = toMesh(design.kit, F(matMain), 'main');
+          const pose = design.move && motionPose(p.motions, s, ry);
+          const mesh = toMesh(design.kit, F(pose ? moveMat(matMain, pose.uniforms) : matMain), 'main');
           mesh.userData.place = p;
+          if (pose) {
+            mesh.geometry.setAttribute('aMove', new THREE.BufferAttribute(design.move, 3));
+            const mid = (design.top + design.low) / 2; // seen as long as any position of its parts could be
+            mesh.geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, mid, 0), Math.hypot(design.radius, design.top - mid));
+            mesh.customDepthMaterial = moveShadow(pose.uniforms);
+            moving.push({pose, group, r: design.radius, y: mid});
+          }
           group.add(mesh);
         });
         continue;
@@ -561,6 +569,8 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
   const bm = new THREE.Matrix4(), bq = new THREE.Quaternion(), bp = new THREE.Vector3(), bs = new THREE.Vector3(), Y1 = new THREE.Vector3(0, 1, 0);
   const reached = (x, z, pad = 0) => { const w = U.uWave.value; return Math.hypot(x - w.x, z - w.y) + pad < w.z; };
 
+  const mood = {weather: plan.setting.weather, calm: false}, sky = {}; // what sets inventions going
+  let movedAt = 0;
   let stale = false; // stale: the shadow map no longer fits what is drawn
   let ftIdx = 0;
   const stepFuture = (budgetMs = 24) => {
@@ -665,6 +675,13 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
       c.obj.visible = c.era === 'both' || reached(q.x, q.z);
     }
     for (const r of rotors) { r.rotation.z -= dt * 1.4; r.visible = !G.future || reached(r.parent.position.x, r.parent.position.z, 90 + U.uWave.value.z * .2); }
+    for (const q of moving) {
+      const g = q.group.position, d = Math.hypot(g.x - cam.x, g.y + q.y - cam.y, g.z - cam.z) - q.r;
+      const moved = q.pose.step(dt, Object.assign(sky, mood, {day: U.uDay.value, sun: U.uSunDir.value, near: d < 25}));
+      // the shadow follows a little later, a full drawing of all shadows is not cheap
+      if (moved && futureRoot.visible && d < 240 * detail) { if (dt && time - movedAt > .16) { movedAt = time; stale = true; } else q.late = true; }
+      else if (q.late && !moved) { q.late = false; stale = true; }
+    }
     for (const b2 of bobbers) b2.group.position.y = b2.base + Math.sin(time * .8 + b2.ph) * b2.amp;
     for (const b of birds) {
       const a = time * b.speed + b.ph, x = b.cx + Math.cos(a) * b.rad, z = b.cz + Math.sin(a) * b.rad;
@@ -774,6 +791,7 @@ export function buildWorld(plan, place, dem, {site = null, terrain = null, lite 
     stepFuture, finishFuture, placeCustom, removeCustom,
     setSnow(v) { U.uWhite.value = Math.max(0, Math.min(1, v)); stale = true; },
     getSnow() { return U.uWhite.value; },
+    setMood(o) { Object.assign(mood, o); },
   };
 }
 
