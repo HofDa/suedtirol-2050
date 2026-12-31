@@ -1192,15 +1192,27 @@ function clearView(pl) {
   }
   return {p: best, t: new THREE.Vector3(c.x, y + high * .32, c.z)};
 }
-// The whole town, near enough that the numbered places just fit in.
+// The whole town, from where most of the numbered places can be seen: turned,
+// moved towards them or further away, but only as much as it brings more of them in.
 function townView(spots) {
-  const start = view0(), away = start.p.clone().sub(start.t), cam = camera.clone(); let best = null, most = -1;
-  for (let k = .6; k < 1.45; k += .08) {
-    cam.position.copy(start.t).addScaledVector(away, k); cam.lookAt(start.t); cam.updateMatrixWorld();
-    const n = spots.filter(q => { const c = q.copies[0], v = new THREE.Vector3(c.x, world.H(c.x, c.z), c.z).project(cam); return v.z < 1 && Math.abs(v.x) < .94 && Math.abs(v.y) < .9; }).length;
-    if (n > most) { most = n; best = cam.position.clone(); }
+  const v0 = view0(), R = world.R, cam = camera.clone(), v = new THREE.Vector3();
+  const pts = spots.map(q => q.copies[0]).filter(Boolean).map(c => new THREE.Vector3(c.x, world.H(c.x, c.z) + 8, c.z)); if (!pts.length) return v0;
+  const hidden = (from, eye) => { for (let k = .08; k < .97; k += .07) { const x = from.x + (eye.x - from.x) * k, z = from.z + (eye.z - from.z) * k; if (world.H(x, z) + 10 > from.y + (eye.y - from.y) * k) return true; } return false; };
+  const near = pts.filter(q => Math.hypot(q.x - v0.t.x, q.z - v0.t.z) < R * 2), mid = new THREE.Box3().setFromPoints(near.length ? near : pts).getCenter(new THREE.Vector3());
+  let best = v0, bs = -Infinity;
+  for (const part of [0, .5, 1]) {
+    const t = v0.t.clone().lerp(mid, part); t.y = world.H(t.x, t.z) + 10;
+    for (let i = 0; i < 15; i++) for (const steep of [.45, .68]) for (let k = .6; k < 2.1; k += .15) {
+      const turn = Math.ceil(i / 2) * .45, a = v0.a + (i % 2 ? turn : -turn), far = 1.1 * R * k;
+      cam.position.set(t.x + Math.sin(a) * far, t.y + far * steep, t.z + Math.cos(a) * far);
+      if (cam.position.y - world.H(cam.position.x, cam.position.z) < R * .14) continue;
+      cam.lookAt(t); cam.updateMatrixWorld();
+      const seen = pts.filter(q => { v.copy(q).project(cam); return v.z < 1 && Math.abs(v.x) < .93 && v.y < .8 && v.y > -.9 && !hidden(q, cam.position); }).length;
+      const s = seen - turn * .3 - Math.abs(k - .95) * .9 - (steep - .45) * .8 - (hidden(t, cam.position) ? 2 : 0);
+      if (s > bs) { bs = s; best = {p: cam.position.clone(), t}; }
+    }
   }
-  return {p: best, t: start.t};
+  return best;
 }
 // a strategy that is told, not built: close enough to the figure to see who is talking, with the place behind it
 function focusKid(k, c) {
