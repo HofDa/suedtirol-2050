@@ -1,0 +1,29 @@
+/* Gallery of class worlds: the map on the left stays in view, the worlds scroll. */
+.gallery .wrap { max-width: 1200px; }
+.g-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 48px; align-items: start; }
+.g-grid.no-map { grid-template-columns: minmax(0, 1fr); }
+.g-map { position: sticky; top: 18px; }
+.g-map canvas { display: block; width: 100%; height: auto; }
+#pins, #names { position: absolute; inset: 0; pointer-events: none; }
+#names span { position: absolute; padding-left: 7px; font-size: .84rem; line-height: 1; transform: translateY(-50%); color: #33474a; white-space: nowrap; }
+#names span::before { content: ""; position: absolute; left: -2.5px; top: calc(50% - 2.5px); width: 5px; height: 5px; border-radius: 50%; background: #33474a; }
+#names .left { transform: translate(-100%, -50%); padding: 0 7px 0 0; }
+#names .left::before { left: auto; right: -2.5px; }
+.g-no { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--trail); color: #fff; font: inherit; font-weight: 700; font-size: .95rem; font-style: normal; text-decoration: none; flex: none; }
+#pins .g-no { position: absolute; left: -15px; top: -15px; box-shadow: 0 0 0 2px #fff; pointer-events: auto; }
+#pins .g-no.on { background: var(--ink); z-index: 1; }
+.g-place { padding: 0 0 26px; scroll-margin-top: 14px; outline: 0; }
+.g-place + .g-place { border-top: 1px solid var(--line); padding-top: 20px; }
+.g-place h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.g-place.on .g-no { background: var(--ink); }
+.cw + .cw { margin-top: 22px; }
+.cw > a { display: block; }
+.cw img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #7d8a8c; border-radius: 4px; margin-bottom: 9px; background: var(--wash); }
+.cw h3 { margin: 0; line-height: 1.25; }
+.cw p { margin: 4px 0 0; }
+.gallery .foot { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 30px; }
+@media (max-width: 860px) {
+  .gallery .wrap { max-width: 640px; }
+  .g-grid { grid-template-columns: minmax(0, 1fr); }
+  .g-map { position: relative; top: 0; }
+}

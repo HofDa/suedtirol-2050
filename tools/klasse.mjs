@@ -13,6 +13,7 @@ import {buildManualPrompt} from '../js/prompt.js';
 import {checkPlan} from '../js/plan.js';
 import {fetchSite, moveSite, packSite, unpackSite, catalog, inProvince} from '../js/geo.js';
 import {DEMOS} from '../js/orte.js';
+import {galleryEntry} from '../js/klassenwelten.js';
 
 const ROOT = process.env.ZK_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), CODE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const IN = id => path.join(ROOT, 'eingang', id), OUT = path.join(ROOT, 'welten'), INDEX = path.join(OUT, 'index.json');
@@ -55,6 +56,15 @@ async function neu(file) {
   console.log(`\n  Auftrag für Claude: eingang/${id}/auftrag.md\n  Antwort speichern:  eingang/${id}/plan.json\n  Danach:             node tools/klasse.mjs online ${id}`);
 }
 
+// The picture for the gallery is optional. An older one of the same class goes away with it.
+function gallery(id, from, listed) {
+  const to = path.join(OUT, `${id}.webp`);
+  if (!listed || !fs.existsSync(from)) { fs.rmSync(to, {force: true}); return false; }
+  const pic = fs.readFileSync(from);
+  if (pic.length > 600_000 || pic.toString('latin1', 0, 4) !== 'RIFF' || pic.toString('latin1', 8, 12) !== 'WEBP') stop('bild.webp: bitte ein WebP-Bild mit höchstens 600 KB');
+  fs.mkdirSync(OUT, {recursive: true}); fs.writeFileSync(to, pic); return true;
+}
+
 function online(id) {
   const f = n => path.join(IN(goodId(id)), n); if (!fs.existsSync(f('klasse.json'))) stop(`eingang/${id}/ fehlt. Zuerst: node tools/klasse.mjs neu <Datei>`);
   if (!fs.existsSync(f('plan.json'))) stop(`eingang/${id}/plan.json fehlt. Das ist die Antwort von Claude auf auftrag.md.`);
@@ -72,9 +82,10 @@ function online(id) {
   const {terrainHint, ...place} = cls.place, world = path.join(OUT, `${id}.json`), again = fs.existsSync(world);
   write(world, {revision: cls.revision, lang: cls.lang, place, ...(site ? {siteUrl: `welten/${id}-karte.json`} : {}), generatedAt: new Date().toISOString(), answerCount: cls.answers.length, plan});
   if (site) write(path.join(OUT, `${id}-karte.json`), site);
-  const rest = index().filter(w => w.id !== id); if (cls.list) rest.push({id, name: cls.title ? `${cls.place.name}: ${cls.title}` : cls.place.name});
+  const image = gallery(id, f('bild.webp'), cls.list), rest = index().filter(w => w.id !== id);
+  if (cls.list) rest.push(galleryEntry(id, cls, plan, {image, date: new Date().toISOString()}));
   write(INDEX, JSON.stringify(rest.sort((a, b) => a.name.localeCompare(b.name)), null, 1) + '\n');
-  console.log(`✓ ${again ? 'Neu gebaut' : 'Fertig'}: „${plan.title}“, ${plan.places.length} Ideen, ${plan.changes.length} Veränderungen, ${plan.strategies.length} Strategien, ${cls.list ? 'auf der Startseite genannt' : 'nur über den Link zu finden'}`);
+  console.log(`✓ ${again ? 'Neu gebaut' : 'Fertig'}: „${plan.title}“, ${plan.places.length} Ideen, ${plan.changes.length} Veränderungen, ${plan.strategies.length} Strategien, ${cls.list ? `in der Galerie${image ? '' : ' (ohne Bild)'}` : 'nur über den Link zu finden'}`);
   for (const w of warnings) console.log('  ' + w);
   if (missing.length) console.log(`  ⚠ Ohne eigene Idee in der Welt: ${missing.join(', ')}`);
   if (cls.revision) console.log('  Nach dem Veröffentlichen Antwort vorbereiten: node tools/klasse.mjs antwort ' + id);
@@ -96,7 +107,7 @@ async function antwort(id) {
 }
 
 function weg(id) {
-  let n = 0; for (const f of [`${goodId(id)}.json`, `${id}-karte.json`]) if (fs.existsSync(path.join(OUT, f))) { fs.rmSync(path.join(OUT, f)); n++; }
+  let n = 0; for (const f of [`${goodId(id)}.json`, `${id}-karte.json`, `${id}.webp`]) if (fs.existsSync(path.join(OUT, f))) { fs.rmSync(path.join(OUT, f)); n++; }
   write(INDEX, JSON.stringify(index().filter(w => w.id !== id), null, 1) + '\n');
   console.log(n ? `✓ ${id} ist aus welten/ entfernt. Nach dem Veröffentlichen ist die Seite weg, in der Git-Geschichte bleibt sie lesbar.` : `${id} war nicht in welten/.`);
 }

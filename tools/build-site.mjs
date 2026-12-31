@@ -9,8 +9,8 @@ import {TILES} from '../js/entdecken-kacheln.js';
 const root = fileURLToPath(new URL('../', import.meta.url)), out = join(root, '_site');
 const json = file => JSON.parse(readFileSync(join(root, file), 'utf8'));
 const assets = new Set([
-  '404.html', 'index.html', 'suedtirol.html', 'lehrer.html', 'unterricht.html', 'welt.html',
-  'css/app.css', 'css/start.css', 'css/unterricht.css', 'css/welt.css',
+  '404.html', 'index.html', 'galerie.html', 'suedtirol.html', 'lehrer.html', 'unterricht.html', 'welt.html',
+  'css/app.css', 'css/start.css', 'css/galerie.css', 'css/unterricht.css', 'css/welt.css',
   'img/zeichen.svg', 'img/vorschau.jpg', 'img/tiere.webp', 'img/meran-heute.webp', 'img/meran-2050.webp',
   'vendor/fonts/atkinson-next-latin.woff2', 'vendor/fonts/atkinson-next-latin-ext.woff2', 'vendor/fonts/OFL.txt',
   'vendor/jsqr.js', 'vendor/jsqr.LICENSE', 'vendor/three.js', 'vendor/three.LICENSE',
@@ -18,7 +18,7 @@ const assets = new Set([
   'demo/beispiel-antworten.json', 'welten/index.json',
 ]);
 
-// Follow static and lazy imports from the five browser entry points.
+// Follow static and lazy imports from the six browser entry points.
 function browserModule(file) {
   if (assets.has(file)) return;
   if (!/^js\/[\w-]+\.js$/.test(file)) throw Error('Unexpected browser module: ' + file);
@@ -26,7 +26,7 @@ function browserModule(file) {
   const source = readFileSync(join(root, file), 'utf8');
   for (const [, name] of source.matchAll(/\b(?:from\s+|import\s*\(?\s*)['"]\.\/([\w-]+\.js)['"]/g)) browserModule('js/' + name);
 }
-for (const name of ['fragen', 'suedtirol', 'lehrer', 'unterricht', 'welt']) browserModule('js/' + name + '.js');
+for (const name of ['fragen', 'galerie', 'suedtirol', 'lehrer', 'unterricht', 'welt']) browserModule('js/' + name + '.js');
 
 const towns = json('data/gemeinden.json'), ids = new Set();
 for (const town of towns) {
@@ -59,7 +59,10 @@ for (const name of readdirSync(join(root, 'welten'))) {
     assets.add(world.siteUrl);
   }
 }
-for (const entry of json('welten/index.json')) if (!assets.has('welten/' + entry.id + '.json')) throw Error('Missing world ' + entry.id);
+for (const entry of json('welten/index.json')) {
+  if (!assets.has('welten/' + entry.id + '.json')) throw Error('Missing world ' + entry.id);
+  if (entry.image) assets.add('welten/' + entry.id + '.webp');
+}
 
 rmSync(out, {recursive: true, force: true});
 for (const file of assets) {

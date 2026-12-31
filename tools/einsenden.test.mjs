@@ -45,7 +45,12 @@ test('from the file to the website and off again', async () => {
     const world = await json(at(`welten/${id}.json`)); assert.equal(world.revision, revision); assert.equal(world.siteUrl, `welten/${id}-karte.json`); assert.ok(!('answers' in world) && !JSON.stringify(world).includes('Ruf mich an'));
     assert.deepEqual(world.plan.places.find(p => p.id === 'rainflower').parts, flower.parts.map(q => ({moves: [], ...q})));
     assert.deepEqual(world.plan.places.find(p => p.id === 'rainflower').motions, flower.motions);
-    assert.deepEqual(await json(at('welten/index.json')), [{id, name: 'Klausen: 2B'}]);
+    const [entry, ...others] = await json(at('welten/index.json'));
+    assert.deepEqual([entry.id, entry.name, entry.group, entry.image, others.length], [id, 'Klausen: 2B', '2B', undefined, 0]);
+    // a picture for the gallery is taken along, anything else is refused
+    await writeFile(at(`eingang/${id}/bild.webp`), 'kein Bild'); r = await run('online', id); assert.equal(r.code, 1); assert.match(r.out, /WebP/);
+    await writeFile(at(`eingang/${id}/bild.webp`), Buffer.from('RIFF0000WEBPVP8 ')); r = await run('online', id); assert.equal(r.code, 0, r.out);
+    assert.ok(await there(`welten/${id}.webp`) && (await json(at('welten/index.json')))[0].image);
     const lookup = file => json(at(file)).then(data => Response.json(data));
     assert.equal(await publicationStatus({id, revision}, lookup), 'ready');
     await writeFile(at('klasse.json'), JSON.stringify({...submission, agreed: false}));
@@ -53,7 +58,7 @@ test('from the file to the website and off again', async () => {
     assert.ok(!await there(`eingang/${id}/plan.json`), 'a new submission needs a fresh plan');
     await put(plan);
     r = await run('online', id); assert.equal(r.code, 1); assert.match(r.out, /Einverständnis/);
-    r = await run('weg', id); assert.equal(r.code, 0); assert.ok(!await there(`welten/${id}.json`) && !await there(`welten/${id}-karte.json`)); assert.deepEqual(await json(at('welten/index.json')), []);
+    r = await run('weg', id); assert.equal(r.code, 0); assert.ok(!await there(`welten/${id}.json`) && !await there(`welten/${id}-karte.json`) && !await there(`welten/${id}.webp`)); assert.deepEqual(await json(at('welten/index.json')), []);
     r = await run('neu', at('../nix.json')); assert.notEqual(r.code, 0);
   } finally { await rm(dir, {recursive: true, force: true}); }
 });

@@ -3,8 +3,8 @@ import {qrMatrix} from './qr.js';
 export const photoWidth = 1720, photoHeight = 925;
 
 // Match the centre crop of the live camera without stretching the image.
-export function postcardFov(fov, aspect) {
-  const scale = Math.min(1, aspect * photoHeight / photoWidth);
+export function postcardFov(fov, aspect, picture = photoWidth / photoHeight) {
+  const scale = Math.min(1, aspect / picture);
   return 360 / Math.PI * Math.atan(Math.tan(fov * Math.PI / 360) * scale);
 }
 

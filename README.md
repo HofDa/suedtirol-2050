@@ -89,7 +89,7 @@ After sending, choose **Email sent · Track publication**. The teacher page stor
 
 For the project team, `node tools/klasse.mjs neu <file>` checks the submitted file and writes private input and a request under `eingang/<id>/`. Prepare the plan as `plan.json` in the same directory. Check consent, contributor credits, anchors and the text. Run `node tools/klasse.mjs online <id>` to validate and write the public world under `welten/`. Test it at `welt.html?klasse=<id>` before committing the intended public files. A new import archives the previous plan locally. Publication requires confirmed consent. After deployment, run `node tools/klasse.mjs antwort <id>` to verify the live revision and map, then paste the generated message into a reply to the teacher’s original email. No teacher address is stored on the site and the command sends no mail.
 
-Only opted-in entries go into `welten/index.json`. Unlisted worlds still have public URLs. `node tools/klasse.mjs weg <id>` removes the published files on the next deployment. Past Git commits remain accessible.
+Only opted-in entries go into `welten/index.json`. They appear in the gallery (`galerie.html`), a map of South Tyrol with a number for every place, and the three newest ones on the start page. The list holds the place, the class name, the title, the number of pupils and ideas, three example ideas and a position rounded to 100 metres. For a picture, save a WebP file of up to 600 KB as `bild.webp` next to `plan.json`; in the browser console of the 3D view `zukunft.galleryPicture()` takes one of 960 × 540 pixels. Until a class has agreed, the start page does not mention the gallery. Unlisted worlds still have public URLs. `node tools/klasse.mjs weg <id>` removes the published files on the next deployment. Past Git commits remain accessible.
 
 ## The real place
 
@@ -180,6 +180,7 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 | File | Purpose |
 |---|---|
 | `index.html`, `js/fragen.js` | start page and questionnaire |
+| `galerie.html`, `js/galerie.js`, `js/klassenwelten.js` | gallery of class worlds on the map |
 | `js/questions.js` | stations, facts with sources, questions, question sets, cleaning of answers |
 | `js/gruppen.js` | group work: topics and questions for three school levels |
 | `js/texts-klasse.js` | texts of the questionnaire and the teacher page |

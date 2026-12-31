@@ -31,12 +31,15 @@
 .class-join input { max-width: 11rem; }
 .class-join p:empty { display: none; }
 #classWorlds { margin-top: 24px; }
-#classWorlds ul { list-style: none; margin: 0; padding: 0; columns: 3 220px; }
-#classWorlds li { padding: 3px 0; }
+.cws { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 44px; margin: 10px 0 14px; }
+.cw > a { display: block; }
+.cw img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #7d8a8c; border-radius: 4px; margin-bottom: 9px; background: var(--wash); }
+.cw h3 { margin: 0; line-height: 1.25; }
+.cw p { margin: 4px 0 0; }
 .landing .foot { border-top: 1px solid var(--line); padding: 14px max(0px, 100% - 86ch) 0 0; max-width: none; }
 @media (max-width: 860px) {
   .landing .wrap { max-width: 640px; }
-  .welcome, .columns { grid-template-columns: minmax(0, 1fr); }
+  .welcome, .columns, .cws { grid-template-columns: minmax(0, 1fr); }
   .compare .views { aspect-ratio: 4 / 3; --cut: 24cqw; } /* the same 24 is in js/fragen.js */
   .compare img { object-position: 62% 50%; }
 }

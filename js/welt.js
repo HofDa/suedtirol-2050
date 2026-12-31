@@ -198,7 +198,7 @@ async function main() {
   }
   paintEra();
   if (beginToday && wideReady) await Promise.race([wideReady, sleep(1200)]);
-  window.zukunft = {world, plan, camera, controls, rig, picture, focus: p => openPlace(world.places.find(q => q.p.id === p)), setTime: h => setTime(h, true), setCycle, setMode, setEra: e => setEra(e, true), wave: setEra, setWeather, setScrub, toggleBuilder, startRecording, stopRecording: () => recorder.stop(), renderer: picture.renderer};
+  window.zukunft = {world, plan, camera, controls, rig, picture, focus: p => openPlace(world.places.find(q => q.p.id === p)), setTime: h => setTime(h, true), setCycle, setMode, setEra: e => setEra(e, true), wave: setEra, setWeather, setScrub, toggleBuilder, startRecording, galleryPicture, stopRecording: () => recorder.stop(), renderer: picture.renderer};
   window.zukunft.heute = () => heute;
   requestAnimationFrame(loop);
   await new Promise(r => requestAnimationFrame(r));
@@ -447,21 +447,7 @@ function setup() {
     await setEra('future', true);
     const url = postcardLink({klasse, demo: isDemo && (demo?.id || 'brixen'), edited: linked || savedCustom.length}, location.href);
     // Render the visible crop directly at print resolution, even on a phone.
-    const printCamera = camera.clone(), quality = TIERS[lite ? 1 : 3];
-    printCamera.fov = postcardFov(camera.fov, camera.aspect);
-    printCamera.aspect = photoWidth / photoHeight;
-    printCamera.updateProjectionMatrix();
-    const {w, h} = picture;
-    try {
-      picture.resize(photoWidth, photoHeight, quality, 1);
-      world.update(0, last / 1000, camera.position, quality.detail);
-      picture.renderer.shadowMap.needsUpdate = true;
-      picture.render(scene, printCamera);
-      compose(picture.renderer.domElement, {town: townName(), url, lang, greeting: t('wGreetings')});
-    } finally {
-      picture.resize(w, h);
-      shadowDirty = true;
-    }
+    still(photoWidth, photoHeight, postcardFov, canvas => compose(canvas, {town: townName(), url, lang, greeting: t('wGreetings')}));
   };
   $('photo').onclick = () => { openMore(false); photo(); };
   $('recBtn').onclick = () => {
@@ -1334,6 +1320,24 @@ function capture(draw) {
   } finally {
     if (n !== old) { picture.setTier(old); picture.onTier = keep; }
   }
+}
+// the present view in a given size, however large the window is
+function still(width, height, fov, use) {
+  const own = camera.clone(), quality = TIERS[lite ? 1 : 3], {w, h} = picture;
+  own.fov = fov(camera.fov, camera.aspect, width / height); own.aspect = width / height; own.updateProjectionMatrix();
+  try {
+    picture.resize(width, height, quality, 1);
+    world.update(0, last / 1000, camera.position, quality.detail);
+    picture.renderer.shadowMap.needsUpdate = true;
+    picture.render(scene, own);
+    return use(picture.renderer.domElement);
+  } finally { picture.resize(w, h); shadowDirty = true; }
+}
+// the picture of a class world for the gallery, taken by the project team
+async function galleryPicture() {
+  const {postcardFov} = await import('./postkarte.js'), copy = document.createElement('canvas'); copy.width = 960; copy.height = 540;
+  still(copy.width, copy.height, postcardFov, canvas => copy.getContext('2d').drawImage(canvas, 0, 0));
+  return new Promise(done => copy.toBlob(done, 'image/webp', .82));
 }
 function photo() {
   const card2 = capture(src => postcard(src, {title: `${t('wGreetings')} ${site?.name || bundle.place?.name || plan.title}`, line: plan.title, stamp: new Date().toLocaleDateString(lang)}));

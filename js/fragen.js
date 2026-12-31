@@ -7,6 +7,7 @@ import {GROUPS} from './gruppen.js';
 import {flowFor, questionsFor, minutesFor, factsFor, wording, isYoung} from './questions.js';
 import {loadGemeinden} from './orte.js';
 import {townPicker, placeLinks} from './ortswahl.js';
+import {loadWorlds, worldCard} from './klassenwelten.js';
 import {notesAround, forAnswer, inWords, day} from './messwerte.js';
 
 let pupil = null, server = null, download = null;
@@ -91,9 +92,10 @@ function start() {
   if (matchMedia('(max-width: 860px)').matches) cut.value = 24; // the phone shows less of the picture
   cut.setAttribute('aria-label', t('homeCompare')); cut.oninput = slide; slide(); sweep(cut);
   const shared = view.querySelector('#classWorlds');
-  fetch('welten/index.json').then(r => r.ok ? r.json() : []).then(list => {
+  loadWorlds().then(list => {
     if (!list.length || !shared.isConnected) return;
-    shared.querySelector('ul').innerHTML = list.map(w => `<li><a href="welt.html?klasse=${encodeURIComponent(w.id)}">${esc(w.name)}</a></li>`).join('');
+    const newest = [...list].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 3);
+    shared.querySelector('.cws').innerHTML = newest.map(w => worldCard({...w, best: [], group: w.name}, t)).join('');
     shared.hidden = false;
   }).catch(() => {});
   const form = view.querySelector('#join');
