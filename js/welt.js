@@ -38,7 +38,7 @@ let bundle, plan, site, world, picture, scene, camera, rig, controls, sun, hemi,
 let heute = null; // step one: what there is to discover today (heute.js)
 let theme = null, card = null, tour = null, era = 'future', pinsOn = true, hoverMk = null, hour = 10.5, wave = null, intro = false, shadowDirty = true, exploreOnly = false, neighbors = [];
 let workshopIdea = null, buildMode = false, buildIdx = 0, savedCustom = [], horizonItems = [], buildRing = null;
-let curWeather = 'sunny', snowTarget = 0, snowCur = 0, compareOn = false, scrubU = 1, recAutoTimer = 0, dayCycle = false;
+let curWeather = 'sunny', snowTarget = 0, snowCur = 0, compareOn = false, scrubU = .5, recAutoTimer = 0, dayCycle = false;
 const sound = new Sound(), recorder = new Recorder(), markers = [];
 const WEATHERS = ['sunny', 'cloudy', 'rain', 'snow'];
 const W_ICON = {sunny: 'sun', cloudy: 'cloud', rain: 'rain', snow: 'snow'}, W_TEXT = {sunny: 'wWeatherSunny', cloudy: 'wWeatherCloudy', rain: 'wWeatherRain', snow: 'wWeatherSnow'};
@@ -321,6 +321,7 @@ function toggleCompare(on) {
   if (!world?.site) return;
   compareOn = Boolean(on);
   $('scrubber').hidden = !compareOn;
+  $('divider').hidden = !compareOn;
   if (compareOn) {
     if (buildMode) toggleBuilder(false);
     heute?.closed();
@@ -328,34 +329,40 @@ function toggleCompare(on) {
     wave?.done();
     if (tour) endTour(true);
     closeCard(); bubble(null);
-    world.finishFuture?.(); world.showBoth();
+    world.finishFuture?.();
     era = 'future';
-    $('waveSlider').value = '48';
-    applyScrub(48);
+    setScrub(50);
     toast(t('wScrubHint'), 6000);
   }
+  shadowDirty = true;
   paintEra(); paintImpact();
 }
 function setScrub(pct) {
   if (!world?.site) return;
   if (!compareOn) toggleCompare(true);
   $('waveSlider').value = String(pct);
-  applyScrub(pct);
+  applyScrub($('waveSlider').value);
 }
 function applyScrub(pct) {
-  scrubU = Math.max(0, Math.min(1, Number(pct) / 100));
-  const W = world.wave, s = world.school;
-  W.x = s?.x || 0; W.y = s?.z || 0;
-  W.z = scrubU <= .005 ? 0 : scrubU >= .995 ? 1e6 : 70 * scrubU + 1950 * scrubU ** 2.1;
-  W.w = scrubU > .01 && scrubU < .99 ? .95 : 0;
-  shadowDirty = true;
-  paintImpact();
+  scrubU = Number(pct) / 100;
+  $('divider').style.left = pct + '%';
+}
+function renderView() {
+  picture.render(scene, camera, compareOn ? {
+    fraction: scrubU,
+    prepare(year) {
+      world.wave.z = year === 'today' ? 0 : 1e6;
+      world.wave.w = 0;
+      world.setEra(year);
+      // Refresh era-specific people and traffic without advancing time.
+      world.update(0, last / 1000, camera.position, picture.T.detail);
+    }
+  } : null);
 }
 // resolves when the wave has run through
 function setEra(e, now = false) {
   if (e === 'compare') { toggleCompare(!compareOn); return Promise.resolve(); }
-  if (compareOn) { compareOn = false; $('scrubber').hidden = true; }
-  scrubU = e === 'future' ? 1 : 0;
+  if (compareOn) { toggleCompare(false); now = true; }
   if (!world?.site || (e === era && !wave && world.wave.z === (e === 'future' ? 1e6 : 0))) { paintEra(); paintImpact(); return Promise.resolve(); }
   era = e; paintEra(); paintImpact();
   if (e === 'future') { heute?.closed(); world.finishFuture?.(); }
@@ -416,6 +423,15 @@ function setup() {
   if (world.site) { $('era').hidden = false; $('attrib').hidden = false; $('mini').hidden = touch && innerWidth < 760; $('mapBtn').hidden = false; $('mapBtn').setAttribute('aria-pressed', !$('mini').hidden); }
   $('modes').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (b) setMode(b.dataset.m); });
   $('era').addEventListener('click', e => { const b = e.target.closest('button[data-e]'); if (b) setEra(b.dataset.e); });
+  const divider = $('divider');
+  const drag = e => setScrub(100 * e.clientX / innerWidth);
+  divider.addEventListener('pointerdown', e => {
+    divider.setPointerCapture(e.pointerId);
+    drag(e);
+  });
+  divider.addEventListener('pointermove', e => {
+    if (divider.hasPointerCapture(e.pointerId)) drag(e);
+  });
   $('waveSlider').addEventListener('input', e => applyScrub(e.target.value));
   $('time').addEventListener('input', e => { setCycle(false); setTime(+e.target.value, true); });
   $('timeBtn').onclick = () => { setCycle(false); setTime([7, 10.5, 15, 19, 21.5].find(h => h > hour + .4) ?? 7); };
@@ -451,6 +467,11 @@ function setup() {
     else rig.set(rig.mode === 'fly' ? 'fly' : 'walk', {at: q});
   });
   addEventListener('keydown', e => {
+    if (e.target === $('waveSlider') && e.key === 'Escape') {
+      toggleCompare(false);
+      $('era').querySelector('[data-e="compare"]').focus();
+      return;
+    }
     if (e.target.closest?.('input, textarea')) return;
     if (e.key === 'Escape') { heute?.closed(); if (buildMode) toggleBuilder(false); if (compareOn) toggleCompare(false); openMore(false); closePops(); if (tour) endTour(); closeCard(); bubble(null); togglePanel(false); }
     const m = {1: 'orbit', 2: 'walk', 3: 'fly', 4: 'ride'}[e.key]; if (m) setMode(m);
@@ -905,7 +926,7 @@ function placeMarkers() {
     const c0 = m.pl.copies[0]; v3.copy(m.pos); if (c0.group && !c0.upgrade) v3.y = m.pl.top + 4 + (c0.group.position.y - world.H(c0.x, c0.z));
     const dist = camera.position.distanceTo(v3); v3.project(camera);
     const selected = card?.place === m.pl || (card?.origin && m.origin);
-    const vis = !intro && (pinsOn || selected) && mode !== 'x' && v3.z < 1 && Math.abs(v3.x) < 1.08 && Math.abs(v3.y) < 1.08 && dist < world.R * 7 && !(mode !== 'orbit' && dist > (mode === 'walk' ? 420 : 900)) && ((m.origin && !m.today) || (m.today ? !reached(c0.x, c0.z) : reached(c0.x, c0.z))) && !(mode === 'walk' && dist < 9);
+    const vis = !compareOn && !intro && (pinsOn || selected) && mode !== 'x' && v3.z < 1 && Math.abs(v3.x) < 1.08 && Math.abs(v3.y) < 1.08 && dist < world.R * 7 && !(mode !== 'orbit' && dist > (mode === 'walk' ? 420 : 900)) && ((m.origin && !m.today) || (m.today ? !reached(c0.x, c0.z) : reached(c0.x, c0.z))) && !(mode === 'walk' && dist < 9);
     if (!vis) { if (m.shown !== false) { m.el.style.display = 'none'; m.shown = false; } continue; }
     if (m.shown !== true) { m.el.style.display = ''; m.shown = true; m.el.classList.add('pop'); }
     const sx = (v3.x * .5 + .5) * W, sy = (-v3.y * .5 + .5) * Hh, dimmed = Boolean(theme && !m.origin && m.pl.p.theme !== theme);
@@ -960,6 +981,7 @@ function bubble(k) {
   el.hidden = false; talk.w = el.offsetWidth; talk.h = el.offsetHeight; discover(q.pl);
 }
 function stepBubble() {
+  if (compareOn) return;
   if (rig.mode === 'walk' && era === 'future' && !wave) {
     let best = -1, bd = 7.5; world.kids.forEach((q, i) => { const d = Math.hypot(q.x - camera.position.x, q.z - camera.position.z); if (d < bd) { bd = d; best = i; } });
     if (best < 0) { hushed = null; if (talk?.near) bubble(null); }
@@ -1008,7 +1030,7 @@ function setupPicking() {
     else buildRing.visible = false;
   });
   cv.addEventListener('pointerup', e => {
-    if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 7 || performance.now() - down.t > 600 || intro) return;
+    if (compareOn || !down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 7 || performance.now() - down.t > 600 || intro) return;
     if (buildMode) {
       aim(e);
       const g = rig.hitGround(ray.ray);
@@ -1142,6 +1164,7 @@ function openDistrict(d) {
 
 // ---------- tour ----------
 function startTour() {
+  if (compareOn) toggleCompare(false);
   if (!plan.tour.length) return;
   closeCard(); togglePanel(false); if (era === 'today') setEra('future'); if (rig.mode !== 'orbit') setMode('orbit', {ms: 300});
   tour = {i: 0}; paintTitles(); showStop();
@@ -1263,7 +1286,7 @@ function hint() { if (rig && !card) toast(t({walk: touch ? 'wWalkTouch' : 'wWalk
 function photo() {
   const old = picture.tier, n = lite ? old : Math.max(old, 3), keep = picture.onTier;
   if (n !== old) { picture.onTier = () => {}; picture.setTier(n); }
-  picture.render(scene, camera); // the picture has to be read in the same moment it is drawn
+  renderView(); // the picture has to be read in the same moment it is drawn
   const card2 = postcard(picture.renderer.domElement, {title: `${t('wGreetings')} ${site?.name || bundle.place?.name || plan.title}`, line: plan.title, stamp: new Date().toLocaleDateString(lang)});
   if (n !== old) { picture.setTier(old); picture.onTier = keep; }
   card2.toBlob(b => {
@@ -1308,7 +1331,7 @@ function loop(now) {
   sky.position.copy(camera.position); sky.userData.u.uTime.value = now / 1000;
   if (weather?.visible) { weather.material.uniforms.uTime.value = now / 1000; weather.material.uniforms.uEye.value.copy(camera.position); }
   camera.updateMatrixWorld();
-  picture.render(scene, camera);
+  renderView();
   picture.watch(raw, intro || Boolean(wave) || now < 4000);
   placeMarkers(); placeHorizon(); stepBubble();
   if (mini && !$('mini').hidden && now - mapAt > 90) {

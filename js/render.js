@@ -137,10 +137,33 @@ export class Picture {
 
   pass(mat, target) { this.quad.material = mat; this.renderer.setRenderTarget(target); this.renderer.render(this.qs, this.qc); }
 
-  render(scene, camera) {
+  render(scene, camera, split = null) {
     const r = this.renderer, L = this.look, D = this.depthU;
     r.info.reset();
-    r.setRenderTarget(this.rt); r.render(scene, camera);
+    const target = this.rt;
+    if (!split) {
+      r.setRenderTarget(target); r.render(scene, camera);
+    } else {
+      // Keep the full camera projection. Only restrict the pixels cleared and
+      // drawn for each year, then run the post-processing chain once.
+      const cut = Math.round(target.width * split.fraction);
+      const draw = (year, x, width) => {
+        split.prepare(year);
+        if (!width) return;
+        target.scissor.set(x, 0, width, target.height);
+        r.setRenderTarget(target);
+        r.shadowMap.needsUpdate = true;
+        r.render(scene, camera);
+      };
+      target.scissorTest = true;
+      try {
+        draw('today', 0, cut);
+        draw('future', cut, target.width - cut);
+      } finally {
+        target.scissorTest = false;
+        target.scissor.set(0, 0, target.width, target.height);
+      }
+    }
     this.sceneInfo = {tri: r.info.render.triangles, calls: r.info.render.calls};
     D.tDepth.value = this.rt.depthTexture; D.uNF.value.set(camera.near, camera.far);
     const ty = Math.tan(camera.fov * Math.PI / 360) / camera.zoom; D.uTan.value.set(ty * camera.aspect, ty);

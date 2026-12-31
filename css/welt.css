@@ -94,6 +94,9 @@ body.today #quest { display: none; }
 .time input { width: 108px; accent-color: var(--ink); }
 #clock { font-size: .85rem; font-weight: 400; font-variant-numeric: tabular-nums; min-width: 46px; text-align: center; }
 #scrubber { position: fixed; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 56px); left: 50%; transform: translateX(-50%); z-index: 4; padding: 8px 14px; display: flex; align-items: center; gap: 10px; font-size: .9rem; }
+#divider { position: fixed; z-index: 0; top: 0; bottom: 0; left: 50%; width: 44px; margin-left: -22px; display: grid; place-items: center; cursor: ew-resize; touch-action: none; user-select: none; }
+#divider::before { content: ""; position: absolute; inset: 0 21px; background: white; box-shadow: 0 0 4px #0009; }
+#divider span { position: relative; background: white; color: var(--ink); border: var(--edge); border-radius: 50%; width: 42px; text-align: center; font: bold 24px/40px system-ui; box-shadow: 0 2px 8px #0004; }
 #scrubber input { width: min(280px, 46vw); accent-color: var(--ink); cursor: ew-resize; }
 #mini { position: fixed; right: 10px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 16px); width: 176px; height: 176px; overflow: hidden; z-index: 1; }
 #mini canvas { width: 100%; height: 100%; display: block; cursor: pointer; touch-action: none; }

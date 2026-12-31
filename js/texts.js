@@ -291,7 +291,7 @@ const UI = {
   wBuildCount: {de: '{n} eigene Ideen', it: '{n} idee vostre', en: '{n} of your ideas'},
   wYou: {de: 'Deine eigene Idee', it: 'La tua idea', en: 'Your own idea'},
   wCompare: {de: 'Vergleichen', it: 'Confronta', en: 'Compare'},
-  wScrubHint: {de: 'Mit dem Regler schiebst du 2050 über den Ort.', it: 'Con il cursore fai scorrere il 2050 sul paese.', en: 'Use the slider to move 2050 across the town.'},
+  wScrubHint: {de: 'Zieh die Linie. Links siehst du heute, rechts 2050.', it: 'Trascina la linea. A sinistra vedi oggi, a destra il 2050.', en: 'Drag the line to compare today on the left with 2050 on the right.'},
   wWeather: {de: 'Wetter', it: 'Meteo', en: 'Weather'},
   wWeatherSunny: {de: 'Sonnig', it: 'Sole', en: 'Sunny'},
   wWeatherCloudy: {de: 'Bewölkt', it: 'Nuvoloso', en: 'Cloudy'},

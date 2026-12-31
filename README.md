@@ -18,6 +18,8 @@ You know the place better than the map does. Open **Change the stops** on the wo
 
 ## 2. Shape 2050
 
+In the 3D map, choose **Compare** and drag the dividing line to see today on the left and 2050 on the right. Both sides follow the same camera. You can also use the arrow keys on the slider. Choose **Today** or **2050** to return to a single view.
+
 Choose a site and describe an observation. What could the class do, whose needs should it consider, who decides, and what should remain a human decision if AI is used? Show the proposal as a model or let a figure explain it in a speech bubble. The public workshop stores these additions in the current browser. Its share button encodes them into a link. Use the class questionnaire for contributions the teacher will collect and moderate.
 
 A ready-made 2050 example is available for each municipality. Examples are starting points for discussion. The idea check counts proposals and suggested rules by topic. The energy mix is a scenario. Neither is a measured climate outcome. Compare the model with the original observations, record disagreements and fill in the [class decision sheet](https://hofda.github.io/suedtirol-2050/unterricht.html?blatt=beschluss). Set a date to check what changed.
