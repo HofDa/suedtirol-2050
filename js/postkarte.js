@@ -1,5 +1,6 @@
 import {qrMatrix} from './qr.js';
-import {MAX, cardHref, signature} from './post.js';
+import {MAX, cardHref, signature, outgoingCard} from './post.js';
+import {cardText} from './inhalt.js';
 
 export const photoWidth = 1720, photoHeight = 925;
 
@@ -162,12 +163,12 @@ export function received(src, card, {lang, url, onClose}) {
 
 // Write a card. `link(card)` gives the address that carries it, `whole` says
 // that this address holds a complete class model, `reply` is the card answered.
-export function compose(src, {town, url, lang, link, whole, reply, visit, onSent}) {
+export function compose(src, {town, url, lang, link, whole, reply, visit, onSent, preview, moved, remember}) {
   const {tr, title, scan, date, greeting} = words(lang);
   const matrix = url ? qrMatrix(url) : null;
   const dialog = open(reply ? tr('Antwort an ', 'Risposta a ', 'Answer to ') + signature(reply) : title, tr, `
       <div><canvas width="1800" height="2400" aria-label="${tr('Vorschau','Anteprima','Preview')}"></canvas>
-        ${visit ? `<p class="note">${tr('Lieber ein Bild aus eurer Welt? Öffnet eure Klassenwelt oder <a href="suedtirol.html">eure Gemeinde</a> in diesem Browser. Die Antwort wartet dort 30 Tage.', 'Preferite un’immagine del vostro mondo? Aprite il mondo della classe o <a href="suedtirol.html">il vostro comune</a> in questo browser. La risposta vi aspetta lì per 30 giorni.', 'Prefer a picture of your own world? Open your class world or <a href="suedtirol.html">your municipality</a> in this browser. The answer waits there for 30 days.')}</p>` : ''}</div>
+        ${visit ? `<p class="note"><button type="button" class="btn sec small" data-remember>${tr('Für eine Antwort aus eurer Welt 30 Tage hier speichern', 'Salva qui per 30 giorni per rispondere dal vostro mondo', 'Save here for 30 days to answer from your own world')}</button></p>` : ''}</div>
       <form>
         ${reply ? quote(reply, tr, tr('Karte lesen', 'Leggi la cartolina', 'Read the card')) : ''}
         <label>${tr('An','A','To')}<input class="t" name="recipient" list="addresses" maxlength="${MAX.to}" required></label>
@@ -176,14 +177,22 @@ export function compose(src, {town, url, lang, link, whole, reply, visit, onSent
         <label>${tr('Klasse oder Schule','Classe o scuola','Class or school')}<input class="t" name="sender" maxlength="${MAX.from}"></label>
         <p class="err" role="alert" hidden>${tr('Bitte kürze die Nachricht oder entferne Leerzeilen.','Accorcia il testo o elimina le righe vuote.','Shorten the message or remove blank lines.')}</p>
         <p class="muted small">${matrix ? tr('Der QR-Code öffnet die öffentliche Welt.','Il codice QR apre il mondo pubblico.','The QR code opens the public world.') : tr('Ohne QR-Code für diesen Entwurf.','Questa bozza non ha un codice QR.','This draft has no QR code.')}</p>
-        <label class="row"><input type="checkbox" required> ${tr('Die Lehrperson hat Bild und Text geprüft. Keine privaten Angaben.','L’insegnante ha controllato immagine e testo. Nessun dato privato.','A teacher has checked the picture and message for private details.')}</label>
-        <div class="row"><button class="btn" value="copy">${tr('Link kopieren', 'Copia il link', 'Copy link')}</button>
-        <button class="btn sec" value="mail">${tr('E-Mail vorbereiten', 'Prepara un’e-mail', 'Prepare email')}</button></div>
-        <p class="muted small">${tr('Der Link öffnet die Welt an dieser Stelle und zeigt die Karte. Wer ihn hat, kann sie lesen.', 'Il link apre il mondo in questo punto e mostra la cartolina. Chi ha il link può leggerla.', 'The link opens the world at this spot and shows the card. Anyone who has it can read the card.')}${whole ? ' ' + tr('Er enthält auch eure ganze Welt und ist deshalb lang.', 'Contiene anche tutto il vostro mondo, perciò è lungo.', 'It also holds your whole world, so it is long.') : ''}</p>
-        <div class="row"><button class="btn sec" value="png">PNG</button>
+        <p class="muted small">${tr('Nur die Karte verschicken? Speichert das PNG.', 'Per inviare solo la cartolina, salvate il PNG.', 'To send just the card, save the PNG.')} ${tr('Den Ausdruck faltet ihr an der Linie.', 'Piegate la stampa lungo la linea.', 'Fold the printout along the line.')}</p>
+        <fieldset class="post-options">
+          <legend>${tr('Was steht im Link?', 'Cosa contiene il link?', 'What’s in the link?')}</legend>
+          <p class="small">${tr('Alle mit dem Link sehen die Karte und die Welt.', 'Chi ha il link vede la cartolina e il mondo.', 'Anyone with the link can see the card and the world.')}</p>
+          ${moved ? `<p class="note">${tr('Der Link öffnet die Ortsmitte. Das Bild kann abweichen.', 'Il link apre il centro del paese. La foto può cambiare.', 'The link opens the town centre. The picture may differ.')}</p>` : ''}
+          ${whole ? `<label class="row"><input type="checkbox" name="world">${tr('Die ganze unveröffentlichte Welt mit Texten und Tiernamen im Link teilen', 'Condividi nel link tutto il mondo non pubblicato con testi e nomi di animali', 'Include the entire unpublished world, with text and nicknames')}</label>` : ''}
+          ${reply ? `<label class="row"><input type="checkbox" name="previous">${tr('Vorherige Karte mitschicken', 'Includi la cartolina precedente', 'Include the previous card')}</label>` : ''}
+          ${preview.ideas ? `<label class="row"><input type="checkbox" name="ideas">${tr('Lokale Ergänzungen einschließen', 'Includi le aggiunte locali', 'Include local additions')} (${preview.ideas.length})</label>` : ''}
+          <details><summary>${tr('Inhalt prüfen','Controlla il contenuto','Review contents')}</summary><pre tabindex="0"></pre></details>
+        </fieldset>
+        <label class="row"><input name="approved" type="checkbox" required> ${tr('Die Lehrperson hat Bild, Text und geteilte Inhalte geprüft. Keine privaten Angaben.', 'Il docente ha controllato immagine, testo e contenuti condivisi. Nessun dato privato.', 'A teacher has checked the picture, text and shared contents for private details.')}</label>
+        <div class="row"><button class="btn" value="png">PNG</button>
         <button class="btn sec" value="print">${tr('Drucken / PDF','Stampa / PDF','Print / PDF')}</button>
         <button class="btn sec" value="share" hidden>${tr('Teilen','Condividi','Share')}</button></div>
-        <p class="muted small">${tr('Den Ausdruck faltet ihr an der Linie.', 'Piegate la stampa lungo la linea.', 'Fold the printout along the line.')}</p>
+        <div class="row"><button class="btn sec" value="copy">${tr('Link kopieren', 'Copia il link', 'Copy link')}</button>
+        <button class="btn sec" value="mail">${tr('E-Mail vorbereiten', 'Prepara un’e-mail', 'Prepare email')}</button></div>
         <p role="status"></p>
       </form>`);
   const find = sel => dialog.querySelector(sel);
@@ -197,16 +206,25 @@ export function compose(src, {town, url, lang, link, whole, reply, visit, onSent
   if (visit) sender.placeholder = tr('Klasse 2A, Brixen', 'Classe 2A, Bressanone', 'Class 2A, Bressanone');
   front(g, src, town, greeting(visit));
   let address = null; // the finished link, made as soon as the card is approved
-  const approved = find('[type=checkbox]'), error = find('[role=alert]'), status = find('[role=status]');
+  const approved = form.elements.approved, error = find('[role=alert]'), status = find('[role=status]');
+  if (visit) find('[data-remember]').onclick = e => {
+    const saved = remember();
+    e.currentTarget.textContent = saved ? tr('Gespeichert. Öffnet jetzt eure Welt.', 'Salvata. Ora aprite il vostro mondo.', 'Saved. Now open your own world.') : tr('Speichern fehlgeschlagen', 'Salvataggio non riuscito', 'Could not save');
+  };
+  let snapshot;
   function paint() {
     approved.checked = false;
+    address = null;
+    snapshot = outgoingCard({to:recipient.value,from:sender.value,town,message:message.value,lang,visit,re:reply}, preview,
+      {world:form.elements.world?.checked, ideas:form.elements.ideas?.checked, previous:form.elements.previous?.checked});
+    find('pre').textContent = snapshot ? cardText(snapshot) : tr('Kein Link. PNG oder PDF verwenden.', 'Nessun link. Usate PNG o PDF.', 'Link disabled. Use PNG or PDF.');
     status.textContent = '';
     error.hidden = back(g, {town, to:recipient.value, from:sender.value, message:message.value, matrix, date, scan: scan(visit)});
-    for (const button of form.querySelectorAll('button')) button.disabled = !error.hidden || !message.value.trim() || !recipient.value.trim();
+    for (const button of form.querySelectorAll('button')) button.disabled = !error.hidden || !message.value.trim() || !recipient.value.trim() || (!snapshot && ['copy','mail'].includes(button.value));
   }
   form.oninput = e => {
     if (e.target !== approved) { paint(); return; }
-    address = approved.checked ? link({to: recipient.value, from: sender.value, town, message: message.value, lang, visit, re: reply}) : null;
+    address = approved.checked && snapshot ? link(snapshot) : null;
     address?.catch(() => {});
   };
   paint();
@@ -219,7 +237,9 @@ export function compose(src, {town, url, lang, link, whole, reply, visit, onSent
     if (action === 'print') { window.print(); onSent?.(); return; }
     try {
       if (action === 'copy' || action === 'mail') {
-        const href = await address;
+        if (!address) return;
+        const task = address, href = await task;
+        if (task !== address || !approved.checked) return;
         if (action === 'mail' && href.length < 1800) {
           const text = tr('Guten Tag\n\nHier ist eine Postkarte aus dem Jahr 2050. Der Link öffnet sie im Browser, zusammen mit der Welt, aus der sie kommt.', 'Buongiorno\n\nEcco una cartolina dal 2050. Il link la apre nel browser, insieme al mondo da cui arriva.', 'Hello\n\nHere is a postcard from the year 2050. The link opens it in the browser, together with the world it comes from.');
           const a = document.createElement('a');
@@ -245,6 +265,7 @@ export function compose(src, {town, url, lang, link, whole, reply, visit, onSent
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob); a.download = filename; a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        onSent?.();
       }
     } catch (err) {
       if (err.name !== 'AbortError') status.textContent = tr('Bitte mit PDF versuchen.','Prova con il PDF.','Try saving as PDF instead.');

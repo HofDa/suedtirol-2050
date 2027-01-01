@@ -33,7 +33,16 @@ test('from the file to the website and off again', async () => {
     await writeFile(at('klasse.json'), JSON.stringify(forTeam({id}, {place, lang: 'de', age: '10-12', questions: 'long'}, [...sample, {nick: '🐸 Frosch 9', answers: {love: 'Ruf mich an: 0472 123 45 67'}}], {title: '2B', list: true})));
     const submission = {...await json(at('klasse.json')), revision};
     await writeFile(at('klasse.json'), JSON.stringify(submission));
-    let r = await run('neu', at('klasse.json')); assert.equal(r.code, 0, r.out); assert.match(r.out, /Kontaktdaten\? 🐸 Frosch 9/); assert.match(r.out, /Karte: \d{3,} Gebäude/);
+    let r = await run('neu', at('klasse.json')); assert.equal(r.code, 1); assert.match(r.out, /Kontaktdaten/);
+    submission.answers.pop();
+    for (const change of [{agreed:false},{for:'backup'},{revision:undefined},{id:'index'}]) {
+      await writeFile(at('klasse.json'), JSON.stringify({...submission,...change}));
+      assert.equal((await run('neu', at('klasse.json'))).code, 1);
+      assert.ok(!await there('eingang'), 'reject before processing');
+    }
+    await writeFile(at('klasse.json'), JSON.stringify(submission));
+    r = await run('neu', at('klasse.json')); assert.equal(r.code, 0, r.out); assert.match(r.out, /Karte: \d{3,} Gebäude/);
+    const release = () => run('online', id, '--reviewed', revision);
     const order = await readFile(at(`eingang/${id}/auftrag.md`), 'utf8'); assert.ok(order.includes(`[${sample[0].nick}]`) && order.includes('additionalProperties'));
     const plan = synthesizeFromAnswers(sample, unpackSite(await json(at(`eingang/${id}/karte.json`))), place, 'de').plan;
     assert.match(order, /"parts"/);
@@ -41,32 +50,45 @@ test('from the file to the website and off again', async () => {
     plan.places.push({...flower, id: 'rainflower', anchor: null, contributors: [sample[0].nick]});
     const put = p => writeFile(at(`eingang/${id}/plan.json`), JSON.stringify(p));
     await put({...plan, summary: 'Schreib an kind@example.org', places: plan.places.map((p, i) => i ? p : {...p, contributors: ['👻 Niemand 1'], anchor: 'l999'})});
-    r = await run('online', id); assert.equal(r.code, 1); for (const x of [/Niemand 1, das Kind gibt es nicht/, /l999, das gibt es auf der Karte nicht/, /Kontaktdaten in summary/]) assert.match(r.out, x); assert.ok(!await there(`welten/${id}.json`), 'nothing published');
-    await put(plan); r = await run('online', id); assert.equal(r.code, 0, r.out); assert.match(r.out, /Ohne eigene Idee.*Frosch 9/);
+    r = await release(); assert.equal(r.code, 1); for (const x of [/Niemand 1, das Kind gibt es nicht/, /l999, das gibt es auf der Karte nicht/, /Kontaktdaten in summary/]) assert.match(r.out, x); assert.ok(!await there(`welten/${id}.json`), 'nothing published');
+    await put(plan);
+    assert.equal((await run('online',id)).code,1);
+    assert.equal((await run('online',id,'--reviewed','0000000000000000')).code,1);
+    r = await release(); assert.equal(r.code, 0, r.out); assert.ok(await there(`eingang/${id}/freigabe.json`));
     const world = await json(at(`welten/${id}.json`)); assert.equal(world.revision, revision); assert.equal(world.siteUrl, `welten/${id}-karte.json`); assert.ok(!('answers' in world) && !JSON.stringify(world).includes('Ruf mich an'));
     assert.deepEqual(world.plan.places.find(p => p.id === 'rainflower').parts, flower.parts.map(q => ({moves: [], ...q})));
     assert.deepEqual(world.plan.places.find(p => p.id === 'rainflower').motions, flower.motions);
     const [entry, ...others] = await json(at('welten/index.json'));
     assert.deepEqual([entry.id, entry.name, entry.group, entry.image, others.length], [id, 'Klausen: 2B', '2B', undefined, 0]);
     // a picture for the gallery is taken along, anything else is refused
-    await writeFile(at(`eingang/${id}/bild.webp`), 'kein Bild'); r = await run('online', id); assert.equal(r.code, 1); assert.match(r.out, /WebP/);
-    await writeFile(at(`eingang/${id}/bild.webp`), Buffer.from('RIFF0000WEBPVP8 ')); r = await run('online', id); assert.equal(r.code, 0, r.out);
+    await writeFile(at(`eingang/${id}/bild.webp`), 'kein Bild'); r = await release(); assert.equal(r.code, 1); assert.match(r.out, /WebP/);
+    await writeFile(at(`eingang/${id}/bild.webp`), Buffer.from('RIFF0000WEBPVP8 ')); r = await release(); assert.equal(r.code, 0, r.out);
     assert.ok(await there(`welten/${id}.webp`) && (await json(at('welten/index.json')))[0].image);
     // postcards for the exhibition: only complete links, and the picture only from this world
     const base = 'https://example.org/welt.html', view = writeView({eye: [1, 2, 3], at: [4, 5, 6], fov: 40, hour: 10.5, weather: 'sun'});
     const link = async (message, klasse) => cardHref({klasse, view, post: await packCard({to: 'Klasse 2A', from: '2B', town: 'Klausen', message, lang: 'de'})}, base), posts = (...links) => writeFile(at(`eingang/${id}/post.txt`), links.join('\n') + '\n');
     const good = await link('Bei uns blüht es.', id);
-    await posts(good, good.slice(0, -30)); r = await run('online', id); assert.equal(r.code, 1); assert.match(r.out, /Karte 2: Der Link ist unvollständig/);
-    await posts(await link('Schreib an kind@example.org', id)); r = await run('online', id); assert.equal(r.code, 1); assert.match(r.out, /Kontaktdaten in post\.txt/);
-    await posts(good, await link('Hallo Klausen', 'other123')); r = await run('online', id); assert.equal(r.code, 0, r.out); assert.match(r.out, /2 Postkarten/);
+    await posts(good, good.slice(0, -30)); r = await release(); assert.equal(r.code, 1); assert.match(r.out, /Karte 2: Der Link ist unvollständig/);
+    await posts(await link('Schreib an kind@example.org', id)); r = await release(); assert.equal(r.code, 1); assert.match(r.out, /Kontaktdaten in post\.txt/);
+    await posts(good, await link('Hallo Klausen', 'other123')); r = await release(); assert.equal(r.code, 0, r.out); assert.match(r.out, /2 Postkarten/);
     assert.deepEqual((await json(at(`welten/${id}.json`))).posts.map(p => [p.message, p.view]), [['Bei uns blüht es.', view], ['Hallo Klausen', undefined]]);
     const lookup = file => json(at(file)).then(data => Response.json(data));
     assert.equal(await publicationStatus({id, revision}, lookup), 'ready');
     await writeFile(at('klasse.json'), JSON.stringify({...submission, agreed: false}));
-    r = await run('neu', at('klasse.json')); assert.equal(r.code, 0, r.out);
-    assert.ok(!await there(`eingang/${id}/plan.json`), 'a new submission needs a fresh plan');
-    await put(plan);
-    r = await run('online', id); assert.equal(r.code, 1); assert.match(r.out, /Einverständnis/);
+    r = await run('neu', at('klasse.json')); assert.equal(r.code, 1);
+    assert.ok(await there(`eingang/${id}/plan.json`), 'invalid import cannot overwrite previous work');
+    const next = {...submission, list:false, revision:'0123456789abcdef'};
+    next.settings.place = {name:'Example', E:E+88.1, N:N-65.4, col:35, row:42, school:'PRIVATE', realMap:false};
+    await writeFile(at('klasse.json'),JSON.stringify(next));
+    r = await run('neu', at('klasse.json')); assert.equal(r.code,0,r.out);
+    for (const file of ['plan.json','post.txt','bild.webp','karte.json','freigabe.json'])
+      assert.ok(!await there(`eingang/${id}/${file}`), file);
+    await put(synthesizeFromAnswers(sample,null,{name:'Example'},'de').plan);
+    r = await run('online',id,'--reviewed',next.revision); assert.equal(r.code,0,r.out);
+    const unlisted = await json(at(`welten/${id}.json`));
+    assert.deepEqual(unlisted.place,{name:'Example',region:'',terrain:null,realMap:false});
+    assert.ok(!unlisted.posts && !unlisted.siteUrl && !await there(`welten/${id}-karte.json`));
+    assert.deepEqual(await json(at('welten/index.json')),[]);
     r = await run('weg', id); assert.equal(r.code, 0); assert.ok(!await there(`welten/${id}.json`) && !await there(`welten/${id}-karte.json`) && !await there(`welten/${id}.webp`)); assert.deepEqual(await json(at('welten/index.json')), []);
     r = await run('neu', at('../nix.json')); assert.notEqual(r.code, 0);
   } finally { await rm(dir, {recursive: true, force: true}); }

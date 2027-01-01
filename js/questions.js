@@ -8,6 +8,7 @@
 //
 // Question ids end up in saved answers: never rename one.
 
+import {publicPlace, movePins} from './privacy.js';
 import {GROUPS, GROUP_QUESTIONS, levelFor} from './gruppen.js';
 
 const T = (de, it, en) => ({de, it, en});
@@ -245,8 +246,20 @@ export function cleanEntry(raw, half = 1600) {
 export const personal = s => /\S+@\S+\.\w|https?:|www\./i.test(s) || (s.match(/\+?\d[\d\s/().-]{7,}\d/g) || []).some(n => n.replace(/\D/g, '').length >= 9);
 // The class as it goes to the project team: only what the teacher left visible,
 // no examples, no name of the school, nothing about devices or times.
-export const forTeam = (cls, settings, answers, {title = '', list = false} = {}) => ({kind: 'zukunft-klasse', for: 'team', id: cls.id, title, list, agreed: true, at: new Date().toISOString().slice(0, 10),
-  settings: {...settings, place: {...settings.place, school: ''}}, answers: usableAnswers(answers).filter(a => !a.demo).map(({nick, answers, spots}) => ({nick, answers, spots}))});
+export function forTeam(cls, settings, answers, {title = '', list = false} = {}) {
+  const {age, lang, questions, pick, own} = settings, place = publicPlace(settings.place);
+  return {kind: 'zukunft-klasse', for: 'team', id: cls.id, title, list, agreed: true, at: new Date().toISOString().slice(0, 10),
+    settings: {place, age, lang, questions, pick, own},
+    answers: usableAnswers(answers).filter(a => !a.demo).map(({nick, answers, spots}) =>
+      ({nick, answers, spots: movePins(spots, cls.place || settings.place, place)}))};
+}
+
+// Check the fields that can feed an AI request, including teacher-written questions.
+export function contactWarning(settings, answers, title = '') {
+  return [title, settings.place?.name, settings.place?.region, ...(settings.own || []),
+    ...usableAnswers(answers).flatMap(a => [a.nick, ...Object.values(a.answers)])]
+    .some(s => typeof s === 'string' && personal(s));
+}
 // "🦊 Fuchs 3" is taken: the next free number
 export function freeNick(nick, taken) {
   const base = String(nick || '').replace(/\s*\d+$/, '').trim() || 'Anonym', has = new Set(taken);

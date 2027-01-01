@@ -50,6 +50,12 @@ test('hidden pupils and answers switched off never go further', () => {
   assert.ok(msg.includes('[A 1] x') && !/geheim|weg|2B/.test(msg));
 });
 
+test('the brief measures from the town centre and names no school as the class’s own', async () => {
+  const site = unpackSite(await json('demo/meran-site.json')); assert.ok(site.school?.n, 'this map knows a school at its centre');
+  const msg = buildUserMessage({place: {name: 'Meran', realMap: true}, questions: 'short', lang: 'de'}, [{nick: 'A 1', answers: {love: 'x'}}], site);
+  assert.ok(msg.includes('centre of the municipality') && !/at the school|from the school|The school:/.test(msg));
+});
+
 test('what a pupil sends is cleaned', () => {
   const e = cleanEntry({answers: {love: 'a'.repeat(5000), ai: 7, evil: 'x', wild: '  '}, spots: {love: {x: 12.4, z: -3.6}, ai: {x: 1, z: 1}, wild: {x: 1e9, z: 0}}});
   assert.equal(e.answers.love.length, 2000); assert.deepEqual(Object.keys(e.answers), ['love']); assert.deepEqual(e.spots, {love: {x: 12, z: -4}});
@@ -94,17 +100,23 @@ test('a mark on the map gets the name of what is there', async () => {
 
 test('the classroom server, from setting up to deleting', async t => {
   const store = await mkdtemp(path.join(tmpdir(), 'zk-')), PORT = 20000 + Math.floor(Math.random() * 20000);
-  const srv = spawn(process.execPath, ['server.mjs', '--mock'], {cwd: ROOT, env: {...process.env, PORT, ZK_STORE: store}, stdio: 'ignore'});
+  const srv = spawn(process.execPath, ['server.mjs', '--mock'], {cwd: ROOT, env: {PATH: process.env.PATH, HOME: store, PORT, ZK_STORE: store}, stdio: 'ignore'});
   t.after(async () => { srv.kill(); await rm(store, {recursive: true, force: true}); });
   const call = async (method, p, body, key) => { const r = await fetch(`http://127.0.0.1:${PORT}/api/${p}`, {method, headers: {'content-type': 'application/json', ...(key ? {'x-teacher-key': key} : {})}, body: body && JSON.stringify(body)}); return {s: r.status, ...await r.json()}; };
   for (let i = 0; ; i++) { try { await call('GET', 'health'); break; } catch (e) { if (i > 60) throw e; await new Promise(r => setTimeout(r, 80)); } }
+  const health = await call('GET', 'health');
+  assert.deepEqual([health.operator, health.lan, health.mock], [true, [], true]);
   const page = p => fetch(`http://127.0.0.1:${PORT}/${p}`).then(r => r.status);
   await mkdir(path.join(ROOT, 'eingang'), {recursive: true}); const secret = await mkdtemp(path.join(ROOT, 'eingang', 'test-')); await writeFile(path.join(secret, 'klasse.json'), '{}');
   t.after(async () => { await rm(secret, {recursive: true, force: true}); await rmdir(path.join(ROOT, 'eingang')).catch(() => {}); }); // the folder stays if classes are in it
   assert.equal(await page(`data/entdecken/${[...TILES][0]}.json`), 200, 'the places of today');
   assert.deepEqual([await page('welten/index.json'), await page(`eingang/${path.basename(secret)}/klasse.json`), await page(`./eingang%2F${path.basename(secret)}%2Fklasse.json`)], [200, 404, 404], 'answers sent in are not served');
-  const {code, key} = await call('POST', 'classes', {place: {name: 'Klausen'}, lang: 'de', questions: 'custom', pick: ['love', 'nix'], own: ['a', 'b', 'c', 'd'], dictation: 'yes'});
+  assert.deepEqual(await Promise.all(['server.mjs','tools/klasse.mjs','js/store.js','lehrer.html'].map(page)), [404,404,200,200]);
+  const place = {name:'Klausen', school:'Private school name', E:696414.2, N:5168353.8, col:12, row:14, realMap:false};
+  const {code, key} = await call('POST', 'classes', {place, lang: 'de', questions: 'custom', pick: ['love', 'nix'], own: ['a', 'b', 'c', 'd'], dictation: 'yes'});
   const c = await call('GET', 'classes/' + code); assert.deepEqual([c.pick, c.own, c.dictation, c.key], [['love'], ['a', 'b', 'c'], false, undefined]);
+  assert.deepEqual(c.place, {name:'Klausen', region:'', terrain:null, realMap:false});
+  assert.equal((await call('GET', 'classes/' + code, null, key)).place.school, place.school);
   const A = `classes/${code}/answers`, one = {cid: 'abc12345', nick: '🦊 Fuchs 1', answers: {love: 'Der Bach'}};
   const first = await call('POST', A, one); assert.equal(first.s, 201);
   assert.equal((await call('POST', A, {...one, answers: {love: 'Der Dorfplatz'}})).id, first.id, 'sent again: the same entry');
@@ -117,6 +129,18 @@ test('the classroom server, from setting up to deleting', async t => {
   assert.equal((await call('POST', `classes/${code}/generate`, {})).s, 403);
   await call('POST', `classes/${code}/generate`, {}, key); let g; do { await new Promise(r => setTimeout(r, 150)); g = await call('GET', `classes/${code}/generate`, null, key); } while (g.state === 'running'); assert.equal(g.state, 'done');
   const w = await call('GET', `classes/${code}/plan`); assert.equal(w.answerCount, 2); assert.ok(!JSON.stringify(w.plan).includes('Fuchs 1'), 'the switched-off answer is not in the world');
+  assert.deepEqual(w.place, c.place);
+  const map = await json('demo/klausen-site.json');
+  map.school = {n: place.school};
+  const S = `classes/${code}/site`;
+  assert.equal((await call('PUT', S, map, key)).s, 400, 'no map if the setting is off');
+  assert.equal((await call('PUT', 'classes/'+code, {place:{...place,realMap:true}}, key)).s,400,'no private map centre');
+  assert.equal((await call('PUT', 'classes/'+code, {place:{...place,E:map.E,N:map.N,realMap:true}}, key)).s,200);
+  assert.equal((await call('PUT', S, map, key)).s,200);
+  const shared = await call('GET', S);
+  assert.deepEqual([shared.s,shared.E,shared.N,shared.school],[200,map.E,map.N,undefined]);
+  assert.equal((await call('PUT', 'classes/'+code, {place}, key)).s,200);
+  assert.equal((await call('GET', S)).s,404, 'old maps are withheld after switching off the map');
   assert.equal((await call('DELETE', 'classes/' + code)).s, 403); assert.equal((await call('DELETE', 'classes/' + code, null, key)).s, 200);
   assert.equal((await call('GET', 'classes/' + code)).s, 404); assert.deepEqual((await readdir(store)).filter(f => f.startsWith(code)), []);
 });

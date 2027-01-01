@@ -318,3 +318,8 @@ dialog.postcard { width: min(940px, 96vw); max-height: 94dvh; overflow-y: auto; 
   .postbody .pic { aspect-ratio: auto; overflow: visible; box-shadow: none; }
   .postbody canvas { max-width: 100%; width: 150mm; box-shadow: none; }
 }
+
+.post-options { min-width:0; border:1px solid var(--line); border-radius:6px; padding:8px 12px; }
+.post-options legend, .post-options summary { font-weight:600; }
+.post-options details { margin-top:.5rem; }
+.post-options pre { font:inherit; margin:6px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; max-height:12rem; overflow:auto; font-size:.8rem; }

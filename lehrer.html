@@ -39,6 +39,10 @@
   </section>
   <div id="switchPlace" class="note" hidden></div>
   <div class="teacher-guide" id="guide"></div>
+  <aside class="device-note">
+    <span id="device"></span>
+    <button type="button" class="btn ghost small" id="handover" data-t="tHandover"></button>
+  </aside>
   <p class="muted" id="status"><span class="spinner"></span></p>
   <div class="chips classes" id="classes" hidden></div>
   <p id="reopen" hidden><label class="btn sec small"><span data-t="tOpenClass"></span><input type="file" id="classFile" accept=".json,application/json" hidden></label> <span class="err" id="reopenMsg" role="status"></span></p>
@@ -92,6 +96,7 @@
       </div>
       <label class="row" style="margin-top:14px"><input type="checkbox" id="dictation"> <span data-t="tDictate"></span></label>
       <p class="muted small" style="margin:2px 0 0" data-t="tDictateHelp"></p>
+      <p class="muted small" id="sharedCentre"></p>
       <p class="row" style="margin-top:16px"><button class="btn" id="saveSetup"></button> <button type="button" class="btn ghost" id="newClass" hidden data-t="tNewClass"></button><span class="grow"></span><button type="button" class="btn ghost small" id="deleteClass" hidden data-t="tDeleteClass"></button></p>
     </form>
   </details>
@@ -157,6 +162,7 @@
   <details class="card" id="send" hidden>
     <summary><h2><span data-t="tSend"></span></h2></summary>
     <p data-t="tSendHelp"></p>
+    <p class="note" data-t="tPublicHistory"></p>
     <label class="f" for="pubName" data-t="tSendName"></label>
     <input class="t" id="pubName" maxlength="60" data-t="tSendNameEx" data-t-attr="placeholder">
     <label class="row check"><input type="checkbox" id="pubList"> <span data-t="tSendList"></span></label>
@@ -174,6 +180,19 @@
 
   <p class="muted small foot" id="sources"></p>
 </div>
+<dialog id="review" aria-labelledby="reviewTitle">
+  <form method="dialog">
+    <h2 id="reviewTitle"></h2>
+    <p id="reviewNote"></p>
+    <pre id="reviewText" tabindex="0"></pre>
+    <details><summary data-t="iExact"></summary><pre id="reviewData" tabindex="0"></pre></details>
+    <label class="row check"><input type="checkbox" required> <span data-t="tReviewed"></span></label>
+    <div class="row">
+      <button class="btn" value="approve"></button>
+      <button class="btn ghost" value="cancel" formnovalidate data-t="tCancelReview"></button>
+    </div>
+  </form>
+</dialog>
 <dialog id="big"></dialog>
 <script type="module" src="js/lehrer.js"></script>
 </body>

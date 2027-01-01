@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {DEMOS} from '../js/orte.js';
 import {pack, packClass, readClass, packAnswers, readAnswers, packWorld, readWorld, translatePlan, toFrames, Collector, findShared} from '../js/teilen.js';
 import {unpackSite, moveSite, catalog} from '../js/geo.js';
 import {synthesizeFromAnswers} from '../js/sofortplan.js';
@@ -18,7 +19,7 @@ test('a class link carries place and questions, but not the school', async () =>
   const text = await packClass(cls), back = await readClass(text);
   assert.ok(text.startsWith('j') && text.length < 500, 'short, and readable for older browsers');
   assert.ok(!Buffer.from(text.slice(1), 'base64url').toString().includes('2B'));
-  assert.deepEqual([back.id, back.place.name, back.place.E, back.lang, back.age, back.own], ['ab12cd34', 'Klausen', 693000, 'it', '10-12', cls.own]);
+  assert.deepEqual([back.id, back.place.name, back.place.E, back.lang, back.age, back.own], ['ab12cd34', 'Klausen', DEMOS.klausen.E, 'it', '10-12', cls.own]);
   assert.deepEqual(flowFor(back).map(s => s.key), flowFor(cls).map(s => s.key));
   await assert.rejects(async () => readClass(await pack({i: '<script>'})));
 });

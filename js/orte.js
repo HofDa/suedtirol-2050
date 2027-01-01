@@ -781,7 +781,7 @@ function openDb() {
       if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
       if (!db.objectStoreNames.contains(TERRAIN_STORE)) db.createObjectStore(TERRAIN_STORE);
     };
-    req.onsuccess = () => res(req.result);
+    req.onsuccess = () => { const db = req.result; db.onversionchange = () => db.close(); res(db); };
     req.onerror = () => res(null);
   });
 }

@@ -5,6 +5,7 @@ import {sign, face, plainName} from './zeichen.js';
 import './texts-klasse.js';
 import {GROUPS} from './gruppen.js';
 import {flowFor, questionsFor, minutesFor, factsFor, wording, isYoung} from './questions.js';
+import {publicCentre} from './privacy.js';
 import {loadGemeinden} from './orte.js';
 import {townPicker, placeLinks} from './ortswahl.js';
 import {loadWorlds, worldCard} from './klassenwelten.js';
@@ -487,7 +488,7 @@ async function handIn(sent, entry) {
   };
   heading();
 }
-const saveMine = entry => download(`antwort-${entry.nick.split(' ').slice(1).join('-')}.json`, {kind: 'zukunft-antwort', cid: entry.cid, nick: entry.nick, answers: entry.answers, spots: entry.spots});
+const saveMine = entry => download(`antwort-${entry.nick.split(' ').slice(1).join('-')}.json`, {kind: 'zukunft-antwort', centre: cls.code === 'LINK' ? publicCentre(cls.place)?.id : undefined, cid: entry.cid, nick: entry.nick, answers: entry.answers, spots: entry.spots});
 
 function thanks(sent, entry) {
   if (!probe) pupil.draft.clear(); // the next pupil on this tablet starts clean

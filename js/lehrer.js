@@ -3,10 +3,12 @@ import {sourcesHtml} from './quellen.js';
 import {t, pick, lang, applyTexts, langSwitch} from './texts.js';
 import './texts-klasse.js';
 import {GROUPS, LEVELS, LEGACY_AGES} from './gruppen.js';
-import {CHAPTERS, QUESTIONS, questionsFor, SETS, flowFor, minutesFor, answeredQuestions, usableAnswers, wording, isYoung, personal, forTeam} from './questions.js';
+import {CHAPTERS, QUESTIONS, questionsFor, SETS, flowFor, minutesFor, answeredQuestions, usableAnswers, wording, isYoung, personal, forTeam, contactWarning} from './questions.js';
+import {handover} from './device.js';
+import {publicCentre, publicPlace, movePins} from './privacy.js';
 import {publicationStatus, validRevision} from './publication.js';
 import {KONTAKT} from './kontakt.js';
-import {buildManualPrompt} from './prompt.js';
+import {buildManualPrompt, buildUserMessage} from './prompt.js';
 import {checkPlan} from './plan.js';
 import {teacher, server, download} from './store.js';
 import {loadDem, drawMap, describe, nearestTown, inStudyArea} from './terrain.js';
@@ -15,7 +17,8 @@ import {townPicker, placeLinks} from './ortswahl.js';
 import {DEMOS, loadGemeinden, townLabel, shippedSite} from './orte.js';
 import {synthesizeFromAnswers} from './sofortplan.js';
 import {qrSvg} from './qr.js';
-import {packClass, findShared} from './teilen.js';
+import {packClass, findShared, packWorld, readWorld, unpack} from './teilen.js';
+import {planText, wishesText} from './inhalt.js';
 import {sign, face, plainName} from './zeichen.js';
 
 const $ = id => document.getElementById(id);
@@ -195,7 +198,7 @@ async function ensureSite() {
   // Old pins are relative to the old centre. Never load the old class map for a new town.
   if (site) { site = null; await teacher.forgetSite(); }
   $('siteMsg').innerHTML = `<span class="spinner"></span> ${esc(t('tSiteLoading'))}`;
-  const {E, N} = exact, schoolName = $('school').value.trim() || null;
+  const {E, N} = exact, schoolName = health.ok ? null : $('school').value.trim() || null;
   let shipped = false;
   try {
     // exactly the middle of a municipality: that map comes with the website
@@ -234,7 +237,7 @@ function settings() {
     place.terrain = $('terrain').value; place.region = '';
     if (exact && !$('outside').checked && !$('exact').hidden) Object.assign(place, exact, {realMap: $('realMap').checked, region: 'South Tyrol (Alps)'});
   }
-  return {place, lang: worldLang, ...questionSettings()};
+  return {place: health?.ok ? publicPlace(place) : place, lang: worldLang, ...questionSettings()};
 }
 
 function fill(c) {
@@ -260,6 +263,11 @@ $('setupForm').addEventListener('submit', async e => {
     $('setupMsg').textContent = t('tPinnedClass');
     return;
   }
+  if (health.ok && s.place.realMap) {
+    exact = {E:s.place.E, N:s.place.N};
+    if (dem) marker = {col:(exact.E-dem.west)/dem.step, row:(dem.north-exact.N)/dem.step};
+    map?.draw(marker); showExact(true);
+  }
   $('saveSetup').disabled = true; $('setupMsg').textContent = '';
   try {
     if (cls) { await teacher.update(s); cls = {...cls, ...s}; }
@@ -278,10 +286,17 @@ $('setupForm').addEventListener('submit', async e => {
     $('setupMsg').innerHTML = `<span class="err">${esc(t('tSaveFail', {e: err.message}))}</span>`;
   } finally { $('saveSetup').disabled = false; }
 });
+$('handover').onclick = async () => {
+  if (!confirm(t('tEraseDevice'))) return;
+  try {
+    if (!await handover()) alert(t('tCacheBlocked'));
+  } catch { alert(t('tCacheBlocked')); }
+  location.replace('./');
+};
 $('newClass').onclick = () => newProject();
 function newProject(url = 'lehrer.html') {
   if (!confirm(t(cls?.code === 'LOCAL' ? 'tNewLocalSure' : 'tNewClassSure'))) return;
-  teacher.forget(); location.href = url;
+  teacher.forget(); location.replace(url);
 }
 $('deleteClass').onclick = async () => {
   if (!confirm(t('tDeleteClassSure', {n: className(cls)}))) return;
@@ -299,9 +314,14 @@ $('classes').addEventListener('click', e => { const b = e.target.closest('button
 
 // The same two phases as on the public map. Before saving, use the location
 // currently selected in the form. After saving, always use the class map.
+function shareLocation(place) {
+  const town = publicCentre(place);
+  return town ? t('tShareCentre', {town:pick(town.name)}) : t('tNoCoords');
+}
 function paintGuide() {
   const box = $('guide'), p = cls?.place || settings().place;
-  const links = p.realMap && Number.isFinite(p.E) && Number.isFinite(p.N) ? placeLinks(p) : null;
+  $('sharedCentre').textContent = shareLocation(settings().place);
+  const links = p.realMap && Number.isFinite(p.E) && Number.isFinite(p.N) ? placeLinks({...p, school: ''}) : null; // the name of the school stays out of web addresses
   const q = cls ? cls.code === 'LOCAL' ? 'lokal=1' : 'k=' + encodeURIComponent(cls.code) : '';
   const sheet = id => 'unterricht.html?' + (q ? q + '&' : '') + 'blatt=' + id;
   const action = (id, url, key) => `<a id="${id}" href="${esc(url)}" target="_blank" rel="noopener">${esc(t(key))}</a>`;
@@ -346,7 +366,7 @@ function showCouncil(box, usable, withMap) {
     const i = site.spots?.findIndex(s => Math.round(s.x) === point.x && Math.round(s.z) === point.z) ?? -1;
     if (i < 0) return name ? `<small>${esc(name)}</small>` : '';
     const label = (lang === 'it' && site.spots[i].it) || site.spots[i].n;
-    const href = placeLinks(cls.place).today + '&blick=' + point.x + ',' + point.z;
+    const href = placeLinks({...cls.place, school: ''}).today + '&blick=' + point.x + ',' + point.z;
     return `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
   };
   const sections = clean.filter(a => a.answers.strategy || a.answers.love || a.answers.bother);
@@ -381,7 +401,7 @@ async function paintInvite() {
   if (no !== inviteNo) return;
   $('inviteBody').innerHTML = `<div class="invite-grid"><div>
       ${isLocal ? `<p>${esc(t('tLinkHelp'))}</p><p class="row"><button type="button" class="btn" id="copyLink">${esc(t('tLinkCopy'))}</button> <span class="ok" id="linkMsg" role="status"></span></p><p class="note">${esc(t('tLinkBack'))}</p>
-        <p><a href="./?lokal=1">${esc(t('tOneDevice'))}</a></p>` : `<p><span class="bigcode">${cls.code}</span></p><p class="muted">${esc(t('tShareHelp'))}</p>
+        <p class="small muted">${esc(shareLocation(cls.place))}</p>` : `<p><span class="bigcode">${cls.code}</span></p><p class="muted">${esc(t('tShareHelp'))}</p>
       <p class="link"><a href="${esc(link)}">${esc(link)}</a></p>`}
       ${others.length ? `<p class="muted small">${esc(t('tOtherAddress'))} ${others.map(o => `<a href="${esc(o)}">${esc(o)}</a>`).join(', ')}</p>` : ''}
       ${note ? `<p class="${note === 'tOnlyHere' ? 'err' : 'muted'} small">${esc(t(note))}</p>` : ''}</div>
@@ -410,10 +430,12 @@ async function copy(text) {
 }
 
 function paint() {
-  $('saveSetup').textContent = t(cls ? 'tSaveSetup' : 'tCreate');
+  const staffOnly = !cls && health?.ok && !health.operator;
+  $('saveSetup').disabled = Boolean(staffOnly);
+  $('saveSetup').textContent = t(staffOnly ? 'tStaffOnly' : cls ? 'tSaveSetup' : 'tCreate');
   $('setupName').textContent = cls ? className(cls) : '';
   $('newClass').hidden = $('deleteClass').hidden = !cls;
-  $('reopen').hidden = Boolean(cls);
+  $('reopen').hidden = Boolean(cls || staffOnly);
   for (const id of ['invite', 'answersCard']) $(id).hidden = !cls;
   $('send').hidden = cls?.code !== 'LOCAL'; $('generate').hidden = !cls;
   paintGuide();
@@ -423,7 +445,7 @@ function paint() {
   paintAnswers();
   const usable = usableAnswers(answers).length;
   const canClaude = health.ok && health.claude && !isLocal;
-  $('genNote').innerHTML = !health.ok || isLocal ? '' : health.mock ? `<span class="muted">${esc(t('tMock'))}</span>` : !health.claude ? `<span class="err">${esc(t('tServerNoKey'))}</span>` : '';
+  $('genNote').innerHTML = !health.ok || isLocal ? '' : health.mock ? `<span class="muted">${esc(t('tMock'))}</span>` : !health.claude ? `<span class="err">${esc(t('tAIDisabled'))}</span>` : '';
   $('collect').hidden = $('shareWorld').hidden = !isLocal; $('refresh').hidden = isLocal;
   $('exportAnswers').textContent = t(isLocal ? 'tSaveClass' : 'tExportAnswers');
   $('sendFile').disabled = !$('pubOk').checked || !usableAnswers(answers).some(a => !a.demo);
@@ -562,16 +584,39 @@ $('trackPublication').onclick = () => {
   $('publication').scrollIntoView({block: 'center'});
 };
 for (const field of ['pubList', 'pubName']) $(field).oninput = () => {
-  prepared = null;
+  prepared = null; $('pubOk').checked = false; $('sendFile').disabled = true;
   paintPublication();
 };
 $('pubOk').onchange = () => { prepared = null; paint(); };
-$('sendFile').onclick = () => {
+// Nothing goes out before the teacher has read it: as plain text, with the exact
+// data to open below. For the AI that is the whole brief with its instructions.
+function review(title, note, text, action, exact) {
+  const box = $('review');
+  if (box.open) return Promise.resolve(false);
+  $('reviewTitle').textContent = t(title);
+  $('reviewNote').textContent = note;
+  const content = $('reviewText'), data = $('reviewData');
+  content.textContent = text;
+  data.parentElement.open = false;
+  data.textContent = typeof exact === 'string' ? exact : JSON.stringify(exact, null, 2);
+  box.querySelector('input').checked = false;
+  box.querySelector('[value=approve]').textContent = t(action);
+  box.returnValue = '';
+  return new Promise(resolve => {
+    box.onclose = () => { content.textContent = data.textContent = ''; resolve(box.returnValue === 'approve'); };
+    box.showModal();
+    content.scrollTop = 0;
+    content.focus();
+  });
+}
+$('sendFile').onclick = async () => {
   if (!$('pubOk').checked) return;
-  const data = forTeam(cls, settings(), answers, {title: $('pubName').value.trim(), list: $('pubList').checked});
+  const data = forTeam(cls, cls, answers, {title: $('pubName').value.trim(), list: $('pubList').checked});
   if (!data.answers.length) return;
   data.revision = Array.from(crypto.getRandomValues(new Uint8Array(8)), n => n.toString(16).padStart(2, '0')).join('');
   const name = `klasse-${fileName()}-${cls.id}-${data.revision}.json`;
+  if (contactWarning(data.settings, data.answers, data.title)) return alert(t('tContactBlock'));
+  if (!await review('tReviewWishes', shareLocation(data.settings.place) + ' ' + t('tPublicHistory'), wishesText(data), 'tSendFile', data)) return;
   download(name, data);
   prepared = {f: name, n: data.answers.length, revision: data.revision};
   paintPublication();
@@ -601,12 +646,21 @@ async function fromLink() {
   if (!cls) { $('setupMsg').innerHTML = `<span class="err">${esc(t('tOtherClass'))}</span>`; return; }
   sayTaken([await take('a', found[0].data)]); $('answersCard').scrollIntoView();
 }
-addEventListener('hashchange', fromLink);
+// a teacher link pasted while this page is open
+addEventListener('hashchange', () => teacher.fromHash() ? location.reload() : fromLink());
 // the same class open in a second tab, or pupils answering on this device
 addEventListener('storage', e => { if (cls?.code === 'LOCAL' && e.key === 'zk-answers') refresh(); });
-$('worldLink').onclick = async () => copied(await teacher.worldLink(site), $('worldMsg'));
+async function reviewedWorld(link, action) {
+  const data = await unpack(findShared(link)[0].data);
+  return review('tCheckWorld', shareLocation(data.p), planText(data.plan), action, data);
+}
+$('worldLink').onclick = async () => {
+  const link = await teacher.worldLink(site);
+  if (await reviewedWorld(link, 'tWorldLink')) await copied(link, $('worldMsg'));
+};
 $('worldQr').onclick = async () => {
   const [{film}, link] = await Promise.all([import('./scan.js'), teacher.worldLink(site)]);
+  if (!await reviewedWorld(link, 'tWorldQr')) return;
   showBig(`<p class="small">${esc(t('tWorldFilm'))}</p>`, el => film(el, 'plan', findShared(link)[0].data, {size: bigSize(), chunk: 560}));
 };
 $('importFiles').addEventListener('change', async e => {
@@ -614,7 +668,7 @@ $('importFiles').addEventListener('change', async e => {
   for (const f of e.target.files) {
     try {
       const j = JSON.parse(await f.text());
-      if (j.kind === 'zukunft-antwort') list.push({cid: j.cid, nick: j.nick, answers: j.answers, spots: j.spots});
+      if (j.kind === 'zukunft-antwort') list.push({centre:j.centre, cid: j.cid, nick: j.nick, answers: j.answers, spots: j.spots});
       if (j.kind === 'zukunft-klasse') list.push(...j.answers);
     } catch { /* not ours */ }
   }
@@ -627,7 +681,19 @@ $('importFiles').addEventListener('change', async e => {
 // --- generating ---
 $('genBtn').onclick = async () => {
   $('genBtn').disabled = true;
-  try { await teacher.generate(); watch(); } catch (e) { $('genMsg').innerHTML = `<span class="err">${esc(e.message)}</span>`; $('genBtn').disabled = false; }
+  try {
+    let reviewId;
+    if (!health.mock) {
+      const brief = await teacher.brief();
+      if (!await review('tReviewAI', t('tExternal'), brief.message, 'tGenerateBtn', brief.text)) {
+        $('genBtn').disabled = false;
+        return;
+      }
+      reviewId = brief.review;
+    }
+    await teacher.generate(reviewId);
+    watch();
+  } catch (e) { $('genMsg').innerHTML = `<span class="err">${esc(e.message)}</span>`; $('genBtn').disabled = false; }
 };
 async function buildInstantWorld() {
   const s = settings();
@@ -661,7 +727,13 @@ function watch() {
 }
 
 $('copyPrompt').onclick = async () => {
-  const text = buildManualPrompt({...cls, ...settings()}, answers, settings().place.realMap ? site : null);
+  const place = publicPlace(cls.place);
+  if (contactWarning(cls, answers)) return alert(t('tContactBlock'));
+  const map = place.realMap ? await shippedSite(place.E, place.N).catch(() => null) : null;
+  if (map) delete map.school;
+  const moved = answers.map(a => ({...a, spots:movePins(a.spots, cls.place, place)}));
+  const asked = {...cls, place}, text = buildManualPrompt(asked, moved, map);
+  if (!await review('tReviewAI', t('tExternal'), buildUserMessage(asked, moved, map), 'tCopyPrompt', text)) return;
   await copy(text);
   $('copyMsg').textContent = t('tCopied'); setTimeout(() => $('copyMsg').textContent = '', 2500);
 };
@@ -676,11 +748,16 @@ $('usePlan').onclick = async () => {
 $('dlPlan').onclick = async () => {
   const url = teacher.worldUrl();
   const bundle = url.includes('lokal') ? JSON.parse(localStorage.getItem('zk-world')) : await (await fetch(`api/classes/${cls.code}/plan`)).json();
-  if (site && bundle.place?.realMap) bundle.site = site;
-  download(`welt-${fileName()}.json`, bundle);
+  const shared = await readWorld(await packWorld(bundle, catalog(site)));
+  if (await review('tCheckWorld', shareLocation(shared.place), planText(shared.plan), 'tDownloadPlan', shared))
+    download(`welt-${fileName()}.json`, shared);
 };
 
-const paintStatus = () => { $('status').innerHTML = health?.ok ? `<span class="ok">${esc(t('tServerOn'))}</span>` : esc(t('tWebOn')); };
+const paintStatus = () => {
+  $('status').hidden = !health?.ok;
+  $('status').innerHTML = health?.ok ? `<span class="ok">${esc(t('tServerOn'))}</span>` : '';
+  $('device').textContent = t(health?.ok ? 'tServerDevice' : 'tPrivateDevice');
+};
 // --- start ---
 (async () => {
   health = await server();
@@ -720,5 +797,6 @@ const paintStatus = () => { $('status').innerHTML = health?.ok ? `<span class="o
   }
   paintClasses();
   await fromLink();
+  if (cls?.place?.realMap && !site) ensureSite().then(paint); // the page was closed while the map was loading
   if (cls && health.ok && cls.code !== 'LOCAL') { const s = await teacher.generateStatus().catch(() => null); if (s?.state === 'running') watch(); }
 })();

@@ -4,9 +4,13 @@ import {attachSpots} from './js/entdecken.js';
 //
 //   npm install
 //   ant auth login        # or set ANTHROPIC_API_KEY
-//   node server.mjs       # http://localhost:8790, also reachable from tablets in the same network
+//   node server.mjs       # loopback only. Paid AI needs ZK_AI_DAILY_LIMIT.
+//   Optional tablet access via ZK_LAN_HOST, ZK_TLS_CERT and ZK_TLS_KEY.
 //   node server.mjs --mock   # no Claude, generate a model from the class answers locally
 import http from 'node:http';
+import https from 'node:https';
+import {classroomLan, acceptsRequest, dailyBudget} from './tools/classroom-policy.mjs';
+import {publicPlace} from './js/privacy.js';
 import fs from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import path from 'node:path';
@@ -22,7 +26,7 @@ import {checkSite, packSite, unpackSite, fetchSite, inProvince, SITE_HALF} from 
 import {DEMOS} from './js/orte.js';
 import {terrainRequests, encodeTerrain} from './js/height-grid.js';
 import {synthesizeFromAnswers} from './js/sofortplan.js';
-import {QUESTIONS, usableAnswers, cleanEntry, freeNick} from './js/questions.js';
+import {QUESTIONS, usableAnswers, cleanEntry, freeNick, personal} from './js/questions.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const STORE = process.env.ZK_STORE || path.join(ROOT, 'klassen');
@@ -32,16 +36,34 @@ const MOCK = process.argv.includes('--mock') || process.env.ZK_MOCK === '1';
 const MODEL = process.env.ZK_MODEL || 'claude-opus-5-6';
 const hasCredentials = Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN || process.env.ANTHROPIC_PROFILE
   || existsSync(path.join(os.homedir(), '.config', 'anthropic')));
-const client = MOCK ? null : new Anthropic();
+const budget = dailyBudget(STORE, process.env.ZK_AI_DAILY_LIMIT);
+const lan = classroomLan();
+const aiEnabled = !MOCK && hasCredentials && budget.limit > 0;
+const lanUrls = lan ? [`https://${lan.host}:${PORT}/`] : [];
+const privateKeyFile = lan && await fs.realpath(lan.key);
 
-await fs.mkdir(STORE, {recursive: true});
+await fs.mkdir(STORE, {recursive: true, mode: 0o700});
 
 // ---------- storage ----------
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const newCode = () => Array.from(crypto.randomBytes(5), b => CODE_CHARS[b % CODE_CHARS.length]).join('');
 const fileOf = code => path.join(STORE, `${code}.json`);
 const siteOf = code => path.join(STORE, `${code}.site.json`);
-async function readSite(code) { try { return await attachSpots(unpackSite(JSON.parse(await fs.readFile(siteOf(code), 'utf8')))); } catch { return null; } }
+// Reject maps left over from an earlier private centre. A school label is
+// private even if the public town map itself was approved.
+function classMap(place, site) {
+  const centre = publicPlace(place);
+  if (!centre.realMap || site.E !== centre.E || site.N !== centre.N) return null;
+  const {school, col, row, ...shared} = site;
+  return shared;
+}
+async function readSite(code, place) {
+  if (!place.realMap) return null;
+  try {
+    const site = classMap(place, JSON.parse(await fs.readFile(siteOf(code), 'utf8')));
+    return site && await attachSpots(unpackSite(site));
+  } catch { return null; }
+}
 const validCode = code => /^[A-Z0-9]{4,8}$/.test(code);
 
 async function readClass(code) {
@@ -56,7 +78,7 @@ function updateClass(code, change) {
     if (!data) return null;
     const result = await change(data);
     const tmp = fileOf(code) + '.tmp';
-    await fs.writeFile(tmp, JSON.stringify(data, null, 1));
+    await fs.writeFile(tmp, JSON.stringify(data, null, 1), {mode: 0o600});
     await fs.rename(tmp, fileOf(code));
     return result ?? data;
   });
@@ -67,6 +89,10 @@ function updateClass(code, change) {
 const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').slice(0, max);
 function cleanSettings(body) {
   const p = body.place || {};
+  if (p.realMap) {
+    const centre = publicPlace(p);
+    if (!centre.realMap || centre.E !== p.E || centre.N !== p.N) fail(400, 'Bitte einen öffentlichen Ortsmittelpunkt auswählen.');
+  }
   return {
     place: {
       name: clean(p.name, 80), school: clean(p.school, 120), region: clean(p.region, 80),
@@ -85,55 +111,62 @@ function cleanSettings(body) {
     dictation: body.dictation === true,
   };
 }
-const publicClass = d => ({code: d.code, ...d.settings, answerCount: d.answers.length, hasWorld: Boolean(d.world), worldAt: d.world?.generatedAt || null});
+const classInfo = (d, teacher) => ({code: d.code, ...d.settings, place: teacher ? d.settings.place : publicPlace(d.settings.place), answerCount: d.answers.length, hasWorld: Boolean(d.world), worldAt: d.world?.generatedAt || null});
 
 // ---------- Claude ----------
 const jobs = new Map(); // code -> {state, started, error}
 
-async function askClaude(settings, answers, site) {
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    const stream = client.beta.messages.stream({
-      model: MODEL,
-      max_tokens: 64000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      thinking: {type: 'adaptive'},
-      output_config: {effort: 'high', format: {type: 'json_schema', schema: PLAN_SCHEMA}},
-      system: SYSTEM_PROMPT,
-      messages: [{role: 'user', content: buildUserMessage(settings, answers, site)}],
-    });
-    const msg = await stream.finalMessage();
-    console.log(`[claude] ${msg.model} stop=${msg.stop_reason} in=${msg.usage.input_tokens} out=${msg.usage.output_tokens}`);
-    if (msg.stop_reason === 'refusal') throw new Error('Claude hat diese Anfrage abgelehnt. Bitte die Antworten prüfen und auffällige ausblenden.');
-    if (msg.stop_reason === 'max_tokens') throw new Error('Der Plan wurde zu lang. Bitte noch einmal versuchen.');
-    if (msg.stop_reason === 'schema_enforcement_failed') { console.log('[claude] schema not met, retrying'); continue; }
-    const text = msg.content.filter(b => b.type === 'text').at(-1)?.text;
-    const {plan, errors, warnings} = checkPlan(text || '');
-    if (plan) { if (warnings.length) console.log('[claude] repaired:', warnings.join('; ')); return plan; }
-    console.log('[claude] unusable plan:', errors.join('; '));
-  }
-  throw new Error('Claude hat keinen brauchbaren Plan geliefert. Bitte noch einmal versuchen.');
+async function generateJSON(system, message, schema) {
+  const client = new Anthropic({maxRetries: 0});
+  const stream = client.beta.messages.stream({
+    model: MODEL,
+    max_tokens: 64000,
+    betas: ['server-side-fallback-2026-07-01'],
+    fallbacks: 'default',
+    thinking: {type: 'adaptive'},
+    output_config: {effort: 'high', format: {type: 'json_schema', schema}},
+    system,
+    messages: [{role: 'user', content: message}],
+  });
+  const msg = await stream.finalMessage();
+  if (msg.stop_reason === 'refusal') throw new Error('Claude hat diese Anfrage abgelehnt. Bitte die Antworten prüfen.');
+  if (msg.stop_reason === 'max_tokens') throw new Error('Der Plan wurde zu lang. Bitte weniger Antworten verwenden.');
+  return msg.content.filter(b => b.type === 'text').at(-1)?.text || '';
 }
 
-async function generate(code) {
-  const data = await readClass(code);
+// Each approval is single-use, tied to the exact prompt and invalidated by
+// changed answers. Keep only a digest in memory between preview and approval.
+const reviews = new Map();
+async function prepare(data) {
   const answers = usableAnswers(data.answers);
-  const site = data.settings.place.realMap ? await readSite(code) : null;
+  if (!answers.length) fail(400, 'Es sind noch keine Antworten eingeblendet.');
+  const place = publicPlace(data.settings.place), site = await readSite(data.code, place);
+  if (MOCK) return {answers, site, place};
+  const message = buildUserMessage({...data.settings, place}, answers, site);
+  if (message.split('\n').some(personal)) fail(400, 'Bitte zuerst Kontaktdaten entfernen oder die betroffenen Antworten ausblenden.');
+  const text = [MODEL, message, SYSTEM_PROMPT, JSON.stringify(PLAN_SCHEMA)].join('\n\n');
+  return {answers, place, message, text, digest: crypto.createHash('sha256').update(text).digest('hex')};
+}
+
+async function generate(data, {answers, site, place, message}) {
   let plan;
   if (MOCK) {
-    await new Promise(r => setTimeout(r, 800));
-    plan = synthesizeFromAnswers(answers, site, data.settings.place, data.settings.lang).plan;
+    plan = synthesizeFromAnswers(answers, site, place, data.settings.lang).plan;
   } else {
-    plan = await askClaude(data.settings, answers, site);
+    const text = await generateJSON(SYSTEM_PROMPT, message, PLAN_SCHEMA);
+    plan = checkPlan(text || '').plan;
+    if (!plan) throw new Error('Claude hat keinen brauchbaren Plan geliefert.');
   }
-  await updateClass(code, d => { d.world = {plan, place: d.settings.place, generatedAt: new Date().toISOString(), answerCount: answers.length}; });
+  await updateClass(data.code, d => {
+    if (d.key === data.key) d.world = {plan, place, generatedAt: new Date().toISOString(), answerCount: answers.length};
+  });
 }
 
 function describeError(e) {
   if (e instanceof Anthropic.AuthenticationError) return 'Der Server hat keinen gültigen Claude-Zugang (ant auth login oder ANTHROPIC_API_KEY).';
   if (e instanceof Anthropic.RateLimitError) return 'Claude ist gerade ausgelastet. Bitte in einer Minute noch einmal versuchen.';
-  if (e instanceof Anthropic.APIError) return `Claude-Fehler ${e.status ?? ''}: ${e.message}`;
-  return e.message || String(e);
+  if (e instanceof Anthropic.APIError) return `Claude-Fehler ${e.status ?? ''}`;
+  return 'Das Modell konnte nicht erstellt werden. Bitte die Einstellungen prüfen.';
 }
 
 // ---------- http ----------
@@ -171,12 +204,6 @@ const keyOk = (data, req) => {
 
 const MAX_ANSWERS = 200;
 const fail = (status, message) => { throw Object.assign(new Error(message), {status}); };
-// The addresses tablets in the same network can use. Virtual adapters
-// (containers, virtual machines, VPNs) lead nowhere from a tablet.
-const lanUrls = () => Object.entries(os.networkInterfaces()).filter(([name]) => !/^(docker|veth|br-|virbr|vmnet|vboxnet|tun|tap|wg|tailscale|zt|utun)/i.test(name))
-  .flatMap(([, list]) => list || []).filter(i => i.family === 'IPv4' && !i.internal && !i.address.startsWith('169.254.')).map(i => `http://${i.address}:${PORT}/`);
-const fromHere = req => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
-
 // a light brake against a device sending hundreds of answers; a whole school
 // may share one address when the server is on the internet
 const recent = new Map();
@@ -188,8 +215,8 @@ const tooMany = ip => {
 
 const siteCache = new Map(); // class code -> {mtimeMs, raw, br, gzip}
 const siteJobs = new Map(); // cacheKey -> Promise<Buffer>
-async function getOrFetchLiveSite(E, N, schoolName) {
-  const k = `${Math.round(E / 50)}_${Math.round(N / 50)}`;
+async function getOrFetchLiveSite(E, N) {
+  const k = `public_${Math.round(E / 50)}_${Math.round(N / 50)}`;
   const f = path.join(SITE_CACHE, `${k}.json`);
   try {
     const st = await fs.stat(f);
@@ -199,7 +226,8 @@ async function getOrFetchLiveSite(E, N, schoolName) {
   if (!p) {
     p = (async () => {
       await fs.mkdir(SITE_CACHE, {recursive: true});
-      const site = await fetchSite(E, N, {schoolName: schoolName || null});
+      const site = await fetchSite(E, N);
+      delete site.school;
       const buf = Buffer.from(JSON.stringify(packSite(site)));
       const tmp = f + '.tmp';
       await fs.writeFile(tmp, buf);
@@ -242,14 +270,14 @@ async function demoTerrain(req, res, id, lite) {
   res.end(out);
 }
 
-async function api(req, res, parts, url) {
+async function api(req, res, parts, url, operator) {
   const [, code, sub, id] = parts; // classes/:code/:sub/:id
   if (parts[0] === 'terrain' && req.method === 'GET') return demoTerrain(req, res, code, url.searchParams.get('lite') === '1');
-  if (parts[0] === 'health') return send(res, 200, {ok: true, claude: MOCK || hasCredentials, mock: MOCK, ...(fromHere(req) ? {lan: lanUrls()} : {})});
+  if (parts[0] === 'health') return send(res, 200, {ok: true, operator, claude: MOCK || (operator && aiEnabled), mock: MOCK, ...(operator ? {lan: lanUrls} : {})});
   if (parts[0] === 'site' && req.method === 'GET') {
     const E = Number(url?.searchParams.get('E')), N = Number(url?.searchParams.get('N'));
     if (!Number.isFinite(E) || !Number.isFinite(N) || !inProvince(E, N)) return send(res, 400, {error: 'Koordinaten außerhalb Südtirols'});
-    const raw = await getOrFetchLiveSite(E, N, clean(url?.searchParams.get('school') || '', 120));
+    const raw = await getOrFetchLiveSite(E, N);
     const enc = raw.length > 1024 ? pickEnc(req) : null;
     const out = enc ? zipBuf(raw, enc) : raw;
     const headers = {'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=86400', 'content-length': out.length};
@@ -259,10 +287,11 @@ async function api(req, res, parts, url) {
   if (parts[0] !== 'classes') return send(res, 404, {error: 'unbekannt'});
 
   if (!code && req.method === 'POST') {
+    if (!operator) return send(res, 403, {error: 'Klassen können nur am Server erstellt werden.'});
     const settings = cleanSettings(await body(req));
     let c; do c = newCode(); while (existsSync(fileOf(c)));
     const key = crypto.randomBytes(18).toString('base64url');
-    await fs.writeFile(fileOf(c), JSON.stringify({code: c, key, created: new Date().toISOString(), settings, answers: [], world: null}, null, 1));
+    await fs.writeFile(fileOf(c), JSON.stringify({code: c, key, created: new Date().toISOString(), settings, answers: [], world: null}, null, 1), {mode: 0o600, flag: 'wx'});
     return send(res, 201, {code: c, key});
   }
   const data = await readClass(String(code || '').toUpperCase());
@@ -270,7 +299,11 @@ async function api(req, res, parts, url) {
   const C = data.code;
 
   if (!sub) {
-    if (req.method === 'GET') return send(res, 200, publicClass(data));
+    if (req.method === 'GET') {
+      const teacher = keyOk(data, req);
+      if (req.headers['x-teacher-key'] && !teacher) return send(res, 403, {error: 'kein Zugriff'});
+      return send(res, 200, classInfo(data, teacher));
+    }
     if (req.method === 'PUT') {
       if (!keyOk(data, req)) return send(res, 403, {error: 'kein Zugriff'});
       const settings = cleanSettings(await body(req));
@@ -281,7 +314,7 @@ async function api(req, res, parts, url) {
       if (!keyOk(data, req)) return send(res, 403, {error: 'kein Zugriff'});
       await (queues.get(C) || Promise.resolve());
       await Promise.all([fileOf(C), siteOf(C)].map(f => fs.rm(f, {force: true})));
-      jobs.delete(C); siteCache.delete(C);
+      jobs.delete(C); reviews.delete(C); siteCache.delete(C);
       return send(res, 200, {ok: true});
     }
   }
@@ -331,19 +364,37 @@ async function api(req, res, parts, url) {
     });
     return send(res, 200, {added});
   }
-  if (sub === 'generate') {
-    if (!keyOk(data, req)) return send(res, 403, {error: 'kein Zugriff'});
+  if (sub === 'generate' || sub === 'brief') {
+    if (!keyOk(data, req) || (!MOCK && !operator)) return send(res, 403, {error: 'kein Zugriff'});
     const job = jobs.get(C);
-    if (req.method === 'GET') return send(res, 200, job || {state: data.world ? 'done' : 'idle'});
-    if (req.method === 'POST') {
-      if (job?.state === 'running') return send(res, 202, job);
-      if (!usableAnswers(data.answers).length) return send(res, 400, {error: 'Es sind noch keine Antworten eingeblendet.'});
-      if (!MOCK && !hasCredentials) return send(res, 503, {error: 'Der Server hat keinen Claude-Zugang (ant auth login oder ANTHROPIC_API_KEY).'});
-      const j = {state: 'running', started: Date.now()};
-      jobs.set(C, j);
-      generate(C).then(() => { j.state = 'done'; }, e => { console.error('[generate]', e); j.state = 'error'; j.error = describeError(e); });
-      return send(res, 202, j);
+    if (sub === 'generate' && req.method === 'GET') return send(res, 200, job || {state: data.world ? 'done' : 'idle'});
+    const preview = sub === 'brief' && req.method === 'GET' && !MOCK;
+    const start = sub === 'generate' && req.method === 'POST';
+    if (!preview && !start) return send(res, 405, {error: 'nicht erlaubt'});
+    if (!MOCK && !aiEnabled) return send(res, 503, {error: 'Externe KI ist nicht aktiviert.'});
+    const approval = start ? await body(req, 2048) : null;
+    const input = await prepare(data);
+    if (preview) {
+      const remaining = await budget.remaining();
+      if (!remaining) return send(res, 429, {error: 'Das Tageslimit für die KI ist erreicht.'});
+      const review = crypto.randomUUID();
+      reviews.set(C, {review, digest: input.digest, at: Date.now()});
+      return send(res, 200, {message: input.message, text: input.text, review, remaining});
     }
+    if (jobs.get(C)?.state === 'running') return send(res, 409, {error: 'Ein Modell wird schon erstellt.'});
+    if (!MOCK) {
+      const r = reviews.get(C);
+      if (!r || approval?.approved !== true || approval.review !== r.review || r.digest !== input.digest || Date.now() - r.at > 15 * 60_000)
+        return send(res, 409, {error: 'Bitte die aktuelle Anfrage erneut prüfen und bestätigen.'});
+      reviews.delete(C);
+    }
+    const j = {state: 'running', started: Date.now()};
+    jobs.set(C, j);
+    try {
+      if (!MOCK && !await budget.reserve()) fail(429, 'Das Tageslimit für die KI ist erreicht.');
+    } catch (e) { jobs.delete(C); throw e; }
+    generate(data, input).then(() => { j.state = 'done'; }, e => { j.state = 'error'; j.error = describeError(e); });
+    return send(res, 202, j);
   }
   if (sub === 'site') {
     if (req.method === 'GET') {
@@ -351,7 +402,15 @@ async function api(req, res, parts, url) {
         // a whole class opens the map at once: read and compress it only once
         const {mtimeMs} = await fs.stat(siteOf(C));
         let entry = siteCache.get(C);
-        if (entry?.mtimeMs !== mtimeMs) { entry = {mtimeMs, raw: await fs.readFile(siteOf(C))}; if (siteCache.size > 40) siteCache.clear(); siteCache.set(C, entry); }
+        const centre = publicPlace(data.settings.place);
+        if (!centre.realMap) return send(res, 404, {error: 'Keine Karte'});
+        if (entry?.mtimeMs !== mtimeMs || entry.E !== centre.E || entry.N !== centre.N) {
+          const site = classMap(centre, JSON.parse(await fs.readFile(siteOf(C), 'utf8')));
+          if (!site) return send(res, 404, {error: 'Keine Karte'});
+          entry = {mtimeMs, E: centre.E, N: centre.N, raw: Buffer.from(JSON.stringify(site))};
+          if (siteCache.size > 40) siteCache.clear();
+          siteCache.set(C, entry);
+        }
         const enc = entry.raw.length > 1024 ? pickEnc(req) : null, out = await compressed(entry, enc);
         const headers = {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'content-length': out.length};
         if (enc) { headers['content-encoding'] = enc; headers.vary = 'Accept-Encoding'; }
@@ -363,19 +422,27 @@ async function api(req, res, parts, url) {
       const site = await body(req, 12_000_000);
       const err = checkSite(site);
       if (err) return send(res, 400, {error: err});
-      await fs.writeFile(siteOf(C), JSON.stringify(packSite(site)));
+      const map = classMap(data.settings.place, site);
+      if (!map) return send(res, 400, {error: 'Bitte die öffentliche Ortskarte verwenden.'});
+      await fs.writeFile(siteOf(C), JSON.stringify(packSite(map)), {mode: 0o600});
+      siteCache.delete(C);
       return send(res, 200, {ok: true});
     }
-    if (req.method === 'DELETE') { await fs.rm(siteOf(C), {force: true}); return send(res, 200, {ok: true}); }
+    if (req.method === 'DELETE') { siteCache.delete(C); await fs.rm(siteOf(C), {force: true}); return send(res, 200, {ok: true}); }
   }
   if (sub === 'plan') {
-    if (req.method === 'GET') return data.world ? send(res, 200, data.world, req) : send(res, 404, {error: 'Noch keine Welt'});
+    if (req.method === 'GET') {
+      if (!data.world) return send(res, 404, {error: 'Noch keine Welt'});
+      const saved = data.world.place;
+      const place = publicPlace(data.settings.place.realMap ? saved : {...saved, realMap:false});
+      return send(res, 200, {...data.world, place}, req);
+    }
     if (req.method === 'PUT') {
       if (!keyOk(data, req)) return send(res, 403, {error: 'kein Zugriff'});
       const b = await body(req, 400_000);
       const {plan, errors} = checkPlan(b.plan);
       if (!plan) return send(res, 400, {error: errors.join('; ')});
-      await updateClass(C, d => { d.world = {plan, place: d.settings.place, generatedAt: new Date().toISOString(), answerCount: usableAnswers(d.answers).length}; });
+      await updateClass(C, d => { d.world = {plan, place: publicPlace(d.settings.place), generatedAt: new Date().toISOString(), answerCount: usableAnswers(d.answers).length}; });
       return send(res, 200, {ok: true});
     }
   }
@@ -401,10 +468,14 @@ async function file(req, res, rel) {
   if (rel === '' || rel.endsWith('/')) rel += 'index.html';
   const full = path.join(ROOT, rel);
   const top = rel.split('/')[0];
-  if (!full.startsWith(ROOT + path.sep) || rel.split('/').some(s => s.startsWith('.')) || ['node_modules', 'klassen', 'eingang'].includes(top) || /^klasse-.*\.json$/.test(top)) { // pupils' answers stay private
+  // Serve browser assets only, never classroom stores, TLS keys or server tools.
+  const allowed = /^(404|index|ausstellung|galerie|lehrer|welt|suedtirol|unterricht)\.html$/.test(rel) ||
+    /^(css|js|img|vendor|data|demo|welten)\/[\w./-]+\.(css|js|jpg|webp|svg|png|woff2|bin|json|txt|LICENSE)$/.test(rel);
+  if (!allowed || rel.split('/').some(s => s.startsWith('.')) || full === privateKeyFile || full.startsWith(path.resolve(STORE) + path.sep)) {
     res.writeHead(404); return res.end();
   }
   try {
+    if (await fs.realpath(full) !== full) { res.writeHead(404); return res.end(); }
     const st = await fs.stat(full);
     if (!st.isFile()) { res.writeHead(404); return res.end(); }
     const etag = `W/"${st.size.toString(36)}-${Math.trunc(st.mtimeMs).toString(36)}"`;
@@ -442,19 +513,35 @@ async function file(req, res, rel) {
   } catch { res.writeHead(404); res.end('nicht gefunden'); }
 }
 
-const srv = http.createServer(async (req, res) => {
+const handler = (operator, hosts) => async (req, res) => {
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+  if (!acceptsRequest(req, hosts)) return send(res, 403, {error: 'Kein Zugriff'});
   try {
     const url = new URL(req.url, 'http://x');
     const rel = decodeURIComponent(url.pathname).replace(/^\/+/, '');
-    if (rel.startsWith('api/')) await api(req, res, rel.slice(4).split('/').filter(Boolean), url);
+    if (rel.startsWith('api/')) await api(req, res, rel.slice(4).split('/').filter(Boolean), url, operator);
     else await file(req, res, rel);
   } catch (e) {
     if (!res.headersSent) send(res, e.status || 500, {error: e.status ? e.message : 'Serverfehler'});
-    if (!e.status) console.error(e);
+    if (!e.status) console.error('Classroom request failed', e.code || e.name);
   }
-});
-srv.listen(PORT, () => {
-  const lan = lanUrls();
-  console.log(`Unser Ort 2050 läuft auf http://localhost:${PORT}${lan.length ? '  (im Netz: ' + lan.join(', ') + ')' : ''}`);
-  console.log(MOCK ? 'Testmodus mit lokalem Klassenmodell ohne KI.' : hasCredentials ? `Claude-Modell: ${MODEL}` : 'Kein Claude-Zugang gefunden: ant auth login oder ANTHROPIC_API_KEY setzen, sonst geht nur der Weg über claude.ai.');
+};
+
+// The operator has a private loopback listener even when sharing with tablets.
+// Never promote a tablet to operator based on a client-supplied header.
+const authority = url => new URL(url).host;
+const local = `http://127.0.0.1:${PORT}`;
+const srv = http.createServer(handler(true, [authority(local), authority(`http://localhost:${PORT}`)]));
+if (lan) {
+  const cert = await fs.readFile(lan.cert), key = await fs.readFile(privateKeyFile);
+  if (!new crypto.X509Certificate(cert).checkIP(lan.host)) throw Error('ZK_TLS_CERT must cover ZK_LAN_HOST.');
+  const tablets = https.createServer({key, cert}, handler(false, [authority(lanUrls[0])]));
+  tablets.listen(PORT, lan.host, () => console.log('Tablets: ' + lanUrls[0]));
+}
+srv.listen(PORT, '127.0.0.1', () => {
+  console.log('Unser Ort 2050 läuft auf ' + local);
+  console.log(MOCK ? 'Testmodus mit lokalem Klassenmodell ohne KI.' : aiEnabled ? `Claude-Modell: ${MODEL}, Tageslimit: ${budget.limit}` : 'Externe KI ist deaktiviert.');
 });

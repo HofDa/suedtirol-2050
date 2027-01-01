@@ -1,5 +1,7 @@
 // Every text the pages show, in German, Italian and English.
 
+import './device.js';
+
 export const LANGS = ['de', 'it', 'en'];
 const browser = typeof document !== 'undefined';
 const saved = browser ? localStorage.getItem('zk-lang') : null;
@@ -203,7 +205,6 @@ const UI = {
   tDownloadPlan: {de: 'Plan als Datei', it: 'Piano come file', en: 'Plan as file'},
   tPrivacy: {de: 'Datenschutz: Es werden keine Namen erfasst. Beim Erzeugen gehen die eingeblendeten Antworten an die Claude-API von Anthropic. Holt vorher die Zustimmung ein, die eure Schule dafür verlangt.', it: 'Privacy: non vengono raccolti nomi. Durante la generazione le risposte visibili vengono inviate all’API Claude di Anthropic. Ottenete prima il consenso richiesto dalla vostra scuola.', en: 'Privacy: no names are collected. When generating, the visible answers are sent to Anthropic’s Claude API. Get whatever consent your school requires first.'},
   tServerOn: {de: 'Server verbunden', it: 'Server collegato', en: 'Server connected'},
-  tServerNoKey: {de: 'Server verbunden, aber ohne Claude-Zugang. Nutze den Weg über claude.ai.', it: 'Server collegato ma senza accesso a Claude. Usate claude.ai.', en: 'Server connected but without Claude access. Use the claude.ai route.'},
   tMock: {de: 'Testmodus: Statt Claude baut der Server die Welt selbst nach Stichwörtern.', it: 'Modalità test: al posto di Claude il server costruisce il mondo da solo, con parole chiave.', en: 'Test mode: instead of Claude, the server builds the world itself from keywords.'},
   tNewClass: {de: 'Neue Klasse', it: 'Nuova classe', en: 'New class'},
   tExportAnswers: {de: 'Antworten sichern', it: 'Salva le risposte', en: 'Save answers'},

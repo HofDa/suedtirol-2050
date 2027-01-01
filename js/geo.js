@@ -673,15 +673,14 @@ export function describeSite(rawSite) {
   const site = unpackSite(rawSite);
   const cat = catalog(site);
   if (!cat.length) return '';
-  const where = o => { const d = Math.hypot(o.x, o.z); return d < 60 ? 'at the school' : `${d < 1000 ? Math.round(d / 10) * 10 + ' m' : (d / 1000).toFixed(1) + ' km'} ${direction(o.x, o.z)}`; };
+  const where = o => { const d = Math.hypot(o.x, o.z); return d < 60 ? 'at the centre' : `${d < 1000 ? Math.round(d / 10) * 10 + ' m' : (d / 1000).toFixed(1) + ' km'} ${direction(o.x, o.z)}`; };
   // the zone is mostly yards and car parks: say how much of it is roof, or its whole area gets quoted as solar roofs
   const roofs = o => { const r = site.areas[o.ai].rings, m2 = site.buildings.reduce((s, b) => { const c = ringCentroid(b.p); return s + (inRings(r, c.x, c.z) ? Math.abs(ringArea(b.p)) : 0); }, 0); return m2 >= 10000 ? (m2 / 10000).toFixed(1) + ' ha' : (Math.round(m2 / 100) * 100).toLocaleString('en') + ' m²'; };
   const line = o => `- ${o.id}: ${o.name ? `"${o.name}" (${o.label})` : o.label}${o.m2 ? `, ${o.m2 >= 10000 ? (o.m2 / 10000).toFixed(1) + ' ha' : o.m2.toLocaleString('en') + ' m²'}` : ''}${o.area === 'industrial' ? ` of land, ${roofs(o)} of it roofs` : ''}${o.len ? `, ${o.len} m long here` : ''}, ${where(o)}${o.near ? `, by ${o.near}` : ''}`;
   const count = k => site.areas.filter(a => a.k === k).reduce((s, a) => s + a.m2, 0);
   const lines = [];
-  lines.push(`Real map of the ${site.half * 2 / 1000} × ${site.half * 2 / 1000} km around the school (OpenStreetMap${site.e0 ? ', heights from the province of South Tyrol' : ''}). Directions are seen from the school.`);
+  lines.push(`Real map of the ${site.half * 2 / 1000} × ${site.half * 2 / 1000} km around the centre of the municipality (OpenStreetMap${site.e0 ? ', heights from the province of South Tyrol' : ''}). Distances and directions are measured from this centre. It is not known which school the class goes to.`);
   lines.push(`Today: ${site.buildings.length} buildings, ${Math.round(site.roads.filter(r => ROAD_RANK[r.c] >= 2).reduce((s, r) => s + lineLength(r.p), 0) / 1000)} km of streets, ${Math.round(count('parking') / 1000) / 10} ha of car parks, ${Math.round(count('orchard') / 10000)} ha orchards, ${Math.round(count('vineyard') / 10000)} ha vineyards, ${Math.round(count('forest') / 10000)} ha forest.`);
-  if (site.school?.n) lines.push(`The school: "${site.school.n}".`);
   if (cat.centre.name) lines.push(`Town or village centre: "${cat.centre.name}", ${where(cat.centre)}.`);
   for (const [kind, title] of [['quarter', 'Parts of the place'], ['landmark', 'Landmarks'], ['spot', 'Protected nature and historic places (the class may have visited them on a walk)'], ['compare', 'Two places the class may have compared on the walk (the map only suggests which is hot and which is cool; trust what the class measured)'], ['street', 'Streets'], ['water', 'Rivers and streams'], ['area', 'Open spaces and land']]) {
     const list = cat.filter(o => (o.compare ? 'compare' : 'spot' in o ? 'spot' : o.kind) === kind);

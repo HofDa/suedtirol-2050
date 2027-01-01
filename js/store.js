@@ -2,6 +2,9 @@
 // comes from one, otherwise in this browser's localStorage (one class per
 // device; teilen.js carries it to the other devices).
 
+import {clearLesson} from './device.js';
+import {movePins} from './privacy.js';
+import {demoFor} from './orte.js';
 import {packSite, unpackSite, checkSite} from './geo.js';
 import {attachSpots} from './entdecken.js';
 import {cleanEntry, freeNick} from './questions.js';
@@ -30,26 +33,48 @@ async function call(path, {method = 'GET', body, key} = {}) {
   return data;
 }
 
-const local = {
-  get: (k, fallback = null) => { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } },
-  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
-};
+function jsonStore(storage) {
+  return {
+    get(k, fallback = null) { try { return JSON.parse(storage.getItem(k)) ?? fallback; } catch { return fallback; } },
+    set: (k, v) => storage.setItem(k, JSON.stringify(v)),
+  };
+}
+const local = jsonStore(localStorage), tab = jsonStore(sessionStorage);
+// Transfer previously saved server keys once into the teacher's current tab.
+// The local class itself remains on the teacher's device until explicitly erased.
+function migrateKeys() {
+  const prior = local.get('zk-teacher');
+  if (prior?.key) {
+    if (!tab.get('zk-teacher')) tab.set('zk-teacher', prior);
+    localStorage.removeItem('zk-teacher');
+  }
+  const old = local.get('zk-classes');
+  if (old) {
+    const here = tab.get('zk-classes', []);
+    tab.set('zk-classes', [...here, ...old.filter(c => !here.some(x => x.code === c.code))].slice(0, 60));
+    localStorage.removeItem('zk-classes');
+  }
+}
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 // --- teacher side ---
-const remember = c => local.set('zk-classes', [c, ...local.get('zk-classes', []).filter(x => x.code !== c.code)].slice(0, 60));
-const LOCAL_KEYS = ['zk-class', 'zk-answers', 'zk-world', 'zk-site', 'zk-publication'];
+const remember = c => tab.set('zk-classes', [c, ...tab.get('zk-classes', []).filter(x => x.code !== c.code)].slice(0, 60));
+
 export const teacher = {
-  saved: () => local.get('zk-teacher'),          // {code, key} of the class shown on this device
-  forget: () => localStorage.removeItem('zk-teacher'),
+  saved() { migrateKeys(); return tab.get('zk-teacher') || local.get('zk-teacher'); },          // {code, key} of the class shown on this device
+  forget() {
+    if (teacher.saved()?.code === 'LOCAL') clearLesson();
+    localStorage.removeItem('zk-teacher');
+    sessionStorage.removeItem('zk-teacher');
+  },
   // every class on the server this device has the key to: [{code, key, name}]
   mine() {
-    const s = teacher.saved(), all = local.get('zk-classes', []);
+    const s = teacher.saved(), all = tab.get('zk-classes', []);
     if (s?.key && !all.some(c => c.code === s.code)) { remember({...s, name: ''}); return teacher.mine(); }
     return all;
   },
-  name(label) { const s = teacher.saved(); if (s?.key) { const all = teacher.mine(); const c = all.find(x => x.code === s.code); if (c && c.name !== label) { c.name = label; local.set('zk-classes', all); } } },
-  open(code, key = null) { const k = key ?? teacher.mine().find(c => c.code === code)?.key; if (!k) return false; local.set('zk-teacher', {code, key: k}); teacher.mine(); return true; },
+  name(label) { const s = teacher.saved(); if (s?.key) { const all = teacher.mine(); const c = all.find(x => x.code === s.code); if (c && c.name !== label) { c.name = label; tab.set('zk-classes', all); } } },
+  open(code, key = null) { const k = key ?? teacher.mine().find(c => c.code === code)?.key; if (!k) return false; tab.set('zk-teacher', {code, key: k}); teacher.mine(); return true; },
   // the link that opens this class on another device; the part after # never reaches a server log
   keyLink(base = location.href) { const s = teacher.saved(); return s?.key ? new URL(`lehrer.html#${s.code}.${s.key}`, base).href : null; },
   fromHash() {
@@ -59,20 +84,20 @@ export const teacher = {
   },
   async remove() {
     const s = teacher.saved(); if (!s) return;
-    if (s.code === 'LOCAL') LOCAL_KEYS.forEach(k => localStorage.removeItem(k));
-    else { await call(`classes/${s.code}`, {method: 'DELETE', key: s.key}); local.set('zk-classes', local.get('zk-classes', []).filter(c => c.code !== s.code)); }
+    if (s.code !== 'LOCAL') { await call(`classes/${s.code}`, {method: 'DELETE', key: s.key}); tab.set('zk-classes', tab.get('zk-classes', []).filter(c => c.code !== s.code)); }
     teacher.forget();
   },
   async create(cls) {
     const h = await server();
     if (h.ok) {
       const {code, key} = await call('classes', {method: 'POST', body: cls});
-      local.set('zk-teacher', {code, key}); teacher.mine();
+      tab.set('zk-teacher', {code, key}); teacher.mine();
       return {...cls, code};
     }
     const c = {...cls, code: 'LOCAL', id: /^[a-z0-9]{4,20}$/.test(cls.id || '') ? cls.id : uid()};
     navigator.storage?.persist?.().catch(() => {}); // ask the browser not to clear this away
-    LOCAL_KEYS.forEach(k => localStorage.removeItem(k));
+    clearLesson();
+    sessionStorage.removeItem('zk-teacher');
     local.set('zk-class', c);
     local.set('zk-teacher', {code: 'LOCAL', key: ''});
     return c;
@@ -86,7 +111,7 @@ export const teacher = {
     const s = teacher.saved();
     if (!s) return null;
     if (s.code === 'LOCAL') { const c = local.get('zk-class'); if (c && !c.id) { c.id = uid(); local.set('zk-class', c); } return c; }
-    try { return await call(`classes/${s.code}`); } catch (e) { if (e.status === 404) { teacher.forget(); local.set('zk-classes', local.get('zk-classes', []).filter(c => c.code !== s.code)); } return null; }
+    try { return await call(`classes/${s.code}`, {key:s.key}); } catch (e) { if (e.status === 404) { teacher.forget(); tab.set('zk-classes', tab.get('zk-classes', []).filter(c => c.code !== s.code)); } return null; }
   },
   async answers() {
     const s = teacher.saved();
@@ -158,16 +183,21 @@ export const teacher = {
     if (s.code !== 'LOCAL') return (await call(`classes/${s.code}/import`, {method: 'POST', body: {answers: list}, key: s.key})).added;
     const all = local.get('zk-answers', []); let added = 0;
     for (const a of list) {
-      const e = cleanEntry(a), old = a.cid && all.find(x => x.cid === a.cid);
+      const e = cleanEntry(a), origin = demoFor(a.centre), old = a.cid && all.find(x => x.cid === a.cid);
+      if (origin) e.spots = movePins(e.spots, {...origin, realMap:true}, local.get('zk-class')?.place);
       if (!Object.keys(e.answers).length || (a.id && all.some(x => x.id === a.id))) continue;
       if (old) { Object.assign(old, e); added++; continue; } // the same pupil once more
       all.push({...e, id: a.id || uid(), ...(a.cid ? {cid: a.cid} : {}), nick: freeNick(a.nick, all.map(x => x.nick)), at: a.at || new Date().toISOString(), hidden: Boolean(a.hidden), off: a.off || [], ...(a.demo ? {demo: true} : {})}); added++;
     }
     local.set('zk-answers', all); return added;
   },
-  async generate() {
+  async brief() {
     const s = teacher.saved();
-    return call(`classes/${s.code}/generate`, {method: 'POST', body: {}, key: s.key});
+    return call(`classes/${s.code}/brief`, {key:s.key});
+  },
+  async generate(review) {
+    const s = teacher.saved();
+    return call(`classes/${s.code}/generate`, {method: 'POST', body: review ? {approved:true, review} : {}, key: s.key});
   },
   async generateStatus() {
     const s = teacher.saved();
@@ -237,9 +267,14 @@ export const pupil = {
     return Boolean(at && at >= since);
   },
   draft: {
-    get: () => local.get('zk-draft'),
-    set: d => local.set('zk-draft', d),
-    clear: () => localStorage.removeItem('zk-draft'),
+    get() {
+      const draft = tab.get('zk-draft');
+      if (draft && Date.now() - draft.savedAt < 30 * 60_000) return draft;
+      pupil.draft.clear();
+      return null;
+    },
+    set: d => tab.set('zk-draft', {...d, savedAt:Date.now()}),
+    clear() { sessionStorage.removeItem('zk-draft'); localStorage.removeItem('zk-draft'); },
   },
   nicksTaken: () => local.get('zk-answers', []).map(a => a.nick),
 };

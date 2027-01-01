@@ -2,6 +2,7 @@
 // finished world each fit into a link: the part after # stays in the browser
 // and is never sent to the website. The same text can be shown as QR codes, one
 // after the other if it is long.
+import {publicPlace, publicCentre} from './privacy.js';
 import {LEVELS, LEGACY_AGES} from './gruppen.js';
 import {QUESTIONS, cleanEntry} from './questions.js';
 
@@ -32,8 +33,11 @@ const num = v => Number.isFinite(v) ? v : null;
 const one = (v, list, other) => list.includes(v) ? v : other;
 
 // ---------- the class: place and questions, nothing about the school ----------
-export const packClass = c => pack({i: c.id, p: c.place?.name, ...(Number.isFinite(c.place?.E) ? {E: Math.round(c.place.E), N: Math.round(c.place.N), m: c.place.realMap ? 1 : 0} : {}),
+export function packClass(c) {
+  const centre = publicCentre(c.place);
+  return pack({i: c.id, p: c.place?.name, ...(centre ? {E: centre.E, N: centre.N, m: 1} : {}),
   l: c.lang, a: c.age, q: c.questions, ...(c.questions === 'custom' ? {k: c.pick} : {}), ...(c.own?.length ? {o: c.own} : {}), ...(c.dictation ? {d: 1} : {})}, {plainUpTo: 600});
+}
 export async function readClass(text) {
   const r = await unpack(text), E = num(r.E), N = num(r.N), id = str(r.i, 20);
   if (!/^[a-z0-9]{4,20}$/.test(id)) throw new Error('no class');
@@ -43,12 +47,12 @@ export async function readClass(text) {
 }
 
 // ---------- a pupil's answers ----------
-export const packAnswers = (cls, e) => pack({c: cls.id, i: e.cid, n: e.nick, a: e.answers, s: Object.fromEntries(Object.entries(e.spots || {}).map(([q, s]) => [q, [s.x, s.z]]))});
+export const packAnswers = (cls, e) => pack({c: cls.id, ...(cls.code === 'LINK' && publicCentre(cls.place) ? {centre: publicCentre(cls.place).id} : {}), i: e.cid, n: e.nick, a: e.answers, s: Object.fromEntries(Object.entries(e.spots || {}).map(([q, s]) => [q, [s.x, s.z]]))});
 export async function readAnswers(text) {
   const r = await unpack(text), spots = Object.fromEntries(Object.entries(r.s || {}).map(([q, s]) => [q, {x: s?.[0], z: s?.[1]}]));
   const entry = cleanEntry({answers: r.a, spots});
   if (!Object.keys(entry.answers).length) throw new Error('no answers');
-  return {cls: str(r.c, 20), cid: str(r.i, 20), nick: str(r.n, 40).replace(/[^\p{L}\p{M}\p{N}\p{Extended_Pictographic}\u200d\ufe0f '’-]/gu, ''), ...entry};
+  return {cls: str(r.c, 20), ...(r.centre ? {centre: str(r.centre, 70)} : {}), cid: str(r.i, 20), nick: str(r.n, 40).replace(/[^\p{L}\p{M}\p{N}\p{Extended_Pictographic}\u200d\ufe0f '’-]/gu, ''), ...entry};
 }
 
 // ---------- the finished world ----------
@@ -56,10 +60,11 @@ export async function readAnswers(text) {
 // device may load a slightly different map, so the link says what each number meant.
 const anchorsOf = plan => new Set([...plan.places.map(p => p.anchor), ...plan.districts.map(d => d.anchor), ...plan.changes.map(c => c.feature), ...(plan.strategies || []).map(s => s.anchor)].filter(Boolean));
 export function packWorld(bundle, cat = []) {
-  const ids = anchorsOf(bundle.plan), p = bundle.place || {};
-  return pack({w: 1, l: bundle.lang, g: bundle.generatedAt, n: bundle.answerCount, plan: bundle.plan,
-    p: {name: p.name, ...(Number.isFinite(p.E) ? {E: p.E, N: p.N, realMap: p.realMap !== false} : {}), terrain: p.terrain, elevation: p.elevation, col: p.col, row: p.row, region: p.region},
-    r: cat.filter(o => ids.has(o.id)).map(o => [o.id, o.kind, o.label, o.name || '', Math.round(o.x), Math.round(o.z)])});
+  const ids = anchorsOf(bundle.plan), p = publicPlace(bundle.place);
+  const dx = p.E - bundle.place?.E, dz = bundle.place?.N - p.N;
+  const refs = p.realMap ? cat.filter(o => ids.has(o.id)).map(o =>
+    [o.id, o.kind, o.label, o.name || '', Math.round(o.x + dx), Math.round(o.z + dz)]) : [];
+  return pack({w: 1, l: bundle.lang, g: bundle.generatedAt, n: bundle.answerCount, plan: bundle.plan, p, r: refs});
 }
 export async function readWorld(text) {
   const r = await unpack(text), p = r.p || {};

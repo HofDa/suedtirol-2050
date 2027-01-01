@@ -350,3 +350,12 @@ textarea.plan { min-height: 120px; font-family: ui-monospace, monospace; font-si
   .proposals { gap: 0; }
   .top { margin-bottom: 18px; }
 }
+
+/* ---------- what stays on this device, and what is about to leave it ---------- */
+.device-note { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; margin:1rem 0; font-size:.94rem; }
+.device-note span { flex:1 1 270px; }
+#review { width:min(48rem,94vw); max-height:94dvh; padding:clamp(14px,3vw,26px); overflow:auto; }
+#review h2 { margin:0; }
+#review pre { max-height:42dvh; overflow:auto; margin:10px 0; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--wash); padding:12px; font:inherit; font-size:.94rem; }
+#review details pre { font:.8rem/1.5 monospace; max-height:30dvh; }
+#review .check { margin:14px 0 16px; }

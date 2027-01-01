@@ -3,6 +3,7 @@
 import * as THREE from '../vendor/three.js';
 import {t, pick, lang, applyTexts, langSwitch, THEME_INFO, ENERGY_INFO, CHANGE_INFO, RIDE_INFO, AGREEMENT_INFO} from './texts.js';
 import {sourcesHtml} from './quellen.js';
+import {publicCentre} from './privacy.js';
 import {startsToday, placeLinks, focusedSpot} from './ortswahl.js';
 import {encodeCustom, decodeCustom, mergeIdeas, localStrategy, MAX_IDEAS} from './ideen.js';
 import {openWorkshop, countIdeas, TOPICS} from './werkstatt.js';
@@ -241,7 +242,7 @@ function townName() {
 }
 function activityLinks() {
   const links = placeLinks({E: site?.E ?? bundle.place?.E, N: site?.N ?? bundle.place?.N,
-    name: townName(), school: !isDemo && bundle.place?.school}, demo?.id);
+    name: townName(), school: isLiveSpot && bundle.place?.school}, demo?.id);
   if (!isLiveSpot && !isDemo) {
     links.project = null;
     const cls = params.get('k') ? {k: params.get('k')} : params.has('lokal') ? {lokal: '1'} : null;
@@ -1410,16 +1411,23 @@ async function writeCard(reply = pending) {
   const visit = Boolean(reply && reply === post), ahead = rig.mode === 'orbit' ? camera.position.distanceTo(controls.target) : 30;
   const view = writeView({eye: camera.position, at: camera.position.clone().addScaledVector(camera.getWorldDirection(new THREE.Vector3()), ahead),
     fov: postcardFov(camera.fov, camera.aspect), hour: hour % 24, weather: curWeather});
-  const open = !linked && {klasse, demo: isDemo && (demo?.id || 'brixen')}, live = isLiveSpot && {E: liveE, N: liveN, name: params.get('name'), auto: isAuto2050};
-  const whole = !(open && (open.klasse || open.demo)) && !live, ideas = savedCustom.length ? encodeCustom(savedCustom) : '';
-  // the finished plan travels, never the answers it was made from
-  const link = async card => cardHref({...open, live, plan: whole && (linked || await import('./teilen.js').then(m => m.packWorld(bundle, world.catalog))),
-    ideas, view, post: await packCard(card)}, location.href);
-  if (visit) keepForAnswer(reply, homeKey());
+  const centre = publicCentre(bundle.place);
+  const moved = centre && (centre.E !== bundle.place.E || centre.N !== bundle.place.N);
+  const open = !linked && {klasse, demo: isDemo && (demo?.id || 'brixen')};
+  const live = isLiveSpot && centre && {E:centre.E, N:centre.N, name:pick(centre.name), auto:isAuto2050};
+  const whole = !(open && (open.klasse || open.demo)) && !live;
+  // Repack incoming models too. An older link may still contain private coordinates.
+  const {packWorld, unpack} = await import('./teilen.js');
+  const model = whole ? await packWorld(bundle, world.catalog) : '';
+  const ideas = savedCustom.length ? encodeCustom(savedCustom) : '';
+  const source = {...open, live, view:moved ? null : view, plan:model, ideas};
+  const preview = {...source, plan:model ? await unpack(model) : null, ideas:ideas ? decodeCustom(ideas) : null};
+  const link = async ({card, world:shared}) => cardHref({...source, ideas:shared.ideas ? ideas : '', post:await packCard(card)}, location.href);
   // Render the visible crop directly at print resolution, even on a phone.
-  still(photoWidth, photoHeight, postcardFov, canvas => compose(canvas, {town: townName(), lang, link, whole, reply, visit,
+  still(photoWidth, photoHeight, postcardFov, canvas => compose(canvas, {town: townName(), lang, link, whole, reply, visit, preview, moved,
+    remember() { return keepForAnswer(reply, homeKey()); },
     url: postcardLink({...open, edited: linked || savedCustom.length, view}, location.href),
-    onSent() { if (reply && reply === pending) { answered(); pending = null; paintPost(); } }}));
+    onSent() { if (reply && (visit || reply === pending)) { answered(); pending = null; paintPost(); } }}));
 }
 // The card that came with the link, with its picture taken again in this world.
 async function readPost() {

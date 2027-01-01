@@ -59,9 +59,7 @@ export function buildUserMessage(cls, answers, site = null) {
   lines.push(`Place: ${cls.place?.name || 'unknown'}`);
   // the name of the school and class stays here: the plan does not need it
   if (cls.place?.region) lines.push(`Region: ${cls.place.region}`);
-  if (cls.place?.elevation) lines.push(`Elevation of the school: about ${cls.place.elevation} m`);
   if (cls.place?.terrain) lines.push(`Landscape (use as setting.terrain): ${cls.place.terrain}`);
-  if (cls.place?.terrainHint) lines.push(`Landscape around the school (from the elevation model): ${cls.place.terrainHint}`);
   lines.push(`Age of the pupils: ${cls.age || '10-14'}`);
   lines.push(`Language for all texts: ${LANG_NAME[cls.lang] || 'German'}`);
   lines.push(`Number of pupils who answered: ${shown.length}`);

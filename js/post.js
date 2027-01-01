@@ -56,10 +56,20 @@ export function cardHref({klasse, demo, live, plan, ideas, view, post}, base) {
   return url.href;
 }
 
+// The preview and final URL use the same snapshot. Forwarding each extra
+// requires its own choice. An unpublished world has no stand-alone link.
+export function outgoingCard(card, source, options = {}) {
+  const {re, ...current} = card;
+  const {plan, ideas, ...world} = source;
+  if (plan && options.world !== true) return null;
+  return {world: {...world, ...(plan ? {plan} : {}), ...(ideas && options.ideas === true ? {ideas} : {})},
+    card: {...current, ...(re && options.previous === true ? {re: clean(short(re))} : {})}};
+}
+
 // ---------- the card a class wants to answer from its own world ----------
 const KEY = 'zk-post', DAYS = 30;
 export function keepForAnswer(card, home) {
-  try { localStorage.setItem(KEY, JSON.stringify({at: Date.now(), home, card: short(card)})); } catch { /* private mode */ }
+  try { localStorage.setItem(KEY, JSON.stringify({at: Date.now(), home, card: short(card)})); return true; } catch { return false; }
 }
 export function waitingAnswer(home, now = Date.now()) {
   try {

@@ -4,6 +4,8 @@ import {copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync} from 'node:f
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DEMOS, demoFor} from '../js/orte.js';
+import {isPublicPlace} from '../js/privacy.js';
+import {validRevision} from '../js/publication.js';
 import {TILES} from '../js/entdecken-kacheln.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url)), out = join(root, '_site');
@@ -52,10 +54,12 @@ for (const key of TILES) {
 for (const name of readdirSync(join(root, 'welten'))) {
   if (name === 'index.json' || !/^[a-z0-9]{4,20}\.json$/.test(name)) continue;
   const file = 'welten/' + name, world = json(file);
-  if (!world.plan || world.answers || world.settings) throw Error('Check the public world ' + file);
+  if (!validRevision(world.revision) || !isPublicPlace(world.place) || Boolean(world.siteUrl) !== world.place.realMap || !world.plan || world.answers || world.settings) throw Error('Check the public world ' + file);
   assets.add(file);
   if (world.siteUrl) {
     if (world.siteUrl !== file.replace('.json', '-karte.json')) throw Error('Unexpected map for ' + file);
+    const map = json(world.siteUrl);
+    if (map.E !== world.place.E || map.N !== world.place.N || map.school?.n) throw Error('Check the public map for ' + file);
     assets.add(world.siteUrl);
   }
 }

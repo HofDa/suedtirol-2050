@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {linesFor, postcardLink, postcardFov, photoWidth, photoHeight} from '../js/postkarte.js';
 import {qrMatrix} from '../js/qr.js';
-import {MAX, writeView, readView, packCard, readCard, signature, cardHref, cardFromLink} from '../js/post.js';
+import {MAX, writeView, readView, packCard, readCard, signature, cardHref, cardFromLink, outgoingCard} from '../js/post.js';
 import {pack} from '../js/teilen.js';
 
 test('postcard QR codes contain only a public world address', () => {
@@ -84,6 +84,19 @@ test('card links carry a private world only behind the #', () => {
   assert.equal(/^#plan=([jz][\w-]+)/.exec(hash)[1], 'zW');
   assert.equal(/[#&]ideen=([^&]*)/.exec(hash)[1], 'jI');
   assert.equal(/[#&]post=([jz][\w-]+)/.exec(hash)[1], 'zP');
+});
+
+test('a link holds nothing beyond the card unless it was chosen', () => {
+  const card = {to: 'Klasse 2A', from: 'Klasse 3B', town: 'Meran', message: 'Hallo', lang: 'de', re: {from: 'Klasse 2A', town: 'Brixen', message: 'Nur für euch', lang: 'de'}};
+  const open = {klasse: 'abcd1234', view: 'V', plan: '', ideas: null}, whole = {view: 'V', plan: {plan: {title: 'Privat'}}, ideas: [{name: 'Bank'}]};
+  assert.deepEqual(outgoingCard(card, open).world, {klasse: 'abcd1234', view: 'V'});
+  assert.ok(!('re' in outgoingCard(card, open).card));
+  assert.equal(outgoingCard(card, open, {previous: true}).card.re.message, 'Nur für euch');
+  assert.equal(outgoingCard(card, whole), null, 'no link for a world that is not public');
+  assert.equal(outgoingCard(card, whole, {ideas: true, previous: true}), null);
+  const chosen = outgoingCard(card, whole, {world: true});
+  assert.ok(chosen.world.plan && !('ideas' in chosen.world) && !('re' in chosen.card));
+  assert.equal(outgoingCard(card, whole, {world: true, ideas: true}).world.ideas.length, 1);
 });
 
 test('the project team reads a card back out of its link', async () => {

@@ -51,9 +51,9 @@ Frame a view in the 3D world and choose **More → Post from 2050**. The editor 
 
 The 3D picture is rendered at 1720 × 925 pixels on both phones and computers. The two sides together measure 1800 × 2400 pixels, about 305 pixels per inch at 15 × 10 cm per side. Save a PNG to attach to an email or use **Print / PDF** in portrait orientation and fold along the line. On supported devices **Share** opens the system share sheet. Recipient text is printed on the card. Delivery is up to the teacher. The message stays in the editor until it closes. QR codes open published class worlds or public examples at the place of the picture. Local additions and private drafts have no QR code.
 
-**Copy link** and **Prepare email** send the card as a link instead. The link opens the world where the picture was taken, at the same hour and in the same weather, and shows the card. The class that receives it looks around, finds a spot and chooses **Answer**. The answer shows a picture of the visited world, or of its own: once a class has started an answer, its own world offers to finish it for 30 days in the same browser. An answer carries the text of the card before it.
+**Copy link** and **Prepare email** send the card as a link instead. The link opens the world where the picture was taken, at the same hour and in the same weather, and shows the card. The class that receives it looks around, finds a spot and chooses **Answer**. The answer shows a picture of the visited world, or of its own: once a class has started an answer, its own world offers to finish it, but only if the class chose **Save here for 30 days**. Before a link is made, the editor says what it holds. The card before, local additions and a whole unpublished world each go along only if they are ticked, and **Review contents** shows the complete text. To send just the card, save the PNG.
 
-There is no mailbox. The text of a card sits behind the `#` of the link (`js/post.js`), so the website never receives it, and anyone with the link can read it. Published class worlds and examples give short links of about 400 to 700 characters. A class model that exists only on one device travels in the link as a whole, usually several thousand characters, too long for an email draft but fine to paste. Text from a link is cleaned, cut to the limits of the editor and marked as not checked by the project team.
+There is no mailbox. The text of a card sits behind the `#` of the link (`js/post.js`), so the website never receives it, and anyone with the link can read it. Published class worlds and examples give short links of about 400 to 700 characters. A class model that exists only on one device has no link until the teacher ticks the whole world. It then travels in the link, usually several thousand characters, too long for an email draft but fine to paste. Text from a link is cleaned, cut to the limits of the editor and marked as not checked by the project team.
 
 ### Exhibition
 
@@ -63,7 +63,7 @@ Every world is also an exhibition (`ausstellung.html`), for a school event, a co
 
 The browser takes the pictures itself from the 3D world in a hidden frame (`exhibit` in `js/welt.js`), so they always match the model and nothing has to be stored. That takes about half a minute on a laptop; the texts are there at once. A device without WebGL shows the texts only. An exhibition opened from a class model that exists only on one device stays on that device.
 
-A class can show cards it wrote or received. It sends the project team the links; the class that wrote a card has to agree. The team saves them in `eingang/<id>/post.txt`, one link per line, up to 12, and `klasse.mjs online` checks them and stores the text in the published world.
+A class can show cards it wrote or received. It sends the project team the links; the class that wrote a card has to agree. The team saves them in `eingang/<id>/post.txt`, one link per line, up to 12, and `klasse.mjs online` checks them and stores the text in the published world. The permission counts for one submission. A new one starts without cards.
 
 ## Running a lesson
 
@@ -71,10 +71,11 @@ Allow 50 minutes for observation, 50 to develop ideas and fill in the short ques
 
 1. Open the teacher page, select a municipality or adjust the school on the aerial photo, then choose age, language and questions. Mini takes about 20 minutes, short 30 and long 50. Custom sets can include up to three teacher questions. Try the preview without saving a response.
    For **group work**, pick the group set: each team chooses one of the topics and answers six or seven questions written for its school level (ages 6–10, 10–14 or 14–19) in about 15 minutes. The questions can also be printed as worksheets.
-2. Share the invitation link or QR code. On one shared device, open the questionnaire locally. Pupils choose an animal nickname. They can skip questions and check their answers before handing them in. A selected observation point can be attached to a written answer with **Pin here**. A blank answer sends no pin.
-3. On the public site, collect each response by QR, answer link or file. On a shared device, local responses are already available. Check the original answers, hide sensitive details or whole entries, then open the discussion view. This view omits nicknames. Check free text before projection.
+2. Share the invitation link or QR code. Pupils answer on another device or in another browser profile than the teacher’s. They choose an animal nickname. They can skip questions and check their answers before handing them in. A selected observation point can be attached to a written answer with **Pin here**. A blank answer sends no pin. An unfinished questionnaire stays in its tab and is deleted after 30 minutes.
+3. On the public site, collect each response by QR, answer link or file. Check the original answers, hide sensitive details or whole entries, then open the discussion view. This view omits nicknames. Check free text before projection.
 4. Choose **Build the class model**. The browser uses keywords and pins. Each visible strategy can have its own speaker, including when several pupils choose the same landmark. Long text may be shortened for the speech bubble. Compare the proposals with the draft and rebuild after moderation. Share a finished model via the teacher page, or show it on the classroom screen.
 5. The public site keeps one current class per browser. **Save class as a file** makes a private backup including answers, moderation, map and any generated world. **Open a saved class** restores it. Save before changing device, clearing storage or starting a new class. A backup can contain hidden answers.
+6. Before somebody else uses the device, choose **Delete everything on this device** on the teacher page. It removes the class, answers, world, teacher links, drafts, cards, measurements and maps from the browser and closes the teacher page in other tabs. Downloaded files, classes on a server and the browser history remain.
 
 ## Local development and classroom server
 
@@ -87,21 +88,31 @@ npm run build
 npm run mock
 ```
 
-Open `http://localhost:8790` for the classroom server. On a trusted school network, pupils can use the printed network address and a short code. Responses then arrive on the teacher page. The teacher link contains a private key. Keep it separate from pupil invitations. The server listens on all interfaces and stores classes and maps under the ignored `klassen/` directory. Set `PORT` or `ZK_STORE` to change those defaults.
+Open `http://localhost:8790` for the classroom server. By default only this computer can reach it. To let tablets in the school network join, set all three variables. Without a certificate for that address the server does not start:
 
-`npm run mock` uses the local builder. `npm start` also supports optional generation through Claude with configured Anthropic credentials and `ZK_MODEL`. Check the school's rules before using an external service. The static site and the classroom server both support a lesson without generative AI.
+```bash
+ZK_LAN_HOST=192.168.1.20 ZK_TLS_CERT=cert.pem ZK_TLS_KEY=key.pem npm start
+```
+
+Tablets then open the printed `https://` address and a short code, and responses arrive on the teacher page. Use a certificate the tablets trust. New classes can only be created on the computer that runs the server.
+
+The teacher link contains a private key. The browser keeps it until the tab is closed, so store the link in a safe place, apart from the pupil invitations. Classes and maps are stored under the ignored `klassen/` directory. Set `PORT` or `ZK_STORE` to change those defaults.
+
+`npm run mock` uses the local builder. `npm start` also supports optional generation through Claude with configured Anthropic credentials and `ZK_MODEL`. It stays off until `ZK_AI_DAILY_LIMIT` sets how many requests a day may be paid for. The teacher reads the exact text and approves it before each request. Check the school's rules before using an external service. The static site and the classroom server both support a lesson without generative AI.
 
 ## Publishing
 
-Every push to `main` runs the tests, builds `_site/` and publishes it to GitHub Pages through `.github/workflows/website.yml`. To test the static flow, serve only `_site/` as a static directory. The build copies the browser entry points and their imports, the provincial data, registered examples, discovery tiles and approved class worlds. It verifies all 116 registry entries and checks the tile sources. It omits server files, incoming answers and local project backups.
+Every push to `main` runs the tests, builds `_site/` and publishes it to GitHub Pages through `.github/workflows/website.yml`. To test the static flow, serve only `_site/` as a static directory. The build copies the browser entry points and their imports, the provincial data, registered examples, discovery tiles and approved class worlds. It verifies all 116 registry entries and checks the tile sources. It omits server files, incoming answers and local project backups, and it refuses a class world that names its school or holds a position other than the centre of a municipality.
+
+Only the last job of the workflow may publish. All actions are pinned to a commit, and Dependabot proposes updates once a week. Pull requests are built and tested but never published. The two libraries under `vendor/` come from `tools/vendor/` with locked versions. `sh tools/vendor/build.sh --check` builds them again and compares them byte by byte.
 
 ### Optional public class projects
 
-The teaching workflow works entirely without publication. If the school wants a public project, use the separate publication export after moderation and permission checks. That file excludes hidden answers, examples and the school name. Set the public project inbox in `js/kontakt.js` or give the teacher a recipient separately. The teacher saves the moderated file, opens the email draft, attaches that exact file and sends it. The draft contains no answers. Never attach a private backup.
+The teaching workflow works entirely without publication. If the school wants a public project, use the separate publication export after moderation and permission checks. That file excludes hidden answers, examples, the school name and its exact position. The teacher page shows its complete text before saving and refuses contact details. Set the public project inbox in `js/kontakt.js` or give the teacher a recipient separately. The teacher saves the moderated file, opens the email draft, attaches that exact file and sends it. The draft contains no answers. Never attach a private backup.
 
 After sending, choose **Email sent · Track publication**. The teacher page stores the class ID and a random reference for this export locally. It checks on reopening, on returning to the tab and every five minutes while visible. A matching published world and any required map unlock **Explore our world**. This tracks one submission in the current browser. It cannot confirm email delivery or notify a closed browser.
 
-For the project team, `node tools/klasse.mjs neu <file>` checks the submitted file and writes private input and a request under `eingang/<id>/`. Prepare the plan as `plan.json` in the same directory. Check consent, contributor credits, anchors and the text. Run `node tools/klasse.mjs online <id>` to validate and write the public world under `welten/`. Test it at `welt.html?klasse=<id>` before committing the intended public files. A new import archives the previous plan locally. Publication requires confirmed consent. After deployment, run `node tools/klasse.mjs antwort <id>` to verify the live revision and map, then paste the generated message into a reply to the teacher’s original email. No teacher address is stored on the site and the command sends no mail.
+For the project team, `node tools/klasse.mjs neu <file>` checks the submitted file and writes private input and a request under `eingang/<id>/`. It accepts only the approved file from **Save wishes**, never a private backup, and uses the map of the municipality. Prepare the plan as `plan.json` in the same directory. Check consent, contributor credits, anchors and the text. Run `node tools/klasse.mjs online <id> --reviewed <revision>` to validate and write the public world under `welten/`. The revision confirms that somebody checked place, texts, picture, cards and permission of exactly this submission. Test it at `welt.html?klasse=<id>` before committing the intended public files. A new import archives the previous plan, cards and picture locally and starts without them. Publication requires confirmed consent. After deployment, run `node tools/klasse.mjs antwort <id>` to verify the live revision and map, then paste the generated message into a reply to the teacher’s original email. No teacher address is stored on the site and the command sends no mail.
 
 Only opted-in entries go into `welten/index.json`. They appear in the gallery (`galerie.html`), a map of South Tyrol with a number for every place, and the three newest ones on the start page. The list holds the place, the class name, the title, the number of pupils and ideas, three example ideas and a position rounded to 100 metres. For a picture, save a WebP file of up to 600 KB as `bild.webp` next to `plan.json`; in the browser console of the 3D view `zukunft.galleryPicture()` takes one of 960 × 540 pixels. Until a class has agreed, the start page does not mention the gallery. Unlisted worlds still have public URLs. `node tools/klasse.mjs weg <id>` removes the published files on the next deployment. Past Git commits remain accessible.
 
@@ -185,10 +196,12 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 ## Classroom privacy
 
 - Use animal nicknames and avoid private addresses, photos or names in free text. Mark public places only. Browser dictation is optional and may use a remote service.
-- Invitations contain class settings and a map centre. Response and project links and QR codes carry content. Treat them like the corresponding files. A recipient can read them. Share them only with the intended group.
-- A postcard link carries the message, the names on the card and, for unpublished worlds, the whole class model. The teacher checks it before the link is made.
+- A class in South Tyrol can be set up at the school itself. That exact point and the name of the school stay in the teacher’s browser. Invitations, shared worlds, the file for the project team and published worlds use the centre of the municipality (`js/privacy.js`). Pins are moved along, and pins beyond its map are left out. With the map switched off, no position is shared at all.
+- Before a shared world, a file for the project team or an AI brief leaves the device, the teacher page shows its full text. Nothing is copied, saved or sent without a tick.
+- Invitations contain class settings and that centre. Response and project links and QR codes carry content. Treat them like the corresponding files. A recipient can read them. Share them only with the intended group.
+- A postcard link carries the message and the names on the card. The card before, local additions and an unpublished class model are added only if they are ticked. The teacher checks the contents before the link is made.
 - The idea link opens a separate copy. Editing an incoming link updates that copy in the address bar and leaves the device’s existing draft alone. When sharing an idea from a local or imported class model, check the full model first. The link needs to include that model so another device can open it.
-- The public site stores classroom data in the browser. The optional school server stores it on the host. The site host and mapping services can see network requests. Map requests may include the selected area.
+- The public site stores classroom data in the browser until the teacher deletes it there. The optional school server stores it on the host. The site host and mapping services can see network requests. Map requests may include the selected area.
 - An optional external AI request includes visible answers, nicknames and place information. Review the content, school permissions and service settings first. Adapt the parent letter to the actual lesson.
 - Hiding an answer affects subsequent generation. Rebuild the model and replace any older shared copies after a correction. Already distributed files, links and published Git history cannot be recalled by hiding an answer.
 
@@ -213,6 +226,9 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 | `suedtirol.html`, `js/suedtirol.js`, `js/suedtirol-3d.js`, `js/orte.js`, `data/gemeinden.json` | 3D atlas, aerial photography, elevation bands, illustrative sunlight, 116 municipalities with local names, example models and map cache |
 | `js/autoplan.js` | deterministic 2050 vision synthesizer for all 116 municipalities (`synthesize2050Plan`) |
 | `js/teilen.js` | a class, answers or a world as a link or a row of QR codes, and back |
+| `js/privacy.js` | the public centre that stands in for the school, and moving pins between the two maps |
+| `js/device.js` | what stays in the browser, and deleting all of it |
+| `js/inhalt.js` | the readable text of everything that is about to leave the device |
 | `js/postkarte.js`, `js/post.js` | the postcard editor and the received card; cards, views and answers in links |
 | `js/scan.js` | shows QR codes in turn and reads them with the camera |
 | `js/qr.js` | QR code generator (ISO/IEC 18004, all 40 sizes, no dependencies) |
@@ -240,11 +256,11 @@ The local builder in `js/sofortplan.js` and the optional AI workflow produce a s
 | `js/terrain.js` | elevation model, map, landscape description |
 | `js/texts.js` | texts of the start page and the world in DE/IT/EN, nicknames |
 | `js/store.js` | server API or local storage |
-| `server.mjs` | classroom server and Claude call |
+| `server.mjs`, `tools/classroom-policy.mjs` | classroom server, who may reach it, daily limit for the Claude call |
 | `data/` | elevation model (200 m grid) and the municipalities |
 | `demo/` | example worlds and `beispiel-antworten.json` for the teacher page |
 | `tools/*.test.mjs` | tests |
-| `vendor/three.js` | three.js 0.180 with OrbitControls (`tools/build-three.sh`) |
+| `vendor/three.js` | three.js 0.180 with OrbitControls (`tools/build-three.sh`, locked versions in `tools/vendor/`) |
 | `vendor/fonts/` | Atkinson Hyperlegible Next (SIL Open Font License) |
 | `tools/zeichen.mjs`, `tools/null.py`, `tools/tiere.html` | make the symbols (Maki and Temaki, CC0), the plain zero and the animal portraits |
 | `vendor/jsqr.js` | jsQR 1.4.0 (`tools/build-jsqr.sh`), loaded only where the browser cannot read QR codes itself |
