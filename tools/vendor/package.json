@@ -4,6 +4,6 @@
   "dependencies": {
     "esbuild": "0.28.2",
     "jsqr": "1.4.0",
-    "three": "0.180.0"
+    "three": "0.188.0"
   }
 }
